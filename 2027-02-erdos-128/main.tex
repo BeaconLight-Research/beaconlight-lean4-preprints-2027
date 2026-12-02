@@ -20,9 +20,16 @@
 
 \begin{abstract}
 In a triangle-free graph of order $n$, some $\lfloor n/2\rfloor$
-vertices span at most $2449n^2/100000$ edges. We prove the
+vertices span at most $489n^2/20000 = 0.02445n^2$ edges. We first prove the
 deletion, completion and cut-switch inequalities for a hypothetical
-counterexample and exclude their parameter space by a rational interval cover.
+counterexample, whose standalone rational interval cover already yields
+$\beta(G) \le 2449/100000 = 0.02449$. Combining the elementary cover on
+the $64$-slice partition of $[1/3,1/2]$ with zero-float exact rational
+Cholesky certificates in the three-colored order-five flag algebra closes
+all $104$ surviving general-branch leaves ($156$ exact semidefinite
+certificates) and all $65$ dense-branch leaves at $489/20000$; on the
+dense branch ($m \ge 3197/20000$, $q+j \le 1/25$), a self-contained
+elementary deletion calculation further gives $\beta(G) \le 76/3125 = 0.02432$.
 Two weighted classes attain the conjectured
 constant $1/50$: blow-ups of the eight-vertex Andr\'asfai graph and
 mixtures of two uniform pentagons with arbitrary triangle-free crossing
@@ -37,22 +44,30 @@ For a finite simple graph $G = (V, E)$ on $n \ge 1$ vertices, let $e(S)$ denote 
 \[
 \beta(G) \;=\; \frac{1}{n^2}\min_{\substack{S \subseteq V \\ |S| = \lfloor n/2\rfloor}} e(S).
 \]
-The sparse-half conjecture of Erd\H{o}s~\cite{Erdos} asserts that $\beta(G) \le 1/50$ for every finite triangle-free graph $G$, attained asymptotically by balanced blow-ups of the $5$-cycle $C_5$. Balogh, Clemen, and Lidick\'y~\cite{BCL} established the maximum-cut density budgets used as external inputs below.
+The sparse-half conjecture of Erd\H{o}s~\cite{Erdos} asserts that $\beta(G) \le 1/50$ for every finite triangle-free graph $G$, attained asymptotically by balanced blow-ups of the $5$-cycle $C_5$. Balogh, Clemen, and Lidick\'y~\cite[Theorem~2]{BCL} established the maximum-cut density budgets ($q+j \le 2/47$ in general and $q+j \le 1/25$ for edge density at least $3197/20000$) used as external inputs below.
 
 For related cut problems see \cite{EFPS,EGS}. Razborov obtained the
-universal bound $27/1024$ and proved the conjecture for several graph
+published universal sparse-half bound $27/1024 \approx 0.026367$ and proved the conjecture for several graph
 classes \cite{Halves}. Bedenknecht, Mota, Reiher, and Schacht proved it
 for graphs homomorphic to any Andr\'asfai graph \cite{BMRS}.
 Our $A_3$ calculation gives a finite certificate for this special case.
 This paper revises the manuscript of November 30, 2026 in \cite{Code},
-which already stated the proposed universal constant, both family bounds
-and the cut obstructions. We correct the shifted square and simplex
-coordinates, add the rounding obstruction, and distinguish the interval
-calculation from the graph inequalities needed to apply it.
+which already stated the $2449/100000$ universal constant, both family bounds
+and the cut obstructions. We correct the completion envelope and degree cap,
+give the graph inequalities supporting the revised classifier, add the
+hyperplane-rounding obstruction, and upgrade the universal bound to
+$489/20000 = 0.02445$ via zero-float exact rational three-colored order-five
+flag-algebra certificates.
 
 \begin{theorem}[Universal sparse-half bound]\label{thm:universal}
 For every finite simple triangle-free graph $G$,
-$\beta(G)\le2449/100000$.
+\[
+\beta(G) \;\le\; \frac{489}{20000} \;=\; 0.02445.
+\]
+Moreover, the standalone elementary rational interval cover alone certifies
+$\beta(G) \le 2449/100000 = 0.02449$, and on the dense branch
+($m \ge 3197/20000$, $q+j \le 1/25$) the deletion lemma certifies
+$\beta(G) \le 76/3125 = 0.02432$.
 \end{theorem}
 
 For weights $w_i\ge0$ summing to one, a fractional half has masses
@@ -95,7 +110,7 @@ $(1/9)^2/4$. Directly $\operatorname{Var}(S)=2/81$.
 
 Consider the fractional relaxation minimizing $\sum_{\{u,v\}\in E} h_u h_v$ over $h \in [0,1]^V$ with $\sum_{v\in V} h_v = n/2$. Transferring mass between two fractional vertices changes the objective by a quadratic with nonpositive leading coefficient (zero on nonedges, negative on edges), so an endpoint costs no more. Iteration leaves at most one fractional vertex; for odd $n$, discarding that vertex yields an integral subset of size $\lfloor n/2\rfloor$ with no greater edge count. Averaging within twin classes proves fractional invariance under uniform blow-ups, and a maximum cut lifts to a maximum cut because its crossing objective is multilinear in the class fractions.
 
-Assume for contradiction that a finite triangle-free graph satisfies $\beta(G) > T := 2449/100000$, and pass to a sufficiently large even uniform blow-up. Fix a maximum cut $(X, Y)$ with $|X|/n = x \le y = 1 - x$, internal edge masses $q = e(X)/n^2$ and $j = e(Y)/n^2$, crossing mass $b = e(X,Y)/n^2 = xyZ$, and total edge mass $m = q + j + b$. Set $k = 1/2 - x$ and $a = k/y$. We invoke the following bounds:
+Assume for contradiction that a finite triangle-free graph satisfies $\beta(G) > T$, where $T = 2449/100000$ in the standalone elementary cover (Section~\ref{sec:elem}) and $T = 489/20000$ in the hybrid flag-algebra closure (Section~\ref{sec:round7}), and pass to a sufficiently large even uniform blow-up. Fix a maximum cut $(X, Y)$ with $|X|/n = x \le y = 1 - x$, internal edge masses $q = e(X)/n^2$ and $j = e(Y)/n^2$, crossing mass $b = e(X,Y)/n^2 = xyZ$, and total edge mass $m = q + j + b$. Set $k = 1/2 - x$ and $a = k/y$. We invoke the following bounds:
 \begin{itemize}
 \item \textbf{Cut budgets \cite{BCL}:} $q + j \le I := 2/47$ in general, and $q + j \le 1/25$ whenever $m \ge M := 3197/20000$. Thus in the general branch we may impose $m \le M$.
 \end{itemize}
@@ -147,18 +162,20 @@ by rational weights, taking a convergent subsequence of the resulting
 halves; capacities, total mass and cost pass to the limit.
 \end{proof}
 
-Deleting all $X$-edges and restoring them costs at most $q$, so
-$q>T-P(x)$ for $x\ge1/3$ in a counterexample. The archived classifier
-instead uses $F(s)=s(1/2-s)/2+(3/8-s)_+^2/2$ and the cap
-$D=9/16-8T=18329/50000$. In particular $F(D)=T$ whereas
-$P(D)=0.0245963446>T$. The difference comes from the interior
+Following~\cite[Sec.~3]{Completion}, delete all $X$-edges and restore them at cost at most $q$, so
+$q>T-P(x)$ for $x\ge1/3$ in a counterexample. The earlier archived classifier
+instead used $F(s)=s(1/2-s)/2+(3/8-s)_+^2/2$ and the cap
+$D=9/16-8T=18329/50000$ at $T = 2449/100000$. In particular $F(D)=T$ whereas
+$P(D)\approx 0.0245963446>T$. The difference comes from the interior
 maximum of $g$, and affects both the original boxes and their
-densified subproblems. For the revised calculation use $D=3673/10000$ throughout:
-$P(D)=0.024488935<T$ and $P$ decreases. With this choice the
-degree and independent-set caps follow directly from the lemma.
+densified subproblems. For the revised elementary calculation at $T = 2449/100000$
+we use $D=3673/10000$ throughout ($P(D) = 0.024488935 < 2449/100000$), and for
+the universal $T = 489/20000 = 0.024450$ proof we use the conservative cap
+$D = 3678/10000$ ($P(D) \approx 0.02441526 < 489/20000$ and $2M = 3197/10000 > 8T$).
+Since $P$ decreases, the degree and independent-set caps follow directly from the lemma.
 
 If $x=1/2$ both sides are halves, whence $q+j>2T>I$.
-For $x \le 1/3$, a uniform half inside $Y$ has cost $j/(4y^2) > T$, so $j > 4Ty^2 \ge 4T(2/3)^2 = 2449/56250 > 2/47 = I$, immediately excluding $x \le 1/3$ in both branches. Hence $x \in [1/3, 1/2]$.
+For $x \le 1/3$, a uniform half inside $Y$ has cost $j/(4y^2) > T$, so $j > 4Ty^2 \ge 4T(2/3)^2$; at $T = 489/20000$ this gives $j > 7824/180000 = 163/3750 > 2/47 = I$ (and a fortiori at $T = 2449/100000$, where $4T(2/3)^2 = 2449/56250 > 2/47$), immediately excluding $x \le 1/3$ in both branches. Hence $x \in [1/3, 1/2]$.
 
 Write $B_{iv} \in \{0,1\}$ for crossing adjacency ($i\in X, v\in Y$) and $A_{vw} \in \{0,1\}$ for internal $Y$-adjacency, with uniform probability expectations on the indicated sides:
 \[
@@ -171,9 +188,9 @@ Z_e = \frac{\mathbb{E}[dS]}{p}.
 \]
 The uniform half on $Y$ gives $p > 8T$. Since $G$ is triangle-free, the $X$-neighborhoods of adjacent $Y$-vertices are disjoint, so $S_v + S_w \le 1$ on every $Y$-edge and $Z_e \le 1/2$.
 
-\section{Universal certificate for \texorpdfstring{$T = 2449/100000$}{T = 2449/100000}}
+\section{Elementary rational certificate for \texorpdfstring{$T = 2449/100000$}{T = 2449/100000}}\label{sec:elem}
 
-The accompanying Python classifier evaluates the following inequalities in rational arithmetic.
+The accompanying Python classifier (\texttt{verifier/hard\_certificate\_v2.py}) evaluates the following inequalities in exact rational arithmetic.
 
 \subsection{Five-position cubic Gram certificate and shifted refinement}
 Assign crossing signs $W_{iv} = 1 - 2B_{iv} \in \{-1,+1\}$ and set $C_{vw} = \mathbb{E}_i[W_{iv}W_{iw}]$. Sampling three independent roots in $X$ with replacement gives
@@ -183,7 +200,7 @@ Assign crossing signs $W_{iv} = 1 - 2B_{iv} \in \{-1,+1\}$ and set $C_{vw} = \ma
 \mathbb{E}_{i_1,i_2,i_3}\!\left[\bigl(\mathbb{E}_v[W_{i_1v}W_{i_2v}W_{i_3v}]\bigr)^2\right]
 \;\ge\; 0.
 \]
-By the nonnegative cubic mean, we have $\mathbb{E}[C^2] \ge \mathbb{E}[C^2(1-C)]$. On a $Y$-edge $vw$, triangle-freeness forces $C_{vw} = 1 - 2(S_v + S_w)$. As $1-C\ge0$, nonedge contributions may be discarded. On edges $v=1-C$ has mean $4Z_e$. Applying Jensen's inequality to the convex minorant $v(v-1)_+^2 \le v(v-1)^2$ on $v \ge 0$ yields the cubic Gram saving
+By the nonnegative cubic mean, we have $\mathbb{E}[C^2] \ge \mathbb{E}[C^2(1-C)]$. On a $Y$-edge $vw$, triangle-freeness forces $C_{vw} = 1 - 2(S_v + S_w)$. As $1-C\ge0$, nonedge contributions may be discarded. Writing $u = 1 - C$, on $Y$-edges $u$ has mean $4Z_e$. Applying Jensen's inequality to the convex minorant $u(u-1)_+^2 \le u(u-1)^2$ on $u \ge 0$ yields the cubic Gram saving
 \begin{equation}\label{eq:cube}
 \mathbb{E}[C^2] \;\ge\; 4pZ_e(4Z_e - 1)_+^2.
 \end{equation}
@@ -191,7 +208,7 @@ Inside the row-variance partition of the general branch, we combine \eqref{eq:cu
 \[
 (1 + 2\theta)\,\mathbb{E}[C^2] \;\ge\; \mathbb{E}\bigl[(1-C)(C-\theta)^2\bigr] + (2\theta + \theta^2)\,\mathbb{E}[C] - \theta^2,
 \]
-where the shifted edge minorant is $v(v-1+\theta)_+^2$ and $\mathbb{E}[C] = \mathbb{E}_i[(1-2R_i)^2] = (1-2Z)^2 + 4\operatorname{Var}(R)$ directly couples the row variance $\operatorname{Var}(R)$ into the crossing-loss saving.
+where the shifted edge minorant is $u(u-1+\theta)_+^2$ and $\mathbb{E}[C] = \mathbb{E}_i[(1-2R_i)^2] = (1-2Z)^2 + 4\operatorname{Var}(R)$ directly couples the row variance $\operatorname{Var}(R)$ into the crossing-loss saving.
 
 \subsection{Rooted neighborhood switches and imbalance penalty}
 Sample $(i,v) \in X \times Y$ independently. Move $N_Y(i)$ across the cut; if $B_{iv}=1$ also move $N_X(v)$, and if $B_{iv}=0$ move $X \setminus N_X(v)$. For any crossing edge $wj$, the verifier checks by exhaustive truth table over $\{0,1\}^3$ that $wj$ is lost precisely when the three bits $(B_{iv}, B_{wv}, B_{ij})$ have even parity, i.e., $2\,\mathbf{1}_{\text{lost}} = 1 + W_{iv}W_{wv}W_{ij}$. Averaging over all roots yields crossing loss bounded by
@@ -205,15 +222,16 @@ Indeed multiplying the three signs by $B_{wj}=(1-W_{wj})/2$ introduces a
 four-sign cycle of mean $\mathbb E C^2$. Averaging the remaining three
 signs first over $w,j$ gives $\mathbb E W_{iv}(1-2S_v)(1-2R_i)$,
 at most $4e_Re_S$ by independence of $i,v$.
-For a cut with larger mass $L=1/2+h$, let $j',q'$ be the larger
-and smaller internal costs, and $t=h/L$. Taking a uniform half in
+For a cut with larger mass $L=1/2+h$, let $j'$ and $q'$ denote the
+internal costs of the larger and smaller vertex sides, respectively,
+and put $\tau = h/L$. Taking a uniform half in
 the larger side gives $j'>4TL^2$. Taking the whole smaller side
-and fraction $t$ of the larger gives $q'+t(m-q'-j')+t^2j'>T$.
-Thus $q'+j'>(T-tm)/(1-t)+(1+t)j'$.
+and fraction $\tau$ of the larger gives $q'+\tau(m-q'-j')+\tau^2j'>T$.
+Thus $q'+j'>(T-\tau m)/(1-\tau)+(1+\tau)j'$.
 Every cut of imbalance $h = \bigl|\frac{1}{2} - |X'|/n\bigr|$ has internal mass at least $2T + (8T - 2m)h + 8Th^2$, obtained by eliminating the crossing mass between the uniform half on the larger side and the uniform completion of the smaller side. Comparing the expected internal mass of the switched cut (on all roots, on crossing-edge roots, and on the larger-side half with independent $X$-part) against this imbalance floor yields the \texttt{signed-cut}, \texttt{edge-root}, and \texttt{larger-side} contradictions.
 
 \begin{lemma}[Loss on edge roots]
-Write $s,t$ for the standard deviations of $S,d$, let $d\le d_*$,
+Write $\sigma_S=\sqrt{\operatorname{Var}(S)}$ and $\sigma_d=\sqrt{\operatorname{Var}(d)}$, let $d\le d_*$,
 and set $K_{vj}=\mathbb E_u A_{vu}A_{uj}$,
 $H_{vj}=\mathbb E_i B_{iv}B_{ij}$, $m_{vj}=S_v+S_j$.
 All root averages in this lemma include the multiplier $B_{iv}$;
@@ -235,13 +253,13 @@ $\mathbb E HK=\mathbb E_{iu}(\mathbb E_v B_{iv}A_{vu})^2
 \ge(pZ_e)^2/(1-Z)$ since the inner average vanishes on $iu$-edges.
 Viewing $A$ as the normalized averaging operator, its norm is at
 most $d_*$ by Cauchy--Schwarz and symmetry. Thus
-$\|Ad-p^2\|_2\le(d_*+p)t$ by writing
+$\|Ad-p^2\|_2\le(d_*+p)\sigma_d$ by writing
 $Ad-p^2=A(d-p)+p(d-p)$. This bounds
 $\mathbb E mK/4=\mathbb E[S(Ad)]/2$ above by
-$[Z(p^2+t^2)+(d_*+p)st]/2$.
+$[Z(p^2+\sigma_d^2)+(d_*+p)\sigma_S\sigma_d]/2$.
 Finally $K\le(d_v+d_j)/2$ gives
 $\mathbb E K^2\le\mathbb E_{vu} A_{vu}d_v d_u\le\mathbb E d^3
-\le p^3+(2p+d_*)t^2$ by expansion around $p$.
+\le p^3+(2p+d_*)\sigma_d^2$ by expansion around $p$.
 These bounds give the path projection in the edge-root test.
 
 For the alternative loss bound write the edge-root multiplier as
@@ -255,27 +273,28 @@ $(1-2Z)^2\ge0$.
 \end{proof}
 
 \begin{lemma}[Internal gains]
-Let $r^2=\operatorname{Var}(R)$, $D_i$ be the relative internal
+Let $\sigma_R=\sqrt{\operatorname{Var}(R)}$, $\sigma_S=\sqrt{\operatorname{Var}(S)}$, and $\sigma_d=\sqrt{\operatorname{Var}(d)}$.
+Let $D_i$ be the relative internal
 degree on $X$, and $d_*'$ the cap on total degree in old units.
 Set $g=x^2\mathbb E D_i R_i$. The all-root gains in $X,Y$ are
 $g,2jZ_e$. On edge roots the gains are at least
-$Zg-qs/2$ and $y^2[pZZ_e+pr^2-tr/2]$, respectively.
+$Zg-q\sigma_S/2$ and $y^2[pZZ_e+p\sigma_R^2-\sigma_d\sigma_R/2]$, respectively.
 \end{lemma}
 \begin{proof}
 An internal edge crosses after switching precisely when the opposite
 root hits one endpoint. It cannot hit both. Complementing the set
 moved from $X$ does not affect this parity. For fixed $v$ the
-$X$ gain lies in $[0,q]$, so weighting by $S_v$ loses at most $qs/2$
+$X$ gain lies in $[0,q]$, so weighting by $S_v$ loses at most $q\sigma_S/2$
 relative to $Zg$. For the $Y$ gain the weighted expression is
 $y^2\mathbb E_i R_i\mathbb E_j B_{ij}d_j$. Expand around $Z,p$;
-the covariance remainder has magnitude at most $rt/2$, since
-$|\mathbb E_j B_{ij}(d_j-p)|\le t\sqrt{R_i(1-R_i)}$.
-Completing the square yields $pr^2-tr/2\ge-t^2/(16p)$.
+the covariance remainder has magnitude at most $\sigma_R\sigma_d/2$, since
+$|\mathbb E_j B_{ij}(d_j-p)|\le \sigma_d\sqrt{R_i(1-R_i)}$.
+Completing the square yields $p\sigma_R^2-\sigma_d\sigma_R/2\ge-\sigma_d^2/(16p)$.
 If $R\le U$, then
 $g=2Uq-x^2\mathbb E D_i(U-R_i)$. Local cut optimality and total
 degree give $xD_i\le\min(yR_i,d_*'-yR_i,d_*'/2)$.
 Each bound gives a separate lower estimate for $g$.
-Alternatively $g\ge2Zq-x^2r\sqrt{\operatorname{Var}(D_i)}$.
+Alternatively $g\ge2Zq-x^2\sigma_R\sqrt{\operatorname{Var}(D_i)}$.
 On internal edges the endpoint degrees sum to at most one, whence
 $\mathbb E D_i^2\le\mathbb E D_i/2$ and
 $\operatorname{Var}(D_i)\le1/16$.
@@ -283,7 +302,7 @@ $\operatorname{Var}(D_i)\le1/16$.
 \subsection{Local irregular bounds, latent bins, and one-class densification}
 To control irregular cuts without assuming constant degrees, the verifier combines:
 \begin{enumerate}
-\item \textbf{Shifted profile parameterization:} On each interval $[l,r] \subseteq [1/3,1/2]$, we parameterize the internal $Y$-mass via $b_{\mathrm{off}} = xj/(1-x) - T$, sharpening the lower bound on $H = (T-q)/(kx)$ via exact Bernstein ratios over $[l,r]$.
+\item \textbf{Shifted profile parameterization:} On each interval $[x_-,x_+] \subseteq [1/3,1/2]$, we parameterize the internal $Y$-mass via $b_{\mathrm{off}} = xj/(1-x) - T$, sharpening the lower bound on $H = (T-q)/(kx)$ via exact Bernstein ratios over $[x_-,x_+]$.
 \item \textbf{Independent-pool cap and latent $8$-bin cover:} Every independent pool $P_0 \subset Y$ (including $\{S > 1/2\}$) has relative mass at most
 \[
 U \;=\; \min\!\left\{\frac{D}{y},\; 1 - \frac{p}{2w},\; \frac{1}{2} + \frac{\sigma_d}{2p},\; \frac{1}{2} + \frac{\max(0,\text{excess})}{2ap}\right\},
@@ -291,8 +310,8 @@ U \;=\; \min\!\left\{\frac{D}{y},\; 1 - \frac{p}{2w},\; \frac{1}{2} + \frac{\sig
 w = \frac{p/2 - 4T(1-a)^2}{a}.
 \]
 Here $\sigma_d^2=\operatorname{Var}(d)$ and $\text{excess}=p(1/2-a)-4T(1-a)^2$. When $p > 9a/8$ and $0 < H \le 1/2$, the size of the independent upper tail $\{S > 1/2\}$ is covered by $8$ rational subintervals of $[0, U]$, tightening $e_S$.
-\item \textbf{Row-variance $8$-bin coupling:} Covering $\operatorname{Var}(R) \in [0, Z(U-z)]$ by $8$ rational subintervals simultaneously couples $\operatorname{Var}(R)$ into the $X$-residue, the $Y$-gain, the imbalance $e_R$, and the shifted Gram saving (\texttt{row-variance}).
-\item \textbf{One-class densification:} In narrow general-branch boxes ($z > 9/20$, $r - l < 1/500$), writing $z$ for the lower crossing-density endpoint and $q_{\mathrm{floor}}$ for the lower endpoint of the $q+j$ stratum, adding a single independent vertex class of relative mass $\delta \in \{1/50, 1/40, 7/250, 3/100\}$ joined to the neighborhood of a maximum-degree vertex forces a tighter degree cap (when $q_{\mathrm{floor}}>(1+\delta)^2/25$) $\min\bigl(D,\, [M(1+\delta)^2 - q_{\mathrm{floor}} - l(1-l)z]/\delta\bigr)$ across four strata of the internal budget $q+j \in [0, I]$ (\texttt{densification}).
+\item \textbf{Row-variance $8$-bin coupling:} Covering $\operatorname{Var}(R) \in [0, Z_+(U-Z_-)]$ by $8$ rational subintervals simultaneously couples $\operatorname{Var}(R)$ into the $X$-residue, the $Y$-gain, the imbalance $e_R$, and the shifted Gram saving (\texttt{row-variance}).
+\item \textbf{One-class densification:} In narrow general-branch boxes ($Z_- > 9/20$, $x_+ - x_- < 1/500$), writing $q_{\mathrm{floor}}$ for the lower endpoint of the $q+j$ stratum, adding an independent vertex class of relative mass $\delta \in \{1/50, 1/40, 7/250, 3/100\}$ joined to a maximum-degree neighborhood forces the tighter degree cap (when $q_{\mathrm{floor}}>(1+\delta)^2/25$) $\min\bigl(D,\, [M(1+\delta)^2 - q_{\mathrm{floor}} - x_-(1-x_-)Z_-]/\delta\bigr)$ across four strata of $q+j \in [0, I]$ (\texttt{densification}).
 \end{enumerate}
 
 \begin{lemma}[Deletion and the two profile minima]
@@ -362,12 +381,12 @@ $Z$ cannot exceed the least of these upper bounds
 \end{proof}
 
 \begin{lemma}[Row completion and the root discriminant]
-Suppose $R_i\le U$ and $Z+a<1$. If every row complement has
-mass at least $a$, write $s=\sqrt{\operatorname{Var}(S)}$,
-$t=\sqrt{\operatorname{Var}(d)}$ and $K_0=a^2j/(1-U)$.
+Suppose $R_i\le U < 1$ and $Z+a<1$. If every row complement has
+mass at least $a$, write $\sigma_S=\sqrt{\operatorname{Var}(S)}$,
+$\sigma_d=\sqrt{\operatorname{Var}(d)}$ and $K_0=a^2j/(1-U)$.
 Then
 \[
- kx s^2 < (1-Z)(q+kxZ-T)+K_0(1-2Z_e).
+ kx \sigma_S^2 < (1-Z)(q+kxZ-T)+K_0(1-2Z_e).
 \]
 \end{lemma}
 \begin{proof}
@@ -380,20 +399,20 @@ factor $1-R_i$ cancels, and the remaining reciprocal is at most
 $1/(1-U)$. Averaging the strict cost inequality gives the result.
 Here feasibility follows from $U\le D/y<1-a$ for the stated cap.
 Since $p(Z_e-Z)=\operatorname{Cov}(S,d)$, we have
-$Z-st/p\le Z_e\le\min(1/2,Z+st/p)$. Substitution gives a
-quadratic in $s$ with linear term $-2K_0ts/p$. A negative
+$Z-\sigma_S\sigma_d/p\le Z_e\le\min(1/2,Z+\sigma_S\sigma_d/p)$. Substitution gives a
+quadratic in $\sigma_S$ with linear term $-2K_0\sigma_d\sigma_S/p$. A negative
 discriminant or nonpositive upper root excludes the box
 (\texttt{root}); incompatible bounds on $Z_e$ give
 \texttt{covariance}. For the interval quadratic first bound its
-leading coefficient below by $l(1/2-r)$ and its linear magnitude
+leading coefficient below by $x_-(1/2-x_+)$ and its linear magnitude
 above. In $(1-Z)(q+kxZ-T)$ use the larger $1-Z$ endpoint for a
 nonnegative slack bound and the smaller endpoint for a negative one.
 The tighter lower estimates on $Z_e$ used by the implementation
 require additional neighborhood-completion estimates.
 \end{proof}
 \paragraph{Completing from and outside neighborhoods.}
-Write $H=(T-q)/(kx)$ and $s^2=\operatorname{Var}(S)$,
-$t^2=\operatorname{Var}(d)$. Outside row $i$ of relative complement
+Write $H=(T-q)/(kx)$ and $\sigma_S^2=\operatorname{Var}(S)$,
+$\sigma_d^2=\operatorname{Var}(d)$. Outside row $i$ of relative complement
 size $c=1-R_i$, delete fraction $a/c$ to obtain a half in $Y$.
 Writing $L=\mathbb E_v B_{iv}d_v$, its cost in $Y$ units is
 $(1-a/c)^2(p/2-L)+(1-a/c)L>4T(1-a)^2$. Solving for $L$ and
@@ -413,13 +432,13 @@ $(1-b)L_v+bp/2\le p/2-4T(1-a)^2$. Rearranging gives
  \epsilon=[(Z-H)_++(y/x)(p/2-4T(1-a)^2)]/(1-a).
 \]
 Averaging bounds $pZ_e$ using the two shortfall estimates above.
-For a lower bound on $H$ use $q\le I-j$ or $q\le M-j-xyZ$;
+For a lower bound on $H$ use $q\le I-j$, and in the general branch ($m \le M$) also $q\le M-j-xyZ$;
 after substituting $j=(T+b_{\rm off})(1-x)/x$, the denominator
 is $x^2(1/2-x)$. In the numerator the offset has coefficient
 $1-x>0$. Expand numerator and denominator in the cubic Bernstein
-basis on $[l,r]$. Since the basis is nonnegative, the ratio is at
+basis on $[x_-,x_+]$. Since the basis is nonnegative, the ratio is at
 least the least ratio of corresponding coefficients for positive
-denominator coefficients. These tests are used only when $r<1/2$.
+denominator coefficients. These tests are used only when $x_+<1/2$.
 
 \paragraph{The eight tail intervals.}
 Let $P_0=\{S>1/2\}$, $u=|P_0|/|Y|$, and
@@ -431,22 +450,22 @@ with cap $B$ at zero. For $p>9a/8$ and positive $B,\epsilon$, put
 $d_0=\epsilon a/(B+\epsilon)$. The right side is bounded by
 $B(d-p)^2/(p-d_0)^2$: below $d_0$ use the cap, and on $(d_0,a)$
 differentiate $(a-d)/[d(p-d)^2]$. Its derivative has the sign of
-$-ap+3ad-2d^2\le0$. Thus $J_0\le(1/2-H)_+u+Bt^2/(p-d_0)^2$.
+$-ap+3ad-2d^2\le0$. Thus $J_0\le(1/2-H)_+u+B\sigma_d^2/(p-d_0)^2$.
 
 Put $n_0=1-u$. Outside $P_0$ the internal edge mass in $Y$ units
-is $e_0\le\min(p/2,p/2-pu+t/2)$. Uniform completion there gives
-$J_0< Z-H-u(1/2-H)+(ay/x)e_0/n_0$. To discount a row by
-$\lambda\in\{1/2,3/4,1\}$ take inclusion proportional to
+is $e_0\le\min(p/2,p/2-pu+\sigma_d/2)$. Uniform completion there gives
+$J_0< Z-H-u(1/2-H)+(ay/x)e_0/n_0$. Apply the following estimate for each
+$\lambda\in\{1/2,3/4,1\}$ satisfying $n_0-\lambda U\ge a>0$: take inclusion proportional to
 $g=\mathbf1_{Y\setminus P_0}(1-\lambda B_{iv})$. Its mean
-$c_i\ge n_0-\lambda U\ge a$ ensures feasibility. Multiply the
-half-cost inequality by $c_i$ and average. For the mean $v$ of
+$c_i\ge n_0-\lambda U\ge a>0$ ensures feasibility. Multiply the
+half-cost inequality by $c_i$ and average. For the mean $\bar S_0$ of
 $S$ outside $P_0$, Jensen gives
 \[
- n_0(H-v)(1-\lambda v)
+ n_0(H-\bar S_0)(1-\lambda \bar S_0)
  <(ay/x)[(1-\lambda)e_0+\lambda p(1-2Z_e)/2]/(n_0-\lambda U).
 \]
 Indeed an edge meets at most one row member, giving the stated
-averaged edge bound. When $v<H$ use $1-\lambda v\ge1-\lambda H$;
+averaged edge bound. When $\bar S_0<H$ use $1-\lambda \bar S_0\ge1-\lambda H$;
 otherwise the crossing term alone suffices.
 
 For $n_0\ge2a$ split the outside set into its intersection with a
@@ -460,13 +479,13 @@ complete uniformly in the other. The marginals remain $a/n_0$.
 Each edge within a part is charged at most one by its marginal;
 edges within the row are absent. The only extra charge on crossing
 edges is at most $(a-b)/(n_0-b)$ times their mass, bounded by
-$pb+t\sqrt b$ by Cauchy--Schwarz. Maximizing the two products
+$pb+\sigma_d\sqrt b$ by Cauchy--Schwarz. Maximizing the two products
 $b(a-b)$ and $\sqrt b(a-b)$ gives $a^2/4$ and
 $2a^{3/2}/(3\sqrt3)<2a^{3/2}/5$. Averaging over rows therefore
 bounds the charge by
 \[
  p(1-2Z_e)/2+
- [pa^2/4+2ta^{3/2}/5]/(n_0-a).
+ [pa^2/4+2\sigma_d a^{3/2}/5]/(n_0-a).
 \]
 This gives the short-pool repair in the third tail test. For each
 of the eight intervals for $u$, take the least upper estimate for
@@ -484,34 +503,36 @@ $(q+j)Z$ plus weighted loss minus weighted gains. Here
  \mathbb E[B_{iv}h]\le y\mathbb E[R|R-1/2|]+x\mathbb E[S|S-1/2|].
 \]
 The first term before multiplication by $y$ is at most
-$Z/2-Z^2-r^2+2Z(U-1/2)_+$. The second is bounded by
+$Z/2-Z^2-\sigma_R^2+2Z(U-1/2)_+$. The second is bounded by
 Cauchy--Schwarz, or by splitting at $1/2$ and using $S\le D/x$.
 Dropping the nonnegative quadratic floor gives \texttt{edge-root}.
-Combining the gain estimates and the $-r^2$ in the penalty bound
-leaves the quadratic $(y^2p+Py)r^2-
-(y^2t/2+Zx^2\sqrt{\operatorname{Var}(D_i)})r$.
+Combining the gain estimates and the $-\sigma_R^2$ in the penalty bound
+leaves the quadratic $(y^2p+Py)\sigma_R^2-
+(y^2\sigma_d/2+Zx^2\sqrt{\operatorname{Var}(D_i)})\sigma_R$.
 Minimizing by completing the square gives the mixed gain in the code.
 
-On an edge root consider the side of mass $L=xS_v+y(1-R_i)$
+In the general branch ($m \le M$), on an edge root consider the side of mass $L=xS_v+y(1-R_i)$
 with independent $X$ part. Its weighted internal cost is $Zj$
 minus the weighted $Y$ gain plus half the weighted crossing loss:
 interchanging the marked edge and the root exchanges the two possible
 orientations of a lost edge. If $L\ge1/2$, uniform thinning gives
 cost $>4TL^2$. If $L=1/2-h$, the two half tests on the complementary
-cut give cost $>T+(4T-2m)h+4Th^2$. In the general branch
-$2M-4T<1/4$. Thus in both cases the cost exceeds
+cut give cost $>T+(4T-2m)h+4Th^2$. Since $m \le M$ in the general branch,
+$2m-4T \le 2M-4T < 1/4$. Thus in both cases the cost exceeds
 $T+4T(L-1/2)-(1/4-4T)(1/2-L)_+$.
 The signed first moment is
-$\mathbb E[B_{iv}(L-1/2)]=kZ(1-2Z)+xs^2-yr^2$.
+$\mathbb E[B_{iv}(L-1/2)]=kZ(1-2Z)+x\sigma_S^2-y\sigma_R^2$.
 The weighted shortfall is at most
 $yZ(U-1/2)_++x\min(1/16,(e_S+1/2-Z)/4)$ by splitting $R,S$
-at $1/2$. Discard $xs^2$ and combine the $r^2$ terms with the
-$Y$ gain. Maximizing $y^2tr/2-y(yp-4T)r^2$ on
-$0\le r\le\sqrt{Z(U-Z)}$ gives the verifier's upper estimates
+at $1/2$. Discard $x\sigma_S^2$ and combine the $\sigma_R^2$ terms with the
+$Y$ gain. Maximizing $y^2\sigma_d\sigma_R/2-y(yp-4T)\sigma_R^2$ on
+$0\le \sigma_R\le\sqrt{Z(U-Z)}$ gives the verifier's upper estimates
 by dropping the quadratic when favorable or completing its square.
-This proves the underlying \texttt{larger-side} comparison for $m\le M$.
+This proves the underlying \texttt{larger-side} comparison for $m\le M$;
+in \texttt{hard\_certificate\_v2.py}, both this test and the $m \le M$ slack
+bound below are explicitly guarded by \texttt{if not dense}.
 
-Finally $r^2\le Z(U-Z)$ follows from $R^2\le UR$. In each of eight
+Finally $\sigma_R^2\le Z(U-Z)$ follows from $R^2\le UR$. In each of eight
 closed variance bins use its lower endpoint in the positive variance
 gain, the signed row moment and the shifted Gram lower bound, and its
 upper endpoint in the standard-deviation errors. The
@@ -555,16 +576,16 @@ Otherwise bisection on any axis gives two closed children whose
 union is the parent, including their common endpoint.
 \end{proof}
 \subsection{From continuous tests to rational boxes}
-For clarity write subscripts $-,+$ for endpoints, reserving unsubscripted
-letters for actual statistics. In \texttt{classify} the arguments
-$(l,r,j,J,z,Z)$ are the endpoints of $x,j,Z$ in that order. Thus
-$y_-=1-r$, $y_+=1-l$, $k_-=1/2-r$, $k_+=1/2-l$,
+For clarity write subscripts $-,+$ for interval endpoints, reserving unsubscripted
+letters for actual statistics. In \texttt{classify} the box endpoints are
+$(x_-,x_+,j_-,j_+,Z_-,Z_+)$ for $x,j,Z$ in that order. Thus
+$y_-=1-x_+$, $y_+=1-x_-$, $k_-=1/2-x_+$, $k_+=1/2-x_-$,
 $a_-=k_-/y_-$, $a_+=k_+/y_+$ and $(xy)_\pm=x_\pm(1-x_\pm)$.
 For a stratum $[f,B]$ the internal endpoints are
 \[
- q_-=\max(0,T-P(l),f-j_+),\qquad q_+=B-j_- .
+ q_-=\max(0,T-P(x_-),f-j_+),\qquad q_+=B-j_- .
 \]
-In the general branch also intersect with $q\le M-j_--(xy)_-Z_-$.
+In the general branch ($m \le M$) also intersect with $q\le M-j_--(xy)_-Z_-$.
 Thus reversed $q$ endpoints give the first \texttt{profile} exit.
 Intersect $[2j_-/y_+^2,2j_+/y_-^2]$ with $p\ge8T$ and with
 $[2(T+u)/(xy)_+,2(T+v)/(xy)_-]$ for offset interval $[u,v]$.
@@ -584,20 +605,20 @@ at their joint breakpoint. The eight tail intervals use the independent-set cap
 $d_*'/y_-$ justified by augmenting at an arbitrary independent set.
 
 In the discriminant first enlarge $K_0$ to $a_+^2 j_+/(1-U)$
-while $1-2Z_e\ge0$, then substitute $Z_e\ge Z_--st/p_-$.
-For the slack $q+kxZ-T$, use also $q+ab\le B-j+a(M-B)$,
-which follows by writing $q+ab=(1-a)(q+j)+am-j$.
-In $kx(Z-H)$ use $(kx)_+=k_+r$ for a nonnegative upper bound
-on $Z-H$, and $(kx)_-=k_-l$ otherwise. Tighten $q_-$ using
-the uniform and row completions, dropping $kx s^2\ge0$ in the
+while $1-2Z_e\ge0$, then substitute $Z_e\ge Z_--\sigma_S\sigma_d/p_-$.
+For the slack $q+kxZ-T$, in the general branch ($m \le M$, guarded by \texttt{if not dense}) use also $q+ab\le B-j+a(M-B)$,
+which follows from $q+ab=(1-a)(q+j)+am-j \le B-j+a(M-B)$.
+In $kx(Z-H)$ use $(kx)_+=k_+x_+$ for a nonnegative upper bound
+on $Z-H$, and $(kx)_-=k_-x_-$ otherwise. Tighten $q_-$ using
+the uniform and row completions, dropping $kx \sigma_S^2\ge0$ in the
 latter. Reversed $q$ bounds now give \texttt{internal-budget}.
 A lower $Z_e>1/2$ gives \texttt{edge-cover}.
 The average total degrees on the two sides are $yZ+2q/x$ and
 $xZ+2j/y$. Either exceeding $d_*'$ gives \texttt{degree}.
 Multiply $xS+yd\le d_*'$ by $S$ and by $d$ and take means:
 \[
- xs^2\le d_*'Z-ypZ_e-xZ^2,\qquad
- yt^2\le p(d_*'-xZ_e)-yp^2.
+ x\sigma_S^2\le d_*'Z-ypZ_e-xZ^2,\qquad
+ y\sigma_d^2\le p(d_*'-xZ_e)-yp^2.
 \]
 If either bound is negative, \texttt{degree-moment} applies.
 The tightened covariance test is called \texttt{degree-\allowbreak covariance}.
@@ -605,13 +626,13 @@ These subsidiary returns can also occur inside a stratum.
 
 In the switch estimates the upper bounds for $e_R,e_S$ start at
 $1/2-Z_-+2(U-1/2)_+ Z_+/U$ and
-$\sqrt{\max_\pm(1/2-Z_\pm)^2+s_+^2}$.
+$\sqrt{\max_\pm(1/2-Z_\pm)^2+\sigma_{S,+}^2}$.
 The first follows by the chord bound for $(R-1/2)_+$ on $[0,U]$.
 Within a variance bin $[v_l,v_u]$ the two further deductions from
 $g=2Uq-x^2\mathbb E D_i(U-R_i)$ charge at most
 \[
- xy[Z(U-Z)-r^2],\qquad
- x[(d_*'-yZ)(U-Z)+yr^2]
+ xy[Z(U-Z)-\sigma_R^2],\qquad
+ x[(d_*'-yZ)(U-Z)+y\sigma_R^2]
 \]
 respectively against $2Uq$. The factors in the products are
 nonnegative on feasible points. Use $v_l$ in the subtraction
@@ -620,7 +641,7 @@ $1-2U$ or $1-2Z_-$ multiplies $q_+$ if positive, $q_-$ otherwise.
 The shifted bias uses $(1-2Z_+)_+^2+4v_l$. For the edge-root column
 moment, splitting at $1/2$ gives the bound
 $(e_S+1/2-Z)/4+\min(1,d_*'/x)(e_S+Z-1/2)/2$.
-For the larger-side test upper-bound $(j-T)Z$ using $Z_+$ if
+For the larger-side test (general branch only) upper-bound $(j-T)Z$ using $Z_+$ if
 $j_+\ge T$ and $Z_-$ otherwise. Lower-bound $kZ(1-2Z)$ using
 $1-2Z_+$ and the lower product $k_-Z_-$ if that sign is
 nonnegative, the upper product $k_+Z_+$ otherwise. In
@@ -644,21 +665,21 @@ Return label & Contradicted necessary condition \\
 \texttt{root}, \texttt{covariance} & Row-completion quadratic and covariance interval \\
 \texttt{signed-cut} & All-root internal cost and imbalance floor \\
 \texttt{edge-root} & Edge-weighted internal cost and imbalance floor \\
-\texttt{larger-side} & Signed size and cost of the independent-$X$ side \\
+\texttt{larger-side} & Signed size and cost of the independent-$X$ side ($m \le M$) \\
 \texttt{row-variance} & All-root or edge-root comparison in each bin \\
-\texttt{densification} & Restriction followed by exclusion in every stratum \\
+\texttt{densification} & Restriction followed by exclusion in every stratum ($m \le M$) \\
 \bottomrule
 \end{tabular}
 \end{center}
-\subsection{Branch-and-bound coverage and negative control}
-Partitioning $x \in [1/3, 1/2]$ into $64$ initial intervals of width $1/384$ (preserving the profile bend $3/8$) and running exact rational branch-and-bound in $(x, b_{\mathrm{off}}, Z)$ returns the following counts for the revised classifier:
+\subsection{Branch-and-bound coverage at \texorpdfstring{$T = 2449/100000$}{T = 2449/100000} and negative control}
+Partitioning $x \in [1/3, 1/2]$ into $64$ initial intervals of width $1/384$ (preserving the profile bend $3/8$) and running exact rational branch-and-bound in $(x, b_{\mathrm{off}}, Z)$ at $T = 2449/100000$, $D = 3673/10000$ returns the following counts for the revised classifier (\texttt{verifier/hard\_certificate\_v2.py}):
 \begin{itemize}
 \item \textbf{Dense branch ($m \ge M$, $q+j \le 1/25$):} $65$ classified cases ($44$ \texttt{budget}, $21$ \texttt{profile}).
 \item \textbf{General branch ($m \le M$, $q+j \le 2/47$):} $52{,}165$ classified cases across $13$ active contradiction rules ($32{,}282$ \texttt{densification}, $14{,}451$ \texttt{row-variance}, $2{,}814$ \texttt{signed-cut}, $1{,}266$ \texttt{larger-side}, $465$ \texttt{root}, $281$ \texttt{edge-root}, $260$ \texttt{regular}, $231$ \texttt{covariance}, $49$ \texttt{moment}, $42$ \texttt{profile}, $22$ \texttt{budget}, $1$ \texttt{cross-budget}, and $1$ \texttt{pool-size}).
 \end{itemize}
 Each total includes one preliminary $x\le1/3$ case. The 64 initial
 intervals produce 64 dense and 52,164 general terminal boxes.
-\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:universal}]
+\begin{proof}[Proof of the elementary $2449/100000$ bound]
 A counterexample persists under an even blow-up and admits a maximum
 cut in one of the two budgets. The endpoint cases have been excluded.
 Its statistics therefore belong to an initial box of that branch.
@@ -668,6 +689,20 @@ including every inner return in a densification stratum. The exact
 finite cover leaves no possible box.
 \end{proof}
 All square-root upper bounds use outward-rounded integer square roots (\texttt{math.isqrt} at scale $10^{10}$). Running the negative control \texttt{--mutate} (disabling the cubic Gram saving \eqref{eq:cube}) fails immediately at the exact singleton $(x, j, Z) = (51/125, 179/5000, 241/500)$, before the cover runs. The switch disables both the unshifted and shifted savings and changes the verdict at this point.
+
+\subsection{Elementary dense-branch proof of \texorpdfstring{$\beta(G) \le 76/3125 = 0.02432$}{beta(G) <= 76/3125}}
+On the entire dense branch ($m \ge M = 3197/20000$, $q+j \le 1/25$), the deletion lemma alone yields the sharper bound $\beta(G) \le 76/3125 = 0.024320$:
+\begin{proof}[Proof of the dense-branch $76/3125$ bound in Theorem~\ref{thm:universal}]
+Set $c = 76/3125$. For $x \le 1/3$, the uniform fractional half in $Y$ has cost at most $(1/25)/(4(2/3)^2) = 9/400 = 0.0225 < c$. On $x \in [1/3, 1/2]$, partition into the same $64$ intervals $[x_-, x_+]$ of width $1/384$ and set
+\[
+J \;=\; \frac{1}{25} - \max\{0,\; c - P(x_-)\}.
+\]
+Every strict counterexample with $\beta(G) > c$ and $q+j \le 1/25$ satisfies $q > c - P(x_-)$ and hence $j \le J$. Evaluating the deletion-lemma test at $T = c$, exactly $39$ of the $64$ intervals satisfy $2J/(1 - x_+)^2 \le 8c$ (excluded by the uniform $Y$-half), and on the remaining $25$ intervals both clipped quadratic minima of the deletion lemma are strictly positive, with smallest minimum equal to
+\[
+\frac{10555869694468174}{12551429450595703125} \;>\; 0.
+\]
+Hence no strict counterexample with $q+j \le 1/25$ exists anywhere on $x \in (0, 1/2]$.
+\end{proof}
 
 \section{Exact \texorpdfstring{$1/50$}{1/50} family proofs}
 
@@ -769,125 +804,130 @@ the sense of Razborov \cite{Flags} allow mixed moments and additional
 linear constraints. The obstruction alone does not imply that every
 proof of the conjecture must use semidefinite programming.
 
-\section{Flag-algebra bounds and extremal blow-ups}
+\section{Flag-algebra bounds, universal \texorpdfstring{$489/20000$}{489/20000} closure, and extremal blow-ups}\label{sec:round7}
 Color vertices by a maximum cut. On a rooted edge $uv$, its two open
 neighborhoods are disjoint independent sets. Placing one on each side
 and retaining the colors elsewhere cannot improve the maximum cut.
-The two-colored order-five calculation uses this inequality among 186
-cut constraints, with 212 graph types and 18 positive semidefinite
-blocks. The reported rational dual gives $29/1000=0.029000$ without
-external cut budgets. Rational $LDL^\top$ elimination gave positive
-pivots in every block and nonpositive residuals on every graph type.
-The reported floating optimum of the same program was $0.028969$.
+In the two-colored order-five flag algebra ($212$ graph types, $18$ positive semidefinite blocks, $186$ cut constraints), a rational $LDL^\top$ dual gives $\beta(G) \le 29/1000 = 0.029000$ without external cut budgets (floating optimum $0.028969$).
 
-On the smaller side take all vertices, and on $Y$ take fraction
-$\alpha(1-S_w)$ at $w$, where $\alpha=k/[y(1-Z)]$.
-This adds mass $k$. In a putative counterexample every degree is
-below $1/2$ (a larger neighborhood contains an independent half),
-so $yZ=b/x<1/2$ and $\alpha\le1$ for $0<x<1/2$.
-On the pentagon cut above $\alpha=1/2$: the two ends of the
-internal edge receive fraction $1/4$ and the remaining vertex zero.
-The cost is $(2/4+1/16)/25=9/400$.
-With 20 bins for $\alpha$, the floating objective was $0.028921$
-without cut budgets. With BCL it was $0.027072$ in the general branch
-and $0.027250$ in the dense branch. Both are below the $1/36$
-pentagon barrier for uniform completion. These two objectives have
-only numerical verification.
+\subsection{Three-colored order-five flag-algebra model and dual identity}
+To encode an optimal sparse half directly inside a degree-$2$ linear functional, refine the maximum-cut partition $(X,Y)$ ($|X| = x \le 1/2 \le y = |Y|$) into three vertex colors:
+\[
+0 \;=\; X, \qquad
+1 \;=\; Y_{\mathrm{low}} \subseteq Y \quad\text{with } |Y_{\mathrm{low}}| = y_1 = \tfrac{1}{2} - x, \qquad
+2 \;=\; Y_{\mathrm{high}} = Y \setminus Y_{\mathrm{low}} \quad\text{with } |Y_{\mathrm{high}}| = \tfrac{1}{2},
+\]
+where $Y_{\mathrm{low}}$ is chosen to minimize the internal edge density $e(S) = e(0,0) + e(0,1) + e(1,1)$ of the half $S = X \cup Y_{\mathrm{low}}$. Under even uniform blow-ups, any finite triangle-free graph $G$ with $\beta(G) > c$ yields a limiting three-colored flag-density vector $\phi \in \Delta(\mathcal{F}_5^{(3)})$ over the $|\mathcal{F}_5^{(3)}| = 1{,}251$ unlabeled three-colored triangle-free $5$-vertex graphs, with $49$ flag types ($76$ $\operatorname{Aut}(\sigma)$-reduced PSD blocks, maximum block dimension $36$, $8{,}292$ PSD entries). Every such $\phi$ satisfies:
+\begin{enumerate}
+\item \textbf{Exact half-size equalities:} $\mathcal{E}_F(\phi) := \bigl(p(0) + p(1) - p(2)\bigr)\cdot F = 0$ for all $F \in \mathcal{F}_4^{(3)}$ ($222$ linear equalities, enforcing $|S| = |Y_{\mathrm{high}}| = 1/2$).
+\item \textbf{Maximum-cut and degree constraints:} Local $1$-vertex flip, global neighborhood cut, one-sided neighborhood switch, triangle-free edge-neighborhood switch, and max-degree $(1/2 - d(v))\cdot F \ge 0$ (and $(D - d(v))\cdot F \ge 0$ with conservative degree cap $D$ satisfying $P(D) < c$).
+\item \textbf{Swap and dominance optimality (Model~A):} Pairwise $1$-vertex swap $(d_S(v) - d_S(u))\cdot F \ge 0$ for $u \in Y_{\mathrm{low}}, v \in Y_{\mathrm{high}}$, global random-$Y'$ dominance, and vertex-conditioned $S_v$ dominance $e(S) \le e(X \cup \operatorname{rand}_{y_1}(Y \setminus N(v)))$.
+\item \textbf{Exact degree-$\le 5$ sparse-half rules ($\beta(G) \ge c$):} Direct $S$-half, $Y_{\mathrm{high}}$-half, $Y$-half, random half, $3$-part fractional halves $W_3(w_0,w_1)$ on the $5\times 5$ rational grid $\{0, 1/4, 1/2, 3/4, 1\}^2$, and the degree-$5$ vertex-conditioned halves: Rule~A ($N(v) \cup \operatorname{rand}_{1/2-d(v)}(\overline{N}(v))$), $S_v$, $T_v$ ($(X \setminus N(v)) \cup \operatorname{rand}_{y_1+d_X(v)}(Y \setminus N(v))$), $R_v$ ($N(v) \cup \operatorname{rand}_{1/2-d(v)}(Y \setminus N(v))$), and the pure-$Y$ neighborhood completion rule $U_v$, which deletes $N_Y(v)$ and pads uniformly in $Y \setminus N_Y(v)$ to mass $1/2$ (yielding $e(Y \setminus N_Y(v)) \ge 4c(y - d_Y(v))^2$ whenever $y - d_Y(v) \ge 1/2$, linearized in degree $5$ via the exact fractional-deletion envelope).
+\end{enumerate}
 
-\subsection{Three-colored order-five dense-branch certificates}
-Refining the flag-algebra model to three vertex colors at order five
-($1{,}251$ colored $5$-vertex graphs and $49$ positive semidefinite
-blocks) and adjoining the exact degree-$5$ pure-$Y$ neighborhood
-completion rule $U_v$ alongside the external BCL inputs substantially
-tightens the semidefinite bounds. All dual certificates below are
-verified in pure rational arithmetic (\texttt{fractions.Fraction} and
-arbitrary-precision integers, with no floating-point operations in
-verification) via integer-scaled Cholesky factorizations
-$Q_t = D^{-2} L_{\mathrm{int},t} L_{\mathrm{int},t}^\top
-= \tilde{L}_t D_t \tilde{L}_t^\top$ at scale $D = 10^7$ with strictly
-lower-triangular integer factors $L_{\mathrm{int},t}$ having positive
-diagonals $L_{\mathrm{int},t}[i,i] > 0$, hence strictly positive
-rational diagonals $D_t[i] = (L_{\mathrm{int},t}[i,i]/D)^2 > 0$, and
-strictly negative dual residuals across all $1{,}251$ graphs in
-$\mathcal{F}_5^{(3)}$:
+Every exact rational certificate in this section is verified in pure Python \texttt{fractions.Fraction} and arbitrary-precision integer arithmetic (zero floating-point operations in verification) by checking the exact Farkas / flag-algebra dual identity
+\begin{equation}\label{eq:farkas-dual}
+\sum_{t=1}^{49} \bigl\langle Q_t,\, [\![f_t f_t^\top]\!]_H \bigr\rangle
+\;+\; \sum_{r} \lambda_r\, \mathcal{L}_r(H)
+\;+\; \sum_{e} \mu_e\, \mathcal{E}_e(H)
+\;=\; \operatorname{lhs}_{\mathbb{Q}}(H) \;<\; 0
+\qquad \forall\, H \in \mathcal{F}_5^{(3)},
+\end{equation}
+where each PSD block is given in integer-scaled Cholesky form
+\[
+Q_t \;=\; D_{\mathrm{sc}}^{-2} L_{\mathrm{int},t} L_{\mathrm{int},t}^\top \;=\; \tilde{L}_t D_t \tilde{L}_t^\top \;\succ\; 0
+\]
+with lower-triangular integer factors $L_{\mathrm{int},t}$ having strictly positive diagonals $L_{\mathrm{int},t}[i,i] > 0$ (hence exact rational diagonals $D_t[i] = (L_{\mathrm{int},t}[i,i]/D_{\mathrm{sc}})^2 > 0$), $\lambda_r \in \mathbb{Q}_{\ge 0}$ are nonnegative rational multipliers on the valid linear inequalities $\mathcal{L}_r(\phi) \ge 0$, and $\mu_e \in \mathbb{Q}$ are multipliers on the exact equalities $\mathcal{E}_e(\phi) = 0$. Since every feasible flag-density vector $\phi \in \Delta(\mathcal{F}_5^{(3)})$ satisfies $\sum_H \phi(H)\,\operatorname{lhs}_{\mathbb{Q}}(H) \ge 0$, the strict inequality $\max_{H \in \mathcal{F}_5^{(3)}} \operatorname{lhs}_{\mathbb{Q}}(H) < 0$ is an exact Farkas proof that no triangle-free counterexample with $\beta(G) > c$ exists in the specified parameter box.
+
+\subsection{Universal zero-float closure at \texorpdfstring{$T = 489/20000 = 0.024450$}{T = 489/20000}}
+To upgrade Theorem~\ref{thm:universal} from $2449/100000 = 0.024490$ to $T = 489/20000 = 0.024450$ (a strict improvement of $40 \times 10^{-6}$ over Section~\ref{sec:elem} and more than $1.91 \times 10^{-3}$ below Razborov's $27/1024 \approx 0.026367$), we set the conservative max-degree cap $D = 3678/10000$ ($P(D) \approx 0.02441526 < 489/20000$, $2M = 3197/10000 > 8T$) and adjoin three exact zero-float constraints to the three-colored $N=5$ program on the surviving general-branch leaves:
+\begin{enumerate}
+\item \textbf{Exact degree-$5$ vertex-cloning densification:} Whenever $q+j \ge f > (1+\alpha)^2/25$ (with $\alpha \in \{111/5000, 11/1000, 1/200\}$ on the upper stratum $q+j \in [418/10000, 2/47]$), cloning any vertex $v$ by weight $\alpha$ cannot push the new density above $M$, yielding $\bigl(M(1+\alpha)^2 - m - \alpha d(v)\bigr) F_3^{(1)}(v) \ge 0$.
+\item \textbf{Exact degree-$4$ edge-rooted switched cuts (\texttt{SW1}/\texttt{SW2}):} Applying the quadratic AM--GM bound $|h| \le \lambda/2 + h^2/(2\lambda)$ to the switched cut $B_2(u,v) = N_X(v) \cup (Y \setminus N_Y(u))$ gives linear-in-$c$ degree-$4$ imbalance-floor inequalities.
+\item \textbf{Exact convex-secant and McCormick degree-$3$ moment bounds:} On each surviving leaf $(x_-,x_+,j_-,j_+,Z_-,Z_+)$ with exact offset interval $[\mathrm{low},\mathrm{high}]$ for $xj/(1-x) - T$, we extract exact rational upper bounds on $\operatorname{Var}(d_Y)$ and $\operatorname{Var}(S)$ and an exact lower bound on $Z_e$ via pure \texttt{Fraction} arithmetic, linearizing the convex terms $4j^2/y$ and $b^2/y$ ($b = m - q - j$) by affine secant planes $Au + Bv + C$ verified in exact \texttt{Fraction} arithmetic at all four box corners $(u_\pm, v_\pm)$, lower-bounding $2Z_e j x$ by its two exact McCormick lower-envelope planes, and adding the four exact McCormick linear inequalities for $(T+\mathrm{low})(1-x) \le xj \le (T+\mathrm{high})(1-x)$.
+\end{enumerate}
+
+Replaying the exact $64$-slice partition $x \in [1/3, 1/2]$ (width $1/384$) from scratch at $T = 489/20000$, $D = 3678/10000$ yields:
 \begin{itemize}
-\item \textbf{Single-shot unbinned bounds:} Without $(x,m)$-binning,
-exact rational Cholesky certificates yield $\beta(G) \le 123/5000 = 0.024600$
-on the dense branch ($m \ge 3197/20000$, $q+j \le 1/25$; floating optimum
-$0.024585$, already below the Balogh--Clemen--Lidick\'y bound $0.024842$)
-and $\beta(G) \le 51/2000 = 0.025500$ on the general branch
-($m \le 3197/20000$, $q+j \le 2/47$; floating optimum $0.025490$).
-\item \textbf{$(x,m)$-binned dense branch ($20/20$ boxes below $2449/100000$):}
-Partitioning the dense branch into a $5 \times 4$ grid over
-$x \in [1/4, 1/2]$ and $m \in [3197/20000, 1/4]$ and adjoining the
-linearized switched-cut imbalance floor eliminates $19$ of the $20$ boxes
-strictly below $2449/100000$ directly at order five (including exact
-rational Cholesky certificates at $153/6250 = 0.024480$ on
-$x \in [81/200, 89/200]$, $m \in [3197/20000, 9/50]$ and at
-$2449/100000$ on $x \in [1/3, 37/100]$, $m \in [3197/20000, 9/50]$).
-Only the single corner box $x \in [37/100, 81/200]$,
-$m \in [3197/20000, 9/50]$ remained above $2449/100000$
-under order-five rules alone (floating $0.024586$, exact $123/5000$).
-\item \textbf{Refinement of the critical corner box with the degree-$6$ $Y$-profile quadratic:}
-Subdividing $[37/100, 81/200]$ into seven $x$-intervals of width $1/200$
-and injecting the exact rational lower bound $j \ge j_{\min}(x_{\min}, x_{\max}, c)$
-from the deletion and two-profile minima lemma on $Y$ alone certifies all
-seven sub-boxes in zero-float rational Cholesky arithmetic across three
-nested tiers: $153/6250 = 0.024480$ (worst residual $\le -4.174 \times 10^{-4}$,
-$\min D_t \ge 1.049 \times 10^{-8}$), $487/20000 = 0.024350$ (worst residual
-$\le -9.492 \times 10^{-5}$, $\min D_t \ge 1.053 \times 10^{-8}$), and
-$76/3125 = 0.024320$ (worst residual $\le -1.992 \times 10^{-5}$,
-$\min D_t \ge 1.084 \times 10^{-8}$).
+\item \textbf{Structural foundations ($x \le 1/3$ and combinatorics):} $4T(2/3)^2 = 163/3750 > 2/47 = I$ excludes $x \le 1/3$ in both branches.
+\item \textbf{Dense branch ($m \ge M = 3197/20000$, $q+j \le 1/25$):} $65/65$ leaves killed ($0$ survivors) by the elementary classifier at $T = 489/20000$, and independently certified down to $76/3125 = 0.024320 < 489/20000$ by the deletion-lemma proof in Section~\ref{sec:elem}.
+\item \textbf{General branch ($m \le M = 3197/20000$, $q+j \le 2/47$, $x \in [1/3, 1/2]$):} $4{,}368$ total leaves across all $64$ slices with $0$ uncovered gaps:
+  \begin{itemize}
+  \item $51/64$ slices ($0\text{--}18$, $21\text{--}22$, $34\text{--}63$; $4{,}171$ leaves) are closed entirely by the elementary classifier.
+  \item The remaining $13/64$ slices ($19\text{--}20$, $23\text{--}33$; $93$ elementary leaves plus $104$ surviving SDP leaves) are closed across the exact contiguous $q+j$ partition $[0, 410/10000] \cup [410/10000, 418/10000] \cup [418/10000, 2/47]$ by $156$ elementary offset-moment kills plus $156/156$ exact zero-float three-colored $N=5$ Cholesky certificates (scale $D_{\mathrm{sc}} = 10^8$).
+  \end{itemize}
 \end{itemize}
-Table~\ref{tab:dense-corner} records the exact rational certification data
-at $c = 76/3125 = 0.024320$ across all seven sub-boxes of the critical
-corner box. Thus all $20/20$ dense-branch boxes are certified below
-$2449/100000$, with the refined corner box certified at
-$\beta(G) \le 76/3125 = 0.024320 < 2449/100000$ (a margin of $17/100000$
-below Theorem~\ref{thm:universal} and $522 \times 10^{-6}$ below $0.024842$).
-For clarity of scope, this $76/3125$ bound is specific to the dense branch;
-the unconditional universal bound covering both branches remains
-Theorem~\ref{thm:universal} ($\beta(G) \le 2449/100000$, via the
-$52{,}230$-case rational interval cover).
+Independent end-to-end zero-float disk re-verification of the complete certificate bundle (\texttt{round7\_\allowbreak universal\_\allowbreak 489\_\allowbreak exact\_\allowbreak certs.pkl.gz}, $7.0\,\mathrm{MB}$; SHA-256 given in Section~\ref{sec:cert}) checks all $1{,}251$ graphs $\times$ $156$ certificates and all $49$ PSD blocks $\times$ $156$ certificates in $409.32\,\mathrm{s}$ with worst exact dual residual $\max_H \operatorname{lhs}_{\mathbb{Q}}(H) \approx -7.661038 \times 10^{-8} < -7.66 \times 10^{-8} < 0$ and minimum exact Cholesky diagonal $\min D_t \approx 2.299203 \times 10^{-9} > 2.299 \times 10^{-9} > 0$. Table~\ref{tab:round7-slices} summarizes all $13$ SDP slices.
 
 \begin{table}[ht]
 \centering\small
-\caption{Zero-float exact rational Cholesky certificates at $c = 76/3125 = 0.024320$
-across the seven sub-boxes of the dense-branch corner box
-$[37/100, 81/200] \times [3197/20000, 9/50]$.}
-\label{tab:dense-corner}
-\begin{tabular}{cccc}
+\caption{Per-slice summary of the $13$ general-branch $x$-slices requiring three-colored $N=5$ exact rational Cholesky certificates at $T = 489/20000 = 0.024450$ ($D = 3678/10000$, $D_{\mathrm{sc}} = 10^8$). The other $51/64$ slices ($4{,}171$ leaves) are closed purely by the elementary classifier. Worst residuals are rounded upward (conservatively toward zero) to three significant figures.}
+\label{tab:round7-slices}
+\begin{tabular}{lcrrrc}
 \toprule
-$x$-interval & Exact $j_{\min}$ & Worst residual ($< 0$) & $\min D_t$ ($> 0$) \\
+Slice & $x$-interval & Elem. & SDP & Certs & Worst $\max_H \operatorname{lhs}_{\mathbb{Q}}(H)$ \\
 \midrule
-$[37/100,\; 3/8]$ & $9989/250000$ & $-2.134 \times 10^{-4}$ & $1.145 \times 10^{-8}$ \\
-$[3/8,\; 19/50]$ & $39319/1000000$ & $-2.014 \times 10^{-4}$ & $1.316 \times 10^{-8}$ \\
-$[19/50,\; 77/200]$ & $1209/31250$ & $-1.954 \times 10^{-4}$ & $1.190 \times 10^{-8}$ \\
-$[77/200,\; 39/100]$ & $9497/250000$ & $-1.579 \times 10^{-4}$ & $1.550 \times 10^{-8}$ \\
-$[39/100,\; 79/200]$ & $37211/1000000$ & $-8.093 \times 10^{-5}$ & $1.141 \times 10^{-8}$ \\
-$[79/200,\; 2/5]$ & $729/20000$ & $-1.992 \times 10^{-5}$ & $1.084 \times 10^{-8}$ \\
-$[2/5,\; 81/200]$ & $35707/1000000$ & $-2.695 \times 10^{-5}$ & $1.105 \times 10^{-8}$ \\
+19 & $[0.38281, 0.38542]$ & 3 & 9 & 15 & $< -5.69 \times 10^{-6}$ \\
+20 & $[0.38542, 0.38802]$ & 3 & 10 & 15 & $< -4.65 \times 10^{-6}$ \\
+23 & $[0.39323, 0.39583]$ & 4 & 9 & 14 & $< -6.81 \times 10^{-6}$ \\
+24 & $[0.39583, 0.39844]$ & 4 & 6 & 10 & $< -3.62 \times 10^{-6}$ \\
+25 & $[0.39844, 0.40104]$ & 8 & 9 & 15 & $< -4.19 \times 10^{-6}$ \\
+26 & $[0.40104, 0.40365]$ & 8 & 8 & 14 & $< -1.73 \times 10^{-5}$ \\
+27 & $[0.40365, 0.40625]$ & 8 & 9 & 14 & $< -4.31 \times 10^{-6}$ \\
+28 & $[0.40625, 0.40885]$ & 8 & 8 & 13 & $< -2.79 \times 10^{-6}$ \\
+29 & $[0.40885, 0.41146]$ & 10 & 10 & 13 & $< -7.66 \times 10^{-8}$ \\
+30 & $[0.41146, 0.41406]$ & 11 & 9 & 12 & $< -5.96 \times 10^{-6}$ \\
+31 & $[0.41406, 0.41667]$ & 10 & 5 & 7 & $< -8.27 \times 10^{-6}$ \\
+32 & $[0.41667, 0.41927]$ & 8 & 7 & 8 & $< -1.79 \times 10^{-6}$ \\
+33 & $[0.41927, 0.42188]$ & 8 & 5 & 6 & $< -9.88 \times 10^{-7}$ \\
+\midrule
+Total (13 SDP) & --- & 93 & 104 & 156 & $< -7.66 \times 10^{-8}$ \\
+Total (64 slices) & $[1/3, 1/2]$ & 4,264 & 104 & 156 & $< -7.66 \times 10^{-8}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Extremal blow-ups and Clebsch relaxation}
-The 14 entries in the search were $C_5$, its one-vertex duplication, $C_6$,
-$K_{3,3}$, $C_7$, $A_3$, Wagner, $C_8$, Gr\"otzsch minus two
-vertices, $C_9$, Petersen, Gr\"otzsch, $A_4$ and Clebsch, with
-$A_3$ and Wagner listed under their two presentations.
-Across these templates, endpoint enumeration minimized the
-half cost for each tested weighting. Multistart simplex optimization
-found no value above $1/50$; the search over weights was heuristic.
-The uniform pentagon and Petersen graph attain $1/50$. For Petersen,
+\begin{proof}[Completion of Theorem~\ref{thm:universal} at $T = 489/20000$]
+Assume a finite simple triangle-free graph satisfies $\beta(G) > 489/20000$. Passing to a sufficiently large even uniform blow-up, a maximum cut $(X,Y)$ satisfies $x \in [1/3, 1/2]$ (since $x \le 1/3$ is excluded by $4T(2/3)^2 = 163/3750 > 2/47$) and belongs to either the dense branch ($m \ge M$, $q+j \le 1/25$) or the general branch ($m \le M$, $q+j \le 2/47$). The dense branch is excluded by $65/65$ elementary leaves (and independently at $76/3125 < 489/20000$ by the deletion lemma). In the general branch, the exact zero-gap $64$-slice partition produces $4{,}368$ leaves: $4{,}264$ are closed by elementary rational contradictions, and every one of the $104$ surviving leaves is partitioned contiguously in $q+j$ into $[0, 410/10000]$, $[410/10000, 418/10000]$, and $[418/10000, 2/47]$. Each sub-slice is closed either by an elementary offset-moment contradiction ($156$ sub-slices) or by an exact Farkas dual certificate \eqref{eq:farkas-dual} with $\max_H \operatorname{lhs}_{\mathbb{Q}}(H) < -7.66 \times 10^{-8} < 0$ and $\min D_t > 2.299 \times 10^{-9} > 0$ ($156$ sub-slices). No counterexample remains.
+\end{proof}
+
+\subsection{Dense-branch three-colored order-five SDP benchmarks}
+For completeness, we also record the standalone three-colored order-five flag-algebra benchmarks on the dense branch ($m \ge 3197/20000$, $q+j \le 1/25$, scale $D_{\mathrm{sc}} = 10^7$), where $x \le 1/3$ is already excluded by the uniform $Y$-half cost $9/400 < 76/3125$:
+\begin{itemize}
+\item \textbf{Single-shot unbinned bounds:} Without $(x,m)$-binning, exact rational Cholesky certificates yield $\beta(G) \le 123/5000 = 0.024600$ on the dense branch (floating optimum $\approx 0.024585$) and $\beta(G) \le 51/2000 = 0.025500$ on the general branch (floating optimum $\approx 0.025490$).
+\item \textbf{$(x,m)$-binned dense branch ($5 \times 4$ grid on $x \in [1/4, 1/2]$, $m \in [3197/20000, 1/4]$):} Adjoining the linearized switched-cut imbalance floor certifies $19$ of the $20$ boxes at targets $\le 2449/100000$ directly at order five, including $\beta(G) \le 153/6250$ on $[81/200, 89/200] \times [3197/20000, 9/50]$ and $\beta(G) \le 2449/100000$ on $[1/3, 37/100] \times [3197/20000, 9/50]$, leaving only the corner box $[37/100, 81/200] \times [3197/20000, 9/50]$ above $2449/100000$ under order-five rules alone (exact $123/5000$).
+\item \textbf{Seven-way corner-box refinement:} Subdividing $[37/100, 81/200]$ into seven $x$-intervals of width $1/200$ and injecting a certified rational lower bound $j \ge j_{\mathrm{lb}}$ from the deletion lemma certifies all seven sub-boxes across three nested tiers (with conservative lower bounds on $\min D_t = k_{\min}^2 / 10^{14}$ and conservative upper bounds on worst residuals): $153/6250 = 0.024480$ (worst residual $< -4.173 \times 10^{-4}$, $\min D_t = 1024^2/10^{14} > 1.048 \times 10^{-8}$), $487/20000 = 0.024350$ (worst residual $< -9.491 \times 10^{-5}$, $\min D_t = 1026^2/10^{14} > 1.052 \times 10^{-8}$), and $76/3125 = 0.024320$ (worst residual $< -1.991 \times 10^{-5}$, $\min D_t = 1041^2/10^{14} > 1.083 \times 10^{-8}$).
+\end{itemize}
+Table~\ref{tab:dense-corner} records the seven sub-boxes at $c = 76/3125 = 0.024320$. As proved in Section~\ref{sec:elem}, the elementary deletion lemma independently establishes $\beta(G) \le 76/3125$ on the entire dense branch without invoking these SDP certificates.
+
+\begin{table}[ht]
+\centering\small
+\caption{Zero-float exact rational Cholesky certificates at $c = 76/3125 = 0.024320$ ($D_{\mathrm{sc}} = 10^7$) across the seven sub-boxes of the dense-branch corner box $[37/100, 81/200] \times [3197/20000, 9/50]$. Each $j_{\mathrm{lb}}$ is a certified rational exclusion threshold from the deletion lemma (rounded down to a convenient denominator); residuals and $\min D_t$ are shown to four significant figures using $\approx$.}
+\label{tab:dense-corner}
+\begin{tabular}{cccc}
+\toprule
+$x$-interval & Certified lower bound $j_{\mathrm{lb}}$ & Worst residual ($< 0$) & $\min D_t$ ($> 0$) \\
+\midrule
+$[37/100,\; 3/8]$ & $9989/250000$ & $\approx -2.134 \times 10^{-4}$ & $\approx 1.145 \times 10^{-8}$ \\
+$[3/8,\; 19/50]$ & $39319/1000000$ & $\approx -2.014 \times 10^{-4}$ & $\approx 1.316 \times 10^{-8}$ \\
+$[19/50,\; 77/200]$ & $1209/31250$ & $\approx -1.954 \times 10^{-4}$ & $\approx 1.190 \times 10^{-8}$ \\
+$[77/200,\; 39/100]$ & $9497/250000$ & $\approx -1.579 \times 10^{-4}$ & $\approx 1.550 \times 10^{-8}$ \\
+$[39/100,\; 79/200]$ & $37211/1000000$ & $\approx -8.093 \times 10^{-5}$ & $\approx 1.141 \times 10^{-8}$ \\
+$[79/200,\; 2/5]$ & $729/20000$ & $\approx -1.992 \times 10^{-5}$ & $\approx 1.084 \times 10^{-8}$ \\
+$[2/5,\; 81/200]$ & $35707/1000000$ & $\approx -2.695 \times 10^{-5}$ & $\approx 1.105 \times 10^{-8}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact Petersen and Clebsch calculations}
+The uniform pentagon and Petersen graph attain $\beta = 1/50$. For Petersen,
 represent vertices by pairs of a five-set, joining disjoint pairs.
 A five-vertex set with at most one edge would contain an independent
 four-set. Four pairwise intersecting pairs form a star, and every
 pair outside it misses two star members. A star plus one pair attains
-two edges. Endpoint transfer therefore gives $2/100$.
-For uniform Clebsch the Shor relaxation with reformulation-linearization
-constraints returned $1/64$, matching the enumerated half cost
-to solver precision. The zero gap here also has a rational proof.
+two edges. Endpoint transfer therefore gives $2/100 = 1/50$.
+For the uniform Clebsch graph, the Shor relaxation with reformulation--linearization
+constraints achieves $1/64$, matching the exact half cost with zero gap.
 Realize Clebsch on the four-bit vectors with generators the four
 unit vectors and the all-ones vector. A character of weight $t$ has
 eigenvalue $4-2t+(-1)^t$, so $A+3I-J/2\succeq0$, with $J$ the
@@ -898,20 +938,23 @@ $\langle A,X\rangle\ge\langle J,X\rangle/2-3\operatorname{tr}X
 \ge32-24=8$. The even-parity half contains just four matching
 edges, attaining $8/(2\cdot16^2)=1/64$.
 
-\section{Computational certificate}
-The original verifier, both imported modules and its transcripts are archived together
-\cite{Code}. The accompanying revised verifier uses the corrected profile and cap. With Python 3.12, run the following in the ancillary directory
-to reproduce the cover (exit 0) and its negative control (exit 1).
+\section{Computational certificates}\label{sec:cert}
+The revised verifier \texttt{hard\_certificate\_v2.py}, together with \texttt{certificate.py} and \texttt{audit.py}, is archived in the \texttt{verifier/} directory of \cite{Code}. Under Python~3.12, the following commands reproduce the standalone $2449/100000$ cover ($65$ dense and $52{,}165$ general cases, exit~$0$) and its negative control (exit~$1$ at $(51/125, 179/5000, 241/500)$):
 \begin{verbatim}
 python3 -I -S hard_certificate_v2.py
 python3 -I -S hard_certificate_v2.py --mutate
 \end{verbatim}
+The complete zero-float universal $489/20000$ certificate archive (\texttt{round7\_\allowbreak universal\_\allowbreak 489\_\allowbreak exact\_\allowbreak certs.pkl.gz}, $7.0\,\mathrm{MB}$) stores all $104$ surviving general-branch leaves and all $156$ exact rational Cholesky duals, and replays end-to-end in pure \texttt{Fraction} and arbitrary-precision integer arithmetic in $409.32\,\mathrm{s}$. The SHA-256 digests of the primary artifacts are:
+{\footnotesize\begin{verbatim}
+hard_certificate_v2.py:
+  c5d47273a7f184b75d2655811eb4d0a7ed2c26644d1a10ed2df5c8deed86807a
+round7_universal_489_exact_certs.pkl.gz:
+  f77463a4cf51cea3717ff36fa57583fb89212488b0cbed003a93a496bcc79054
+\end{verbatim}}
 Lean 4.33.1 kernel verification of all six statements in
 \texttt{Erdos128Witness.lean} passed with zero custom axioms.
 These statements check witness masses and costs, mixture arithmetic,
 and rational comparisons. Optimality uses the family proof above.
-
-The second command terminates at the uncovered singleton specified above.
 
 \begin{thebibliography}{10}
 \bibitem{Erdos} P.~Erd\H{o}s, Problems and results in graph theory and
@@ -925,7 +968,7 @@ How to make a graph bipartite,
 J.~Balogh, F.~C.~Clemen, and B.~Lidick\'y,
 Max cuts in triangle-free graphs,
 in \emph{Extended Abstracts EuroComb 2021}, Trends in Mathematics,
-509--514 (2021). \href{https://arxiv.org/abs/2103.14179}{Theorem 2 and finite blow-up argument}.
+509--514 (2021). \href{https://arxiv.org/abs/2103.14179}{arXiv:2103.14179} (Theorem~2 and finite blow-up argument).
 \bibitem{EGS} P.~Erd\H{o}s, E.~Gy\H{o}ri, and M.~Simonovits,
 How many edges should be deleted to make a triangle-free graph bipartite?,
 in \emph{Sets, Graphs and Numbers}, Colloq. Math. Soc. J. Bolyai 60 (1992), 239--263.
@@ -939,9 +982,9 @@ On the local density problem for graphs of given odd-girth,
 \bibitem{Halves} A.~A.~Razborov, More about sparse halves in triangle-free
 graphs, \emph{Sb. Math.} 213 (2022), 109--128.
 \bibitem{Completion} pma1999, \emph{A cut and independent-set bound for sparse halves},
-\href{https://github.com/pma1999/erdos-128-sparse-halves}{manuscript and verification}.
-\bibitem{Code} D.~Garman, Exact sparse-half certificates,
-\href{https://github.com/idirectships/solved-conjectures/tree/5194baae561e3ed249623b129687b4f4fa18bd6e/solves/erdos-128-sparse-half}{versioned source and verification transcripts}.
+\href{https://github.com/pma1999/erdos-128-sparse-halves}{GitHub repository} (accessed December 2026).
+\bibitem{Code} D.~Garman, Exact sparse-half certificates and Lean~4 witness module,
+\href{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-02-erdos-128}{GitHub archive} (\texttt{2027-02-erdos-128}).
 \end{thebibliography}
 
 \end{document}
