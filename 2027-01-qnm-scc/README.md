@@ -27,9 +27,9 @@ Those studies established the floating-point QNM picture for RNdS and KNdS; this
 
 ## Lean 4.33.1 Verification
 
-The five companion Lean 4.33.1 modules and dyadic verification scripts are archived in [`idirectships/general-relativity-black-hole-theorems`](https://github.com/idirectships/general-relativity-black-hole-theorems):
+The five companion Lean 4.33.1 modules and dyadic verification scripts are archived in [`BeaconLight-Research/general-relativity-black-hole-theorems`](https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems):
 
 ```bash
-git clone https://github.com/idirectships/general-relativity-black-hole-theorems.git
+git clone https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems.git
 cd general-relativity-black-hole-theorems && lake build
 ```

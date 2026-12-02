@@ -21,9 +21,9 @@ an interval of width $2 \times 10^{-7}$. Moreover, every regular mode with $c = 
 
 ## Lean 4.33.1 Verification
 
-The companion Lean 4.33.1 modules certifying the polynomial envelopes, eigenvalue bounds, and global elimination are archived in [`idirectships/general-relativity-black-hole-theorems`](https://github.com/idirectships/general-relativity-black-hole-theorems):
+The companion Lean 4.33.1 modules certifying the polynomial envelopes, eigenvalue bounds, and global elimination are archived in [`BeaconLight-Research/general-relativity-black-hole-theorems`](https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems):
 
 ```bash
-git clone https://github.com/idirectships/general-relativity-black-hole-theorems.git
+git clone https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems.git
 cd general-relativity-black-hole-theorems && lake build
 ```

@@ -31,4 +31,4 @@ From any Lean 4.33.1 workspace with `Mathlib`:
 lake env lean AlanLewConj15.lean
 ```
 
-Verified theorems (12): `finite_ratios`, `uniform_ratio`, `cutoff_bound`, `maximal_row`, `ten_faces`, `conference`, `trace_and_row`, `equality_five`, `extension_barrier`, `ridge_charge`, `ridge_square`, `theoremC`. See also [`idirectships/alan-lew-conjecture-1-5`](https://github.com/idirectships/alan-lew-conjecture-1-5).
+Verified theorems (12): `finite_ratios`, `uniform_ratio`, `cutoff_bound`, `maximal_row`, `ten_faces`, `conference`, `trace_and_row`, `equality_five`, `extension_barrier`, `ridge_charge`, `ridge_square`, `theoremC`. See also [`BeaconLight-Research/alan-lew-conjecture-1-5`](https://github.com/BeaconLight-Research/alan-lew-conjecture-1-5).

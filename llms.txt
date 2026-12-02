@@ -1,6 +1,6 @@
 # BeaconLight Research — 2027 Preprints and Lean 4.33.1 Archive
 
-> Public repository `idirectships/beaconlight-lean4-preprints-2027` containing 8 arXiv-ready LaTeX preprints (`main.tex`, `main.pdf`) and 9 Lean 4.33.1 formalization modules (107 theorems; 0 `sorry`, 0 `native_decide`, 0 custom axioms). Author: Drew Garman (BeaconLight Research, `dru@drewgarman.dev`).
+> Public repository `BeaconLight-Research/beaconlight-lean4-preprints-2027` containing 8 arXiv-ready LaTeX preprints (`main.tex`, `main.pdf`) and 9 Lean 4.33.1 formalization modules (107 theorems; 0 `sorry`, 0 `native_decide`, 0 custom axioms). Author: Drew Garman (BeaconLight Research, `dru@drewgarman.dev`).
 
 ## Verification Summary
 - Toolchain: Lean 4.33.1 (`propext`, `Classical.choice`, `Quot.sound` only).
@@ -9,7 +9,7 @@
 
 ## Directory Map and Key Results
 
-- `2027-01-qnm-scc/`: Certified Quasinormal Mode Enclosures and Strong Cosmic Censorship in Charged and Rotating de Sitter Black Holes (`gr-qc`, `math-ph`; MSC 83C57, 34L15, 68V20). Files: `main.tex`, `main.pdf`, `README.md`. Unconditional on closed parameter boxes using zero-float $2^{-120}$ dyadic arithmetic + 5 companion Lean 4.33.1 modules (55 theorems) in `idirectships/general-relativity-black-hole-theorems`.
+- `2027-01-qnm-scc/`: Certified Quasinormal Mode Enclosures and Strong Cosmic Censorship in Charged and Rotating de Sitter Black Holes (`gr-qc`, `math-ph`; MSC 83C57, 34L15, 68V20). Files: `main.tex`, `main.pdf`, `README.md`. Unconditional on closed parameter boxes using zero-float $2^{-120}$ dyadic arithmetic + 5 companion Lean 4.33.1 modules (55 theorems) in `BeaconLight-Research/general-relativity-black-hole-theorems`.
 - `2027-01-kerr-bstar/`: A Lean 4-Certified Sharp Uniform Enclosure of the Spin-2 Kerr Teukolsky–Starobinsky Constant (`gr-qc`, `math.AP`; MSC 83C57, 34L15, 68V20). Files: `main.tex`, `main.pdf`, `README.md`. Unconditional enclosure $1505725059/10^7 < b_* < 1505725061/10^7$ (width $2 \times 10^{-7}$), improving on Casals–Teixeira da Costa (2021) qualitative positivity.
 - `2027-02-erdos-128/`: A Universal Sparse-Half Bound for Triangle-Free Graphs and Two Sharp Families (`math.CO`; MSC 05C35, 05C30). Files: `main.tex`, `main.pdf`, `Erdos128Witness.lean` (6 theorems), `README.md`. Unconditional universal bound $\beta(G) \le 2449/100000 = 0.02449$ for Erdős Problem #128, improving on Balogh–Clemen–Lidický (2022) $0.024842$; exact $1/50$ for weighted $A_3$ blow-ups and two-pentagon mixtures.
 - `2027-02-klein-e220/`: The denominator 220 in the Hodge character test for Klein eightfolds (`math.AG`; MSC 14C30, 14J70). Files: `main.tex`, `main.pdf`, `Challenge/Basic.lean` (17 theorems, core Lean), `README.md`. Unconditional integral coefficient identity reducing all four degree classes $m \equiv 30, 130, 150, 190 \pmod{220}$ to a single degree-110 Fermat fourfold character; geometric algebraicity conditional on that Fermat fourfold character.
@@ -21,8 +21,8 @@
 
 ## Sibling Repositories
 - https://github.com/idirectships/solved-conjectures
-- https://github.com/idirectships/general-relativity-black-hole-theorems
-- https://github.com/idirectships/erdos-170-19-610-certified-proofs
-- https://github.com/idirectships/alan-lew-conjecture-1-5
-- https://github.com/idirectships/spectral-graph-and-simplicial-theorems
-- https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4
+- https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems
+- https://github.com/BeaconLight-Research/erdos-170-19-610-certified-proofs
+- https://github.com/BeaconLight-Research/alan-lew-conjecture-1-5
+- https://github.com/BeaconLight-Research/spectral-graph-and-simplicial-theorems
+- https://github.com/BeaconLight-Research/quantum-mub10-ame84-and-borsuk4

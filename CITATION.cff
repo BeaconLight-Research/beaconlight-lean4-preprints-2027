@@ -7,8 +7,8 @@ authors:
     given-names: Drew
     email: dru@drewgarman.dev
     affiliation: BeaconLight Research
-repository-code: "https://github.com/idirectships/beaconlight-lean4-preprints-2027"
-url: "https://github.com/idirectships/beaconlight-lean4-preprints-2027"
+repository-code: "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027"
+url: "https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027"
 date-released: "2026-12-01"
 license: MIT
 keywords:
