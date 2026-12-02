@@ -1,9 +1,10 @@
 \documentclass[11pt]{amsart}
 \usepackage{amssymb}
 \usepackage{url}
-\newtheorem{corollary}{Corollary}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
 \newcommand{\tr}{\operatorname{tr}}
 \title[Partial sums of upper Laplacian eigenvalues]{Partial sums of upper Laplacian eigenvalues in simplicial complexes}
 \author{Drew Garman}
@@ -11,228 +12,255 @@
 \date{}
 \begin{document}
 \begin{abstract}
-Lew's Conjecture 1.5 bounds a partial sum of eigenvalues by the number
-of faces plus a term depending only on dimension and index. We derive an
-integer face cutoff from the centered second moment. At index five the
-ten-face cutoff is sharp for abstract signed adjacency matrices at every
-larger order. The bounded ridge-degree criterion follows from an earlier
-average-density estimate. We distinguish the verified arithmetic of the
-reported $12/7$ cutoff from its unreproduced spectral coverage.
+Lew's Conjecture~1.5 bounds the sum of the $k$ largest eigenvalues of the
+$(r-1)$-dimensional upper Laplacian of a simplicial complex by
+$m+rk+\binom{k}{2}$, where $m$ is the number of $r$-faces. From the
+centered second moment we derive an explicit integer face cutoff: in
+every dimension the conjecture holds for $k\ge2$ whenever
+$m\le N(k):=k+\lfloor k\sqrt{k-1}/2\rfloor$, recovering Lew's
+unconditional $k=1$ bound as well. At index $k=5$, the universal
+signed-matrix relaxation is sharp at $m=N(5)=10$ via a symmetric
+conference matrix and fails for every $m\ge11$; however, we prove via
+cliques in the Johnson graph that no simplicial boundary can realize a
+complete ridge-adjacency family with the conference signing. We also
+record the bounded ridge-degree corollary and a vertex-count moment
+comparison.
 \end{abstract}
 \maketitle
+
 \section{The inequality}
-Fix a finite simplicial complex $X$, a dimension $1\le r\le\dim X$ and an
-orientation on each face. Let $F=X(r)$, $m=|F|$ and $B=\partial_r$.
-Write $S_k$ for the sum of the $k$ largest eigenvalues, with $k$ the eigenvalue index.
-For $1\le k\le f_{r-1}(X)$ Lew conjectures
+Fix a finite simplicial complex $X$, a dimension $1\le r\le\dim X$, and an
+orientation on each $r$-face. Let $F=X(r)$, $m=|F|$, and $B=\partial_r$.
+Write $S_k$ for the sum of the $k$ largest eigenvalues, where $k$ is the
+eigenvalue index. For $1\le k\le f_{r-1}(X)$, Lew \cite[Conjecture 1.5]{Lew}
+conjectures that the $(r-1)$-dimensional upper Laplacian $BB^\top$ satisfies
 \begin{equation}\label{target}
  S_k(BB^\top)\le m+rk+\binom{k}{2}.
 \end{equation}
-See \cite[Conjecture 1.5]{Lew}. The case $r=1$ is Brouwer's graph
-inequality \cite{KT}. Related uses of simplicial spectra and topology
-in combinatorics include the work of Duval and Reiner on shifted complexes
-\cite{DR}, Meshulam on matching \cite{M}, and Aharoni, Berger and Meshulam
-on flag complexes \cite{ABM}.
+The graph case $r=1$ is Brouwer's Laplacian eigenvalue conjecture, which
+was recently resolved for all sufficiently large indices by Kothari and
+Tudose \cite{KT}. Higher-dimensional Brouwer-type inequalities for
+simplicial Laplacians were earlier proposed and studied by Abebe and
+Pfeffer \cite{AP} and Abebe \cite{Abebe}, who established an analogous
+conjecture for shifted complexes, simplicial trees, and small or large
+indices. In \cite{Lew}, Lew formulated \eqref{target} with the explicit
+term $rk+\binom{k}{2}$, proved the $k=1$ case unconditionally
+\cite[Proposition 7.4]{Lew}, and showed how extremal graph examples lift
+to higher-dimensional complexes achieving equality
+\cite[Proposition 7.3]{Lew}.
 
-Let $A=B^\top B-(r+1)I$. Its diagonal vanishes. Two distinct faces
-contribute a nonzero entry precisely when they share a ridge; the entry
-is the product of their two oriented incidences there. Reversing a face
-orientation conjugates $A$ by a diagonal signature matrix. In the
-legacy sign convention $H=(r+1)I-B^\top B$ one must sum the
-\emph{bottom} eigenvalues of $H$ and negate their sum. Using unsigned
-incidences also changes the problem.
+Let $A=B^\top B-(r+1)I$. Its diagonal vanishes, and two distinct faces
+contribute a nonzero entry precisely when they share an $(r-1)$-face
+(a ridge); that entry is the product of their two oriented incidences on
+the shared ridge. Reversing a face orientation conjugates $A$ by a
+diagonal $\pm1$ signature matrix. In the alternative sign convention
+$H=(r+1)I-B^\top B$ one sums the \emph{bottom} eigenvalues of $H$ and
+negates their sum; passing to unsigned incidences changes the problem.
 
-For $k\le m$, equality of the nonzero spectra of the two Gram matrices
+For $k\le m$, equality of the nonzero spectra of $BB^\top$ and $B^\top B$
 makes \eqref{target} equivalent to
 \begin{equation}\label{signed}
  S_k(A)\le m-k+b,\qquad b=\binom{k}{2}.
 \end{equation}
-For $k>m$ the trace $(r+1)m$ already suffices.
+For $k>m$ the trace $\tr(BB^\top)=(r+1)m$ already satisfies
+$(r+1)m\le m+rk+\binom{k}{2}$, since $rm\le rk+\binom{k}{2}$ holds for
+$m<k$.
 
 \section{A bound from the number of faces}
-The centered-projector proof below, its average-density criterion and
+The centered-projector estimate below, its average-density criterion, and
 the ridge-degree-two specialization appear in \cite[lines 36--41]{triple}.
-Here we extract an explicit integer face cutoff and construct a signed
-obstruction at every order above the cutoff for $k=5$.
+Here we extract the explicit integer face cutoff $N(k)$, prove that the
+abstract signed-matrix bound \eqref{signed} is sharp at index $k=5$ and
+violated at every $m\ge11$, and show that simplicial incidence
+compatibility rules out this complete-graph obstruction.
+
 \begin{lemma}\label{moment}
 For every traceless real symmetric matrix $A$ of order $m$ and
 $1\le k\le m$,
 \[
- S_k(A)^2\le k(m-k)\tr(A^2)/m .
+ S_k(A)^2\le \frac{k(m-k)\tr(A^2)}{m}.
 \]
 \end{lemma}
 \begin{proof}
-Let $P$ be the orthogonal projector onto a span of $k$ orthonormal
-top eigenvectors. Since $\tr A=0$, $S_k(A)=\tr((P-kI/m)A)$.
-Cauchy--Schwarz for the trace inner product gives the result because
-$\tr((P-kI/m)^2)=k-k^2/m$.
-\end{proof}
-\begin{theorem}[Small families]\label{small}
-In every dimension, \eqref{target} holds if $k\ge2$ and
-\[
- m\le N(k):= k+\left\lfloor k\sqrt{k-1}/2\right\rfloor .
-\]
-The case $k=1$ holds for all family sizes.
-\end{theorem}
-\begin{proof}
-Assume $m\ge k$ and put $x=m-k$. Each row has at most $m-1$ nonzero
-entries of unit magnitude, so Lemma~\ref{moment} gives $S_k(A)^2\le kx(x+k-1)$.
-Subtracting this upper bound from $(x+b)^2$ gives $b^2-(k-1)x^2$.
-For $k=1$ the difference is zero. For $k>1$ it is nonnegative
-precisely when $x\le k\sqrt{k-1}/2$.
+Let $P$ be the orthogonal projector onto the span of $k$ orthonormal
+top eigenvectors of $A$. Since $\tr A=0$, we have
+$S_k(A)=\tr((P-(k/m)I)A)$. Cauchy--Schwarz for the trace inner product
+gives the result because $\tr((P-(k/m)I)^2)=k-k^2/m$.
 \end{proof}
 
-\begin{theorem}[Abstract sharpness at rank five]
-At $m=N(5)=10$ equality in \eqref{signed} occurs for a symmetric
-conference matrix. For every $m\ge11$ some signed complete graph of
-order $m$ violates \eqref{signed} at rank five.
+\begin{theorem}[Small families]\label{small}
+In every dimension $r\ge1$, \eqref{target} holds for $k\ge2$ whenever
+\[
+ m\le N(k):= k+\left\lfloor \frac{k\sqrt{k-1}}{2}\right\rfloor.
+\]
+The case $k=1$ holds for all family sizes \textup{(}cf.\ \cite[Proposition 7.4]{Lew}\textup{)}.
+\end{theorem}
+\begin{proof}
+Assume $m\ge k$ and put $x=m-k$. Each row of $A$ has at most $m-1$
+nonzero entries of unit magnitude, so $\tr(A^2)\le m(m-1)$ and
+Lemma~\ref{moment} gives $S_k(A)^2\le kx(x+k-1)$. Subtracting this upper
+bound from $(x+b)^2$ yields $b^2-(k-1)x^2$. For $k=1$ this difference is
+identically zero, recovering \cite[Proposition 7.4]{Lew}. For $k\ge2$ it
+is nonnegative precisely when $x\le k\sqrt{k-1}/2$.
+\end{proof}
+
+\begin{theorem}[Abstract sharpness at index five]\label{sharp5}
+At index $k=5$ and $m=N(5)=10$, equality in \eqref{signed} occurs for a
+symmetric conference matrix. For every $m\ge11$, some signed complete
+graph of order $m$ violates \eqref{signed} at index $k=5$.
 \end{theorem}
 \begin{proof}
 Index the rows by the ten pairs from a five-element set. Let $D$ be the
-adjacency matrix for disjoint pairs and $J$ the all-ones matrix.
-Each pair has three neighbors. Two distinct pairs have zero common
-neighbors if disjoint and one otherwise. Thus $D^2=2I-D+J$.
-With $C=J-I-2D$ we have $C^2=9I$ and $C\mathbf1=3\mathbf1$.
-The zero trace forces multiplicity five for each of $3,-3$.
-Hence $S_5(C)=15=10-5+10$.
+adjacency matrix for disjoint pairs and $J$ the all-ones matrix. Each
+pair has three disjoint neighbors; two distinct pairs have zero common
+neighbors if disjoint and one otherwise. Thus $D^2=2I-D+J$. With
+$C=J-I-2D$ we have $C^2=9I$ and $C\mathbf1=3\mathbf1$. Zero trace forces
+multiplicity five for each of $3$ and $-3$, so $S_5(C)=15=10-5+10$.
 
 Adjoin $t=m-10\ge1$ vertices with positive signs on every new edge.
-Four orthogonal eigenvectors of eigenvalue three perpendicular to
-$\mathbf1$ survive. On the two normalized block indicators the matrix is
+Four orthogonal eigenvectors of eigenvalue $3$ perpendicular to
+$\mathbf1$ survive. On the two normalized block indicators the matrix
+acts as
 \[
  \begin{pmatrix}3&\sqrt{10t}\\ \sqrt{10t}&t-1\end{pmatrix}.
 \]
-Its characteristic polynomial at $3+t$ is $4t-10t<0$, so
-$S_5>12+3+t=m-5+10$. A simplicial counterexample would also require
-the signs and intersections to come from a common boundary matrix.
+Its characteristic polynomial at $3+t$ is $4t-10t<0$, so its largest
+eigenvalue exceeds $3+t$. Hence $S_5>12+3+t=m-5+10$.
+\end{proof}
+
+Theorem~\ref{sharp5} shows that the universal signed-matrix estimate
+\eqref{signed} cannot be improved beyond $N(5)=10$ once simplicial
+incidence compatibility is discarded. For actual simplicial boundaries,
+however, a complete ridge-adjacency graph forces a rigid signing.
+
+\begin{proposition}[Simplicial non-realizability]\label{johnson}
+Let $F$ be a family of $m\ge1$ $r$-faces whose ridge-adjacency graph is
+complete. Then its signed adjacency matrix $A=B^\top B-(r+1)I$ is
+switching-equivalent to either $J-I$ or $-(J-I)$. In particular, no
+simplicial boundary realizes the conference matrix of
+Theorem~\ref{sharp5}, and every complete ridge-adjacency family
+satisfies \eqref{target} for all admissible $k$.
+\end{proposition}
+\begin{proof}
+Viewing $r$-faces as $(r+1)$-subsets of the vertex set, a complete
+ridge-adjacency family $F$ is a clique in the Johnson graph $J(v,r+1)$.
+If $m\le2$ the claim is immediate. For $m\ge3$, fix two distinct faces
+$F_1,F_2\in F$ with shared ridge $R=F_1\cap F_2$ ($|R|=r$) and union
+$U=F_1\cup F_2$ ($|U|=r+2$). Any third face $F_3\in F$ sharing $r$
+elements with both $F_1$ and $F_2$ must either contain $R$ or be
+contained in $U$; moreover, a face containing $R$ outside $U$ shares at
+most $r-1$ elements with any face inside $U$ not containing $R$. Hence
+either every face in $F$ contains the common ridge $R$ (a star) or every
+face in $F$ lies inside the $(r+2)$-set $U$.
+
+In the star case, orient each face in $F$ so that $R$ appears with
+incidence $+1$; then every off-diagonal entry of $A$ is $+1$, giving
+$A=J-I$ (spectrum $(m-1)^1,(-1)^{m-1}$). In the $(r+2)$-set case, orient
+each face in $F$ as an oriented boundary face of the $(r+1)$-simplex on
+$U$; since $\partial_r\partial_{r+1}=0$, every shared ridge receives
+opposite incidences from its two containing faces, giving $A=-(J-I)$
+(spectrum $1^{m-1},(-(m-1))^1$). Neither spectrum matches $3^5,(-3)^5$.
+Finally, for $1\le k\le m$ we have $S_k(J-I)=m-k\le m-k+\binom{k}{2}$,
+while $S_k(-(J-I))\le k$ (and $0$ when $k=m$), which is at most
+$m-k+\binom{k}{2}$ for all $1\le k\le m$.
 \end{proof}
 
 \section{Bounded ridge degree}
 The average-density criterion of \cite{triple} gives the following
-corollary by bounding $2e$ by $m$ times the maximum row degree.
-\begin{corollary}[Bounded ridge degree]
+corollary by bounding twice the number of ridge-adjacent face pairs by
+$m$ times the maximum row degree.
+
+\begin{corollary}[Bounded ridge degree]\label{ridge}
 Let $\Delta$ be the maximum number of $r$-faces containing a common
 $(r-1)$-face. For every family size, \eqref{target} holds whenever
 $(r+1)(\Delta-1)\le2(k-1)$.
 \end{corollary}
 \begin{proof}
-Each of the $r+1$ ridges of a face meets at most $\Delta-1$ other faces.
-Thus $\tr(A^2)\le m(r+1)(\Delta-1)$. For $k\le m$ the lemma gives
-$S_k(A)^2\le 2k(k-1)(m-k)=4bx$ with $x=m-k$.
-Now $(x+b)^2-4bx=(x-b)^2\ge0$. The case $k>m$ follows by trace.
+Each of the $r+1$ ridges of a face meets at most $\Delta-1$ other faces,
+so $\tr(A^2)\le m(r+1)(\Delta-1)$. For $k\le m$, Lemma~\ref{moment}
+gives $S_k(A)^2\le 2k(k-1)(m-k)=4bx$ with $x=m-k$. Since
+$(x+b)^2-4bx=(x-b)^2\ge0$, \eqref{signed} follows. The case $k>m$
+follows from the trace bound.
 \end{proof}
 
 The same argument uses the average row degree $2e/m$ in place of the
-maximum, where $e$ counts unordered adjacent pairs. It proves
-\eqref{target} whenever $k\ge1+e/m$. For ridge degree two, the corollary
-already covers $2k\ge r+3$. The separate pseudomanifold certificates
-extend this to every rank for $2\le r\le15$ \cite{pseudo}.
+maximum, where $e$ counts unordered ridge-adjacent pairs, proving
+\eqref{target} whenever $k\ge1+e/m$. For ridge degree $\Delta\le2$,
+Corollary~\ref{ridge} covers all $2k\ge r+3$; separate pseudomanifold
+certificates extend this to all indices for $2\le r\le15$ \cite{pseudo}.
 
-\section{Reported dimension and index bounds}
-Let $K(r)$ be the least positive $q$ such that \eqref{target} holds
-for every complex $X$ with $r\le\dim X$ and every admissible $k\ge q$.
-Put $s=r+1$ and $c=|V(X)|-s$. The table records the theorem numbers,
-checks and audit status reported by \cite{archive} for $r\ge2$.
-A denotes an audit reported by the source and B a pending audit.
-\begin{center}
-\footnotesize
-\begin{tabular}{@{}llll@{}}
-Range or bound & Theorem & Checker or reduction & Status\\
-\hline
-$r=2,3,4$, all $k$ & 1.2 & Link and integer sweeps & A\\
-$r=5$, $k\ge7$ & 1.2 & Dimension-four link & A\\
-$r=5$, $4\le k\le6$ & 1.2 & Count-cell sweeps & B\\
-$k=1,2$ & 1.3(a) & Spectral reductions & Lean\\
-$k=3$ & 1.3(a) & Signed-book census & A\\
-$k=4$ & 1.3(a) & Profiles and $r=5$ base & A / B (base)\\
-$c\le8$ or $k\ge c-2$ & 1.3(b,c) & Codimension elimination & A\\
-$K(r)\le2s$ & 1.4(a) & Low-index tables & A\\
-$K(r)\le12s/7$ & 1.4(b) & Ledger arithmetic only & B (coverage)\\
-$\limsup K(r)/s\le2009/4075$ & 1.4(c) & Ridge groups & A\\
-Sharper limsup and starts below & 1.4(d) & Ridge groups & B\\
-$k\ge2^{29}$ & 1.5(b) & Graph layer & A\\
-$k\ge5200$ or $k\ge\lceil37\sqrt{c+1}\rceil$ & 1.5(c) & Exterior occupation & B
-\end{tabular}
-\end{center}
+\section{Vertex-count comparison and companion work}
 An independent bound in terms of the vertex count $v=|V(X)|$ uses
-$R=\binom{v-1}{r}$. For $r\ge2$ and $1\le k\le R$ the moment
-estimate of \cite{mom} gives
+$R=\binom{v-1}{r}$, the rank of the $r$-th boundary map of the full
+$(v-1)$-simplex. For $r\ge2$ and $1\le k\le R$, the moment estimate of
+\cite{mom} gives
 \[
  S_k(BB^\top)-m\le \frac{vk((r-1)R+k)}{rR+k}.
 \]
-For $k>0$, comparison with $rk+\binom{k}{2}$ amounts to
+For $k>0$, comparison with $rk+\binom{k}{2}$ is equivalent to
 \[
  (2r+k-1)(rR+k)\ge 2v((r-1)R+k).
 \]
-At $r=2$ the difference factors as $(k-v+2)(k+(v-1)(v-3))$,
-giving the threshold $k\ge v-2$. Beyond $R$ the sum is capped by
-the trace since the full simplex boundary has rank $R$.
+At $r=2$ the difference factors as $(k-v+2)(k+(v-1)(v-3))$, yielding the
+threshold $k\ge v-2$. For every admissible $k\ge R$, all nonzero
+eigenvalues of $BB^\top$ are already summed in the top $R$ eigenvalues,
+so $S_k(BB^\top)=\tr(BB^\top)=(r+1)m$; once \eqref{target} holds at
+$k=R$, its right-hand side $m+rk+\binom{k}{2}$ strictly increases with
+$k$, so \eqref{target} holds for all admissible $k\ge R$.
 
-Cone the uniform family $F$ with a fresh vertex oriented last. The
-old ridge rows extend by the apex, and deleting the apex gives one
-private row per old face. Thus the new Gram matrix is $B^\top B+I$,
-preserving the excess in \eqref{target} for $k\le m$. The low-index
-reduction in \cite{archive} groups faces of a cone-free family by common
-ridges. At index four the reduced dimension-six checker eliminates 28
-residual profiles. The separate dimension-five reduction uses 5,256
-count cells for each of indices four, five and six. Replaying the 28
-profiles leaves this dimension-five base pending.
-
-For $3\le s\le255$ the archived ledger has maximum start-to-$s$ ratio
-$24/14=12/7$. Its entries at $s=7,8,9$ are respectively $11,12,12$.
-For $s\ge256$ the reported start is $\lceil103s/64\rceil$,
-whose ratio is at most $12/7$ since $7(103s+63)\le768s$.
-The archive supplies the report, summary and log for the refinement.
-Its interval inputs, coverage driver and proof that the cells exhaust
-admissible families are unavailable for replay. Only under the reported
-spectral coverage do these comparisons give $K(r)\le12s/7$ and the three
-finite bounds on $K(6),K(7),K(8)$.
-
-The 1 December 2026 verification receipt records kernel acceptance of
-all 12 theorems in \texttt{AlanLewConj15.lean} on Lean 4.33.1 with zero
-custom axioms. They check scalar inequalities and a finite matrix.
-The declaration \texttt{cutoff\_bound} takes the spectral cutoff's
-upper bound by the ledger start as a hypothesis.
-
-The exterior-occupation estimate in \cite{archive} invokes the
-Kothari--Tudose graph theorem \cite{KT} on a lower-dimensional layer.
-The pending ridge-group estimate reports a limsup coefficient of
-$3047601067/6986940000$ and bounds $K(r)\le s$ for $r\ge21790$ and
-$K(r)\le s/2$ for $r\ge980733$. Assuming either external constant
-cutoff, even $2^{29}$, gives $K(r)/s\to0$ by division by $s$.
-Intermediate indices outside the stated regimes remain open here.
+Finally, we briefly note the relationship to companion computational
+work. Coning a uniform family $F$ with a fresh apex vertex (oriented
+last) extends each old ridge row by the apex and adds one private ridge
+row per old face, transforming $B^\top B$ into $B^\top B+I$ and
+preserving the excess in \eqref{target} for $k\le m$ (a mechanism
+complementary to Lew's extremal lifting in \cite[Proposition 7.3]{Lew}).
+Define the uniform index threshold
+\[
+ K(r):=\inf\bigl\{q\ge1 : \eqref{target}\text{ holds for all }X
+ \text{ with }\dim X\ge r\text{ and }k\ge q\bigr\},
+\]
+over all admissible indices $k\le f_{r-1}(X)$, with the convention
+$K(r)=+\infty$ when the defining set is empty. A
+companion archive \cite{archive} studies cone-free reductions, finite
+count-cell sweeps, and a ledger of reported start indices whose maximum
+ratio to $s=r+1$ is $24/14=12/7$ (with $103/64<12/7$ for $s\ge256$).
+Because the spectral coverage inputs and cell-exhaustion drivers for
+those sweeps are external to the present note, we do not claim a
+self-contained proof of $K(r)\le 12(r+1)/7$ here. The standalone
+Lean~4.33.1 module \texttt{AlanLewConj15.lean} (importing \texttt{Std}
+only; 12 theorems, zero custom axioms, distributed in the companion
+preprint repository) formally verifies the scalar arithmetic of
+Theorems~\ref{small}--\ref{sharp5}, Corollary~\ref{ridge}, and the
+conditional ledger inequality $K\le\texttt{certifiedStart}(r+1)\implies 7K\le12(r+1)$.
 
 \begin{thebibliography}{9}
 \raggedright
-\bibitem{ABM} R. Aharoni, E. Berger and R. Meshulam,
-Eigenvalues and homology of flag complexes and vector representations of
-graphs, Geom. Funct. Anal. \textbf{15} (2005), 555--566.
-\bibitem{DR} A. M. Duval and V. Reiner, Shifted simplicial complexes are
-Laplacian integral, Trans. Amer. Math. Soc. \textbf{354} (2002), 4313--4344.
+\bibitem{Abebe} R. Abebe, A conjectural Brouwer inequality for
+higher-dimensional Laplacian spectra, arXiv:1907.07541 (2019).
+\bibitem{AP} R. Abebe and J. Pfeffer, On the partial sum of the
+Laplacian eigenvalues of abstract simplicial complexes, unpublished
+report, University of Minnesota REU (2012).
 \bibitem{archive} D. Garman, Sharp Partial Eigenvalue Sum Bounds for
 Higher-Dimensional Up-Laplacians: Complete Resolution for
 $r\in\{2,3,4,5\}$, Universal Low and High Ranks, and Sub-Half Linear
-Cutoffs (2026). GitHub, idirectships/alan-lew-conjecture-1-5,
-revision \texttt{375e313d94c7}, Theorems 1.2--1.5 and the verification
-tier table. Author-listed DOI 10.5281/zenodo.24672171 (resolver unverified).
+Cutoffs (2026). GitHub, \texttt{idirectships/alan-lew-conjecture-1-5},
+revision \texttt{375e313d94c7}.
 \bibitem{pseudo} D. Garman, Sums of Laplacian eigenvalues on simplicial
 pseudomanifolds through dimension fifteen (2026). GitHub,
-idirectships/solved-conjectures, revision \texttt{9c718e503bd1},
+\texttt{idirectships/solved-conjectures}, revision \texttt{9c718e503bd1},
 \path{solves/lew-pseudomanifolds-through-fifteen/Proof.lean},
-line 2429 (all-indices theorem).
+line~2429.
 \bibitem{mom} D. Garman, Universal moment bounds and high-index resolution
 of Lew's higher-dimensional Brouwer conjecture (2026). Same repository and
 revision as \cite{pseudo}, \path{solves/lew-simplicial-high-indices/paper.tex},
-lines 117--124 (all-dimension rational moment bound).
+lines~117--124.
 \bibitem{triple} D. Garman, Sums of simplicial Laplacian eigenvalues for
 triple junctions and equal-link suspensions (2026). Same repository and
 revision as \cite{pseudo}, \path{solves/lew-triple-junctions-and-suspensions/paper.tex},
-lines 36--41.
+lines~36--41.
 \bibitem{KT} P. K. Kothari and S. Tudose, On Brouwer's Laplacian
 conjecture, arXiv:2606.12197 (2026).
 \bibitem{Lew} A. Lew, Sums of Laplacian eigenvalues and sums of degrees,
 arXiv:2508.04209 (2025).
-\bibitem{M} R. Meshulam, The clique complex and hypergraph matching,
-Combinatorica \textbf{21} (2001), 89--94.
 \end{thebibliography}
 \end{document}

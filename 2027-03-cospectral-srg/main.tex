@@ -8,18 +8,24 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-A weighted six-point inequality gives the upper bound $576/17$ for the
-Shrikhande graph $S$, matching its previously reported rational witness.
-The cospectral rook graph has Zhou ceiling $32$, although both maximum
-cuts equal $32$. Whether the curvature-constrained optimum $E(S)=32$
-remains open. We also give a short proof of the known Clebsch value.
+A weighted six-point inequality gives an elementary analytic upper bound
+$Z(S)\le 576/17$ for the Shrikhande graph $S$, matching the previously
+released rational witness and separating $S$ from the cospectral rook
+graph $R$ ($E(R)=Z(R)=32$), although both maximum cuts equal $32$.
+Whether the curvature-constrained optimum satisfies $E(S)=32$ remains
+open. We also give a short weighted-star proof of the known Clebsch
+value $E(C)=Z(C)=32$, and determine both the Zhou optima and the effect
+of $\mathrm{CAT}(0)$ curvature on two fifteen-vertex graphs:
+$E(T(6))=Z(T(6))=75/2$ via a one-factorization of $K_6$, whereas
+$E(KG(6,2))<Z(KG(6,2))=135/4$ by Ptolemy's inequality and a
+three-colouring obstruction.
 \end{abstract}
 \section{Metric relaxations}
 Let $P$ be a pseudometric, represented by a symmetric matrix with entries in $[0,1]$, zero diagonal and $P_{ij}\le P_{ik}+P_{kj}$. Write $L_G(P)$ for its sum over unordered edges. The Zhou feasible set $\mathcal Z(G)$ also imposes
 \[
 4\sum_{i<j}u_i u_j P_{ij}\le(\textstyle\sum_i u_i)^2\qquad(u\ge0),
 \]
-equivalently copositivity of $J-2P$, where $J$ is all ones. The subset $\mathcal F(G)$ requires $P$ to be realized by distances between labelled points of a $\mathrm{CAT}(0)$ space. Put $Z(G)=\sup_{\mathcal Z(G)}L_G$ and $E(G)=\sup_{\mathcal F(G)}L_G$. Their application to graph tensor rank uses the spectral wire metric results of Zhou and Anand \cite[Theorem 2.2]{zhou} and \cite[Theorem 2.3]{anand}. Our equalities concern the relaxations themselves.
+equivalently copositivity of $J-2P$, where $J$ is all ones. The subset $\mathcal F(G)$ requires $P$ to be realized by distances between labelled points of a $\mathrm{CAT}(0)$ space. Put $Z(G)=\sup_{\mathcal Z(G)}L_G$ and $E(G)=\sup_{\mathcal F(G)}L_G$. Their application to graph tensor rank uses the spectral wire metric results of Zhou \cite[Lemma 5.1]{zhou} (see also \cite[Theorem 2.2]{anand}) and Anand \cite[Theorem 2.3]{anand}, which attributes the $\mathrm{CAT}(0)$ curvature embedding to \cite{openai2026}. Our equalities and strict inequalities concern the metric relaxations themselves.
 
 A cut gives a line metric on $\{0,1\}\subset\mathbb R$. Its support inequality is $4st\le(s+t)^2$ for the two color-class masses. Thus $\operatorname{MaxCut}(G)\le E(G)\le Z(G)$. Since $\mathcal Z(G)$ is convex, averaging over automorphisms preserves feasibility and the objective.
 \section{Two graphs on the four-by-four torus}
@@ -39,11 +45,12 @@ For $S$, translations, coordinate interchange, negation and $(x,y)\mapsto(x,x-y)
 \]
 since $3(b+c)+6c\ge 3a+3a$. This gives $48a\le576/17$.
 
-The SRG companion calls its witness optimal \cite[Table 1]{srg}.
-Its exact principal-submatrix tests certify feasibility, while the
-reported matching objective comes from a cutting-plane LP
-\cite[Family 3, Shrikhande entry]{garman}. The six-point inequality
-above supplies an analytic upper bound. For the converse take $a=12/17$ and $b=c=6/17$. The triangle inequalities follow from $a=2c$. The matrix $17(J-2P)=5J+12(I-A)$ is copositive by the exact support calculation below. This gives the required edge sum.
+The companion archive \cite[Table 1]{srg} exhibits the feasible rational
+witness below and lists $576/17$ as optimal on the basis of exact
+principal-submatrix feasibility tests together with a cutting-plane LP.
+The six-point inequality above supplies an explicit, independently
+checkable analytic upper certificate for $Z(S)\le576/17$.
+For the matching lower bound take $a=12/17$ and $b=c=6/17$. The triangle inequalities follow from $a=2c$. The matrix $17(J-2P)=5J+12(I-A)$ is copositive by the exact support calculation below. This gives the required edge sum.
 \end{proof}
 \paragraph{Exact support calculation.}
 Write $M=5J+12(I-A)$. If its minimum on the probability simplex were negative, choose a minimizer of smallest support $U$. Stationarity gives $M_U x=\mu \mathbf1$ with $x>0$ and $\mu<0$. Every kernel vector of $M_U$ is then orthogonal to $\mathbf1$, by symmetry. A nonzero kernel direction would reach the boundary at constant objective, contradicting minimality. Hence $M_U$ is nonsingular and $M_U^{-1}\mathbf1<0$ componentwise. The following Python calculation in SymPy excludes this case in exact arithmetic. The listing uses Python 3.9.6 and SymPy 1.14.0. It prints the number of support orbits, nonsingular systems solved, and labelled subsets covered, in that order. The triples are $(4155,2695,65535)$ for $S$, $(155,22,32767)$ for $KG(6,2)$ and $(155,96,32767)$ for $T(6)$.
@@ -90,7 +97,7 @@ for size, j, t in [(0, 1, 3), (1, 3, 5)]:
 \end{verbatim}
 }
 \paragraph{Effect of curvature.}
-Parity of $x$ cuts $32$ Shrikhande edges. In either graph the least eigenvalue bounds every cut by $(48-(-2)16/2)/2=32$, by applying the Rayleigh bound to its sign vector. For $S$ the certified four-point bound $E(S)\le169/5$ \cite[Table 1, Shrikhande row, and Family 3]{garman} gives $Z(S)-E(S)\ge7/85$, whereas the rook gap vanishes. The interval $32\le E(S)\le169/5$ leaves open whether $E(S)=E(R)=32$. The earlier certificate
+Parity of $x$ cuts $32$ Shrikhande edges. In either graph the least eigenvalue bounds every cut by $(48-(-2)16/2)/2=32$, by applying the Rayleigh bound to its sign vector. For $S$ the certified four-point bound $E(S)\le169/5$ in \cite[Table 1 and Section 2]{srg} gives $Z(S)-E(S)\ge7/85$, whereas the rook gap vanishes. The interval $32\le E(S)\le169/5$ leaves open whether $E(S)=E(R)=32$. The companion certificate
 \cite{srg} uses the labels $4x+y$ and the six steps $D$ above.
 In its release directory run
 {\small
@@ -103,8 +110,9 @@ The four-point weak-duality check covers 192 leaves after 191 splits,
 with 2826 cuts and maximum depth 13. Its largest leaf bound is
 \[\frac{1771765021791693}{52428800000000}\le\frac{169}{5}.\]
 \section{The Clebsch graph}
-The control following the Shrikhande entry in \cite[Family 3]{garman}
-reports the following value. We give a weighted-star proof.
+The companion archive \cite[Section 2]{srg} records the Clebsch graph
+as a Zhou-tight control with $Z(C)=\operatorname{MaxCut}(C)=32$.
+We give an elementary weighted-star proof.
 \begin{theorem}
 For the Clebsch graph $C$ of parameters $(16,5,0,2)$, we have
 \[
@@ -114,30 +122,51 @@ For the Clebsch graph $C$ of parameters $(16,5,0,2)$, we have
 \begin{proof}
 Use the quotient of $\mathbb F_2^5$ by the all-ones vector, with unit coordinate steps. Every nonzero class is uniquely represented by a singleton or a pair. Thus adjacent vertices have no common neighbor and vertices at distance two have two. Translations and coordinate permutations reduce the Zhou variables to an edge length $a$ and a nonedge length $b$. Two disjoint pairs sum to a singleton in the quotient, so $2b\ge a$. Weight a vertex by three and each of its five neighbors by one. The support inequality gives $16\ge15a+10b\ge20a$, whence $40a\le32$. Parity on the first four coordinates descends to the quotient and cuts all eight edges in each of four directions.
 \end{proof}
-\section{Two exact optima on fifteen vertices}
+\section{Two exact optima and curvature on fifteen vertices}
 \begin{proposition}
 $Z(KG(6,2))=135/4$ and $Z(T(6))=75/2$.
 \end{proposition}
 \begin{proof}
-On the two-subsets of a six-set, let disjointness define $KG(6,2)$ and intersection in one point define its complement $T(6)$. Write $W_{\rm exact}=L_G(P^*)$ for a rational Zhou witness. The fifteen perfect matchings of $K_6$ partition the edges of $KG(6,2)$ into triangles. Unit weights bound each triangle sum by $9/4$, giving $W_{\rm exact}\le33.75$ for every witness. For $T(6)$ the six stars of $K_6$ partition the edges into five-cliques, giving the ceiling $6(25/4)=37.5$. 
-For explicit witnesses, give edges length $t$ and nonedges length $t/2$.
-Then $J-2P=(1-t)J+t(I-A)$. The last two calls in the listing test positive multiples of this matrix
+On the two-subsets of a six-set, let disjointness define $KG(6,2)$ and intersection in one point define its complement $T(6)$. For an arbitrary feasible pseudometric $P\in\mathcal Z(KG(6,2))$, the fifteen perfect matchings of $K_6$ partition the $45$ edges of $KG(6,2)$ into triangles; unit weights on each triangle bound its edge sum by $9/4$, giving $L_{KG(6,2)}(P)\le 15(9/4)=135/4$. Likewise, for any $P\in\mathcal Z(T(6))$, the six stars of $K_6$ partition the $60$ edges of $T(6)$ into five-cliques; unit weights on each five-clique bound its edge sum by $25/4$, giving $L_{T(6)}(P)\le 6(25/4)=75/2$.
+
+For attainment, define a rational witness $P^*$ by giving edges length $t$ and nonedges length $t/2$.
+Then $J-2P^*=(1-t)J+t(I-A)$. The last two calls in the listing test positive multiples of this matrix
 for $t=3/4$ and $5/8$, respectively. Each covers 155 orbits of
 32767 nonempty subsets. Since the two lengths satisfy the triangle
-inequalities, the resulting edge sums $45(3/4)$ and $60(5/8)$
+inequalities, $P^*\in\mathcal Z(G)$ in both cases, and the resulting edge sums $45(3/4)=135/4$ and $60(5/8)=75/2$
 attain the respective clique ceilings.
 \end{proof}
-A curvature gap for either graph would follow from a four-point
-upper bound strictly below its Zhou ceiling.
+
+\begin{theorem}
+For the triangular and Kneser graphs on fifteen vertices,
+\[
+E(T(6))=Z(T(6))=\frac{75}{2} \qquad\text{and}\qquad E(KG(6,2))<Z(KG(6,2))=\frac{135}{4}.
+\]
+\end{theorem}
+\begin{proof}
+For $T(6)$, one-factorize $K_6$ into five perfect matchings. Map each edge of $K_6$ to the vertex of a regular Euclidean $4$-simplex of side length $5/8$ corresponding to its matching. Since Euclidean space is $\mathrm{CAT}(0)$, the induced pseudometric $P$ satisfies all curvature constraints. Incident edges of $K_6$ belong to distinct matchings, so all $60$ edges of $T(6)$ have length $5/8$. Aggregating nonnegative vertex weights into the five matching totals $w_1,\dots,w_5\ge 0$, the Zhou inequality $4\sum_{i<j} w_i w_j (5/8)\le(\sum_{i=1}^5 w_i)^2$ reduces to $5\sum_{i=1}^5 w_i^2\ge(\sum_{i=1}^5 w_i)^2$, which holds by Cauchy--Schwarz. Thus $P\in\mathcal F(T(6))$ and $L_{T(6)}(P)=60(5/8)=75/2=Z(T(6))$.
+
+For $KG(6,2)$, recall that every $\mathrm{CAT}(0)$ metric satisfies the Ptolemy inequality \cite{fls}. Suppose for contradiction that a Ptolemaic pseudometric $P\in\mathcal Z(KG(6,2))$ with distances $d$ attains $L_{KG(6,2)}(P)=135/4$. Then all fifteen perfect-matching triangles must saturate their $9/4$ bounds. On a saturated triangle, the all-ones weight attains equality in $4\sum_{i<j} u_i u_j d_{ij}\le(\sum_i u_i)^2$; varying each positive coordinate in both directions forces its two incident edge lengths to sum to $3/2$. Hence every edge of every saturated triangle---and therefore every edge of $KG(6,2)$---has length $t=3/4$.
+
+Fix a perfect matching $A,B,C$ of $K_6$. An edge $X$ of $K_6$ crossing between $A$ and $B$ is disjoint from $C$, so $d(X,C)=t$. Increasing the weight at $X$ from zero in the saturated support inequality on $\{A,B,C\}$ gives $d(X,A)+d(X,B)+d(X,C)\le 3/2$. Since $d(X,C)=t=3/4$, the triangle inequality forces $d(A,X)+d(X,B)=t$. The complementary crossing edge $Y$ between $A$ and $B$ satisfies the same identity $d(A,Y)+d(Y,B)=t$ and is disjoint from $X$, so $d(X,Y)=t$. Writing $a=d(A,X)/t$ and $b=d(A,Y)/t$ (with $a,b\in[0,1]$), the Ptolemy inequality on $A,X,B,Y$ gives
+\[
+1\le a(1-b)+b(1-a)\le 1,
+\]
+where the right-hand inequality holds because $1-a(1-b)-b(1-a)=(1-a)(1-b)+ab\ge 0$. Equality forces $\{a,b\}=\{0,1\}$, so $X$ and $Y$ coincide metrically (at distance $0$) with $A$ and $B$. Repeating for the other two pairs assigns every vertex of $KG(6,2)$ to a unique label in $\{A,B,C\}$ at distance $0$, with adjacent vertices assigned distinct labels because edges have length $t>0$.
+
+Such a proper three-colouring of $KG(6,2)$ is impossible: a colour class is a pairwise intersecting family of edges of $K_6$, so it is contained in a star (at most five edges) or a triangle (three edges). Covering all fifteen edges with three such classes requires three stars of size five, which necessarily overlap on the edges joining their centres. Finally, the triangle inequalities, Ptolemy inequalities, and Zhou copositivity constraints define a compact subset of $[0,1]^{105}$ containing $\mathcal F(KG(6,2))$. Excluding attainment on this compact set therefore yields the strict inequality $E(KG(6,2))<135/4=Z(KG(6,2))$.
+\end{proof}
 
 \begin{thebibliography}{9}
 \raggedright
-\bibitem{anand} E. Anand, \emph{The Asymptotic Rank of the Five-Cycle Tensor}, arXiv:2611.36285 (2026).
-\bibitem{garman} D. Garman, \emph{Intrinsic Bruhat--Tits CAT(0) Four-Point Inequalities and Exact-Rational Graph Tensor-Rank Bounds Across Eighteen Graphs}, manuscript (2026).
+\bibitem{anand} E. Anand, \emph{The Asymptotic Rank of the Five-Cycle Tensor}, arXiv:2611.36285v1 (2026).
+\bibitem{fls} T. Foertsch, A. Lytchak, and V. Schroeder, \emph{Nonpositive curvature and the Ptolemy inequality}, Int. Math. Res. Not. IMRN (2007), no.~22, Art.\ ID rnm100.
 \bibitem{srg} D. Garman, SRG and circulant certificate archive,
 \texttt{idirectships/solved-conjectures}, release
 \texttt{cat0-srg-circulant-tensor-rank-v1.0.0},
-subdirectory \texttt{solves/cat0-srg-circulant-tensor-rank}.
-\bibitem{zhou} H. Zhou, \emph{Asymptotic Rank of Weighted Graph Tensors via Completely Positive Bounds}, arXiv:2610.34273 (2026).
+subdirectory \texttt{solves/cat0-srg-circulant-tensor-rank}
+(\texttt{paper.tex}, Table~1 and Section~2).
+\bibitem{openai2026} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, November 24, 2026 (commit \texttt{3344da5}; cited as [18] in \cite{anand}).
+\bibitem{zhou} H. Zhou, \emph{Asymptotic Rank of Weighted Graph Tensors via Completely Positive Bounds}, arXiv:2610.34273v3 (2026).
 \end{thebibliography}
 \end{document}

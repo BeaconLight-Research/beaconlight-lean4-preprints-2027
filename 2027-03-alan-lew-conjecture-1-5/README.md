@@ -4,31 +4,36 @@
 - **arXiv Category:** `math.CO`
 - **MSC2020:** `05C50`, `05E45`
 - **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)
-- **Lean 4.33.1 Module:** [`AlanLewConj15.lean`](AlanLewConj15.lean) (12 theorems; `0 sorry`, `0 native_decide`, standard axioms only)
+- **Lean 4.33.1 Module:** [`AlanLewConj15.lean`](AlanLewConj15.lean) (12 theorems; `Std`-only, zero Mathlib; `0 sorry`, `0 native_decide`, standard axioms only; SHA-256 `58d46dbf07b4ac76b86a78657df92e50b4de5a1751424d27e56e00923658e385`)
 
 ## Main Theorem Statements
 
-1. **Universal integer face cutoff (Theorem 1):** In every dimension, Alan Lew's Conjecture 1.5 inequality holds for $k = 1$ at all family sizes and for every $k \ge 2$ whenever the number of $r$-faces satisfies
-   $$m \le N(k) := k + \left\lfloor \frac{k\sqrt{k-1}}{2} \right\rfloor.$$
-2. **Abstract sharpness at rank five (Theorem 2):** At $k = 5$ and $m = N(5) = 10$, equality in the signed adjacency bound occurs for a symmetric conference matrix; for every $m \ge 11$, some signed complete graph of order $m$ violates the abstract signed-matrix inequality at rank five.
-3. **Bounded ridge-degree criterion:** Follows from an average-density estimate; the paper explicitly distinguishes the verified arithmetic of the reported $12/7$ cutoff from its unreproduced spectral coverage.
+1. **Universal integer face cutoff (Theorem 1):** In every dimension $r \ge 1$, Alan Lew's Conjecture 1.5 inequality holds for $k \ge 2$ whenever the number of $r$-faces satisfies
+   $$m \le N(k) := k + \left\lfloor \frac{k\sqrt{k-1}}{2} \right\rfloor,$$
+   and recovers Lew's unconditional $k = 1$ bound (Proposition 7.4 of Lew 2025).
+2. **Abstract sharpness at index five (Theorem 2):** At index $k = 5$ and $m = N(5) = 10$, equality in the universal signed-matrix relaxation occurs for a symmetric conference matrix; for every $m \ge 11$, some signed complete graph of order $m$ violates the abstract signed-matrix inequality at index $k = 5$.
+3. **Simplicial non-realizability (Proposition 1):** Every complete ridge-adjacency family of $r$-faces is a clique in a Johnson graph $J(v, r+1)$ and hence has signed adjacency matrix switching-equivalent to $\pm(J - I)$. No simplicial boundary realizes the conference matrix of Theorem 2, and every complete ridge-adjacency family satisfies Conjecture 1.5 for all admissible $k$.
+4. **Bounded ridge-degree criterion (Corollary 1):** For maximum ridge degree $\Delta$, Conjecture 1.5 holds for all family sizes whenever $(r+1)(\Delta - 1) \le 2(k - 1)$.
 
 ## Prior Record
 
-- A. Lew (2020), *Spectral gaps, missing faces and minimal degrees*, Conjecture 1.5.
-- A. M. Duval and V. Reiner (2002), *Shifted simplicial complexes are Laplacian integral*; R. Aharoni, E. Berger, and R. Meshulam (2005).
+- A. Lew (2025), *Sums of Laplacian eigenvalues and sums of degrees*, `arXiv:2508.04209` (Conjecture 1.5; Proposition 7.3 on extremal lifting; Proposition 7.4 on $k = 1$).
+- R. Abebe and J. Pfeffer (2012), *On the partial sum of the Laplacian eigenvalues of abstract simplicial complexes*; R. Abebe (2019), *A conjectural Brouwer inequality for higher-dimensional Laplacian spectra*, `arXiv:1907.07541`.
+- P. K. Kothari and S. Tudose (2026), *On Brouwer's Laplacian conjecture*, `arXiv:2606.12197` (graph case $r = 1$).
 
-## Scope (Unconditional vs. Conditional)
+## Scope (Unconditional vs. Conditional / External)
 
-- **Unconditional:** The face cutoff $m \le N(k)$ in every dimension, the conference-matrix sharpness and $m \ge 11$ violation for abstract signed adjacency matrices at $k = 5$, and the arithmetic lemmas in `AlanLewConj15.lean` are unconditional.
-- **Open:** Full resolution of Lew's Conjecture 1.5 for general geometric simplicial complexes with $m > N(k)$ remains open.
+- **Unconditional (proved in `main.tex`):** The integer face cutoff $m \le N(k)$ (Theorem 1), abstract signed-matrix sharpness at index $k = 5, m = 10$ and $m \ge 11$ violation (Theorem 2), Johnson-graph simplicial non-realizability of complete ridge-adjacency conference signings (Proposition 1), the bounded ridge-degree criterion (Corollary 1), and the vertex-count moment comparison for $k \ge R = \binom{v-1}{r}$.
+- **Lean 4.33.1 scope (`AlanLewConj15.lean`):** Formalizes the scalar arithmetic checks for Theorems 1–2, Corollary 1, the finite $10 \times 10$ conference matrix identities, and the conditional ledger-start ratio `cutoff_bound` ($K \le \texttt{certifiedStart}(r+1) \implies 7K \le 12(r+1)$). Spectral interpretations and Johnson-graph realizability are proved in `main.tex`.
+- **External companion archive (`BeaconLight-Research/alan-lew-conjecture-1-5`, rev. `375e313d94c7`):** Contains separate Lean reductions ($k=1,2$), finite computational sweeps, and pending audit items (such as $r=5$ count-cell sweeps and $12/7$ spectral coverage) whose inputs are external to this manuscript and not claimed as self-contained theorems here.
+- **Open:** Full resolution of Lew's Conjecture 1.5 for general simplicial complexes with $m > N(k)$ remains open.
 
 ## Lean 4.33.1 Verification
 
-From any Lean 4.33.1 workspace with `Mathlib`:
+`AlanLewConj15.lean` imports `Std` only (no `Mathlib` required) and compiles directly under Lean 4.33.1:
 
 ```bash
-lake env lean AlanLewConj15.lean
+lean AlanLewConj15.lean
 ```
 
-Verified theorems (12): `finite_ratios`, `uniform_ratio`, `cutoff_bound`, `maximal_row`, `ten_faces`, `conference`, `trace_and_row`, `equality_five`, `extension_barrier`, `ridge_charge`, `ridge_square`, `theoremC`. See also [`BeaconLight-Research/alan-lew-conjecture-1-5`](https://github.com/BeaconLight-Research/alan-lew-conjecture-1-5).
+Verified theorems (12): `finite_ratios`, `uniform_ratio`, `cutoff_bound`, `maximal_row`, `ten_faces`, `conference`, `trace_and_row`, `equality_five`, `extension_barrier`, `ridge_charge`, `ridge_square`, `theoremC`.
