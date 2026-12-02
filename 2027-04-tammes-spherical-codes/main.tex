@@ -1,6 +1,9 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
 \usepackage[margin=1in]{geometry}
+\emergencystretch=2em
 \newtheorem{theorem}{Theorem}
 \title{Exact contact parameters and machine-verified certificates for spherical codes}
 \author{Drew Garman}
@@ -8,30 +11,53 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We present a unified suite of exact algebraic constructions and
-Lean~4.33.1 machine-verified certificates for spherical codes across
-dimensions three through ten. Our primary contributions are twofold:
-first, formal Lean~4.33.1 proofs covering Delsarte linear programming
-sharpness arithmetic for the $5$-demicube and Schl\"afli polytope
-$2_{21}$, real-root isolation for a degree-six contact parameter on
-$S^3$ (\texttt{TammesExactCerts.lean}, 13~theorems), and a complete
-tight-frame collapse classification for rotated orthoplex antiprisms
-(\texttt{TammesOrthoplexFamily.lean}, 12~theorems); second, a unified
-family theorem for rotated orthoplex antiprisms constructed from
-weighing matrices $MM^T=sI_m$, which yields exact contact parameters,
-regularity, Gram spectra, a proof that tight-frame collapse occurs
-exclusively for the cube $(m,s)=(2,1)$ and the $5$-demicube $(4,4)$,
-and a rational Gram code with $t^*=1/7$ on $S^{10}$ from the Paley
-conference matrix $C_{10}$. Within the same certified framework we
-give self-contained exact algebraic proofs for four Gram witnesses on
-$S^3$, a two-orbit $\mathbb Z/13\mathbb Z$ tight frame recovering the
-degree-six parameter tabulated at $(4,26)$ in \cite{table}, the
-opposite-simplex bipyramid cubic of Ballinger et al.\ \cite{bbcgs}
-for $2d+1$ points on $S^{d-1}$, and an explicit $\mathbb Q(\sqrt5)$
-projector matrix realizing the classical $E_8$-to-$600$-cell
-projection \cite{mp}. We explicitly delineate what is proved by
-harmonic positivity, Lean~4 kernel verification, finite exact algebra,
-and comparison against published tables.
+We present exact algebraic constructions and Lean~4 machine-verified
+certificates for spherical codes across spheres $S^2$ through $S^{28}$
+(ambient dimensions $3\le d\le 29$). Our primary construction extends
+real weighing-matrix orthoplex antiprisms to a complex Butson-3 /
+Paley-3 $k$-triangle antiprism family of $N=6k$ unit vectors on
+$S^{2k}\subset\mathbb C^k\oplus\mathbb R$ ($d=2k+1$) with exact contact
+parameter $t^*(k,s)=(4\sqrt s-1)/(16s-1)$ solving
+$(16s-1)t^2+2t-1=0$, unique tight-frame collapse at $(k,s)=(2,1)$,
+and rational-Gram members $t^*=1/9$ on $S^{10}$ ($N=30$) and
+$t^*=1/13$ on $S^{18}$ ($N=54$). Two explicit Eisenstein-integer
+witnesses---a $2$-block circulant Butson matrix $BH(12,3)$ and the
+Paley-3 weighing matrix $CW(14,13)$ over $\mathbb F_{13}$---yield
+nine strict improvements over the published Table of Spherical Codes
+\cite{table}: on $S^{24}$ ($d=25$, $N\in\{69,70,71,72\}$) with
+$t^*=(8\sqrt3-1)/191\approx0.067311028589$ (improving on $0.073124$
+at $N=72$ by $-0.005813$), and on $S^{28}$ ($d=29$,
+$N\in\{80,81,82,83,84\}$) with
+$t^*=(4\sqrt{13}-1)/207\approx0.064841570540$ (improving on $0.072018$
+at $N=84$ by $-0.007176$). Alongside this family we prove a unified
+real weighing-matrix orthoplex antiprism theorem on $S^m$ ($d=m+1$,
+$m\ge2$), showing geometrically that tight-frame collapse occurs
+exclusively for the cube $(2,1)$ and the $5$-demicube $(4,4)$ and
+obtaining a rational-Gram code with $t^*=1/7$ on $S^{10}$ ($N=40$)
+from the Paley conference matrix $C_{10}$. Three standalone Lean~4
+modules (52~public theorems and 22~public lemmas, zero \texttt{sorry},
+standard axioms only) verify: (i) the full vector-level complex
+$k$-triangle antiprism construction, $\mathbb Z[\omega]$ orthogonality
+of $BH(12,3)$, $CW(14,13)$, $CW(5,4)$, and $BH(9,3)$, all nine
+record-beating benchmark inequalities on $S^{24}$ and $S^{28}$, and
+cubic root isolation and margin for a $(5+5+10)$ code on $S^4$
+(\texttt{TammesRound10Records.lean}, 27~public theorems); (ii)
+Delsarte linear programming sharpness arithmetic for the $5$-demicube
+and Schl\"afli polytope $2_{21}$ and sextic root isolation on $S^3$
+(\texttt{TammesExactCerts.lean}, 13~theorems); and (iii) the
+arithmetic collapse equation $m^2=4s$ for conference and Hadamard
+parameters $s\in\{m-1,m\}$, exact roots $1/5$ and $1/7$, root
+isolations for $S^6$ and $S^8$, and contact-formula evaluations at
+six parameter pairs (\texttt{TammesOrthoplexFamily.lean}, 12~public
+theorems). Within the same exact framework we give a compact
+block-Schur presentation of the twelve-point Gram witness of Ballinger
+et al.\ \cite{bbcgs} on $S^3$, a two-orbit $\mathbb Z/13\mathbb Z$
+tight frame recovering the degree-six parameter at $(4,26)$ in
+\cite{table}, a self-contained verification of the opposite-simplex
+bipyramid cubic of \cite{bbcgs}, and an explicit $\mathbb Q(\sqrt5)$
+orthogonal projector $\Pi=c^2B^TB/64$ with orthonormal coordinate map
+$P=cB/8$ realizing the classical $E_8$-to-$600$-cell projection
+\cite{mp}.
 \end{abstract}
 
 \section{Contact parameters and sharp cardinality bounds}
@@ -39,21 +65,32 @@ The separation problem of Tammes \cite{tammes} asks how far apart the
 closest two points can be placed on $S^2$; its higher-dimensional
 spherical-code generalization seeks to minimize
 $s(X)=\max_{u\ne v}\langle u,v\rangle$ over $N$-point sets
-$X\subset S^{d-1}$.
+$X\subset S^{d-1}$ (ambient dimension $d$).
 A contact is an unordered pair attaining this maximum. Prescribing
 $s$ instead gives a cardinality problem. The linear programming method
 of Delsarte, Goethals and Seidel \cite{dgs} connects these problems
 for the sharp configurations studied by Cohn and Kumar \cite{ck}.
 Other bounds exploit local geometry \cite{musin} or semidefinite
-programming \cite{bv,leijenhorst,ld24}.
+programming \cite{bv,ldmk24,leijenhorst}.
+
+Experimental optimization of spherical codes in moderate dimensions
+repeatedly reveals highly regular two-latitude and three-latitude
+configurations whose contact parameters satisfy low-degree algebraic
+equations. Extracting the exact Gram structure of these numerical
+optima led first to the unified real weighing-matrix orthoplex
+antiprism family of Section~3, and then to its complex cube-root
+generalization in Section~4, which produces nine strict improvements
+over the published Table of Spherical Codes \cite{table} in ambient
+dimensions $d=25$ and $d=29$. We begin with the sharp Delsarte linear
+programming bounds and four exact Gram witnesses on $S^3$ ($d=4$).
 
 \begin{theorem}\label{thm:sharp}
-The even demicube and the Schl\"afli polytope $2_{21}$ attain
-$A(5,1/5)=16$ and $A(6,1/4)=27$, respectively.
-On $S^3$ there exist rank-four Gram matrices of orders
-$12,19,20,24$ with respective contact parameters
-$1/4,(\sqrt{13}-1)/6,(\sqrt{13}-1)/6,1/2$.
-The first and last matrices are rational.
+The even demicube on $S^4$ ($d=5$) and the Schl\"afli polytope
+$2_{21}$ on $S^5$ ($d=6$) attain $A(5,1/5)=16$ and $A(6,1/4)=27$,
+respectively. On $S^3$ ($d=4$) there exist rank-four Gram matrices of
+orders $12,19,20,24$ with respective contact parameters
+$1/4,(\sqrt{13}-1)/6,(\sqrt{13}-1)/6,1/2$. The first and last
+matrices are rational.
 \end{theorem}
 
 Let $A(d,s)$ denote the largest size of a code on the unit sphere
@@ -75,7 +112,7 @@ then over the diagonal and off-diagonal pairs gives
  f_0 M^2\leq\sum_{u,v\in C} F(\langle u,v\rangle)\leq M F(1).
 \]
 
-\paragraph{The demicube on $S^4$.}
+\paragraph{The demicube on $S^4$ ($d=5$).}
 For $d=5$, direct expansion in the two bases gives
 \begin{align*}
  F(x)&=(x-1/5)(x+3/5)^2=x^3+x^2+3x/25-9/125\\
@@ -88,7 +125,7 @@ The even-parity sign vectors in five coordinates, divided by $\sqrt5$,
 attain the bound. Distinct signs differ in two or four positions,
 so their inner products are $1/5$ and $-3/5$.
 
-\paragraph{The Schl\"afli code on $S^5$.}
+\paragraph{The Schl\"afli code on $S^5$ ($d=6$).}
 For $d=6$ the corresponding identity is
 \begin{align*}
  F(x)&=(x-1/4)(x+1/2)^2=x^3+3x^2/4-1/16\\
@@ -109,13 +146,18 @@ its stated cardinality. All polynomial normalizations, expansions,
 coefficient signs, interval nonpositivity inequalities, and ratios
 $16$ and $27$ are verified in \texttt{TammesExactCerts.lean}.
 
-\paragraph{Four Gram witnesses on $S^3$.}
-On $S^3$, optimality and classification at $N=12$ and optimality and
-uniqueness of the $24$-cell at $N=24$ are established in the
-literature \cite{musin,leijenhorst,ld24}; the quadratic
-$3t^2+t-1=0$ at $(d,N)=(4,20)$ is tabulated in \cite{table}.
-We record explicit Gram witnesses for orders $12,19,20,24$.
-For order twelve put $G=AB^{-1}A^T/4$, where $A$ stacks $B$ above
+\paragraph{Four Gram witnesses on $S^3$ ($d=4$).}
+On $S^3$, the kissing number $A(4,1/2)=24$ was proved by Musin
+\cite{musin}, optimality and uniqueness of the $24$-cell ($D_4$ root
+system) by de~Laat, Leijenhorst and de~Muinck Keizer \cite{ldmk24},
+and optimality and classification at $N=12$ by Leijenhorst
+\cite{leijenhorst}; the quadratic $3t^2+t-1=0$ at $(d,N)=(4,20)$ is
+tabulated in \cite{table}. Moreover, Ballinger et al.\
+\cite[\S3.2, Table~7]{bbcgs} give a one-parameter explicit Gram
+matrix for twelve points on $S^3$ which, upon setting $a=1/4$,
+reproduces the order-$12$ matrix $G$ below up to simultaneous row and
+column permutation. Our contribution at $N=12$ is the compact
+block-Schur presentation $G=AB^{-1}A^T/4$, where $A$ stacks $B$ above
 $L$ and
 \[
  B=\begin{pmatrix}4&1&1&1\\1&4&1&1\\1&1&4&-2\\1&1&-2&4\end{pmatrix},
@@ -126,8 +168,8 @@ $L$ and
 1&1&0&-3&-3&1&-2&1
 \end{pmatrix}.
 \]
-Direct expansion gives $\det B=108>0$ (indeed all leading principal
-minors of $B$ are positive), so $G$ is well-defined and symmetric.
+Direct expansion gives $\det B=108>0$ (with leading principal minors
+$4,15,54,108$), so $G$ is well-defined and symmetric.
 It has unit diagonal and satisfies $G^2=3G$; symmetry and
 $G^2=3G$ immediately imply that $G$ is positive semidefinite with
 eigenvalues in $\{0,3\}$ and rank $\operatorname{tr}(G)/3=4$.
@@ -170,8 +212,8 @@ optimality at $N=26$.
 
 \begin{theorem}\label{thm:cyclic26}
 Two orbits of $\mathbb Z/13\mathbb Z$ form a unit tight frame on
-$S^3$ with 78 contacts. The primitive irreducible polynomial of
-its contact parameter is
+$S^3$ ($d=4$) with 78 contacts. The primitive irreducible polynomial
+of its contact parameter is
 \[
  p(t)=3392t^6+2112t^5-496t^4-656t^3-132t^2+6t-1.
 \]
@@ -201,13 +243,30 @@ of $h(2c_j)=0$ below in decreasing order. In the quadratic
 $Ur^2+Vr+c_5^2=0$ we have $U>0$, $U(0.788)^2+V(0.788)+c_5^2<0$, and
 $U(0.791)^2+V(0.791)+c_5^2>0$, isolating the larger root in
 $(0.788,0.791)$. At this root, $-S>0$ and $c_5+Dr>0$, selecting the
-unsquared branch $t=c_5+Dr=-abS>0$. Evaluating the six nonzero
-within-orbit displacements $j=1,\ldots,6$ in the first orbit yields
-approximately $0.474,-0.485,-0.841,-0.404,0.215,0.541$, so the
-nearest competing within-orbit value ($\approx0.474$ at $j=\pm1$)
-lies well below $0.5407$. Thus the within-orbit maximum occurs solely
-at $j=\pm6$ in the first orbit, and the cross maximum occurs solely
-at $j=\pm2,\pm3$, where $c_{2j}+c_{3j}=S$. Every vertex therefore has
+unsquared branch $t=c_5+Dr=-abS>0$. Using $r\in(0.788,0.791)$ and the
+upper endpoints of the $1000c_j$ brackets yields explicit rational upper
+bounds for all five competing within-orbit displacements in the first
+orbit:
+\begin{align*}
+ j=1:\ & rc_2+(1-r)c_3 < 476/1000, &
+ j=2:\ & rc_4+(1-r)c_6 < -482/1000, \\
+ j=3:\ & rc_6+(1-r)c_4 < -839/1000, &
+ j=4:\ & rc_5+(1-r)c_1 < -401/1000, \\
+ j=5:\ & rc_3+(1-r)c_2 < 216/1000,
+\end{align*}
+every one of which lies strictly below $0.476<0.540<t$. Hence the
+within-orbit maximum occurs solely at $j=\pm6$ in the first orbit
+(and by the multiplication-by-five symmetry at $j=\pm4$ in the second).
+For the cross-orbit products $-ab(c_{2j}+c_{3j})$, the six nonzero
+displacements partition into three cosine sums whose $1000c_j$
+brackets give
+\begin{align*}
+ c_2+c_3&\in(688/1000,\,690/1000), &
+ c_1+c_5&\in(136/1000,\,138/1000), \\
+ c_4+c_6&=S\in(-1326/1000,\,-1324/1000).
+\end{align*}
+Since $-ab<0$, only $c_4+c_6<0$ produces a positive cross-orbit inner
+product, occurring solely at $j=\pm2,\pm3$. Every vertex therefore has
 six contacts, giving $26\cdot 6/2=78$ edges.
 
 For elimination set $y=2c_1$,
@@ -249,21 +308,22 @@ monotonicity on $[1/2,\infty)$, and real-root uniqueness in $(a,b)$
 are machine-verified in \texttt{TammesExactCerts.lean}.
 
 \section{Orthoplexes on opposite latitudes}
-Several classical spherical codes---including the cube on $S^2$, the
-$5$-demicube on $S^4$, and the $32$-point Hadamard code of Ericson
-and Zinoviev \cite{ez} on $S^8$---can be viewed as two orthoplexes
-placed on opposite latitudes with a relative orthogonal rotation.
-The following theorem unifies all such constructions arising from
-weighing matrices $MM^T=sI_m$ (including symmetric conference
-matrices of Paley \cite{paley} and Hadamard matrices) and classifies
-precisely when the resulting code collapses to a unit tight frame.
+Several classical spherical codes---including the cube on $S^2$
+($d=3$), the $5$-demicube on $S^4$ ($d=5$), and the $32$-point
+Hadamard code of Ericson and Zinoviev \cite{ez} on $S^8$ ($d=9$)---can
+be viewed as two orthoplexes placed on opposite latitudes with a
+relative orthogonal rotation. The following theorem unifies all such
+constructions arising from weighing matrices $MM^T=sI_m$ (including
+symmetric conference matrices of Paley \cite{paley} and Hadamard
+matrices) and classifies precisely when the resulting code collapses
+to a unit tight frame.
 
 \begin{theorem}[Unified orthoplex antiprism family]\label{thm:orthoplex}
 Let $m\ge2$ and let $M$ be an $m\times m$ weighing matrix with
 entries in $\{0,\pm1\}$ and $MM^T=sI_m$, where $s>0$ (in particular,
-any symmetric matrix with $M^2=sI_m$).
+any symmetric $\{0,\pm1\}$-matrix with $M^2=sI_m$).
 Write $q_i$ for the rows of $Q=M/\sqrt s$. The rotated orthoplex
-antiprism on $S^m$ consists of the following $N=4m$ points:
+antiprism on $S^m$ ($d=m+1$) consists of the following $N=4m$ points:
 \[
  (\pm\sqrt{1-t}\,e_i,\sqrt t),\qquad
  (\pm\sqrt{1-t}\,q_i,-\sqrt t)\qquad (1\le i\le m).
@@ -286,7 +346,8 @@ $(m,s)=(2,1)$ and $(4,4)$.
 Since $MM^T=sI_m$, the matrix $Q=M/\sqrt s$ is orthogonal with
 $h=\max_{ij}|Q_{ij}|=1/\sqrt s$.
 At any common squared height $u\in(0,1)$ the same-layer off-diagonal
-inner products are $u$ and $2u-1\le u$, while the largest cross-layer
+inner products are $u$ and $2u-1\le u$ (using $m\ge2$ so that
+orthogonal same-layer pairs exist), while the largest cross-layer
 product is $(1-u)h-u$.
 The increasing function $u$ and decreasing function $(1-u)h-u$ cross
 uniquely at $u=h/(2+h)=1/(2\sqrt s+1)$, giving the positive root of
@@ -309,19 +370,21 @@ $m^2=4s$. Since $1\le s\le m$, we have $m^2\le 4m$, so $m\le 4$ and
 $m$ is even, giving $(m,s)=(2,1)$ or $(4,4)$.
 \end{proof}
 
-In \texttt{TammesOrthoplexFamily.lean} we machine-verify in Lean~4.33.1
-the tight-frame collapse classification for conference and Hadamard
-parameters ($s\in\{m-1,m\}$), the exact positive roots $t^*=1/5$
-($s=4$) and $t^*=1/7$ ($s=9$), the real-root isolation intervals for
-$S^6$ ($s=5$) and $S^8$ ($s=8$), and the contact degrees and edge
-counts for $m\in\{4,6,8,10,12,14\}$.
+The geometric equivalence and general weighing-matrix classification
+above are proved in the text; in \texttt{TammesOrthoplexFamily.lean}
+we machine-verify in Lean~4.33.1 the arithmetic collapse equation
+$m^2=4s$ for conference and Hadamard parameters ($s\in\{m-1,m\}$),
+the exact positive roots $t^*=1/5$ ($s=4$) and $t^*=1/7$ ($s=9$), the
+real-root isolation intervals for $S^6$ ($s=5$) and $S^8$ ($s=8$),
+and the contact-degree and edge-count formula evaluations at the six
+parameter pairs $(m,s)\in\{(4,4),(6,5),(8,8),(10,9),(12,12),(14,13)\}$.
 
 \paragraph{The tight cases.}
-At $(2,1)$ the horizontal bases agree up to signed permutation.
-Rotating both squares by $\pi/4$ gives the cube
-$\{\pm1/\sqrt3\}^3$. At $(4,4)$ take the normalized $5$-demicube
-of sign vectors with even parity of minus signs. Slicing by the
-last coordinate gives two horizontal orthoplexes: within each
+At $(2,1)$ ($S^2$, $d=3$) the horizontal bases agree up to signed
+permutation. Rotating both squares by $\pi/4$ gives the cube
+$\{\pm1/\sqrt3\}^3$. At $(4,4)$ ($S^4$, $d=5$) take the normalized
+$5$-demicube of sign vectors with even parity of minus signs. Slicing
+by the last coordinate gives two horizontal orthoplexes: within each
 four-sign parity class, distinct nonopposite vectors differ in two
 places. Between classes the normalized horizontal products are
 $\pm1/2$, and the squared height is $1/5$. This realizes the
@@ -332,29 +395,30 @@ has just one further positive entry, in a distinct column.
 
 \paragraph{Paley conference matrices and a rational Gram code on $S^{10}$.}
 Using the finite-field conference matrix construction of Paley
-\cite{paley}, for $m=6$ index a symmetric conference matrix $C_6$ by
-$\{\infty\}\cup\mathbb F_5$: set its diagonal to zero, its
-off-diagonal infinity entries to one, and its finite entries to
+\cite{paley}, for $m=6$ ($S^6$, $d=7$) index a symmetric conference
+matrix $C_6$ by $\{\infty\}\cup\mathbb F_5$: set its diagonal to zero,
+its off-diagonal infinity entries to one, and its finite entries to
 $\chi(i-j)$ for the quadratic character $\chi$ with $\chi(0)=0$.
 Dotting rows gives $C_6C_6^T=5I_6$. Hence $Q=C_6/\sqrt5$ gives
 $s=5$, $t^*=(2\sqrt5-1)/19$, vertex degree $15$, and $180$ edges.
 Deleting one vertex leaves $165$ edges; deleting both ends of an edge
 leaves $151$.
 
-The same Paley construction over $\mathbb F_9$ gives $C_{10}$:
-symmetry follows from $\chi(-1)=1$, and for distinct finite indices
-the character correlation is $-1$ since $x\mapsto(x-i)/(x-j)$
-takes $x\ne j$ bijectively onto $\mathbb F_9\setminus\{1\}$.
-Hence $C_{10}^2=9I_{10}$ ($s=9$), yielding a code on $S^{10}$ with
-$N=40$, rational contact parameter $t^*=1/7$, degree $27$, and $540$
-edges. Although the unit coordinates involve square roots, the entire
-$40\times40$ Gram matrix is rational: same-layer off-diagonal inner
-products are $1/7$ and $-5/7$, while cross-layer inner products are
-$-1/7$ (from zero entries of $C_{10}$) and
-$-1/7\pm 2/7\in\{-3/7,1/7\}$ (from nonzero entries of $C_{10}$).
+The same Paley construction over $\mathbb F_9$ gives $C_{10}$ on
+$S^{10}$ ($d=11$): symmetry follows from $\chi(-1)=1$, and for
+distinct finite indices the character correlation is $-1$ since
+$x\mapsto(x-i)/(x-j)$ takes $x\ne j$ bijectively onto
+$\mathbb F_9\setminus\{1\}$. Hence $C_{10}^2=9I_{10}$ ($s=9$),
+yielding a code on $S^{10}$ with $N=40$, rational contact parameter
+$t^*=1/7$, degree $27$, and $540$ edges. Although the unit
+coordinates involve square roots, the entire $40\times40$ Gram matrix
+is rational: same-layer off-diagonal inner products are $1/7$ and
+$-5/7$, while cross-layer inner products are $-1/7$ (from zero
+entries of $C_{10}$) and $-1/7\pm 2/7\in\{-3/7,1/7\}$ (from nonzero
+entries of $C_{10}$).
 
 \paragraph{A Hadamard core outside the family.}
-For $m=7$ let $H_8=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)^{\otimes3}$
+For $m=7$ ($S^7$, $d=8$) let $H_8=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)^{\otimes3}$
 and delete its first row and column to form $M$. With $J$ the
 all-ones matrix, $M^2=8I-J$ and $MJ=-J$. Consequently
 \[
@@ -376,14 +440,235 @@ ansatz with balanced heights (global optimality among unrestricted
 $32$-point codes on $S^8$ is not proved here). Deleting at most five
 vertices preserves a contact, since each surviving vertex originally
 had $22$ neighbors; hence these deletion subconfigurations attain the
-same contact parameter $t^*$ for every $27\le N\le32$. The table
-\cite{table} lists the same quadratic parameter at $(9,31)$ and
-$(9,32)$, but records strictly better published spherical codes at
-$N=27$ ($0.149913487586$) and $N=28$ ($0.150185176423$). Thus the
-constant contact value across $27\le N\le32$ is a property of these
-deletion subconfigurations rather than an optimal plateau.
+same contact parameter $t^*$ for every $27\le N\le32$. The Table of
+Spherical Codes \cite{table} lists the same quadratic parameter at
+$(9,31)$ and $(9,32)$, but records strictly smaller published upper
+bounds at $N=27$ ($0.149913487586$) and $N=28$ ($0.150185176423$).
+Thus the constant contact value across $27\le N\le32$ is a property
+of these deletion subconfigurations rather than an optimal plateau.
 
-\section{A cubic for opposite simplex layers}
+\section{Complex Butson-3 and Paley-3 triangle antiprisms}
+Replacing the real antipodal pairs $\{\pm e_i\}\subset\mathbb R^m$ in
+Theorem~\ref{thm:orthoplex} by $k$ mutually orthogonal equilateral
+triangles $\{\omega^a e_j : a\in\{0,1,2\}\}\subset\mathbb C^k\cong\mathbb R^{2k}$
+($\omega=e^{2\pi i/3}=-1/2+(\sqrt3/2)i$) and real weighing matrices
+by complex Butson-3 weighing matrices $W\in\{0,1,\omega,\omega^2\}^{k\times k}$
+\cite{butson} yields a parallel family of $N=6k$ unit vectors on
+$S^{2k}$ (ambient dimension $d=2k+1$). Because
+$-\operatorname{Re}(\omega^r)\in\{1/2,1/2,-1\}$ achieves maximum
+$1/2$ rather than $1$, the cross-layer peak is halved relative to the
+real orthoplex case, sharpening the contact parameter from
+$(2\sqrt s+1)^{-1}$ to $(4\sqrt s+1)^{-1}$.
+
+\begin{theorem}[Complex Butson-3 / Paley-3 $k$-triangle antiprism family]\label{thm:butson3}
+Let $k\ge2$ and let $W\in\{0,1,\omega,\omega^2\}^{k\times k}$ satisfy
+$WW^*=sI_k$ with $s\ge1$. Write $q_l\in\mathbb C^k$ for the rows of
+the unitary matrix $Q=W/\sqrt s\in U(k)$. Under the isometric real
+embedding $\mathbb C^k\oplus\mathbb R\cong\mathbb R^{2k+1}$ with
+inner product $\langle(u,z),(v,w)\rangle=\operatorname{Re}\langle u,v\rangle_{\mathbb C}+zw$,
+define the $N=6k$ unit vectors on $S^{2k}$ ($d=2k+1$) by
+\[
+ u_{j,a}=\bigl(\sqrt{1-t^*}\,\omega^a e_j,\,\sqrt{t^*}\bigr),\qquad
+ v_{l,b}=\bigl(-\sqrt{1-t^*}\,\omega^b q_l,\,-\sqrt{t^*}\bigr)
+\]
+for $1\le j,l\le k$ and $a,b\in\{0,1,2\}$, where
+\[
+ t^*=t^*(s)=\frac{1}{4\sqrt s+1}=\frac{4\sqrt s-1}{16s-1},\qquad
+ (16s-1)(t^*)^2+2t^*-1=0.
+\]
+Then every pair of distinct vectors has inner product at most $t^*$,
+the contact graph is $(3k-3+2s)$-regular with $3k(3k-3+2s)$ edges,
+and the $6k\times6k$ Gram matrix $G$ satisfies
+\[
+ G(G-6kt^*I)(G-3(1-t^*)I)=0.
+\]
+Tight-frame collapse $6kt^*=3(1-t^*)$ occurs if and only if
+$k^2=4s$; under $1\le s\le k$ and the Butson divisibility condition
+$s=k\Rightarrow 3\mid k$, this holds exclusively at $(k,s)=(2,1)$.
+Moreover, whenever $s=r^2$ is a perfect square, $t^*=1/(4r+1)\in\mathbb Q$
+and the entire Gram matrix $G$ is rational.
+\end{theorem}
+\begin{proof}
+Each vector has squared norm $(1-t^*)+t^*=1$ since
+$|\omega^a|=1$ and $\|q_l\|_{\mathbb C}^2=1$. Within the upper layer,
+distinct triangles ($j\ne j'$) have inner product $t^*$, while
+distinct vertices in the same triangle ($j=j'$, $a\ne a'$) have inner
+product $(1-t^*)(-1/2)+t^*=(3t^*-1)/2<t^*$ (as $t^*<1$). The same
+holds within the lower layer because $QQ^*=I_k$. Across layers,
+\[
+ \langle u_{j,a},v_{l,b}\rangle
+ =\frac{1-t^*}{\sqrt s}\operatorname{Re}\bigl(-\omega^{a-b}\overline{W_{lj}}\bigr)-t^*.
+\]
+If $W_{lj}=0$, this equals $-t^*<t^*$. If $W_{lj}=\omega^c$, then
+$-\operatorname{Re}(\omega^{a-b-c})\in\{1/2,1/2,-1\}$, giving two
+contacts at $(1-t^*)/(2\sqrt s)-t^*=t^*$ (since
+$(1-t^*)/(2\sqrt s)=2t^*\iff t^*=1/(4\sqrt s+1)$) and one pair at
+$-(1-t^*)/\sqrt s-t^*=-5t^*$. Each vertex therefore has $3(k-1)$
+same-layer contacts and $2s$ cross-layer contacts, yielding degree
+$3k-3+2s$ and $3k(3k-3+2s)$ edges.
+
+For the Gram spectrum, each equilateral triangle
+$\{\omega^a e_j\}_{a=0}^2$ contributes $(3/2)I_2$ to the real frame
+operator on its coordinate plane, while the upper and lower layers
+cancel all mixed horizontal--vertical blocks. Hence
+$X^TX=\operatorname{diag}(3(1-t^*)I_{2k},\,6kt^*)$, giving the cubic
+minimal polynomial for $G=XX^T$. Tightness means $6kt^*=3(1-t^*)$,
+i.e.\ $2kt^*=1-t^*=4\sqrt s\,t^*$, hence $k^2=4s$. With $2\le k$ and
+$1\le s\le k$, we have $k^2\le 4k$, so $k\in\{2,3,4\}$. The case
+$k=3$ gives $4\nmid 9$, and $(k,s)=(4,4)$ requires a $BH(4,3)$
+matrix, which cannot exist since any two orthogonal rows over
+$\{1,\omega,\omega^2\}$ have inner product $0\in\mathbb Z[\omega]$
+only when $3\mid k$. Thus $(k,s)=(2,1)$ is the unique tight-frame
+solution. Finally, all entries of $G$ lie in
+$\{1,t^*,-t^*,-5t^*,(3t^*-1)/2\}$, which is rational whenever
+$t^*=1/(4r+1)\in\mathbb Q$.
+\end{proof}
+
+\paragraph{Explicit Eisenstein-integer witnesses and Paley-3 matrices.}
+For every prime power $q\equiv1\pmod3$, let
+$\chi:\mathbb F_q^*\to\{1,\omega,\omega^2\}$ be a nontrivial
+multiplicative cubic character with $\chi(0)=0$; note $\chi(-1)=1$
+since $\gcd(2,3)=1$. Indexing $CW(q+1,q)$ by $\{\infty\}\cup\mathbb F_q$
+with zero diagonal, $W_{\infty,x}=W_{x,\infty}=1$, and
+$W_{i,j}=\chi(i-j)$ for $i,j\in\mathbb F_q$ gives a complex-symmetric
+matrix satisfying $WW^*=qI_{q+1}$. In particular:
+\begin{itemize}
+\item For $q=4$ ($k=5,s=4$), Paley-3 $CW(5,4)$ yields a $30$-point
+rational-Gram code on $S^{10}$ ($d=11$) with $t^*=1/9$, degree $20$,
+and $300$ edges, matching row $(11,30)$ of \cite{table}.
+\item For $k=9,s=9$, the Kronecker square $BH(9,3)=F_3\otimes F_3$
+(where $(F_3)_{ab}=\omega^{ab}$) yields a $54$-point rational-Gram
+code on $S^{18}$ ($d=19$) with $t^*=1/13$, degree $42$, and $1134$
+edges, matching row $(19,54)$ of \cite{table}. Similarly $BH(3,3)=F_3$
+and $BH(6,3)$ match rows $(7,18)$ ($47t^2+2t-1=0$) and $(13,36)$
+($95t^2+2t-1=0$) of \cite{table}.
+\item For $k=12,s=12$ ($S^{24}$, $d=25$), let $A,B,C$ be the
+$6\times6$ circulant matrices over $\{1,\omega,\omega^2\}$ whose
+first rows have $\omega$-exponents
+\[
+ a=(0,0,1,0,1,2),\qquad b=(0,0,0,0,2,1),\qquad c=(2,2,2,2,1,0).
+\]
+Then the $2$-block circulant matrix
+$W_{12}=\bigl(\begin{smallmatrix}A&B\\C&A\end{smallmatrix}\bigr)$ is
+a $BH(12,3)$ matrix satisfying $W_{12}W_{12}^*=12I_{12}$. By
+Theorem~\ref{thm:butson3}, it produces a $72$-point $3$-distance code
+on $S^{24}$ ($57$-regular, $2052$ contacts) with
+\[
+ t^*(12)=\frac{8\sqrt3-1}{191}\approx0.067311028589,\qquad
+ 191(t^*)^2+2t^*-1=0.
+\]
+\item For $q=13$ ($k=14,s=13$, $S^{28}$, $d=29$), choosing the
+primitive root $2\in\mathbb F_{13}^*$ and $\chi(2^r)=\omega^{r\bmod3}$
+yields the Paley-3 matrix $CW(14,13)$ satisfying
+$W_{14}W_{14}^*=13I_{14}$. By Theorem~\ref{thm:butson3}, it produces
+an $84$-point $4$-distance code on $S^{28}$ ($65$-regular, $2730$
+contacts) with
+\[
+ t^*(13)=\frac{4\sqrt{13}-1}{207}\approx0.064841570540,\qquad
+ 207(t^*)^2+2t^*-1=0.
+\]
+\end{itemize}
+
+\paragraph{Nine strict new records over the Table of Spherical Codes.}
+Deleting any $6k-N$ vertices from the $72$-point $BH(12,3)$ code on
+$S^{24}$ ($N\in\{69,70,71,72\}$) or from the $84$-point Paley-3
+$CW(14,13)$ code on $S^{28}$ ($N\in\{80,81,82,83,84\}$) preserves the
+upper bound $t^*(s)$ on all pairwise inner products. As summarized in
+Table~\ref{tab:records}, all nine resulting codes strictly improve on
+the published best-known values in \cite{table}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllrrr@{}}
+\toprule
+$(d,N)$ & Sphere & Construction & Exact $t^*$ (ours) & Published \cite{table} & $\Delta t$ \\
+\midrule
+$(25,72)$ & $S^{24}$ & $BH(12,3)$ antiprism & $0.067311028589$ & $0.073123871178$ & $-0.005813$ \\
+$(25,71)$ & $S^{24}$ & $BH(12,3)$ minus $1$ & $0.067311028589$ & $0.071653670437$ & $-0.004343$ \\
+$(25,70)$ & $S^{24}$ & $BH(12,3)$ minus $2$ & $0.067311028589$ & $0.070498203367$ & $-0.003187$ \\
+$(25,69)$ & $S^{24}$ & $BH(12,3)$ minus $3$ & $0.067311028589$ & $0.068627665916$ & $-0.001317$ \\
+\addlinespace
+$(29,84)$ & $S^{28}$ & $CW(14,13)$ antiprism & $0.064841570540$ & $0.072017737577$ & $-0.007176$ \\
+$(29,83)$ & $S^{28}$ & $CW(14,13)$ minus $1$ & $0.064841570540$ & $0.070354694071$ & $-0.005513$ \\
+$(29,82)$ & $S^{28}$ & $CW(14,13)$ minus $2$ & $0.064841570540$ & $0.068320020913$ & $-0.003478$ \\
+$(29,81)$ & $S^{28}$ & $CW(14,13)$ minus $3$ & $0.064841570540$ & $0.066870334612$ & $-0.002029$ \\
+$(29,80)$ & $S^{28}$ & $CW(14,13)$ minus $4$ & $0.064841570540$ & $0.065598673678$ & $-0.000757$ \\
+\bottomrule
+\end{tabular}
+\caption{Nine strict improvements over the Table of Spherical Codes \cite{table} from Theorem~\ref{thm:butson3}. All nine codes and benchmark inequalities are formally verified in \texttt{TammesRound10Records.lean}.}
+\label{tab:records}
+\end{table}
+
+In \texttt{TammesRound10Records.lean} (27~public theorems and
+22~public lemmas, zero \texttt{sorry}, zero \texttt{native\_decide},
+standard axioms only; verified on both Lean~4.33.1 and Lean~4.35.0),
+the entire construction is formalized at the vector level over
+$\mathbb C^k\times\mathbb R$:
+\texttt{antiprismVec\_unit\_norm},
+\texttt{antiprismVec\_inner\_le}, and
+\texttt{antiprism\_subcode}
+certify Theorem~\ref{thm:butson3} and its vertex deletions for any
+decidable $\mathbb Z[\omega]$ weighing matrix;
+\texttt{bh12\_isButson3Weighing},
+\texttt{paley14\_isButson3Weighing},
+\texttt{paley5\_isButson3Weighing}, and
+\texttt{bh9\_isButson3Weighing}
+verify $WW^*=sI_k$ in the kernel via \texttt{decide};
+\texttt{record\_s24\_codes} and
+\texttt{record\_s28\_codes} prove
+existence of all nine record codes with explicit rational bounds
+$t^*(12)<67312/10^6$ and $t^*(13)<64842/10^6$; and the theorems
+\texttt{record\_d25\_beats\_benchmarks} and
+\texttt{record\_d29\_beats\_benchmarks}
+verify strict improvement over all nine published table values.
+
+\section{Cubic codes on $S^4$ and opposite simplex layers}
+We record two cubic constructions uniting regular simplices across
+latitudes: a three-latitude $(5+5+10)$ realization on $S^4$ ($d=5$,
+$N=20$) and a self-contained algebraic verification of the
+$(2d+1)$-point opposite-simplex bipyramid of Ballinger et al.\
+\cite[\S3.3]{bbcgs}.
+
+\paragraph{Three-latitude $(5+5+10)$ cubic code on $S^4$ ($d=5$, $N=20$).}
+In the $4$-dimensional hyperplane $\mathbf 1^\perp\subset\mathbb R^5$,
+let $s_i=\sqrt{5/4}\,(e_i-\tfrac15\mathbf 1)$ ($1\le i\le5$) be the
+unit regular $4$-simplex ($\langle s_i,s_j\rangle=-1/4$ for $i\ne j$)
+and let $w_{jk}=\sqrt{5/6}\,(e_j+e_k-\tfrac25\mathbf 1)$
+($1\le j<k\le5$) be the $10$-vertex rectified $4$-simplex $J(5,2)$
+($\langle w_{ij},w_{ik}\rangle=1/6$, $\langle w_{ij},w_{kl}\rangle=-2/3$).
+For $t\in(1/4,1)$, set
+$z_A=\sqrt{(1+4t)/5}$, $z_C=\sqrt{(6t-1)/5}$, and $z_B=t/(2z_A+z_C)$,
+and form the $20$ unit vectors on $S^4\subset\mathbf 1^\perp\oplus\mathbb R$:
+\begin{align*}
+ A:\ &\bigl(\sqrt{1-z_A^2}\,s_i,\,-z_A\bigr)\quad(1\le i\le5),\\
+ B:\ &\bigl(-\sqrt{1-z_B^2}\,s_i,\,-z_B\bigr)\quad(1\le i\le5),\\
+ C:\ &\bigl(\sqrt{1-z_C^2}\,w_{jk},\,+z_C\bigr)\quad(1\le j<k\le5).
+\end{align*}
+Setting the $A$--$B$ ($i\ne j$) and $B$--$C$ ($i\notin\{j,k\}$) inner
+products equal to $t$ yields the linear relation $z_B=t/(2z_A+z_C)$
+and, after eliminating the single radical $z_Az_C$ and removing the
+extraneous factors $(t-1)^2(3t+1)$, the irreducible cubic
+\[
+ q(t)=5t^3+13t^2-t-1=0.
+\]
+The unique root in $[1/6,\infty)$ lies in
+$(299385/10^6,299386/10^6)$ ($t^*\approx0.299385692899$), matching
+row $(5,20)$ of \cite{table}. Moreover, the competing non-contact
+$A$--$C$ ($i\in\{j,k\}$) inner product satisfies
+$-z_Az_C+\tfrac35(1-t)<t$ identically on $(1/4,1)$ because
+\[
+ (z_Az_C)^2-\left(\frac{3-8t}{5}\right)^2
+ =\frac{1+4t}{5}\cdot\frac{6t-1}{5}-\left(\frac{3-8t}{5}\right)^2
+ =-\frac25(t-1)(4t-1)>0.
+\]
+The resulting $20$-point code has $90$ contacts (degree histogram
+$8^5,9^{10},10^5$). Strict monotonicity of $q$ on $[1/6,\infty)$,
+uniqueness of the root in $(299385/10^6,299386/10^6)$, and the exact
+$A$--$C$ margin identity are verified in
+\texttt{TammesRound10Records.lean} (\texttt{s4Cubic\_strictMonoOn},
+\texttt{s4Cubic\_isolated\_root}, and \texttt{s4\_ac\_margin}).
+
+\paragraph{Opposite-simplex bipyramid.}
 The following $(2d+1)$-point construction on $S^{d-1}$, its three
 classes of contacts, and the resulting cubic equation with unique
 root in $(0,1/d)$ were introduced by Ballinger, Blekherman, Cohn,
@@ -436,13 +721,14 @@ The projection of the $E_8$ root system onto two concentric
 golden-ratio shells forming copies of the $600$-cell is classical in
 the icosian literature of Moody and Patera \cite{mp}. To include it
 in our exact finite-arithmetic suite, we record an explicit
-$\mathbb Q(\sqrt5)$ coordinate realization (equivalent up to
-orthonormal change of basis) that allows direct verification of shell
-equality, the vertex-pair histogram, and the embedded $24$-cell of
-Theorem~\ref{thm:sharp}.
+orthogonal projector $\Pi=c^2B^TB/64$ over $\mathbb Q(\sqrt5)$
+together with an orthonormal coordinate map $P=cB/8:\mathbb R^8\to\mathbb R^4$
+(equivalent up to orthonormal change of basis) that allows direct
+verification of shell equality, the vertex-pair histogram, and the
+embedded $24$-cell of Theorem~\ref{thm:sharp}.
 
 Put $s=\sqrt5$, $\phi=(1+s)/2$, $c^2=1-s/5$ with $c>0$,
-and define $P=cB/8:\mathbb R^8\to\mathbb R^4$ by
+and define the orthonormal coordinate map $P=cB/8:\mathbb R^8\to\mathbb R^4$ by
 \[
 \setlength{\arraycolsep}{3pt}
 B=\begin{pmatrix}
@@ -453,9 +739,11 @@ B=\begin{pmatrix}
 \end{pmatrix}.
 \]
 Direct multiplication in $\mathbb Q(\sqrt5)$ gives $PP^T=I_4$. Thus
-$\Pi=P^TP=c^2B^TB/64$ is a symmetric idempotent of trace four over
-$\mathbb Q(s)$ whose image is the row space of $B$, and the four rows
-of $P$ furnish an orthonormal basis for that image.
+the $8\times8$ matrix $\Pi=P^TP=c^2B^TB/64$ is a symmetric idempotent
+of trace four with entries in $\mathbb Q(\sqrt5)$ whose image is the
+row space of $B$, while the four rows of the coordinate map $P$
+(which carries the additional square-root factor $c$) furnish an
+orthonormal basis for that image.
 
 To verify the two shells finitely, let $R$ consist of the $112$
 signed two-coordinate roots $\pm e_i\pm e_j$ ($1\le i<j\le 8$) and
@@ -484,33 +772,45 @@ this subset.
 \begin{tabular}{@{}p{.22\linewidth}p{.72\linewidth}@{}}
 \hline
 Method & Scope and status \\ \hline
-Lean~4.33.1 &
-\raggedright Two modules built cleanly via \texttt{lake env lean} against
-toolchain \texttt{leanprover/lean4:v4.33.1} (commit
-\texttt{819816b2}) and Mathlib \texttt{v4.33.1} (commit
-\texttt{0df444a3}), with zero elaboration errors or warnings:
+Lean~4 kernel &
+\raggedright Three standalone modules built cleanly via \texttt{lake env lean}
+against Lean~4.33.1 (Mathlib \texttt{v4.33.1}, with
+\texttt{TammesRound10Records.lean} also verified on Lean~4.35.0),
+zero elaboration errors or warnings:
+\texttt{TammesRound10Records.lean} (27~public theorems, 22~public
+lemmas: full vector-level complex $k$-triangle antiprism theorem,
+$\mathbb Z[\omega]$ kernel checks of $BH(12,3)$, $CW(14,13)$,
+$CW(5,4)$, and $BH(9,3)$, all nine record codes and benchmark
+inequalities on $S^{24}$ and $S^{28}$, rational codes on $S^{10}$ and
+$S^{18}$, and $S^4$ cubic isolation and margin);
 \texttt{TammesExactCerts.lean} (13~theorems: Delsarte LP sharpness
-arithmetic for $d=5,6$ and sextic real-root isolation) and
-\texttt{TammesOrthoplexFamily.lean} (12~public theorems: tight-frame
-collapse classification $(m,s)\in\{(2,1),(4,4)\}$, exact roots
-$1/5$ and $1/7$, isolated roots for $S^6$ and $S^8$, and contact
-counts for $m\le14$). The Lean kernel accepts all 25~proof terms
-using only standard axioms (\texttt{propext},
+arithmetic for $d=5,6$ and sextic real-root isolation on $S^3$); and
+\texttt{TammesOrthoplexFamily.lean} (12~public theorems: arithmetic
+collapse equation $m^2=4s$ for $s\in\{m-1,m\}$, exact roots $1/5$ and
+$1/7$, root isolations for $S^6$ and $S^8$, and contact-formula
+evaluations at $(4,4),(6,5),(8,8),(10,9),(12,12),(14,13)$). All
+74~public proof terms use only standard axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}), with zero
-\texttt{sorry} or custom axioms.\tabularnewline
+\texttt{sorry}, \texttt{native\_decide}, or custom axioms.\tabularnewline
 Exact algebra &
 \raggedright Symbolic calculations in $\mathbb Q$ and $\mathbb Q(\sqrt5)$ give the
 cyclotomic resultant and mod-$3$ irreducibility certificate, Gram
 identities, $240$-root shell enumeration, and layer equations.\tabularnewline
 Geometric proof &
 \raggedright Harmonic positivity and explicit attainment give the two sharp
-LP bounds in Theorem~\ref{thm:sharp}; Theorems~\ref{thm:orthoplex}
-and~\ref{thm:bipyramid} follow by exact coordinate geometry.\tabularnewline
+LP bounds in Theorem~\ref{thm:sharp}; the general weighing-matrix
+orthoplex classification (Theorem~\ref{thm:orthoplex}), the Gram
+spectrum of Theorem~\ref{thm:butson3}, and Theorem~\ref{thm:bipyramid}
+follow by exact coordinate geometry.\tabularnewline
 External comparison &
-\raggedright Exact rational verification against published coordinate tables in
-\cite{table} establishes strict separation between our structured
-constructions and unconstrained best-known codes at $(8,28)$,
-$(9,27)$, and $(9,28)$.\tabularnewline \hline
+\raggedright Exact raw-coordinate rational verification against the
+published decimal file at $(8,28)$ in \cite{table} (see also the
+companion archive \cite{cohn-small}) strictly separates
+that code from the $S^7$ Hadamard-core antiprism; deductions from
+published rigorous upper bounds in \cite{table} strictly separate
+$(9,27)$ and $(9,28)$ from $S^8$ Hadamard deletions and establish all
+nine strict improvements at $(25,69\text{--}72)$ and
+$(29,80\text{--}84)$.\tabularnewline \hline
 \end{tabular}
 \end{center}
 
@@ -519,10 +819,10 @@ optimization is already visible at $(d,N)=(8,28)$ ($S^7$): the
 Hadamard-core antiprism of Section~3 has exact contact parameter
 $(1+2\sqrt2)/21\approx0.18230605$, whereas normalizing the published
 $28$-point coordinate file at $(8,28)$ in \cite{table} gives
-approximately $0.18115842$. For an exact certificate, treat each
-tabulated decimal coordinate as a rational number. Among the $378$
-unordered pairs of rows, $246$ have positive dot product; each of
-these $246$ pairs satisfies
+approximately $0.18115842$. For an exact raw-coordinate certificate,
+treat each tabulated decimal coordinate as a rational number. Among
+the $378$ unordered pairs of rows, $246$ have positive dot product;
+each of these $246$ pairs satisfies
 \[
  (u\cdot v)^2 < (453/2500)^2 (u\cdot u)(v\cdot v),
 \]
@@ -530,15 +830,32 @@ while the remaining $132$ nonpositive pairs automatically satisfy the
 one-sided upper bound. Since $453/2500=0.1812<(1+2\sqrt2)/21$, the
 normalized tabulated configuration has maximum inner product strictly
 smaller than the Hadamard-core antiprism, just as the published
-codes at $(9,27)$ and $(9,28)$ in \cite{table} strictly improve on
-the $S^8$ deletions of the $32$-point Hadamard code.
+bounds at $(9,27)$ and $(9,28)$ in \cite{table} strictly improve on
+the $S^8$ deletions of the $32$-point Hadamard code. Conversely, in
+higher dimensions ($d=25,29$), the algebraic structure of
+Theorem~\ref{thm:butson3} reverses this gap and produces the nine
+strict improvements in Table~\ref{tab:records}.
 
-\begin{thebibliography}{11}
+\paragraph{Data and code availability.}
+The three Lean~4 verification modules (\texttt{TammesExactCerts.lean},
+\texttt{TammesOrthoplexFamily.lean}, and
+\texttt{TammesRound10Records.lean}) and manuscript sources are
+publicly archived at:
+\begin{center}
+\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
+\end{center}
+
+\paragraph{Competing interests.}
+The author declares no competing financial or non-financial interests.
+
+\begin{thebibliography}{14}
 \bibitem{tammes} P. M. L. Tammes, On the origin of number and
 arrangement of the places of exit on the surface of pollen-grains,
 \emph{Rec. Trav. Bot. N\'eerl.} \textbf{27} (1930), 1--84.
 \bibitem{paley} R. E. A. C. Paley, On orthogonal matrices,
 \emph{J. Math. Phys.} \textbf{12} (1933), 311--320.
+\bibitem{butson} A. T. Butson, Generalized Hadamard matrices,
+\emph{Proc. Amer. Math. Soc.} \textbf{13} (1962), 894--898.
 \bibitem{dgs} P. Delsarte, J. M. Goethals and J. J. Seidel,
 Spherical codes and designs, \emph{Geom. Dedicata} \textbf{6}
 (1977), 363--388.
@@ -560,15 +877,19 @@ N. Giansiracusa, E. Kelly and A. Sch\"urmann, Experimental study of
 energy-minimizing point configurations on spheres,
 \emph{Experiment. Math.} \textbf{18} (2009), 257--283;
 \texttt{arXiv:math/0611451}.
-\bibitem{leijenhorst} N. M. Leijenhorst, \emph{Semidefinite
-Programming Bounds for Spherical Codes}, Ph.D. thesis, Delft
-University of Technology, 2024.
-\bibitem{ld24} N. M. Leijenhorst and D. de Laat, Solving clustered
-low-rank semidefinite programs, \texttt{arXiv:2404.18794}, 2024.
+\bibitem{ldmk24} D. de Laat, N. M. Leijenhorst and W. H. de Muinck
+Keizer, Optimality and uniqueness of the $D_4$ root system,
+\texttt{arXiv:2404.18794}, 2024.
+\bibitem{leijenhorst} N. M. Leijenhorst, \emph{On the computation of
+three and four-point bounds in discrete geometry and analytic number
+theory}, Ph.D. thesis, Delft University of Technology, 2025.
 \bibitem{table} H. Cohn, Table of spherical codes,
 \texttt{spherical-codes.org}, archived data
-\texttt{hdl.handle.net/\allowbreak 1721.1/\allowbreak 142661};
-rows for $(4,20)$, $(4,26)$, $(8,28)$, $(9,27)$, $(9,28)$, $(9,31)$,
-and $(9,32)$.
+\texttt{hdl.handle.net/\allowbreak 1721.1/\allowbreak 153543};
+rows for $(4,20)$, $(4,26)$, $(5,20)$, $(7,18)$, $(8,28)$, $(9,27)$,
+$(9,28)$, $(9,31)$, $(9,32)$, $(11,30)$, $(13,36)$, $(19,54)$,
+$(25,69\text{--}72)$, and $(29,80\text{--}84)$.
+\bibitem{cohn-small} H. Cohn, Small spherical and projective codes,
+archived data \texttt{hdl.handle.net/\allowbreak 1721.1/\allowbreak 142661}.
 \end{thebibliography}
 \end{document}
