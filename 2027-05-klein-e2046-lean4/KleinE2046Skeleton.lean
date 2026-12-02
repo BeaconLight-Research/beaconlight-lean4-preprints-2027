@@ -28,6 +28,12 @@ theorem phi1023 : phi 1023 = 600 := by decide +kernel
 def alpha (g : Nat) : List Nat := (List.range 10).map (fun j => g ^ j % 2046)
 def target := alpha 1535
 
+theorem target_nodup : target.Nodup := by decide +kernel
+
+theorem common_orbit_len :
+    [1535,1151,1031,1025].all (fun g => (alpha g).length == target.length) = true := by
+  decide +kernel
+
 theorem common_orbit :
     [1535,1151,1031,1025].all (fun g => target.all (fun x => ((alpha g).filter (· == x)).length == 1)) = true := by
   decide +kernel
@@ -73,6 +79,164 @@ def checkRows : Nat → Nat → List Entry → Bool
 
 def identity (w : List Term) : Bool :=
   w.all legal && checkRows 10 0 (entries w)
+
+/-- Direct sparse integer dot product for `row` over a list of projected entries. -/
+def entrySum (row : Nat) (xs : List Entry) : Int :=
+  xs.foldl (fun s a => if a.1 == row then s + a.2 else s) 0
+
+/-- Projected integer linear combination `(A x)_row` for witness `w`. -/
+def rowSum (w : List Term) (row : Nat) : Int :=
+  entrySum row (entries w)
+
+private theorem foldl_sum_shift (xs : List Entry) (acc : Int) :
+    xs.foldl (fun s a => s + a.2) acc = acc + xs.foldl (fun s a => s + a.2) 0 := by
+  induction xs generalizing acc with
+  | nil => simp
+  | cons a rest ih =>
+    simp only [List.foldl_cons]
+    rw [ih (acc + a.2), ih (0 + a.2)]
+    omega
+
+private theorem entrySum_shift (row : Nat) (xs : List Entry) (acc : Int) :
+    xs.foldl (fun s a => if a.1 == row then s + a.2 else s) acc = acc + entrySum row xs := by
+  unfold entrySum
+  induction xs generalizing acc with
+  | nil => simp
+  | cons a rest ih =>
+    simp only [List.foldl_cons]
+    by_cases h : (a.1 == row) = true
+    · simp only [h, ↓reduceIte]
+      rw [ih (acc + a.2), ih (0 + a.2)]
+      omega
+    · simp only [h, Bool.false_eq_true, ↓reduceIte]
+      rw [ih acc]
+
+private theorem entrySum_eq_foldl_of_all (row : Nat) (xs : List Entry)
+    (hall : xs.all (fun a => a.1 == row) = true) :
+    entrySum row xs = xs.foldl (fun s a => s + a.2) 0 := by
+  induction xs with
+  | nil => rfl
+  | cons a rest ih =>
+    simp only [List.all_cons, Bool.and_eq_true] at hall
+    simp only [entrySum, List.foldl_cons, hall.1, ↓reduceIte]
+    rw [entrySum_shift, foldl_sum_shift, ih hall.2]
+
+private theorem entrySum_filter (row : Nat) (p : Entry → Bool) (xs : List Entry)
+    (hp : ∀ a, a.1 = row → p a = true) :
+    entrySum row (xs.filter p) = entrySum row xs := by
+  induction xs with
+  | nil => rfl
+  | cons a rest ih =>
+    by_cases hpa : p a = true
+    · rw [List.filter_cons_of_pos hpa]
+      simp only [entrySum, List.foldl_cons]
+      by_cases h : (a.1 == row) = true
+      · simp only [h, ↓reduceIte]
+        rw [entrySum_shift, entrySum_shift, ih]
+      · simp only [h, Bool.false_eq_true, ↓reduceIte]
+        exact ih
+    · have hpf : p a = false := by
+        cases h : p a with
+        | false => rfl
+        | true => exact absurd h hpa
+      rw [List.filter_cons_of_neg (by simp [hpf])]
+      have hne : (a.1 == row) = false := by
+        cases h : (a.1 == row) with
+        | false => rfl
+        | true =>
+          have heq : a.1 = row := beq_iff_eq.mp h
+          exact absurd (hp a heq) hpa
+      simp only [entrySum, List.foldl_cons, hne, Bool.false_eq_true, ↓reduceIte]
+      exact ih
+
+private theorem entrySum_eq_zero_of_forall_ne (row : Nat) (xs : List Entry)
+    (hne : ∀ a ∈ xs, a.1 ≠ row) :
+    entrySum row xs = 0 := by
+  unfold entrySum
+  induction xs with
+  | nil => rfl
+  | cons a rest ih =>
+    have ha : (a.1 == row) = false := by
+      cases h : (a.1 == row) with
+      | false => rfl
+      | true => exact absurd (beq_iff_eq.mp h) (hne a (by simp))
+    simp only [List.foldl_cons, ha, Bool.false_eq_true, ↓reduceIte]
+    exact ih (fun b hb => hne b (by simp [hb]))
+
+/-- Every entry checked by `checkRows n lo xs` has row index in `[lo, lo + 2^n)`. -/
+theorem checkRows_bounds :
+    ∀ (n lo : Nat) (xs : List Entry),
+      checkRows n lo xs = true →
+      ∀ a ∈ xs, lo ≤ a.1 ∧ a.1 < lo + 2 ^ n
+  | 0, lo, xs, h, a, ha => by
+    simp only [checkRows, Bool.and_eq_true] at h
+    have hall := List.all_eq_true.mp h.1 a ha
+    have heq : a.1 = lo := beq_iff_eq.mp hall
+    omega
+  | n + 1, lo, xs, h, a, ha => by
+    simp only [checkRows, List.partition_eq_filter_filter, Bool.and_eq_true] at h
+    by_cases hlt : a.1 < lo + 2 ^ n
+    · have hmem : a ∈ xs.filter (fun b => decide (b.1 < lo + 2 ^ n)) :=
+        List.mem_filter.mpr ⟨ha, by simp [hlt]⟩
+      have hb := checkRows_bounds n lo _ h.1 a hmem
+      have hpow : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by
+        rw [Nat.pow_succ]; omega
+      omega
+    · have hmem : a ∈ xs.filter (fun b => !decide (b.1 < lo + 2 ^ n)) :=
+        List.mem_filter.mpr ⟨ha, by simp [hlt]⟩
+      have hb := checkRows_bounds n (lo + 2 ^ n) _ h.2 a hmem
+      have hpow : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by
+        rw [Nat.pow_succ]; omega
+      omega
+
+/-- Soundness bridge: `checkRows n lo xs = true` implies exact integer equality
+    `entrySum row xs = targetCoord row` for every `row ∈ [lo, lo + 2^n)`. -/
+theorem checkRows_sound :
+    ∀ (n lo : Nat) (xs : List Entry),
+      checkRows n lo xs = true →
+      ∀ row, lo ≤ row → row < lo + 2 ^ n → entrySum row xs = targetCoord row
+  | 0, lo, xs, h, row, hlo, hhi => by
+    have hrow : row = lo := by omega
+    subst hrow
+    simp only [checkRows, Bool.and_eq_true] at h
+    rw [entrySum_eq_foldl_of_all row xs h.1]
+    exact beq_iff_eq.mp h.2
+  | n + 1, lo, xs, h, row, hlo, hhi => by
+    simp only [checkRows, List.partition_eq_filter_filter, Bool.and_eq_true] at h
+    have hpow : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by
+      rw [Nat.pow_succ]; omega
+    by_cases hlt : row < lo + 2 ^ n
+    · have hleft := checkRows_sound n lo _ h.1 row hlo hlt
+      rw [← hleft]
+      exact (entrySum_filter row (fun a => decide (a.1 < lo + 2 ^ n)) xs
+        (fun a ha => by simp [ha, hlt])).symm
+    · have hright := checkRows_sound n (lo + 2 ^ n) _ h.2 row (by omega) (by omega)
+      rw [← hright]
+      exact (entrySum_filter row (fun a => !decide (a.1 < lo + 2 ^ n)) xs
+        (fun a ha => by simp [ha, hlt])).symm
+
+private theorem targetCoord_eq_zero_of_ge (row : Nat) (hrow : 1024 ≤ row) :
+    targetCoord row = 0 := by
+  have haux : ∀ (xs : List Nat), (∀ x ∈ xs, (project x 1).1 < 1024) →
+      xs.foldl (fun s x => let a := project x 1; if a.1 == row then s + a.2 else s) 0 = 0 := by
+    intro xs hxs
+    induction xs with
+    | nil => rfl
+    | cons x rest ih =>
+      have hx : (project x 1).1 < 1024 := hxs x (by simp)
+      have hne : ((project x 1).1 == row) = false := by
+        cases h : ((project x 1).1 == row) with
+        | false => rfl
+        | true =>
+          have heq := beq_iff_eq.mp h
+          omega
+      simp only [List.foldl_cons, hne, Bool.false_eq_true, ↓reduceIte]
+      exact ih (fun y hy => hxs y (by simp [hy]))
+  apply haux
+  have htarget : target.all (fun x => decide ((project x 1).1 < 1024)) = true := by
+    decide +kernel
+  intro x hx
+  exact of_decide_eq_true (List.all_eq_true.mp htarget x hx)
 
 /-- Strict semantic-key order gives unique column IDs. -/
 def orderedAfter (a : Term) : List Term → Bool
@@ -221,13 +385,32 @@ theorem witness_shape :
 
 theorem multiplier_one : identity witness = true := by decide +kernel
 
+/-- Exact integer matrix identity `(A x)_row = b_row` for every row `row : Nat`. -/
+theorem multiplier_one_exact : ∀ row : Nat, rowSum witness row = targetCoord row := by
+  intro row
+  have hchk : checkRows 10 0 (entries witness) = true :=
+    (Bool.and_eq_true _ _ |>.mp multiplier_one).2
+  by_cases hlt : row < 1024
+  · exact checkRows_sound 10 0 (entries witness) hchk row (Nat.zero_le row) (by omega)
+  · have hge : 1024 ≤ row := by omega
+    rw [targetCoord_eq_zero_of_ge row hge]
+    apply entrySum_eq_zero_of_forall_ne
+    intro a ha
+    have hb := checkRows_bounds 10 0 (entries witness) hchk a ha
+    omega
+
 end KleinE2046
 
 #print axioms KleinE2046.factorization
 #print axioms KleinE2046.factors_prime
 #print axioms KleinE2046.phi2046
 #print axioms KleinE2046.phi1023
+#print axioms KleinE2046.target_nodup
+#print axioms KleinE2046.common_orbit_len
 #print axioms KleinE2046.common_orbit
 #print axioms KleinE2046.target_hodge
 #print axioms KleinE2046.witness_shape
+#print axioms KleinE2046.checkRows_bounds
+#print axioms KleinE2046.checkRows_sound
 #print axioms KleinE2046.multiplier_one
+#print axioms KleinE2046.multiplier_one_exact
