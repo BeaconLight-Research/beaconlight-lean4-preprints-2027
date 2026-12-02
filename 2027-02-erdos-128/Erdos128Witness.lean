@@ -42,4 +42,26 @@ theorem universal_margins :
     (2449/100000 : Rat) - 1/50 = 449/100000 ∧
     (491/20000 : Rat) - 2449/100000 = 3/50000 := by decide +kernel
 
+-- Headline universal constant 489/20000 = 0.02445 and dense-branch constant 76/3125 = 0.02432.
+theorem universal_489_comparison :
+    (1/50 : Rat) < 76/3125 ∧
+    (76/3125 : Rat) < 489/20000 ∧
+    (489/20000 : Rat) < 2449/100000 ∧
+    (2449/100000 : Rat) < 27/1024 := by decide +kernel
+
+theorem universal_489_margins :
+    (489/20000 : Rat) - 1/50 = 89/20000 ∧
+    (2449/100000 : Rat) - 489/20000 = 1/25000 := by decide +kernel
+
+def completionEnvelopeBelowBend (s : Rat) : Rat :=
+  s * (1/2 - s) / 2 + 2 * (3/8 - s) * (3/8 - s)
+
+theorem universal_489_thresholds :
+    completionEnvelopeBelowBend (3678/10000) < 489/20000 ∧
+    4 * (489/20000 : Rat) * (2/3) * (2/3) = 163/3750 ∧
+    (163/3750 : Rat) > 2/47 ∧
+    2 * (3197/20000 : Rat) > 8 * (489/20000) ∧
+    (1/25 : Rat) / (4 * (2/3) * (2/3)) = 9/400 ∧
+    (9/400 : Rat) < 76/3125 := by decide +kernel
+
 end Erdos128Witness
