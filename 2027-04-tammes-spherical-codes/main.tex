@@ -12,39 +12,51 @@
 \maketitle
 \begin{abstract}
 We present exact algebraic constructions and Lean~4 machine-verified
-certificates for spherical codes across spheres $S^2$ through $S^{28}$
-(ambient dimensions $3\le d\le 29$). Our primary construction extends
-real weighing-matrix orthoplex antiprisms to a complex Butson-3 /
-Paley-3 $k$-triangle antiprism family of $N=6k$ unit vectors on
-$S^{2k}\subset\mathbb C^k\oplus\mathbb R$ ($d=2k+1$) with exact contact
-parameter $t^*(k,s)=(4\sqrt s-1)/(16s-1)$ solving
-$(16s-1)t^2+2t-1=0$, unique tight-frame collapse at $(k,s)=(2,1)$,
-and rational-Gram members $t^*=1/9$ on $S^{10}$ ($N=30$) and
-$t^*=1/13$ on $S^{18}$ ($N=54$). Two explicit Eisenstein-integer
-witnesses---a $2$-block circulant Butson matrix $BH(12,3)$ and the
-Paley-3 weighing matrix $CW(14,13)$ over $\mathbb F_{13}$---yield
-nine strict improvements over the published Table of Spherical Codes
-\cite{table}: on $S^{24}$ ($d=25$, $N\in\{69,70,71,72\}$) with
-$t^*=(8\sqrt3-1)/191\approx0.067311028589$ (improving on $0.073124$
-at $N=72$ by $-0.005813$), and on $S^{28}$ ($d=29$,
-$N\in\{80,81,82,83,84\}$) with
-$t^*=(4\sqrt{13}-1)/207\approx0.064841570540$ (improving on $0.072018$
-at $N=84$ by $-0.007176$). Alongside this family we prove a unified
-real weighing-matrix orthoplex antiprism theorem on $S^m$ ($d=m+1$,
-$m\ge2$), showing geometrically that tight-frame collapse occurs
-exclusively for the cube $(2,1)$ and the $5$-demicube $(4,4)$ and
-obtaining a rational-Gram code with $t^*=1/7$ on $S^{10}$ ($N=40$)
-from the Paley conference matrix $C_{10}$. Three standalone Lean~4
-modules (52~public theorems and 22~public lemmas, zero \texttt{sorry},
-standard axioms only) verify: (i) the full vector-level complex
-$k$-triangle antiprism construction, $\mathbb Z[\omega]$ orthogonality
-of $BH(12,3)$, $CW(14,13)$, $CW(5,4)$, and $BH(9,3)$, all nine
-record-beating benchmark inequalities on $S^{24}$ and $S^{28}$, and
-cubic root isolation and margin for a $(5+5+10)$ code on $S^4$
-(\texttt{TammesRound10Records.lean}, 27~public theorems); (ii)
+certificates for spherical codes across spheres $S^2$ through $S^{31}$
+(ambient dimensions $3\le d\le 32$). Our primary construction unifies
+real weighing-matrix orthoplex antiprisms ($m=1$) and complex
+Butson-3 / Paley-3 $k$-triangle antiprisms ($m=2$) into a universal
+$m$-simplex generalized-weighing antiprism family of $N=2(m+1)k$ unit
+vectors on $S^{mk}\subset\mathbb R^{mk}\oplus\mathbb R$ ($d=mk+1$)
+with exact contact parameter
+$t^*(m,s)=(2m\sqrt s-1)/(4m^2s-1)=1/(2m\sqrt s+1)$ solving
+$(4m^2s-1)t^2+2t-1=0$, together with a rational-Gram subsequence
+$t^*=1/(2mr+1)\in\mathbb Q$ whenever $s=r^2$ and a general orthogonal
+direct-sum lift $X\oplus O_r$ preserving $t^*\ge0$ across
+$S^{d+r-1}$. Four explicit weighing-matrix witnesses---the
+block-symmetric Paley generalized weighing matrix
+$GW(10,9;\mathbb Z_4)$ over $\mathbb F_9$ ($m=3$, yielding a
+$63$-regular rational-Gram code on $S^{30}$ with $N=80$ and exact
+$t^*=1/19$), the Kronecker product $CW(15,12)=F_3\otimes CW(5,4)$
+($m=2$, $N=90$ on $S^{30}$), a $2$-block circulant Butson matrix
+$BH(12,3)$ ($m=2$, $N=72$ on $S^{24}$), and the Paley-3 weighing
+matrix $CW(14,13)$ over $\mathbb F_{13}$ ($m=2$, $N=84$ on
+$S^{28}$)---together with their $X\oplus O_r$ orthogonal direct-sum
+lifts yield thirty strict improvements over the published Table of
+Spherical Codes \cite{table} across dimensions $d\in[25,32]$ (with
+margins up to $-0.007176$ at $(29,84)$, $-0.005813$ at $(25,72)$,
+and $-0.005557$ at the rational code $(31,80)$). Alongside this
+framework we prove a unified real weighing-matrix orthoplex antiprism
+theorem on $S^m$ ($d=m+1$, $m\ge2$), showing geometrically that
+tight-frame collapse occurs exclusively for the cube $(2,1)$ and the
+$5$-demicube $(4,4)$ (and exclusively at $(k,s)=(2,1)$ in the $m=2$
+complex family). Four standalone Lean~4 modules (83~public theorems
+and 25~public lemmas, zero \texttt{sorry}, zero
+\texttt{native\_decide}, standard axioms only) verify: (i) the
+universal $m$-simplex formula, the $X\oplus O_r$ lift theorem, the
+$m=3$ regular-tetrahedron antiprism theorem, the rational $t^*=1/19$
+code on $S^{30}$, $CW(15,12)$, and twenty-one record improvements
+across $S^{25}$--$S^{31}$ (\texttt{TammesRound11Records.lean},
+31~public theorems); (ii) the vector-level complex $k$-triangle
+antiprism construction, $\mathbb Z[\omega]$ orthogonality of
+$BH(12,3)$, $CW(14,13)$, $CW(5,4)$, and $BH(9,3)$, nine record
+improvements on $S^{24}$ and $S^{28}$, rational-Gram codes on
+$S^{10}$ ($t^*=1/9$) and $S^{18}$ ($t^*=1/13$), and cubic root
+isolation and margin for a $(5+5+10)$ code on $S^4$
+(\texttt{TammesRound10Records.lean}, 27~public theorems); (iii)
 Delsarte linear programming sharpness arithmetic for the $5$-demicube
 and Schl\"afli polytope $2_{21}$ and sextic root isolation on $S^3$
-(\texttt{TammesExactCerts.lean}, 13~theorems); and (iii) the
+(\texttt{TammesExactCerts.lean}, 13~theorems); and (iv) the
 arithmetic collapse equation $m^2=4s$ for conference and Hadamard
 parameters $s\in\{m-1,m\}$, exact roots $1/5$ and $1/7$, root
 isolations for $S^6$ and $S^8$, and contact-formula evaluations at
@@ -78,11 +90,13 @@ repeatedly reveals highly regular two-latitude and three-latitude
 configurations whose contact parameters satisfy low-degree algebraic
 equations. Extracting the exact Gram structure of these numerical
 optima led first to the unified real weighing-matrix orthoplex
-antiprism family of Section~3, and then to its complex cube-root
-generalization in Section~4, which produces nine strict improvements
-over the published Table of Spherical Codes \cite{table} in ambient
-dimensions $d=25$ and $d=29$. We begin with the sharp Delsarte linear
-programming bounds and four exact Gram witnesses on $S^3$ ($d=4$).
+antiprism family of Section~3, and then to its complex cube-root and
+higher-$m$ simplex generalized-weighing generalizations together with
+orthogonal direct-sum lifts $X\oplus O_r$ in Section~4, which produce
+thirty strict improvements over the published Table of Spherical Codes
+\cite{table} across ambient dimensions $d\in[25,32]$. We begin with
+the sharp Delsarte linear programming bounds and four exact Gram
+witnesses on $S^3$ ($d=4$).
 
 \begin{theorem}\label{thm:sharp}
 The even demicube on $S^4$ ($d=5$) and the Schl\"afli polytope
@@ -569,58 +583,173 @@ contacts) with
 \]
 \end{itemize}
 
-\paragraph{Nine strict new records over the Table of Spherical Codes.}
-Deleting any $6k-N$ vertices from the $72$-point $BH(12,3)$ code on
-$S^{24}$ ($N\in\{69,70,71,72\}$) or from the $84$-point Paley-3
-$CW(14,13)$ code on $S^{28}$ ($N\in\{80,81,82,83,84\}$) preserves the
-upper bound $t^*(s)$ on all pairwise inner products. As summarized in
-Table~\ref{tab:records}, all nine resulting codes strictly improve on
-the published best-known values in \cite{table}.
+\paragraph{Universal $m$-simplex generalized-weighing antiprisms and orthogonal direct-sum lifts.}
+Theorem~\ref{thm:orthoplex} ($m=1$) and Theorem~\ref{thm:butson3}
+($m=2$) are the first two instances of a general $m$-simplex
+antiprism construction.
+
+\begin{theorem}\label{thm:msimplex}
+Let $m\ge1$, let $\Delta_m=\{v_0,\dots,v_m\}\subset S^{m-1}\subset\mathbb R^m$
+be a regular $m$-simplex ($\langle v_a,v_b\rangle=-1/m$ for $a\ne b$),
+and let $\rho:G\hookrightarrow O(m)$ be a faithful representation of
+a subgroup $G\le S_{m+1}$ permuting $\Delta_m$. Suppose
+$W=(W_{lj})_{1\le l,j\le k}\in(\{0\}\cup\rho(G))^{k\times k}$ is a
+$km\times km$ real block-weighing matrix of weight $s\ge1$ satisfying
+$WW^T=sI_{mk}$, and set $Q=s^{-1/2}W\in O(mk)$. Placing $k$ mutually
+orthogonal copies of $\Delta_m$ at latitude $+z$ and $k$ mutually
+orthogonal copies of $-\Delta_m$ rotated by $Q^T$ at latitude $-z$
+on $S^{mk}\subset\mathbb R^{mk}\oplus\mathbb R$ ($d=mk+1$,
+$N=2(m+1)k$ points), with $z=\sqrt{t^*(m,s)}$, produces a spherical
+code with exact contact parameter
+\[
+ t^*(m,s)=\frac{1}{2m\sqrt s+1}=\frac{2m\sqrt s-1}{4m^2s-1},
+ \qquad (4m^2s-1)(t^*)^2+2t^*-1=0.
+\]
+Whenever $s=r^2$ is a perfect square, $t^*=1/(2mr+1)\in\mathbb Q$
+and the entire $N\times N$ Gram matrix is rational. Moreover, for any
+$N$-point spherical code $X\subset S^{d-1}$ with maximum distinct
+inner product at most $t\ge0$, appending the $2r$ coordinate basis
+vectors $O_r=\{\pm e_{d+1},\dots,\pm e_{d+r}\}$ yields an
+$(N+2r)$-point orthogonal direct-sum code
+$X\oplus O_r\subset S^{d+r-1}$ (and every subcode of size
+$N'\le N+2r$) with maximum distinct inner product at most $t$.
+\end{theorem}
+\begin{proof}
+Within each latitude, distinct simplices are orthogonal in
+$\mathbb R^{mk}$ and have inner product $z^2=t^*$, while distinct
+vertices of the same simplex have inner product
+$z^2-(1-z^2)/m<t^*$. Across latitudes, a zero block $W_{lj}=0$ gives
+inner product $-t^*$; a nonzero block $W_{lj}=\rho(g)$ permutes
+$\Delta_m$, so inner products between $\Delta_m$ and
+$-\rho(g)(\Delta_m)=-\Delta_m$ take the values $-1$ (once) and
+$+1/m$ ($m$ times). Equating the cross-layer maximum
+$(1-t^*)/(m\sqrt s)-t^*=t^*$ yields $t^*=1/(2m\sqrt s+1)$ and
+$(4m^2s-1)(t^*)^2+2t^*-1=0$. For the orthogonal direct sum
+$X\oplus O_r$, all cross inner products between $X$ and $O_r$ are
+$0\le t$, and distinct vectors of $O_r$ have inner products in
+$\{0,-1\}\le t$.
+\end{proof}
+
+Two additional explicit witnesses yield twelve further direct and
+lifted records on $S^{30}$ and $S^{31}$, while applying
+$X\oplus O_r$ to $BH(12,3)$ and $CW(14,13)$ produces twelve more:
+\begin{itemize}
+\item \emph{Flagship rational-Gram code on $S^{30}$ ($m=3$, $k=10$,
+$s=9$, $d=31$, $N=80$, $t^*=1/19$).} Let
+$\mathbb F_9=\mathbb F_3[x]/(x^2+1)$ with primitive generator
+$g=1+x$ of $\mathbb F_9^*$ and quartic character
+$\chi(g^r)=r\bmod4\in\mathbb Z_4$ ($\chi(-1)=0$). Represent
+$\mathbb Z_4\hookrightarrow O(3)$ via the signed permutation matrix
+\[
+ P=\begin{pmatrix}0&0&1\\0&-1&0\\-1&0&0\end{pmatrix},
+ \qquad P^4=I_3,\quad I_3+P+P^2+P^3=0,
+\]
+which cyclically permutes the four regular tetrahedron vertices
+$\frac1{\sqrt3}(1,1,1)$, $\frac1{\sqrt3}(1,-1,-1)$,
+$\frac1{\sqrt3}(-1,1,-1)$, and $\frac1{\sqrt3}(-1,-1,1)$. The
+block-symmetric Paley generalized weighing matrix
+$GW(10,9;\mathbb Z_4)$ indexed by $\{\infty\}\cup\mathbb F_9$
+satisfies $W_{30}W_{30}^T=9I_{30}$. By Theorem~\ref{thm:msimplex},
+this yields a $63$-regular, $4$-distance spherical code on $S^{30}$
+($N=80$, $2520$ contacts) with a purely rational $80\times80$ Gram
+matrix (entries in $\{1,\, 1/19,\, -1/19,\, -5/19,\, -7/19\}$) and exact contact
+parameter $t^*=1/19\approx0.052631578947$ ($19t^*-1=0$). Its
+deletions and $\oplus O_1$ lift yield six strict improvements at
+$(31,78\text{--}80)$ (margin $-0.005557$ at $N=80$) and
+$(32,80\text{--}82)$ (margin $-0.003848$ at $N=82$).
+\item \emph{Kronecker witness $CW(15,12)=F_3\otimes CW(5,4)$ ($m=2$,
+$k=15$, $s=12$, $d=31$, $N=90$).} Taking the Kronecker product of
+the $3\times3$ Fourier matrix $F_3$ and the $5\times5$ Paley-3
+matrix $CW(5,4)$ over $\mathbb F_4$ yields a $15\times15$ complex
+weighing matrix satisfying $W_{15}W_{15}^*=12I_{15}$. By
+Theorem~\ref{thm:butson3}, this produces a $66$-regular code on
+$S^{30}$ ($N=90$, $2970$ contacts) with
+$t^*=(8\sqrt3-1)/191\approx0.067311028589$, beating \cite{table} at
+$(31,89\text{--}90)$ (margin $-0.002409$) and via $\oplus O_1$ at
+$(32,92)$ (margin $-0.000651$).
+\item \emph{Orthogonal direct-sum lifts of $BH(12,3)$ and
+$CW(14,13)$.} Applying Theorem~\ref{thm:msimplex} yields five
+additional improvements from $BH(12,3)\oplus O_1,O_2$ at
+$(26,72\text{--}74)$ and $(27,75\text{--}76)$, and seven additional
+improvements from $CW(14,13)\oplus O_1,O_2,O_3$ at
+$(30,83\text{--}86)$, $(31,87\text{--}88)$, and $(32,90)$.
+\end{itemize}
+
+\paragraph{Thirty strict new records over the Table of Spherical Codes.}
+Table~\ref{tab:records} lists all thirty strict improvements over
+the published best-known values in \cite{table} across ambient
+dimensions $25\le d\le 32$, uniting the nine base records of
+\texttt{TammesRound10Records.lean} with the twenty-one additional
+records of \texttt{TammesRound11Records.lean}.
 
 \begin{table}[ht]
-\centering\small
+\centering\scriptsize
+\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lllrrr@{}}
 \toprule
 $(d,N)$ & Sphere & Construction & Exact $t^*$ (ours) & Published \cite{table} & $\Delta t$ \\
 \midrule
-$(25,72)$ & $S^{24}$ & $BH(12,3)$ antiprism & $0.067311028589$ & $0.073123871178$ & $-0.005813$ \\
-$(25,71)$ & $S^{24}$ & $BH(12,3)$ minus $1$ & $0.067311028589$ & $0.071653670437$ & $-0.004343$ \\
-$(25,70)$ & $S^{24}$ & $BH(12,3)$ minus $2$ & $0.067311028589$ & $0.070498203367$ & $-0.003187$ \\
-$(25,69)$ & $S^{24}$ & $BH(12,3)$ minus $3$ & $0.067311028589$ & $0.068627665916$ & $-0.001317$ \\
+$(25,69\text{--}72)$ & $S^{24}$ & $BH(12,3)$ (del $3,2,1,0$) & $0.067311028589$ & $0.068628\text{--}0.073124$ & $-0.001317\text{ to }-0.005813$ \\
+$(26,72)$ & $S^{25}$ & $BH(12,3)\oplus O_1$ (del $2$) & $0.067311028589$ & $0.068272873791$ & $-0.000962$ \\
+$(26,73)$ & $S^{25}$ & $BH(12,3)\oplus O_1$ (del $1$) & $0.067311028589$ & $0.070814987430$ & $-0.003504$ \\
+$(26,74)$ & $S^{25}$ & $BH(12,3)\oplus O_1$ & $0.067311028589$ & $0.072326656546$ & $-0.005016$ \\
+$(27,75)$ & $S^{26}$ & $BH(12,3)\oplus O_2$ (del $1$) & $0.067311028589$ & $0.067691814168$ & $-0.000381$ \\
+$(27,76)$ & $S^{26}$ & $BH(12,3)\oplus O_2$ & $0.067311028589$ & $0.069934817707$ & $-0.002624$ \\
 \addlinespace
-$(29,84)$ & $S^{28}$ & $CW(14,13)$ antiprism & $0.064841570540$ & $0.072017737577$ & $-0.007176$ \\
-$(29,83)$ & $S^{28}$ & $CW(14,13)$ minus $1$ & $0.064841570540$ & $0.070354694071$ & $-0.005513$ \\
-$(29,82)$ & $S^{28}$ & $CW(14,13)$ minus $2$ & $0.064841570540$ & $0.068320020913$ & $-0.003478$ \\
-$(29,81)$ & $S^{28}$ & $CW(14,13)$ minus $3$ & $0.064841570540$ & $0.066870334612$ & $-0.002029$ \\
-$(29,80)$ & $S^{28}$ & $CW(14,13)$ minus $4$ & $0.064841570540$ & $0.065598673678$ & $-0.000757$ \\
+$(29,80\text{--}84)$ & $S^{28}$ & $CW(14,13)$ (del $4,3,2,1,0$) & $0.064841570540$ & $0.065599\text{--}0.072018$ & $-0.000757\text{ to }-0.007176$ \\
+$(30,83)$ & $S^{29}$ & $CW(14,13)\oplus O_1$ (del $3$) & $0.064841570540$ & $0.064954325727$ & $-0.000113$ \\
+$(30,84)$ & $S^{29}$ & $CW(14,13)\oplus O_1$ (del $2$) & $0.064841570540$ & $0.065911111520$ & $-0.001070$ \\
+$(30,85)$ & $S^{29}$ & $CW(14,13)\oplus O_1$ (del $1$) & $0.064841570540$ & $0.067986542056$ & $-0.003145$ \\
+$(30,86)$ & $S^{29}$ & $CW(14,13)\oplus O_1$ & $0.064841570540$ & $0.069402034981$ & $-0.004560$ \\
+$(31,87)$ & $S^{30}$ & $CW(14,13)\oplus O_2$ (del $1$) & $0.064841570540$ & $0.065512044582$ & $-0.000670$ \\
+$(31,88)$ & $S^{30}$ & $CW(14,13)\oplus O_2$ & $0.064841570540$ & $0.067033314172$ & $-0.002192$ \\
+$(32,90)$ & $S^{31}$ & $CW(14,13)\oplus O_3$ & $0.064841570540$ & $0.065102747727$ & $-0.000261$ \\
+\addlinespace
+$(31,78)$ & $S^{30}$ & $GW(10,9;\mathbb Z_4)$ (del $2$) & $1/19\approx0.052631578947$ & $0.055148342461$ & $-0.002517$ \\
+$(31,79)$ & $S^{30}$ & $GW(10,9;\mathbb Z_4)$ (del $1$) & $1/19\approx0.052631578947$ & $0.056809635566$ & $-0.004178$ \\
+$(31,80)$ & $S^{30}$ & $GW(10,9;\mathbb Z_4)$ ($63$-reg.) & $1/19\approx0.052631578947$ & $0.058188224170$ & $-0.005557$ \\
+$(32,80)$ & $S^{31}$ & $GW(10,9;\mathbb Z_4)\oplus O_1$ (del $2$) & $1/19\approx0.052631578947$ & $0.053534514949$ & $-0.000903$ \\
+$(32,81)$ & $S^{31}$ & $GW(10,9;\mathbb Z_4)\oplus O_1$ (del $1$) & $1/19\approx0.052631578947$ & $0.055106618498$ & $-0.002475$ \\
+$(32,82)$ & $S^{31}$ & $GW(10,9;\mathbb Z_4)\oplus O_1$ & $1/19\approx0.052631578947$ & $0.056479375116$ & $-0.003848$ \\
+\addlinespace
+$(31,89)$ & $S^{30}$ & $F_3\otimes CW(5,4)$ (del $1$) & $0.067311028589$ & $0.068505789160$ & $-0.001195$ \\
+$(31,90)$ & $S^{30}$ & $F_3\otimes CW(5,4)$ ($66$-reg.) & $0.067311028589$ & $0.069720204889$ & $-0.002409$ \\
+$(32,92)$ & $S^{31}$ & $(F_3\otimes CW(5,4))\oplus O_1$ & $0.067311028589$ & $0.067962485364$ & $-0.000651$ \\
 \bottomrule
 \end{tabular}
-\caption{Nine strict improvements over the Table of Spherical Codes \cite{table} from Theorem~\ref{thm:butson3}. All nine codes and benchmark inequalities are formally verified in \texttt{TammesRound10Records.lean}.}
+\caption{Thirty strict improvements over the Table of Spherical Codes \cite{table} from Theorems~\ref{thm:butson3} and~\ref{thm:msimplex}. The nine base rows $(25,69\text{--}72)$ and $(29,80\text{--}84)$ are formally verified in \texttt{TammesRound10Records.lean} (detailed bounds: $(25,69)$ $0.068628$, $(25,70)$ $0.070498$, $(25,71)$ $0.071654$, $(25,72)$ $0.073124$; $(29,80)$ $0.065599$, $(29,81)$ $0.066870$, $(29,82)$ $0.068320$, $(29,83)$ $0.070355$, $(29,84)$ $0.072018$), and the twenty-one rows across $d\in\{26,27,30,31,32\}$ are formally verified in \texttt{TammesRound11Records.lean}.}
 \label{tab:records}
 \end{table}
 
+\begin{sloppypar}\hbadness=2000
 In \texttt{TammesRound10Records.lean} (27~public theorems and
 22~public lemmas, zero \texttt{sorry}, zero \texttt{native\_decide},
 standard axioms only; verified on both Lean~4.33.1 and Lean~4.35.0),
-the entire construction is formalized at the vector level over
-$\mathbb C^k\times\mathbb R$:
-\texttt{antiprismVec\_unit\_norm},
-\texttt{antiprismVec\_inner\_le}, and
-\texttt{antiprism\_subcode}
-certify Theorem~\ref{thm:butson3} and its vertex deletions for any
-decidable $\mathbb Z[\omega]$ weighing matrix;
-\texttt{bh12\_isButson3Weighing},
-\texttt{paley14\_isButson3Weighing},
-\texttt{paley5\_isButson3Weighing}, and
-\texttt{bh9\_isButson3Weighing}
-verify $WW^*=sI_k$ in the kernel via \texttt{decide};
-\texttt{record\_s24\_codes} and
-\texttt{record\_s28\_codes} prove
-existence of all nine record codes with explicit rational bounds
-$t^*(12)<67312/10^6$ and $t^*(13)<64842/10^6$; and the theorems
-\texttt{record\_d25\_beats\_benchmarks} and
-\texttt{record\_d29\_beats\_benchmarks}
-verify strict improvement over all nine published table values.
+the complex $k$-triangle antiprism is formalized at the vector level
+over $\mathbb C^k\times\mathbb R$ (\texttt{antiprismVec\_\allowbreak unit\_norm},
+\texttt{antiprismVec\_\allowbreak inner\_le}, \texttt{antiprism\_\allowbreak subcode}), with
+kernel-decided $\mathbb Z[\omega]$ orthogonality for $BH(12,3)$,
+$CW(14,13)$, $CW(5,4)$, and $BH(9,3)$ and strict benchmark
+inequalities for all nine base records on $S^{24}$ and $S^{28}$.
+In \texttt{TammesRound11Records.lean} (31~public theorems and
+3~public lemmas, zero \texttt{sorry}, zero \texttt{native\_decide},
+standard axioms only; verified on both Lean~4.33.1 and Lean~4.35.0),
+the universal $m$-simplex formula (\texttt{tStarSimplex\_\allowbreak quadratic},
+\texttt{tStarSimplex\_\allowbreak rational\_sq}, \texttt{tStarSimplex\_\allowbreak 3\_9}),
+the general orthogonal direct-sum lift
+(\texttt{sphericalCode\_\allowbreak orthoplex\_lift}), the $m=3$
+regular-tetrahedron antiprism theorem
+(\texttt{tetraAntiprism\_\allowbreak code}), kernel-decided orthogonality of
+$GW(10,9;\mathbb Z_4)$ (\texttt{paleyGW10\_\allowbreak isGWZ4}) and
+$CW(15,12)=F_3\otimes CW(5,4)$ (\texttt{cw15\_\allowbreak isButson3Weighing}),
+the rational $t^*=1/19$ code on $S^{30}$
+(\texttt{paleyGW10\_\allowbreak s30\_code}), and all twenty-one additional
+benchmark-beating inequalities (\texttt{records\_\allowbreak paleyGW10\_six},
+\texttt{records\_\allowbreak cw15\_three}, \texttt{records\_\allowbreak bh12\_lifts\_five},
+\texttt{records\_\allowbreak paley14\_lifts\_seven}, and
+\texttt{all\_21\_\allowbreak round11\_records}) are verified inside the Lean~4
+kernel.
+\end{sloppypar}
 
 \section{Cubic codes on $S^4$ and opposite simplex layers}
 We record two cubic constructions uniting regular simplices across
@@ -773,23 +902,29 @@ this subset.
 \hline
 Method & Scope and status \\ \hline
 Lean~4 kernel &
-\raggedright Three standalone modules built cleanly via \texttt{lake env lean}
+\raggedright Four standalone modules built cleanly via \texttt{lake env lean}
 against Lean~4.33.1 (Mathlib \texttt{v4.33.1}, with
-\texttt{TammesRound10Records.lean} also verified on Lean~4.35.0),
+\texttt{TammesRound10Records.lean} and
+\texttt{TammesRound11Records.lean} also verified on Lean~4.35.0),
 zero elaboration errors or warnings:
+\texttt{TammesRound11Records.lean} (31~public theorems, 3~public
+lemmas: universal $m$-simplex formula, $X\oplus O_r$ lift theorem,
+$m=3$ tetrahedron antiprism theorem, Paley $GW(10,9;\mathbb Z_4)$
+rational $t^*=1/19$ code on $S^{30}$, $CW(15,12)=F_3\otimes CW(5,4)$,
+and twenty-one record improvements across $S^{25}$--$S^{31}$);
 \texttt{TammesRound10Records.lean} (27~public theorems, 22~public
-lemmas: full vector-level complex $k$-triangle antiprism theorem,
+lemmas: vector-level complex $k$-triangle antiprism theorem,
 $\mathbb Z[\omega]$ kernel checks of $BH(12,3)$, $CW(14,13)$,
-$CW(5,4)$, and $BH(9,3)$, all nine record codes and benchmark
-inequalities on $S^{24}$ and $S^{28}$, rational codes on $S^{10}$ and
-$S^{18}$, and $S^4$ cubic isolation and margin);
+$CW(5,4)$, and $BH(9,3)$, nine base record codes on $S^{24}$ and
+$S^{28}$, rational codes on $S^{10}$ and $S^{18}$, and $S^4$ cubic
+isolation and margin);
 \texttt{TammesExactCerts.lean} (13~theorems: Delsarte LP sharpness
 arithmetic for $d=5,6$ and sextic real-root isolation on $S^3$); and
 \texttt{TammesOrthoplexFamily.lean} (12~public theorems: arithmetic
 collapse equation $m^2=4s$ for $s\in\{m-1,m\}$, exact roots $1/5$ and
 $1/7$, root isolations for $S^6$ and $S^8$, and contact-formula
 evaluations at $(4,4),(6,5),(8,8),(10,9),(12,12),(14,13)$). All
-74~public proof terms use only standard axioms (\texttt{propext},
+108~public proof terms use only standard axioms (\texttt{propext},
 \texttt{Classical.choice}, \texttt{Quot.sound}), with zero
 \texttt{sorry}, \texttt{native\_decide}, or custom axioms.\tabularnewline
 Exact algebra &
@@ -809,8 +944,7 @@ companion archive \cite{cohn-small}) strictly separates
 that code from the $S^7$ Hadamard-core antiprism; deductions from
 published rigorous upper bounds in \cite{table} strictly separate
 $(9,27)$ and $(9,28)$ from $S^8$ Hadamard deletions and establish all
-nine strict improvements at $(25,69\text{--}72)$ and
-$(29,80\text{--}84)$.\tabularnewline \hline
+thirty strict improvements across $d\in[25,32]$.\tabularnewline \hline
 \end{tabular}
 \end{center}
 
@@ -832,15 +966,15 @@ normalized tabulated configuration has maximum inner product strictly
 smaller than the Hadamard-core antiprism, just as the published
 bounds at $(9,27)$ and $(9,28)$ in \cite{table} strictly improve on
 the $S^8$ deletions of the $32$-point Hadamard code. Conversely, in
-higher dimensions ($d=25,29$), the algebraic structure of
-Theorem~\ref{thm:butson3} reverses this gap and produces the nine
-strict improvements in Table~\ref{tab:records}.
+higher dimensions ($25\le d\le 32$), the algebraic structure of
+Theorems~\ref{thm:butson3} and~\ref{thm:msimplex} reverses this gap
+and produces the thirty strict improvements in Table~\ref{tab:records}.
 
 \paragraph{Data and code availability.}
-The three Lean~4 verification modules (\texttt{TammesExactCerts.lean},
-\texttt{TammesOrthoplexFamily.lean}, and
-\texttt{TammesRound10Records.lean}) and manuscript sources are
-publicly archived at:
+The manuscript sources and all four Lean~4 verification modules
+(\texttt{TammesExactCerts.lean}, \texttt{TammesOrthoplexFamily.lean},
+\texttt{TammesRound10Records.lean}, and
+\texttt{TammesRound11Records.lean}) are publicly archived at:
 \begin{center}
 \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
 \end{center}
@@ -888,7 +1022,9 @@ theory}, Ph.D. thesis, Delft University of Technology, 2025.
 \texttt{hdl.handle.net/\allowbreak 1721.1/\allowbreak 153543};
 rows for $(4,20)$, $(4,26)$, $(5,20)$, $(7,18)$, $(8,28)$, $(9,27)$,
 $(9,28)$, $(9,31)$, $(9,32)$, $(11,30)$, $(13,36)$, $(19,54)$,
-$(25,69\text{--}72)$, and $(29,80\text{--}84)$.
+$(25,69\text{--}72)$, $(26,72\text{--}74)$, $(27,75\text{--}76)$,
+$(29,80\text{--}84)$, $(30,83\text{--}86)$, $(31,78\text{--}80)$,
+$(31,87\text{--}90)$, $(32,80\text{--}82)$, $(32,90)$, and $(32,92)$.
 \bibitem{cohn-small} H. Cohn, Small spherical and projective codes,
 archived data \texttt{hdl.handle.net/\allowbreak 1721.1/\allowbreak 142661}.
 \end{thebibliography}
