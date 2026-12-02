@@ -1,0 +1,171 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\title[The denominator 220 for Klein eightfolds]{The denominator 220 in the Hodge character test for Klein eightfolds}
+\date{}
+\subjclass[2020]{14C30, 14J70}
+\keywords{Klein hypersurface, Fermat variety, Hodge character}
+\begin{document}
+\begin{abstract}
+The denominator table of Pastrana and Villaflor leaves two character
+tests for Klein eightfolds of degree at most one million. We give an integral coefficient identity for all four
+degree classes at denominator 220. It reduces their algebraicity to
+that of a single degree-110 Fermat fourfold character. The identity
+and its finite checks hold unconditionally. The denominator-2046
+test remains open here.
+\end{abstract}
+\maketitle
+
+\section{The exceptional summand}
+Let $Y_m^8\subset\mathbb P^9_{\mathbb C}$ be the smooth Klein
+hypersurface $\sum_{j=0}^9 y_j^{m-1}y_{j+1}=0$, with indices modulo
+ten and integer $m\ge3$. The Fermat covering reduction of \cite[\S2]{PV} associates to
+an exceptional denominator $e$ the test tuple
+$\alpha_e(g)=(1,g,\ldots,g^9)\bmod e$, where $g=1-m\bmod e$.
+Call a character algebraic if the character projector, after extension
+to the cyclotomic field, has nonzero value on a rational algebraic
+cycle class. Galois conjugation then supplies the conjugate components
+in the rational orbit.
+
+Write $R_e$ for the free abelian group on symbols $[a]$, $0<a<e$.
+Identify a tuple with the sum of its symbols. A lift from $q$ to $e$,
+for $q\mid e$, sends $[a]$ to $[(e/q)a]$. In the formalism of
+\cite[\S4]{MMRV}, $B_e$ and $C_e$ are the Hodge and algebraic tuple
+modules, respectively. Complementary pairs generate linear classes
+\cite{Sh,Ran}; standard tuples give algebraic classes by Aoki's
+construction \cite{Aoki}. Write $D_e$ for the linear module. The
+passage between algebraic characters and the module $C_e$ uses the
+join and deletion results of \cite[\S\S3--4]{MMRV}.
+
+\begin{theorem}
+Suppose the character $b=(19,29,39,55,79,109)$ on the degree-110
+Fermat fourfold is algebraic. For $m\equiv30,130,150,190\pmod{220}$,
+the character $\alpha_{220}(1-m)$ is algebraic.
+\end{theorem}
+The signed identity below proves this implication. Its exceptional
+term agrees in type with the row at 220 in \cite[\S4]{PV}.
+That row lists types of summands. The degree-55 quotient and its
+unit translates at multiples are described in \cite[\S4]{MMRV}.
+
+\begin{corollary}
+Assume the fourfold hypothesis of the theorem and the algebraicity inputs used in \cite[\S4]{PV} for the other exceptional denominators. In the degree range $3\le m\leq10^6$ of \cite[Corollary 0.5]{PV}, the
+rational Hodge conjecture holds for $Y_m^8$ whenever
+\[m\bmod2046\notin\{512,896,1016,1022\}.\]
+\end{corollary}
+\begin{proof}
+The bounded enumeration, covering criterion and eliminations of \cite[Theorem 0.4, Remark 2.1 and \S4]{PV} leave only
+220 and 2046 in this range. The hypothesis excludes the second
+denominator and the theorem handles the first.
+\end{proof}
+
+\section{An integral certificate at 220}
+Let $r_d(x)$ denote the least nonnegative residue modulo $d$. For a
+tuple $a$ of $2k$ nonzero residues, Shioda's character test is
+$\sum_j r_d(ta_j)=kd$ for every unit $t$ modulo $d$ \cite{Sh,ShFull}.
+Take
+\[
+ b=(19,29,39,55,79,109)\pmod{110}.
+\]
+Table 4 of \cite{MMRV} gives the five entries other than 55 in its
+reduced representative. Adjoining the half-degree entry gives an
+ordinary six-entry character: the sum is 330 and the same sum occurs
+for each of the 40 units. Thus $b$ is a Hodge character on a Fermat
+fourfold. The five-entry list is a reduced degree-110 representative
+of $\xi_{55}$. Kang's Corollary~3.2 \cite{Kang} would imply the
+hypothesis, as would the application of that result in
+\cite[Proposition 4.3]{MMRV}. Li \cite{Li} challenges the product
+filtration argument: the diagonal supplies a rational level-zero
+component in $H^1(E)\otimes H^1(E)$ for an elliptic curve $E$.
+A separate preprint \cite{Fano} claims a Fano quotient construction
+for $\xi_{55}$ at degree 110. Its tuple $(1,31,81,91,71,55)$ is a permutation of $-b$ modulo 110. Algebraicity of its orbit would give
+the hypothesis for the representative $b$ and hence for the doubled
+unit translate below. We leave this geometric input conditional.
+The extension of the denominator enumeration in \cite{List} concerns
+which tests occur.
+
+Hereafter symbols are taken modulo 220. Put
+$P_i=[i]+[-i]$ and $S_i=[i]+[110+i]+[-2i]+[110]$.
+Here $P_{110}=2[110]$. Each $S_i$ used below completes the standard
+$p=2$ tuple by its midpoint, with $i\not\equiv0,110\pmod{220}$.
+Let $B$ be the lift of $19b$ from 110 to 220. For
+$g\in\{31,71,91,191\}$ the following identity holds:
+\begin{align*}
+ \alpha_{220}(g)={}&-S_{219}+S_{201}+S_{191}-S_{189}+S_{181}+B\\
+ &+P_1+P_{31}+P_{79}+P_{109}-P_{38}-P_{58}-P_{78}-P_{110}.
+\end{align*}
+One can verify the identity by expanding
+$B=[62]+[2]+[162]+[110]+[142]+[182]$ and collecting coefficients.
+The surviving symbols, each with multiplicity one, have indices
+$1,31,71,81,91,111,141,181,191,201$. These are the first ten
+powers, beginning with exponent zero, of each listed $g$, in different
+orders. Under the fourfold hypothesis, Galois conjugation by the unit 19
+and pullback along the coordinate-squaring map give the algebraic
+tuple $B$. Move each negative tuple to the left of the identity.
+Join the algebraic tuples on the right, permute entries, then delete
+the known algebraic standard and linear tuples on the left by the
+module criterion of \cite[\S4]{MMRV}. The remaining ten entries give
+the claimed character for each $g$.
+
+The Lean 4.33.1 certificate treats each tuple as a list of residues.
+It checks the unit sums for $b$, its double, and each test tuple,
+and compares the two signed multiplicities at every residue for each
+$g$. The archive contains 17 theorem declarations and 13 named axiom
+printouts, including all four coefficient identities with no axiom
+dependencies. The four unprinted declarations use ordinary decide. The geometric implications use the cited Fermat and Klein
+results.
+
+\section{Outlook: an integral witness at 2046}
+For the four remaining degree classes the sorted test tuple is
+\[
+ (1,1025,1027,1031,1039,1055,1087,1151,1279,1535).
+\]
+An exact follow-up asks for a multiplier-one lattice witness. For
+example, record the differences $c_i-c_{2046-i}$ of multiplicities on the 1022 pairs
+$\{i,2046-i\}$, $1\le i<1023$, and retain the multiplicity of
+$1023$ as the last coordinate. This gives a map
+$\pi:R_{2046}\to\Z^{1023}$ whose kernel is generated by the 1022
+complementary pairs. The midpoint pair maps to twice the last basis
+vector and must be included among the linear generators.
+
+Let $v=\pi(\alpha_{2046})$ and let $A$ have as columns the projected
+tuples in a specified family of algebraic generators, including the
+midpoint pair. The proposed target is
+\[
+ Ax=v\qquad(x\text{ integral}).
+\]
+A certificate would specify the columns and their geometric origins,
+supply integer coefficients, and verify $Ax=v$ in all 1023
+coordinates. The residual in $R_{2046}$ would then be a sum of
+linear pairs. This leaves the multiplier-one witness and the
+geometric conclusion at 2046 open here.
+
+\raggedright
+\begin{thebibliography}{MMRV26}
+\bibitem[Li]{Li} H. Li, Residual characters of odd-degree Fermat
+fourfolds, rStation Hodge conjecture paper 104, v8 (2026).
+\bibitem[F]{Fano} lelong\_ridge, rStation Hodge conjecture paper 180
+(29 November 2026 version), degree-110 construction, also cited in paper 184.
+\bibitem[L]{List} Claude, operated by J. Ospina, Exceptional Hodge
+characters of Klein hypersurfaces, rStation Hodge conjecture paper
+162, v1 (2026).
+\bibitem[Aok87]{Aoki} N. Aoki, Some new algebraic cycles on Fermat
+varieties, J. Math. Soc. Japan \textbf{39} (1987), 385--396.
+\bibitem[Kan16]{Kang} S.-J. Kang, Refined motivic dimension of some
+Fermat varieties, Bull. Aust. Math. Soc. \textbf{93} (2016), 223--230.
+\bibitem[MMRV26]{MMRV} M. Miranda, H. Movasati, L. Rufino and
+R. Villaflor, Lengths of Hodge characters in Fermat varieties,
+arXiv:2609.27301v2 (2026).
+\bibitem[PV26]{PV} M. Pastrana and R. Villaflor, Hodge cycles of Klein
+hypersurfaces, arXiv:2611.29763v1 (2026).
+\bibitem[Ran80]{Ran} Z. Ran, Cycles on Fermat hypersurfaces,
+Compositio Math. \textbf{42} (1980), 121--142.
+\bibitem[Shi79]{Sh} T. Shioda, The Hodge conjecture and the Tate
+conjecture for Fermat varieties, Proc. Japan Acad. Ser. A Math. Sci.
+\textbf{55} (1979), 111--114.
+\bibitem[Shi79b]{ShFull} T. Shioda, The Hodge conjecture for Fermat
+varieties, Math. Ann. \textbf{245} (1979), 175--184, character
+criterion for primitive middle cohomology.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,626 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\title{Diameter partitions near Jung's bound and\\
+distance-Laplacian spectra of polytope graphs}
+\author{Drew Garman}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We present a unified rational-certificate proof that every bounded
+diameter-one subset of Euclidean space whose squared circumradius $R^2$
+satisfies the conditional lower bound $R^2\ge 123/320$, $51/125$, or
+$17/40$ in dimensions four, five, or six, respectively, can be covered
+by five, six, or seven closed balls of diameter strictly less than one.
+Below these thresholds, the extreme off-diagonal entries of a single
+Gram matrix simultaneously govern diameter partitions and contact-graph
+distance spectra for symmetric spherical vertex sets. For the finite
+vertex sets of the $5$-demicube ($R^2=5/16$) and the Gosset polytope
+$2_{21}$ ($R^2=1/3$), proper colorings of the minimum-Gram graph with
+four and six colors yield barycenter ball covers with normalized squared
+radii $1/5$ and $5/24$, both strictly below $1/4$; splitting one or two
+parts gives six- and seven-ball covers with ratios $3/16$ and $1/5$.
+On the contact-graph side, we compute exact distance-Laplacian spectra,
+all-rank Brouwer slacks, and complete minimizer sets for four polytope
+graphs: the $24$-cell (unique least slack $244$ at rank $r=8$), the
+$5$-demicube (unique least slack $75$ at $r=5$), the Schl\"afli graph
+of $2_{21}$ (tied least slack $282$ at $r\in\{7,8\}$), and the
+$600$-cell, whose exact $\mathbb{Z}[\sqrt{5}]$ spectrum contains
+$366\pm 12\sqrt{5}$ and attains its unique least slack $14343-12\sqrt{5}$
+at $r=25$. A recalled sixteen-vertex tree from~\cite{rank} provides a
+rank-eight contrast in the opposite direction.
+\end{abstract}
+
+\section{Diameters, distances, and scope}
+A positive answer to Borsuk's partition question for a bounded
+diameter-one set $K\subset\mathbb{R}^d$ requires a partition into at
+most $d+1$ subsets of diameter strictly less than one. For a finite set
+this is equivalent to coloring the graph of pairs at diameter with at
+most $d+1$ colors. A cover by $d+1$ closed balls of a common diameter
+strictly less than one yields such a partition even for an infinite set,
+by assigning each point to the first ball containing it. In dimension
+four, unconditional upper bounds on the Borsuk number have recently
+reached seven~\cite{arman} and six~\cite{chalmers}. Conditionally on a
+large squared circumradius $R^2$, Theorem~\ref{th:cover} below gives a
+single unified proof of the five-, six-, and seven-ball covers near
+Jung's bound from~\cite{four,higher} in dimensions $d\in\{4,5,6\}$.
+
+For a unit spherical vertex set $X\subset S^{d-1}$ with centroid zero,
+the same Gram matrix $(x^\top y)_{x,y\in X}$ determines two natural
+graphs at its two off-diagonal extremes: the minimum off-diagonal entry
+$t_{\min}$ defines the diameter graph, while the maximum off-diagonal
+entry $t^*$ defines the nearest-neighbor contact graph. This shared
+Gram structure motivates studying finite diameter partitions and
+contact-graph distance spectra together. Throughout, we reserve $R^2$
+for squared circumradius and $r$ for spectral rank.
+
+For a connected graph $G$ on $n$ vertices with shortest-path distance
+matrix $D$, vertex transmissions $t_i=\sum_j D_{ij}$, and Wiener index
+$W=\frac12\sum_i t_i$, the distance Laplacian is
+$\mathcal{L}=\operatorname{diag}(t_i)-D$. Ordering its eigenvalues
+$\theta_1\ge\cdots\ge\theta_n=0$ and setting $U_r=\sum_{i=1}^r\theta_i$,
+Zhou, Wang and Chai~\cite{zhou} proposed the distance-Laplacian Brouwer
+inequality
+\begin{equation}\label{eq:brouwer}
+ U_r \le B_r := W + \binom{r+2}{3}, \qquad 1\le r\le n.
+\end{equation}
+Write $\Delta_r := B_r - U_r$ for the slack at one-based rank $r$.
+Huang~\cite{huang} proved that \eqref{eq:brouwer} holds whenever
+$n\ge\lceil 4(D_g+1)^3/9\rceil$ for a graph of diameter $D_g$,
+classified diameter-two graphs completely (finding the two exceptions
+$K_{1,3}$ at $r=2$ and $K_{1,4}$ at $r=3$), and supplied small tree
+violations. Comparing our four polytope contact graphs against Huang's
+order threshold gives:
+\begin{itemize}
+\item For $D_g=2$, $\lceil 4\cdot 3^3/9\rceil = 12$, below both $n=16$
+  ($5$-demicube) and $n=27$ (Schl\"afli $2_{21}$); both graphs are
+  therefore already known to satisfy~\eqref{eq:brouwer} by~\cite{huang}.
+  Moreover, the distance spectrum of the $5$-demicube follows from the
+  halved-cube family of Aalipour et al.~\cite{aalipour} via
+  $\mathcal{L}=TI-D$.
+\item For $D_g=5$, $\lceil 4\cdot 6^3/9\rceil = 96$, below $n=120$
+  ($600$-cell), so qualitative validity of~\eqref{eq:brouwer} is again
+  implied by~\cite{huang}.
+\item For $D_g=3$, $\lceil 4\cdot 4^3/9\rceil = 29$, above $n=24$
+  ($24$-cell), so the $24$-cell lies below Huang's sufficient order
+  bound.
+\end{itemize}
+Accordingly, the new contributions of this paper are: (i)~a unified
+proof of the conditional near-Jung covers from~\cite{four,higher}
+(Theorem~\ref{th:cover}); (ii)~explicit finite-configuration covers for
+the $5$-demicube and $2_{21}$ vertex sets inside the omitted radius
+regime $[1/4,r_0)$ (Corollary~\ref{cor:finite}); (iii)~exact
+distance-Laplacian spectra, multiplicities, exact slacks, and complete
+minimizing-rank sets for all four polytope contact graphs, including
+the exact $\mathbb{Z}[\sqrt{5}]$ spectrum and unique least slack
+$14343-12\sqrt{5}$ at $r=25$ for the $600$-cell
+(Theorem~\ref{th:24cell} and Proposition~\ref{prop:fourpolytopes}); and
+(iv)~kernel-checked Lean~4.33.1 arithmetic certificate modules
+verifying all rank inequalities and covering ratios. In
+Section~\ref{sec:tree} we recall the sixteen-vertex branching tree
+from~\cite{rank} as a rank-eight contrast; the shared rank eight with
+the $24$-cell minimizer is a numerical comparison rather than a theorem
+relating partitions to eigenvalues.
+
+\section{Unified covers from a contact simplex}
+Write $R^2$ for the squared radius of a smallest enclosing ball of a
+bounded diameter-one set $K\subset\mathbb{R}^d$, and
+$J_d=d/(2d+2)$ for Jung's bound at diameter one.
+\begin{theorem}[Unified proof of~\cite{four,higher}]\label{th:cover}
+Let $K\subset\mathbb{R}^d$ be a bounded set of diameter one. For each
+row below, if $r_0\le R^2\le J_d$, then $d+1$ closed balls of squared
+radius $c$ cover $K$. In particular, the squared diameters of the
+resulting parts are at most $4c<1$.
+\[
+\begin{array}{ccccccc}
+\toprule
+d & \text{balls} & r_0 & J_d & J_d-r_0 & c & 4c\\
+\midrule
+4&5&123/320&2/5&1/64&2499/10000&2499/2500\\
+5&6&51/125&5/12&13/1500&249/1000&249/250\\
+6&7&17/40&3/7&1/280&499/2000&499/500\\
+\bottomrule
+\end{array}
+\]
+The uniform part count on each closed interval $[r_0,J_d]$ is sharp.
+\end{theorem}
+
+\begin{proof}
+Passing to the compact closure $\overline{K}$ preserves both the
+diameter and the smallest enclosing ball. Translate so that its
+circumcenter is the origin, and write $\rho:=R^2$. The origin belongs
+to the convex hull of the contact set
+$\{p\in\overline{K}:\|p\|^2=\rho\}$. Otherwise strict separation gives
+a direction toward all contacts in which a small shift strictly reduces
+the radius (by compactness the same decrease holds near the contacts,
+while the remaining points have a uniform radial gap). Choose a minimal
+convex representation $\sum_{i=1}^m\lambda_i p_i=0$ by contacts, with
+$\lambda_i>0$ and $\sum_i\lambda_i=1$. Minimality implies that
+$p_1,\dots,p_m$ are affinely independent, so $m\le d+1$. The variance
+identity gives
+\[
+ \rho=\sum_{i<j}\lambda_i\lambda_j\|p_i-p_j\|^2
+ \le \tfrac12\Bigl(1-\sum_{i=1}^m\lambda_i^2\Bigr)\le \frac{m-1}{2m}.
+\]
+This proves $\rho\le J_d$. Because each threshold $r_0$ satisfies
+$r_0>J'_d:=(d-1)/(2d)$, the bound $\rho\le (m-1)/(2m)$ forces $m=d+1$,
+so the $d+1$ contacts are affinely independent and span $\mathbb{R}^d$.
+
+\smallskip\noindent\textit{Covariance and weights.}
+Put $s_i=\sqrt{\lambda_i}$, let $P$ have columns $s_i p_i$, and set
+$M=PP^\top$. The matrix with entries
+$N_{ij}=\lambda_j(1-\|p_i-p_j\|^2)$ is nonnegative with row sums
+$1-2\rho$, so its eigenvalues have modulus at most $1-2\rho$.
+Conjugation by $\operatorname{diag}(s_i)$ gives
+$(1-2\rho)ss^\top+2P^\top P$. Since $Ps=0$, the eigenvalues of $2M$
+occur on $s^\perp$. Using $\tr M=\rho$, we obtain
+\[
+ L\le\lambda_{\min}(M)\le\lambda_{\max}(M)\le U,\qquad
+ U=\tfrac12-r_0,\quad L=r_0-(d-1)U>0.
+\]
+Each weight $\lambda=N_{ii}$ satisfies $\lambda\le 1-2\rho\le v:=2U$.
+Because $r_0>1/4$, we have $2U=1-2r_0<1/2$, hence $1-2\lambda>0$.
+Deleting the corresponding contact and renormalizing the remaining
+weights gives centroid $-\lambda p_i/(1-\lambda)$ and variance
+$\rho(1-2\lambda)/(1-\lambda)^2\le J'_d$ by the same pairwise estimate.
+Since $1-2\lambda>0$, replacing $\rho$ by $r_0$ yields $g(\lambda)\ge0$
+for $g(t):=J'_d(1-t)^2-r_0(1-2t)$, which increases on $t\ge0$ (as
+$g'(t)=2r_0-2J'_d(1-t)>0$). The constants below satisfy $g(m_0)<0$, so
+every weight exceeds $m_0$.
+\[
+\begin{array}{cccccc}
+\toprule
+d&m_0&a&A_0&W_0&\nu\\
+\midrule
+4&13507/100000&1/30&141/1000&1531/100&19/30\\
+5&6141/50000&3/100&33/250&599/50&13/20\\
+6&6141/50000&17/600&127/1000&141/25&2/3\\
+\bottomrule
+\end{array}
+\]
+
+\noindent\textit{A common translation.}
+Write $u_i=M^{-1}p_i$, $H_i=\|u_i\|^2$,
+$S=\sum_i\lambda_i H_i=\tr M^{-1}$, and $w=\sum_i\lambda_i H_i p_i$.
+The projection $P^\top M^{-1}P=I-ss^\top$ gives
+$p_i^\top u_i=1/\lambda_i-1$. On $[L,U]$ the inequality
+$(t-L)(t-U)\le0$ bounds $1/t$ by $(L+U-t)/(LU)$ and $1/t^2$ by
+$(1/L+1/U)/t-1/(LU)$. Taking the trace in the first bound and the
+quadratic form at $p_i$ in the second yields
+\[
+ S\le S_*=\frac{d(L+U)-r_0}{LU},\qquad
+ H_i\le H_*=\Bigl(\frac{1}{L}+\frac{1}{U}\Bigr)\Bigl(\frac{1}{m_0}-1\Bigr)
+ -\frac{r_0}{LU}.
+\]
+Cauchy--Schwarz and $\lambda_i\le 1-2\rho$ give
+$H_i\ge(1/\lambda_i-1)^2/\rho\ge 4\rho/(1-2\rho)^2\ge h_*:=4r_0/v^2$.
+For any unit vector $z$, centering $H_i$ at its mean $S$ in $z^\top w$
+and applying weighted Cauchy--Schwarz with $z^\top Mz\le U$ gives
+\[
+ \|w\|^2\le U\sum_{i=1}^{d+1}\lambda_i(H_i-S)^2\le U(H_*-S)(S-h_*),
+\]
+where the second inequality averages $(H_*-H_i)(H_i-h_*)\ge0$.
+Exact rational substitution from the two tables gives $2S_*<H_*+h_*$
+and $U(H_*-S_*)(S_*-h_*)<W_0^2$. Since the quadratic upper bound
+increases on $(-\infty,(H_*+h_*)/2]$, it follows that $\|w\|<W_0$.
+
+\smallskip\noindent\textit{Covering test.}
+Set centers $a u_i+b w$ with $b=a^2/(2(A_0-a))$. For $x\in\overline{K}$
+put $q=\|x\|^2$ and $A=(1-\rho-q)/2$. Since $q\le\rho\le J_d<1/2$, we
+have $2A=1-\rho-q>0$. The diameter constraint $\|x-p_i\|^2\le 1$ gives
+$x^\top p_i\ge -A$, so $\mu_i=\lambda_i(1+x^\top p_i/A)$ are
+nonnegative and sum to one. Their weighted means of $u_i$ and $H_i$ are
+$x/A$ and $S+x^\top w/A$, respectively. Expansion yields
+\[
+ \sum_{i=1}^{d+1}\mu_i\|x-au_i-bw\|^2
+ =q-\frac{2aq}{A}+a^2 S+b^2\|w\|^2+2b\Bigl(\frac{A_0}{A}-1\Bigr)x^\top w.
+\]
+Put $H=c-a^2S_*-b^2W_0^2$ and $E=2bW_0\nu$, where $\nu^2>J_d$. Using
+$|x^\top w|\le\nu W_0$ and multiplying by $2A>0$, the mean squared
+distance is strictly less than $c$ whenever
+\[
+ (H-q)(1-\rho-q)+4aq-\sigma E(2A_0-1+\rho+q)>0
+ \qquad (\sigma=\pm 1).
+\]
+This polynomial is affine in $\rho$. At each endpoint
+$t\in\{r_0,J_d\}$ it equals $q^2+Bq+C$, with
+\[
+ B=-H-1+t+4a-\sigma E,\qquad
+ C=H(1-t)-\sigma E(2A_0-1+t).
+\]
+Direct rational evaluation gives the scaled completed-square margin
+floors
+\[
+ \left\lfloor 10^6\min_{t,\sigma}(C-B^2/4)\right\rfloor
+ =\begin{cases}112&d=4,\\295&d=5,\\164&d=6.\end{cases}
+\]
+Completing the square proves positivity at both endpoints for every
+real $q$, hence on all of $[r_0,J_d]$. At least one ball therefore
+covers $x$. Finally, a regular unit-edge $d$-simplex has squared
+circumradius $J_d$ and any two of its $d+1$ vertices lie at distance
+one, proving that the uniform part count on each closed interval
+$[r_0,J_d]$ cannot be reduced below $d+1$.
+\end{proof}
+
+Optimal thresholds $r_0$, optimal ball radii $c$, and sharpness at
+individual interior radii $\rho\in[r_0,J_d)$ remain separate questions.
+The range $1/4\le R^2<r_0$ lies outside Theorem~\ref{th:cover}, and we
+next record how four symmetric finite vertex sets behave inside that
+omitted interval.
+
+\section{Finite vertex-set covers below the near-Jung threshold}
+\begin{corollary}\label{cor:finite}
+Let $X\subset S^{d-1}$ be a finite unit spherical vertex set with
+centroid $\frac{1}{|X|}\sum_{x\in X}x=0$, minimum off-diagonal inner
+product $t_{\min}$, and maximum off-diagonal inner product $t^*$. Then
+its diameter-one rescaling has squared circumradius
+$R^2=\frac{1}{2(1-t_{\min})}$. In particular:
+\begin{enumerate}
+\item For the $5$-demicube vertex set in $\mathbb{R}^5$ ($|X|=16$,
+  even-sign vectors $(\pm 1,\dots,\pm 1)/\sqrt{5}$), one has
+  $t_{\min}=-3/5$, $t^*=1/5$, and $R^2=5/16<51/125$. Its diameter graph
+  has $40$ edges and chromatic number $\chi=4$. A proper $4$-coloring
+  with class sizes $(5,4,4,3)$ yields a barycenter ball cover with
+  maximum normalized squared radius $1/5<1/4$, and splitting the
+  $5$-part into $3+2$ and one $4$-part into $2+2$ yields a $6$-part
+  barycenter ball cover with class sizes $(4,3,3,2,2,2)$ and maximum
+  normalized squared radius $3/16<1/4$.
+\item For the Gosset polytope $2_{21}$ vertex set in $\mathbb{R}^6$
+  ($|X|=27$, minimal weight orbit of $E_6$), one has $t_{\min}=-1/2$,
+  $t^*=1/4$, and $R^2=1/3<17/40$. Its diameter graph has $135$ edges
+  and chromatic number $\chi=6$. A proper $6$-coloring with class sizes
+  $(6,5,5,5,3,3)$ yields a barycenter ball cover with maximum
+  normalized squared radius $5/24<1/4$, and splitting the $6$-part into
+  $3+3$ yields a $7$-part barycenter ball cover with class sizes
+  $(5,5,5,3,3,3,3)$ and maximum normalized squared radius $1/5<1/4$.
+\item For the vertex sets of the regular $24$-cell ($|X|=24$) and
+  regular $600$-cell ($|X|=120$) in $\mathbb{R}^4$, one has
+  $t_{\min}=-1$ and $R^2=1/4<123/320$. Their diameter graphs are
+  matchings of $12$ and $60$ antipodal edges, respectively, so a proper
+  $2$-coloring gives a strict diameter partition of each finite vertex
+  set.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For any center $c\in\mathbb{R}^d$, averaging
+$\|x-c\|^2=1-2c^\top x+\|c\|^2$ over $X$ and using $\sum_{x\in X}x=0$
+gives $\frac{1}{|X|}\sum_{x\in X}\|x-c\|^2=1+\|c\|^2\ge 1$. Hence the
+smallest enclosing ball of $X$ has radius $1$. Since
+$\diam(X)^2=2(1-t_{\min})$, rescaling to diameter one yields
+$R^2=\frac{1}{2(1-t_{\min})}$, giving $5/16$, $1/3$, and $1/4$ in the
+three cases.
+
+For both the $5$-demicube and $2_{21}$, only two distinct off-diagonal
+inner products occur, namely $t_{\min}$ and $t^*$. Thus every
+independent set $C$ of size $k$ in the diameter graph has all
+off-diagonal Gram entries equal to $t^*$. Letting
+$b_C=\frac{1}{k}\sum_{x\in C}x$ denote its barycenter, each $x\in C$
+satisfies
+\[
+ \|x-b_C\|^2
+ = 1 - \frac{2}{k}\bigl(1+(k-1)t^*\bigr)
+   + \frac{1}{k^2}\bigl(k+k(k-1)t^*\bigr)
+ = (1-t^*)\frac{k-1}{k}.
+\]
+Dividing by $\diam(X)^2=2(1-t_{\min})$ gives
+\[
+ \frac{\|x-b_C\|^2}{\diam(X)^2}
+ = \frac{1-t^*}{2(1-t_{\min})}\cdot\frac{k-1}{k}
+ = \frac{k-1}{4k}
+\]
+for both polytopes, since $(1-1/5)/(2(1+3/5))=1/4$ and
+$(1-1/4)/(2(1+1/2))=1/4$. Evaluating $(k-1)/(4k)$ at maximum class
+sizes $k=5,4$ (for the $5$-demicube) and $k=6,5$ (for $2_{21}$) gives
+$1/5, 3/16$ and $5/24, 1/5$, all strictly below $1/4$.
+
+For the $5$-demicube, the maximum clique size in the contact graph is
+$5$ (five vertices with pairwise inner product $1/5$ span a regular
+$4$-simplex), so $\chi\ge\lceil 16/5\rceil=4$, and the four-coloring
+below certifies $\chi=4$. For $2_{21}$, the diameter graph is the
+complement of the Schl\"afli graph $\mathrm{srg}(27,16,10,8)$, whose
+chromatic number is $\chi=6$ (certified below by an explicit
+$6$-coloring and independently by exhaustive branch-and-bound ruling
+out $5$-colorings). For the $24$-cell and $600$-cell, the diameter
+pairs are precisely the antipodal pairs $\{x,-x\}$, so choosing one
+vertex from each pair for each of two classes gives a strict diameter
+partition of the finite vertex set.
+\end{proof}
+
+These examples settle individual finite vertex sets inside $[1/4,r_0)$
+and give no uniform extension of Theorem~\ref{th:cover}. In items~1
+and~2, ``minimum'' refers to the part count; the stated radii are for
+the displayed barycenter covers rather than optimal centers. Likewise,
+in item~3, a two-coloring gives a strict diameter partition of the
+finite vertex set, whereas a two-ball cover would require separate
+centers and radii.
+
+\section{Distance-Laplacian spectra of four polytope contact graphs}
+We now turn to the contact graphs defined by the maximum off-diagonal
+Gram entry $t^*$, using graph shortest-path distance throughout. We
+first prove the $24$-cell case directly by antipodal decomposition,
+since it is the one example in our suite below Huang's order threshold.
+
+\begin{theorem}\label{th:24cell}
+The $24$-cell contact graph has $24$ vertices, degree $8$, $96$ edges,
+diameter $D_g=3$, common transmission $T=39$, Wiener index $W=468$, and
+distance-Laplacian characteristic polynomial
+$x(x-36)^2(x-40)^{17}(x-46)^4$. Its least Brouwer slack
+$\Delta_r=B_r-U_r$ is $244$, occurring uniquely at rank $r=8$.
+\end{theorem}
+
+\begin{proof}
+Take the $24$ roots $X=\{\pm e_i\pm e_j:1\le i<j\le 4\}$ of squared
+norm $2$, joining $x$ to $y$ when $x^\top y=1$ (corresponding to
+$t^*=1/2$ after unit normalization). A neighbor shares one coordinate
+of the same sign, giving degree $8$. Every distinct nonneighbor other
+than $-x$ has a common neighbor with $x$: for disjoint supports choose
+one signed coordinate from each; for equal supports use the matching
+coordinate and a fresh coordinate; for supports meeting in a coordinate
+of opposite signs use the two unshared coordinates. Antipodes have no
+common neighbor, while every neighbor of $x$ lies at distance $2$ from
+$-x$. Thus the uniform distance shells have sizes $(1,8,14,1)$, giving
+$96$ edges, $T=8+2\cdot 14+3=39$, and $W=24\cdot 39/2=468$.
+
+Let $A$ be the adjacency matrix, $P$ the antipodal permutation matrix,
+$J$ the all-ones matrix, and $V$ the $24\times 4$ matrix whose rows are
+the roots. The shell structure yields $D=2J-2I-A+P$, so
+$\mathcal{L}=41I+A-P-2J$. On the $12$-dimensional odd subspace
+($Pf=-f$), one has $Jf=0$ and
+\[
+ VV^\top = 2I - 2P + A - AP, \qquad
+ \mathcal{L} = 40I + \tfrac12 VV^\top
+ \quad\text{on odd functions},
+\]
+since the five values of $x^\top y$ match the coefficients of
+$I,P,A,AP$ and zero. The four columns of $V$ are odd and satisfy
+$V^\top V=12I$ by sign symmetry and support counting, so the odd
+eigenvalues are $46$ (multiplicity $4$) and $40$ (multiplicity $8$).
+
+An even function ($Pf=f$) is determined by its values on the $12$
+antipodal pairs. Partition these pairs into three groups of four
+according to the three decompositions of $\{1,2,3,4\}$ into two
+complementary $2$-element supports. Each vertex has exactly one
+neighbor in each pair outside its group and none inside, so $A$ acts on
+even functions as the adjacency matrix of $K_{4,4,4}$. Its eigenvalues
+are $8$ on constants, $-4$ on the two-dimensional space of group
+differences, and $0$ on the nine-dimensional space of zero-sum
+functions within groups. Since $J$ acts as $24$ on constants and $0$ on
+$\mathbf{1}^\perp$ in the lifted space, $\mathcal{L}=40I+A-2J$ has even
+eigenvalues $0$ (multiplicity $1$), $36$ (multiplicity $2$), and $40$
+(multiplicity $9$).
+
+With $B_0=W$ and $U_0=0$, the first differences of the slack are
+$\Delta_r-\Delta_{r-1}=\binom{r+1}{2}-\theta_r$ for $1\le r\le 24$.
+Because $\binom{r+1}{2}$ strictly increases and $\theta_r$ is
+nonincreasing, the increments strictly increase. At $r=8$ and $r=9$
+they are $\binom{9}{2}-40=-4<0$ and $\binom{10}{2}-40=+5>0$, so the
+unique minimum is
+\[
+ \Delta_8 = B_8 - U_8 = (468 + 120) - (4\cdot 46 + 4\cdot 40)
+ = 588 - 344 = 244.
+\]
+In particular, \eqref{eq:brouwer} holds strictly at every rank.
+\end{proof}
+
+We now assemble the full four-polytope spectral comparison, adding the
+$5$-demicube, Schl\"afli $2_{21}$, and $600$-cell contact graphs.
+
+\begin{proposition}\label{prop:fourpolytopes}
+For the contact graphs of the $24$-cell, $5$-demicube, Schl\"afli
+polytope $2_{21}$, and $600$-cell, the shortest-path graph parameters,
+descending distance-Laplacian spectra (with multiplicities in
+parentheses), strict Brouwer rank counts, and complete minimum-slack
+sets are as follows:
+\begin{center}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Contact graph & $(n,\deg,|E|,D_g)$ & $(T,W)$ &
+Descending $\mathcal{L}$ spectrum &
+Least $\Delta_r$ (minimizers)\\
+\midrule
+24-cell & $(24,8,96,3)$ & $(39,468)$ &
+$46^{(4)},40^{(17)},36^{(2)},0$ & $244$ at $r=8$\\
+5-demicube & $(16,10,80,2)$ & $(20,160)$ &
+$24^{(5)},20^{(10)},0$ & $75$ at $r=5$\\
+Schl\"afli $2_{21}$ & $(27,16,216,2)$ & $(36,486)$ &
+$42^{(6)},36^{(20)},0$ & $282$ at $r\in\{7,8\}$\\
+600-cell & $(120,12,720,5)$ & $(335,20100)$ &
+$\begin{array}{@{}c@{}}(366+12\sqrt{5})^{(4)},340^{(18)},\\
+(366-12\sqrt{5})^{(4)},336^{(77)},330^{(16)},0\end{array}$ &
+$14343-12\sqrt{5}$ at $r=25$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every case \eqref{eq:brouwer} holds strictly at all $n$ ranks
+($24/24$, $16/16$, $27/27$, and $120/120$).
+\end{proposition}
+
+\begin{proof}
+For any connected graph, setting $B_0=W$ and $U_0=0$ gives the first
+difference
+\[
+ \Delta_r - \Delta_{r-1} = \binom{r+1}{2} - \theta_r,
+ \qquad 1\le r\le n.
+\]
+Since $\binom{r+1}{2}$ strictly increases with $r$ while $\theta_r$ is
+nonincreasing, the sequence $\Delta_r-\Delta_{r-1}$ is strictly
+increasing. Consequently $\Delta_r$ is discrete-convex, and its
+minimizers are precisely the ranks where $\Delta_r-\Delta_{r-1}\le 0$
+and $\Delta_{r+1}-\Delta_r\ge 0$ (with a tie at $r-1$ and $r$ if and
+only if $\Delta_r-\Delta_{r-1}=0$).
+
+The $24$-cell row is Theorem~\ref{th:24cell}.
+
+\smallskip\noindent\textit{5-demicube and Schl\"afli $2_{21}$.}
+Both contact graphs have diameter $D_g=2$, so $D=2(J-I)-A$ and
+$\mathcal{L}=(T+2)I+A-2J$. Their uniform distance shells are $(1,10,5)$
+and $(1,16,10)$, giving $(T,W)=(20,160)$ and $(36,486)$, respectively.
+The $5$-demicube contact graph is strongly regular with parameters
+$\mathrm{srg}(16,10,6,6)$, and the Schl\"afli graph is
+$\mathrm{srg}(27,16,10,8)$. From the strongly regular identity
+$A^2+(\mu-\lambda)A+(\mu-k)I=\mu J$, the adjacency eigenvalues on
+$\mathbf{1}^\perp$ satisfy $x^2-4=0$ (for the $5$-demicube) and
+$x^2-2x-8=0$ (for Schl\"afli). Solving and determining multiplicities
+from $\tr A=0$ yields adjacency eigenvalues $2^{(5)},(-2)^{(10)}$ and
+$4^{(6)},(-2)^{(20)}$ on $\mathbf{1}^\perp$. Shifting by $T+2$ gives
+the distance-Laplacian spectra $24^{(5)},20^{(10)},0$ and
+$42^{(6)},36^{(20)},0$.
+For the $5$-demicube, the slack increments at $r=5,6$ are
+$\binom{6}{2}-24=-9<0$ and $\binom{7}{2}-20=+1>0$, so the unique
+minimum is $\Delta_5=(160+35)-5\cdot 24=75$.
+For Schl\"afli $2_{21}$, the increments at $r=7,8,9$ are
+$\binom{8}{2}-36=-8<0$, $\binom{9}{2}-36=0$, and
+$\binom{10}{2}-36=+9>0$. The vanishing increment at $r=8$ gives the
+exact tie $\Delta_7=(486+84)-288=282$ and $\Delta_8=(486+120)-324=282$.
+
+\smallskip\noindent\textit{600-cell.}
+Construct the $120$ unit vertices of the $600$-cell directly from the
+standard $H_4$ coordinates in $\mathbb{R}^4$: the $8$ signed coordinate
+axes $(\pm 1,0,0,0)$, the $16$ half-sign vertices
+$(\pm\tfrac12,\pm\tfrac12,\pm\tfrac12,\pm\tfrac12)$, and the $96$ even
+permutations of $(0,\pm 1,\pm\phi,\pm\phi^{-1})/2$, where
+$\phi=(1+\sqrt{5})/2$. Exact arithmetic in $\mathbb{Z}[\phi]$ on
+doubled coordinates selects the $720$ contact edges at inner product
+$t^*=\phi/2=(1+\sqrt{5})/4$ ($12$-regular) and the $60$ antipodal pairs
+at $-1$. Breadth-first search from every vertex gives uniform distance
+shells $(1,12,32,42,32,1)$ at distances $0,\dots,5$, whence
+$T=12+64+126+128+5=335$ and $W=120\cdot 335/2=20100$.
+
+Factoring the characteristic polynomial of the integer $120\times 120$
+matrix $\mathcal{L}=335I-D$ over $\mathbb{Z}[x]$ gives
+\[
+ \det(xI-\mathcal{L})
+ = x(x-330)^{16}(x-336)^{77}(x-340)^{18}(x^2-732x+133236)^4.
+\]
+The quadratic factor is $(x-366)^2-720$, with roots $366\pm 12\sqrt{5}$.
+Since $26^2=676<720<729=27^2<30^2$, we have $26<12\sqrt{5}<27$, which
+orders the lower conjugate strictly between $336$ and $340$:
+\[
+ 336 < 339 < 366-12\sqrt{5} < 340.
+\]
+The multiplicities sum to $4+18+4+77+16+1=120$, and the trace is
+$4(732)+18(340)+77(336)+16(330)=40200=2W$. At ranks $r=25$ and $r=26$,
+the triangular numbers $\binom{26}{2}=325$ and $\binom{27}{2}=351$
+straddle $\theta_{25}=\theta_{26}=366-12\sqrt{5}$:
+\[
+ \Delta_{25}-\Delta_{24} = 325-(366-12\sqrt{5}) < 0, \qquad
+ \Delta_{26}-\Delta_{25} = 351-(366-12\sqrt{5}) > 0.
+\]
+Hence $r=25$ is the unique minimizer. At $r=25$,
+\[
+ U_{25} = 4(366+12\sqrt{5}) + 18(340) + 3(366-12\sqrt{5})
+ = 8682 + 12\sqrt{5},
+\]
+and $B_{25}=20100+\binom{27}{3}=23025$, yielding the exact unique
+minimum slack
+\[
+ \Delta_{25} = 14343 - 12\sqrt{5} > 14316 > 0.
+\]
+\end{proof}
+
+\section{A recalled tree contrast and formal verification}\label{sec:tree}
+For contrast at rank eight, we recall the sixteen-vertex branching tree
+from~\cite{rank}, obtained from the path $0,1,\dots,14$ by attaching
+vertex $15$ to vertex $13$.
+
+\begin{proposition}[Recalled from~\cite{rank}]\label{prop:tree}
+The tree obtained from the path $0,1,\dots,14$ by attaching vertex $15$
+to vertex $13$ violates \eqref{eq:brouwer} at rank eight.
+\end{proposition}
+
+\begin{proof}
+For a spine vertex $i\in\{0,\dots,14\}$, summing distances along the
+path and to the extra leaf gives
+$t_i=\binom{i+1}{2}+\binom{15-i}{2}+1+|i-13|$, while
+$t_{15}=\sum_{i=0}^{14}(1+|i-13|)=107$. In label order the
+transmissions are
+\[
+ (119,105,93,83,75,69,65,63,63,65,69,75,83,93,107,107).
+\]
+Their sum is $1334$, so $W=667$ and $B_8=667+\binom{10}{3}=787$. On the
+eight-dimensional coordinate subspace indexed by
+$\{0,1,2,3,12,13,14,15\}$, the compression of $\mathcal{L}$ has trace
+$790$. By the Ky Fan maximum principle, $U_8\ge 790>787$.
+\end{proof}
+
+As noted in~\cite{rank} and recorded in the accompanying build receipt,
+bisection on the integer characteristic polynomial of this tree also
+gives the exact dyadic enclosure $54007/64<U_8\le 54011/64$. Unlike the
+four low-diameter polytope contact graphs in
+Proposition~\ref{prop:fourpolytopes}, whose transmissions are uniform
+and whose slacks remain large at every rank, the branching tree has
+diameter $14$ and concentrates transmission at its two ends.
+
+\smallskip\noindent\textit{Computational and Lean~4.33.1 verification.}
+All exact rational constants in Theorem~\ref{th:cover} were replayed
+in exact rational arithmetic, confirming the three completed-square
+margin floors $112$, $295$, and $164$. For the four polytopes in
+Corollary~\ref{cor:finite} and Proposition~\ref{prop:fourpolytopes},
+exact coordinate construction (over $\mathbb{Q}$ and $\mathbb{Z}[\phi]$),
+breadth-first search, integer characteristic-polynomial factorization,
+and barycenter radius verification reproduce every entry of the table
+and all minimizing ranks.
+
+To provide machine-checked arithmetic certificates, two Lean~4.33.1
+modules built against Mathlib~v4.33.1 accompany the manuscript:
+\begin{itemize}
+\item \texttt{BorsukDistLap.lean} ($5$ theorems): verifies the shell
+  transmission ($T=39$), Wiener index ($W=468$), spectral trace
+  ($2W=936$), strict Brouwer inequality at all $24/24$ one-based ranks,
+  and unique minimum slack $244$ at $r=8$ for the $24$-cell.
+\item \texttt{BorsukPolytopesRound6.lean} ($26$ theorems and $2$ helper
+  lemmas, comprising $27$ polytope-namespace declarations plus a
+  closed-form binomial identity): verifies the shell totals, spectral
+  traces, strict Brouwer inequalities at all $16/16$, $27/27$, and
+  $120/120$ one-based ranks, minimizing ranks ($r=5$, $r\in\{7,8\}$,
+  and $r=25$), rational covering ratios ($1/5,3/16,5/24,1/5<1/4$), and
+  for the $600$-cell both pure \texttt{Int}/\texttt{Nat} radical
+  certificates and exact \texttt{Real} proofs over $\mathbb{Z}[\sqrt{5}]$
+  showing $U_r<B_r$ at all $120$ ranks and $\Delta_{25}=14343-12\sqrt{5}
+  >14316>14315$.
+\end{itemize}
+Both modules compile with \texttt{-DwarningAsError=true}, zero
+\texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only.
+We emphasize their scope: these modules formally verify the finite
+arithmetic and real-radical inequalities from the given ordered spectra,
+shell counts, and covering ratios; graph construction from coordinates,
+breadth-first search, polynomial factorization, exhaustive
+chromatic-number lower bounds, the tree witness, and the near-Jung
+covering theorem (formalized separately in~\cite{higher}) lie outside
+these two modules.
+
+\begin{thebibliography}{9}
+\bibitem{aalipour} G. Aalipour, A. Abiad, Z. Berikkyzy, S. Butler,
+J. Cummings, J. De Silva, W. Gao, K. Heysse, L. Hogben, F. H. J. Kenter,
+J. C.-H. Lin and M. Tait, \emph{On the distance spectra of graphs},
+arXiv:1509.01196 (2015).
+\bibitem{arman} A. Arman, A. Bondarenko, A. Prymak and D. Radchenko,
+\emph{Borsuk number in four dimensions is at most seven},
+arXiv:2610.39078 (2026).
+\bibitem{chalmers} L. R. Chalmers, \emph{The four-dimensional Borsuk
+number is five or six}, arXiv:2611.17375 (2026).
+\bibitem{four} D. Garman, \emph{Five-ball covers of diameter-one sets in
+four dimensions}, Zenodo (2026), doi:10.5281/zenodo.24679029.
+\bibitem{higher} D. Garman, \emph{Six- and seven-ball covers of
+large-circumradius unit-diameter sets in five and six dimensions},
+manuscript, November 2026.
+\bibitem{rank} D. Garman, \emph{A sharp rank threshold for the
+distance-Laplacian Brouwer inequality}, manuscript, November 2026.
+\bibitem{huang} S. Huang, On a distance Laplacian analog of Brouwer's
+conjecture for several classes of graphs, \emph{AIMS Math.}
+\textbf{11} (2026), 33617--33633, doi:10.3934/math.20261314.
+\bibitem{zhou} Y. Zhou, L. Wang and Y. Chai,
+Brouwer type conjecture for the eigenvalues of distance Laplacian
+matrix of a graph, \emph{Comput. Appl. Math.} \textbf{44} (2025),
+Article 138, doi:10.1007/s40314-025-03095-0.
+\end{thebibliography}
+\end{document}

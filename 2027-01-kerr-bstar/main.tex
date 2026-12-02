@@ -1,0 +1,774 @@
+\ifx\XeTeXrevision\undefined
+  \pdfoutput=1
+\fi
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdfauthor={Drew Garman},
+  pdftitle={A Lean 4-Certified Sharp Uniform Enclosure of the Spin-2 Kerr Teukolsky--Starobinsky Constant}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Ctwo}{\mathfrak{C}_2}
+
+\title{A Lean~4-Certified Sharp Uniform Enclosure of the\\
+Spin-2 Kerr Teukolsky--Starobinsky Constant}
+\author{Drew Garman\\
+\small BeaconLight Research, Garman Unified Systems}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\Ctwo(M,a,\omega,\ell,m)$ denote the radial spin-2 Teukolsky--Starobinsky
+constant associated with regular spin-weighted spheroidal eigenmodes on a
+subextremal Kerr spacetime ($M > 0$, $|a| < M$, $\omega \in \mathbb{R}$,
+$m,\ell \in \mathbb{Z}$, $\ell \ge \max(2,|m|)$), in the normalization of
+Casals and Teixeira da Costa~\cite{CasalsTdC2021}. We prove that the uniform
+subextremal infimum $b_* := \inf \Ctwo$ over the entire unbounded parameter and
+mode domain satisfies the strict rational enclosure
+\[
+\frac{1505725059}{10^7} < b_* < \frac{1505725061}{10^7}
+\qquad\text{(i.e., } 150.5725059 < b_* < 150.5725061\text{)},
+\]
+an interval of width $2 \times 10^{-7}$, and that every regular mode with
+$c = a\omega \ge 0$ attaining the extremal lower-envelope threshold
+$F(c,m,L) := B(c,m,L) + 144c^2 \le 1505725061/10^7$ lies in the critical sector
+$(\ell,m) = (2,2)$ within the open frequency window
+$c \in (7386/10000,\, 7387/10000)$. The proof combines: (i)~reflection symmetry
+and a high-frequency cutoff at $|c| = 33/32$; (ii)~Rayleigh--Ritz min--max
+comparison with exact polynomial certificates for the 27 finite excited sectors
+$\ell \in \{3,4,5\}$ and a closed-form bivariate orthant certificate for all
+$\ell \ge 6$; (iii)~Jacobi weight conjugation, positive exponential quasimodes,
+weighted Wronskian contact (Rolle's theorem), and an exact algebraic
+divided-difference Lipschitz transfer for the five ground sectors $\ell = 2$,
+$|m| \le 2$; and (iv)~a global quadratic minorant for $(\ell,m)=(2,2)$ paired
+with a strictly subextremal upper witness at $c = 92331/125000$,
+$M\omega = c + 10^{-12}$. The entire quantitative proof---from interior
+operator conjugation and weighted Wronskian contact through the rational
+quasimode cancellation, tail majorants, polynomial positivity certificates,
+quadratic minorant, and witness enclosure---is kernel-checked end-to-end in a
+13-module Lean~4.33.1 development (76 theorems and lemmas, 1{,}396 lines of
+code, \texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{-DwarningAsError=true},
+standard kernel axioms \texttt{propext}, \texttt{Classical.choice}, and
+\texttt{Quot.sound} only), parameterized transparently by four textbook regular
+Sturm--Liouville and Teukolsky--Starobinsky interface hypotheses in
+\texttt{AngularSpectrum}. Independent Python/SymPy and UBSan C++17/OpenSSL
+\texttt{BIGNUM} verifiers reproduce byte-identical 601-byte exact-rational
+receipts and pass a negative mutation check at $150.57250605$.
+\end{abstract}
+
+\noindent\textbf{arXiv Categories:} \texttt{gr-qc} (primary), \texttt{math.AP} (cross-list).\\
+\textbf{MSC 2020:} 83C57 (primary), 34L15, 68V20 (secondary).\\
+\textbf{Keywords:} Kerr spacetime, Teukolsky--Starobinsky constant,
+spin-weighted spheroidal harmonics, Sturm--Liouville theory, Bernstein
+polynomials, formal verification, Lean~4.
+
+\section{Introduction}
+\label{sec:intro}
+
+The Teukolsky--Starobinsky (TS) identities~\cite{Teukolsky1973,PressTeukolsky1973,StarobinskyChurilov1973,TeukolskyPress1974,Chandrasekhar1983}
+provide the fourth-order differential coupling between the spin $s = +2$ and
+$s = -2$ extreme curvature components of linearized gravitational perturbations
+on a Kerr black hole exterior. Following Whiting's mode stability
+theorem~\cite{Whiting1989}, frequency-space quantitative stability analyses,
+physical-space energy currents, and black hole scattering
+theories~\cite{DafermosHolzegelRodnianski2019,ShlapentokhRothmanTeixeiraDaCosta2020,CasalsTdC2021}
+rely directly on uniform positivity of the radial spin-2 TS constant $\Ctwo$
+across all real frequencies $\omega \in \mathbb{R}$, subextremal black hole
+spins $|a| < M$, and angular modes $(\ell,m)$ with $\ell \ge \max(2,|m|)$.
+In particular, Casals and Teixeira da Costa~\cite{CasalsTdC2021} established
+strict positivity of $\Ctwo$ across the full subextremal range $|a| < M$ via
+hidden spectral symmetries and angular norm identities, leaving open the
+sharp quantitative value of its uniform global infimum $b_*$.
+
+In the normalization of~\cite{CasalsTdC2021} (the squared-modulus convention
+for the spin-2 radial constant), the radial TS constant is
+\begin{equation}\label{eq:C2-def}
+  \Ctwo(M,a,\omega,\ell,m) = B(c, m, L) + 144 u^2,
+\end{equation}
+where $c := a\omega$, $u := M\omega$, $L := \Lambda(c,\ell,m) - 2mc + 2$ is
+the shifted spin-2 angular eigenvalue, and $B$ is the quartic angular TS
+polynomial
+\begin{equation}\label{eq:B-def}
+  B(c, m, L) := L^2 (L+2)^2 + 40 c L^2 (m - c) + 48 c L (m + c) + 144 c^2 (m - c)^2.
+\end{equation}
+Observe that $\Ctwo$ depends on the spacetime and frequency parameters
+$(M,a,\omega)$ solely through the dimensionless pair $(c,u)$ subject to
+$|c| \le |u|$, with strict inequality $|c| < |u|$ whenever $\omega \neq 0$
+because $|a| < M$. We define the uniform subextremal floor
+\begin{equation}\label{eq:bstar-def}
+  b_* := \inf \bigl\{ \Ctwo(M,a,\omega,\ell,m) : M > 0,\ |a| < M,\ \omega \in \mathbb{R},\ m,\ell \in \mathbb{Z},\ \ell \ge \max(2,|m|) \bigr\}.
+\end{equation}
+The main result of this paper determines $b_*$ to an explicit rational interval
+of width $2 \times 10^{-7}$ over the entire unbounded parameter and mode space,
+with zero floating-point arithmetic, zero numerical root-finding, and zero
+angular mode truncation.
+
+\begin{theorem}[Sharp uniform spin-2 Kerr floor]\label{thm:main}
+Over the entire subextremal Kerr parameter and mode domain $M > 0$, $|a| < M$,
+$\omega \in \mathbb{R}$, $m,\ell \in \mathbb{Z}$, $\ell \ge \max(2,|m|)$, the
+radial spin-2 Teukolsky--Starobinsky infimum $b_*$ satisfies
+\begin{equation}\label{eq:main-enclosure}
+  \frac{1505725059}{10^7} < b_* < \frac{1505725061}{10^7}.
+\end{equation}
+Furthermore, every regular mode with $c = a\omega \ge 0$ satisfying the
+extremal lower-envelope inequality
+\begin{equation}\label{eq:F-def}
+  F(c,m,L) := B(c,m,L) + 144c^2 \le \frac{1505725061}{10^7}
+\end{equation}
+must belong to the critical sector $(\ell,m) = (2,2)$ and satisfy
+\begin{equation}\label{eq:critical-window}
+  \frac{7386}{10000} < c < \frac{7387}{10000}.
+\end{equation}
+\end{theorem}
+
+The upper bound in~\eqref{eq:main-enclosure} is attained strictly inside the
+subextremal domain by an explicit witness at $M = 1$, $(\ell,m) = (2,2)$,
+$c = 92331/125000 = 0.738648$, $u = \omega = c + 10^{-12}$, and $a = c/u < 1$,
+which in fact proves $b_* < 150.57250605$.
+
+A distinguishing feature of this work is its formal verification architecture.
+Rather than splitting the computation across an external floating-point or
+scripting layer and a lightweight algebraic checker, the complete quantitative
+proof is kernel-checked end-to-end in Lean~4.33.1~\cite{deMouraUllrich2021}
+across 13 modules (76 theorems and lemmas, 1{,}396 lines of code,
+\texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{0} custom axioms).
+Because the Lean kernel executes every rational polynomial cancellation, tail
+majorant, divided-difference Lipschitz transfer, Horner/quadratic lower bound,
+and upper witness directly inside its type-theoretic core, the formal trust
+boundary reduces to a single four-field interface structure
+(\texttt{AngularSpectrum}) encapsulating four standard regular
+Sturm--Liouville and Teukolsky--Starobinsky properties
+from~\cite{CasalsTdC2021}. Two independent exact-arithmetic implementations in
+Python/SymPy and UBSan C++17/OpenSSL \texttt{BIGNUM} further corroborate all
+certificates via rational Bernstein subdivision and a negative mutation test.
+
+The paper is organized as follows. Section~\ref{sec:domain} fixes the angular
+operator normalization, proves reflection symmetry and the high-frequency
+cutoff $|c| \ge 33/32$, and verifies equivalence with the product form
+of~\cite{CasalsTdC2021}. Section~\ref{sec:excited} eliminates all excited
+modes $\ell \ge 3$ using Rayleigh--Ritz min--max comparison, exact polynomial
+certificates for $\ell \in \{3,4,5\}$, and a closed-form bivariate orthant
+certificate for $\ell \ge 6$. Section~\ref{sec:ground} treats the five ground
+sectors $\ell = 2$, $|m| \le 2$ via Jacobi weight conjugation, positive
+exponential trial functions, weighted Wronskian contact, exact tail majorants,
+and an algebraic divided-difference Lipschitz transfer.
+Section~\ref{sec:certs} details both the Lean global quadratic minorant and
+Horner certificates and the independent rational Bernstein certificates,
+together with the strictly subextremal witness and negative mutation check.
+Section~\ref{sec:lean} documents the 13-module Lean~4.33.1 formalization,
+module inventory, axiom audit, and explicit \texttt{AngularSpectrum} trust
+boundary. Section~\ref{sec:verifiers} summarizes the dual-language exact
+verification suite and public archival reproducibility.
+
+\section{Domain, Normalization, and High-Frequency Cutoff}
+\label{sec:domain}
+
+We adopt the conventions of Casals and Teixeira da
+Costa~\cite[\S\S2.1--2.4, Eqs.~(2.1), (2.3), (2.10), (2.12), (3.5), and Lemma~3.4]{CasalsTdC2021}.
+Write $x = \cos\theta \in (-1,1)$ and $p(x) := 1 - x^2$. For spin weight
+$s = +2$, azimuthal index $m \in \mathbb{Z}$, and frequency parameter
+$c = a\omega \in \mathbb{R}$, the regular angular Teukolsky operator acts on
+$S(x)$ by
+\begin{equation}\label{eq:angular-op}
+  \mathcal{A}_{c,m} S(x) := -\frac{d}{dx}\!\left(p(x)\frac{dS}{dx}\right)
+  + \left(\frac{(m+2x)^2}{p(x)} + 4cx + c^2 p(x)\right) S(x) = \Lambda S(x),
+\end{equation}
+subject to regular boundary conditions at the poles $x = \pm 1$. At $c = 0$,
+the spectrum is given by the spin-weighted spherical harmonics
+$\Lambda(0,\ell,m) = \ell(\ell+1) - 4$ for $\ell \ge \max(2,|m|)$, independent
+of the sign of $s$~\cite[Proposition~2.1]{CasalsTdC2021}. Introducing the
+shifted eigenvalue
+\begin{equation}\label{eq:shifted-L}
+  L := \Lambda - 2mc + 2,
+\end{equation}
+the shifted angular operator $\mathcal{L}_{c,m} := \mathcal{A}_{c,m} - 2mc + 2$
+satisfies $\mathcal{L}_{c,m} S = L S$, with $c = 0$ eigenvalues
+$L(0,\ell,m) = \ell(\ell+1) - 2$.
+
+\begin{lemma}[Reflection symmetry and high-frequency cutoff]\label{lem:envelope}
+Recall $F(c,m,L) := B(c,m,L) + 144c^2$ from~\eqref{eq:F-def}, and set
+$q := 33/32$. Then:
+\begin{enumerate}
+\item Reflection $x \mapsto -x$ preserves the regular boundary conditions at
+  $x = \pm 1$ and maps $\mathcal{L}_{c,m}$ to $\mathcal{L}_{-c,-m}$, whence
+  $L(-c,\ell,-m) = L(c,\ell,m)$ and $F(-c,-m,L) = F(c,m,L)$.
+\item On every subextremal tuple $(M,a,\omega)$ with $M > 0$ and $|a| < M$,
+  \begin{equation}\label{eq:extremal-le}
+    \Ctwo(M,a,\omega,\ell,m) = B(c,m,L) + 144u^2 \ge F(c,m,L),
+  \end{equation}
+  with equality at $c = u = 0$ and arbitrary approximation for any fixed
+  $c \neq 0$ by taking $M = 1$, $u \downarrow |c|$, and $a = c/u$.
+\item For every regular mode with $|c| \ge q = 33/32$,
+  \begin{equation}\label{eq:high-freq}
+    \Ctwo \ge F(c,m,L) \ge 144 q^2 = \frac{156816}{1024} = 153.140625 > 151.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(1) follows by substituting $x \mapsto -x$ in~\eqref{eq:angular-op}--\eqref{eq:shifted-L}
+and inspecting~\eqref{eq:B-def}, as both $c(m-c)$ and $c(m+c)$ are invariant
+under $(c,m) \mapsto (-c,-m)$. Part~(2) follows from
+$|a| < M \implies c^2 = a^2\omega^2 \le M^2\omega^2 = u^2$ and~\eqref{eq:C2-def}
+(formalized as \texttt{Kerr.extremal\_le\_radial} in \texttt{KerrCore.lean}).
+For Part~(3), the angular TS norm identity~\cite[Eq.~(2.12)]{CasalsTdC2021}
+yields $B(c,m,L) \ge 0$ on every regular eigenmode; hence
+$F(c,m,L) \ge 144c^2 \ge 144(33/32)^2 = 153.140625 > 151$
+(formalized as \texttt{Kerr.large\_frequency} in \texttt{KerrCore.lean}).
+\end{proof}
+
+\begin{remark}[Product-form equivalence]\label{rem:product-form}
+In~\cite[Lemma~3.4]{CasalsTdC2021}, $\Ctwo$ is written in product form as
+\[
+  \bigl((L+2)^2 + 4c(m-c)\bigr)\bigl(L^2 + 36c(m-c)\bigr)
+  + (2L+3)(96c^2 - 48mc) + 144(u^2 - c^2).
+\]
+Direct polynomial expansion shows that this expression is identically equal to
+$B(c,m,L) + 144u^2$ (verified as \texttt{Kerr.radial\_product} in
+\texttt{KerrCore.lean}).
+\end{remark}
+
+By Lemma~\ref{lem:envelope}, establishing the strict lower bound of
+Theorem~\ref{thm:main} over all $(M,a,\omega,\ell,m)$ reduces to proving a
+uniform strict lower bound $F(c,m,L(c,\ell,m)) > 1505725059/10^7$ on the
+compact frequency interval $c \in [0, q]$ ($q = 33/32$) for all $\ell \ge 2$
+and $|m| \le \ell$.
+
+\section{Excited Modes (\texorpdfstring{$\ell \ge 3$}{l >= 3})}
+\label{sec:excited}
+
+For $c \in [0, q]$ and $x \in [-1,1]$, the bounded multiplication perturbation
+$V_c(x) := 4cx + c^2 p(x)$ obeys the pointwise bounds
+\begin{equation}\label{eq:pert-bound}
+  -4c \le 4cx + c^2 (1 - x^2) \le 4c + c^2.
+\end{equation}
+Because $V_c$ is bounded on $(-1,1)$, adding $V_c$ to $\mathcal{A}_{0,m}$
+preserves the spherical quadratic form domain. Since the regular separated
+angular eigenvalues for fixed $m$ are simple, their index $\ell \ge \max(2,|m|)$
+coincides with the ordered min--max index at $c = 0$. Applying Rayleigh--Ritz
+min--max comparison (formalized abstractly in \texttt{KerrAngular.lean} as
+\texttt{Kerr.minmax\_shift}) to~\eqref{eq:pert-bound} gives
+\begin{equation}\label{eq:minmax-L}
+  \Lambda(c,\ell,m) \ge \ell(\ell+1) - 4 - 4c
+  \implies
+  L(c,\ell,m) \ge L_{\min}(\ell,m,c) := \ell(\ell+1) - 2 - (4+2m)c.
+\end{equation}
+
+\begin{proposition}[Excited-mode lower bound]\label{prop:excited}
+For every $\ell \ge 3$, $|m| \le \ell$, and $c \in [0, 33/32]$, the extremal
+envelope satisfies $F(c,m,L) > 151$.
+\end{proposition}
+
+\begin{proof}
+We partition the excited spectrum into the 27 finite sectors
+$\ell \in \{3,4,5\}$ and the infinite tail $\ell \ge 6$.
+
+\smallskip\noindent\emph{Case 1: $\ell \in \{3,4,5\}$, $|m| \le \ell$.}
+Write $L = L_{\min}(\ell,m,c) + z$ with $z \ge 0$ by~\eqref{eq:minmax-L}, and
+expand $F(c,m,L_{\min}(\ell,m,c) + z) - 151$ in powers of $z$:
+\begin{equation}\label{eq:excited-poly}
+  F\bigl(c,m,L_{\min}(\ell,m,c)+z\bigr) - 151 = \sum_{j=0}^{4} a_{\ell,m,j}(c)\, z^j.
+\end{equation}
+Across the $7 + 9 + 11 = 27$ pairs $(\ell,m)$, this yields $27 \times 5 = 135$
+univariate rational polynomials $a_{\ell,m,j}(c)$ of degree at most $4$.
+Writing $c = q s / (s + t)$ with $s, t \ge 0$ (or equivalently converting to
+the Bernstein basis on $[0, q]$), every single one of the 135 homogeneous
+coefficient forms has strictly positive integer coefficients (1 Bernstein leaf
+per polynomial, 135 leaves total; kernel-checked in \texttt{KerrModes.lean} as
+\texttt{Kerr.excited\_small}). Since $z \ge 0$, it follows that
+$F(c,m,L) > 151$.
+
+\smallskip\noindent\emph{Case 2: $\ell \ge 6$, $|m| \le \ell$.}
+Write $\ell = 6 + h$ with $h \ge 0$. Because $|m| \le \ell$ and
+$0 \le c \le q = 33/32$, we have $(4+2m)c \le (4+2\ell)q$ (which holds uniformly
+for all $m \in [-\ell,\ell]$, including $m < -2$). Define
+\begin{equation}\label{eq:L0-tail}
+  L_0(h) := (6+h)(7+h) - 2 - q\bigl(4 + 2(6+h)\bigr)
+  = \frac{188}{8} + \frac{87}{8} h + h^2 > 0.
+\end{equation}
+By~\eqref{eq:minmax-L}, $L = L_0(h) + z$ for some $z \ge 0$, so in particular
+$L > 0$. Moreover, $c|m \pm c| \le q(\ell + q)$, so dropping the nonnegative
+terms $144c^2(m-c)^2 + 144c^2$ in $F$ yields
+\begin{equation}\label{eq:tail-lower}
+  F(c,m,L) - 151 \ge L^2(L+2)^2 - 40 q(\ell+q) L^2 - 48 q(\ell+q) L - 151.
+\end{equation}
+Substituting $\ell = 6 + h$ and $L = L_0(h) + z$ into the right-hand side
+of~\eqref{eq:tail-lower} produces an explicit bivariate rational polynomial in
+$(h,z)$ whose constant term is strictly positive and whose every monomial
+coefficient is nonnegative on the orthant $h \ge 0$, $z \ge 0$ (verified in
+\texttt{KerrModes.lean} as \texttt{Kerr.tail\_orthant} and
+\texttt{Kerr.excited\_tail}). This eliminates all $\ell \ge 6$ and
+$|m| \le \ell$ simultaneously with zero mode truncation.
+\end{proof}
+
+\section{Ground Sectors (\texorpdfstring{$\ell = 2$}{l = 2}) via Positive Trial Functions}
+\label{sec:ground}
+
+For $\ell = 2$, there are exactly five azimuthal sectors
+$m \in \{-2,-1,0,1,2\}$. On each sector, factor out the regular Jacobi weight
+\begin{equation}\label{eq:weight}
+  w_m(x) := (1-x)^{(2+m)/2} (1+x)^{(2-m)/2}.
+\end{equation}
+On $(-1,1)$, direct differentiation (formalized as \texttt{Kerr.conjugate} in
+\texttt{KerrAngular.lean}) conjugates $\mathcal{L}_{c,m}$ into
+\begin{equation}\label{eq:conjugated}
+  \mathcal{L}_{c,m}(w_m u)(x)
+  = w_m(x)\bigl(-p(x) u''(x) + (2m + 6x) u'(x) + (4 + (4x - 2m)c + p(x)c^2) u(x)\bigr).
+\end{equation}
+By Sturm oscillation theory, the lowest regular eigenfunction $S$ in each
+sector $m \in \{-2,-1,0,1,2\}$ has no interior zeros on $(-1,1)$, so we write
+$S = w_m g$ with $g > 0$ on $(-1,1)$. The physical boundary condition at
+$x = \pm 1$ selects the regular Frobenius branch (excluding the logarithmic
+branch when the indicial exponents differ by an integer), so $g$ and $g'$
+extend continuously to $[-1,1]$.
+
+\begin{lemma}[Weighted Wronskian contact and positive-trial enclosure]\label{lem:contact}
+Let $m \in \{-2,-1,0,1,2\}$, $c \in [0,q]$, and let $S = w_m g$ be a regular
+positive ground eigenmode with eigenvalue $L$ such that $g, g' \in C([-1,1])$
+and $g > 0$ on $(-1,1)$. Let $G \in C^2([-1,1])$ with $D := G'$, and define the
+local quotient
+\begin{equation}\label{eq:local-quotient}
+  Q(c,m,x,D,D') := 4 + (2m + 6x)D - p(x)D' - p(x)D^2 + (4x - 2m)c + p(x)c^2.
+\end{equation}
+Then there exists an interior point $x_* \in (-1,1)$ such that
+$Q(c,m,x_*,D(x_*),D'(x_*)) = L$. Consequently, if
+$|Q(c,m,x,D(x),D'(x)) - P| \le \varepsilon$ for all $x \in (-1,1)$, then
+$|L - P| \le \varepsilon$.
+\end{lemma}
+
+\begin{proof}
+Set $v(x) := \exp(G(x)) > 0$, so that $v' = Dv$, $v'' = (D' + D^2)v$, and the
+conjugated operator~\eqref{eq:conjugated} applied to $v$ equals
+$Q(c,m,x,D,D')\,v$. Define $W(x) := w_m(x)^2 = (1-x)^{2+m}(1+x)^{2-m}$. Since
+$2+m \ge 0$ and $2-m \ge 0$, the flux weight
+\[
+  p(x) W(x) = (1-x)^{3+m}(1+x)^{3-m}
+\]
+has both endpoint exponents $3+m \ge 1$ and $3-m \ge 1$ (even for $m = \pm 2$)
+and satisfies $(pW)' = -(2m+6x)W$ (\texttt{Kerr.jacobi\_flux\_deriv}).
+Hence the weighted Wronskian
+\[
+  \Phi(x) := p(x)W(x)\bigl(g(x)v'(x) - v(x)g'(x)\bigr)
+\]
+is continuous on $[-1,1]$, vanishes at $x = \pm 1$, and on $(-1,1)$ obeys the
+regularized Lagrange identity
+\[
+  \Phi'(x) = W(x)\, g(x)\, v(x)\, \bigl(L - Q(c,m,x,D(x),D'(x))\bigr).
+\]
+By Rolle's theorem, $\Phi'(x_*) = 0$ for some $x_* \in (-1,1)$. Since
+$W(x_*) g(x_*) v(x_*) > 0$, we conclude $Q(c,m,x_*,D(x_*),D'(x_*)) = L$.
+This contact lemma is formalized in \texttt{KerrCore.lean} as
+\texttt{sturm\_contact} and \texttt{ground\_enclosure}.
+\end{proof}
+
+\subsection{Rational Quasimode Construction and Tail Majorant}
+\label{sec:quasimode}
+
+To apply Lemma~\ref{lem:contact}, we choose an exact rational polynomial ansatz
+\[
+  D(x,c) = \sum_{k=1}^{N} d_k(x)\, c^k,
+\]
+where each $d_k(x) \in \mathbb{Q}[x]$. In the local
+quotient~\eqref{eq:local-quotient}, adding a monomial correction
+$\gamma x^{n-1}$ to $d_k(x)$ shifts the $x^n$ coefficient of
+$(2m+6x)d_k(x) - p(x)d_k'(x)$ by $(n+5)\gamma$. Because $n + 5 \ge 6 > 0$ for
+every $n \ge 1$, descending elimination in $x$ from the top degree down to
+degree~$1$ uniquely cancels all $x$-dependence in $Q$ through order $c^N$,
+leaving an exact rational polynomial $P_m(c) \in \mathbb{Q}[c]$ of degree $N$
+independent of $x$.
+
+Above order $c^N$, only the quadratic term $-p(x)D(x,c)^2$ contributes to
+$Q(c,m,x,D,D') - P_m(c)$. Since $|x| \le 1$ and $0 \le p(x) \le 1$ on $[-1,1]$,
+summing the $\ell^1$-norms of the $x$-polynomial coefficients for each power
+$c^r$ ($N+1 \le r \le 2N$) and bounding $c^{r-(N+1)} \le q^{r-(N+1)}$ produces
+an explicit rational constant $K_m = A_m / B_m > 0$ such that
+\begin{equation}\label{eq:tail-bound}
+  \bigl|L(c,2,m) - P_m(c)\bigr| \le K_m c^{N+1} \qquad \text{for all } c \in [0,q],
+\end{equation}
+with $K_m q^{N+1} < 1$. We take truncation order $N = 10$ for the four
+non-critical sectors $m \in \{-2,-1,0,1\}$ and $N = 20$ for the critical sector
+$m = 2$. Table~\ref{tab:ground-trials} summarizes the five certified ground
+trials from \texttt{KerrGroundData.lean} and \texttt{KerrTrials.lean}.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact rational ground-sector trials ($\ell = 2$, $q = 33/32$) in
+\texttt{KerrGroundData.lean}. Every constant $K_m = A_m/B_m$ is represented as
+an exact rational in Lean, Python, and C++17; decimal magnitudes are displayed
+for orientation.}
+\label{tab:ground-trials}
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Sector $m$ & Order $N$ & Tail power $N+1$ & $K_m$ (approx.) & $K_m q^{N+1}$ (approx.) & $24000 K_m q^{N+1}$ (approx.) \\
+\midrule
+$-2$ & $10$ & $11$ & $1.815 \times 10^{-5}$ & $2.546 \times 10^{-5}$ & $6.109 \times 10^{-1}$ \\
+$-1$ & $10$ & $11$ & $1.156 \times 10^{-5}$ & $1.622 \times 10^{-5}$ & $3.894 \times 10^{-1}$ \\
+$0$  & $10$ & $11$ & $5.788 \times 10^{-6}$ & $8.119 \times 10^{-6}$ & $1.949 \times 10^{-1}$ \\
+$+1$ & $10$ & $11$ & $1.156 \times 10^{-5}$ & $1.622 \times 10^{-5}$ & $3.894 \times 10^{-1}$ \\
+$+2$ & $20$ & $21$ & $3.158 \times 10^{-10}$ & $6.026 \times 10^{-10}$ & $1.446 \times 10^{-5}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At the critical witness frequency $t = 92331/125000 = 0.738648$, the order-$20$
+tail error shrinks to $K_2 t^{21} \approx 5.4 \times 10^{-13}$ and its
+transferred envelope half-width to $24000 K_2 t^{21} \approx 1.3 \times 10^{-8}$,
+more than an order of magnitude tighter than the $2 \times 10^{-7}$ enclosure
+width in Theorem~\ref{thm:main}.
+
+\subsection{Algebraic Divided-Difference Lipschitz Transfer}
+\label{sec:transfer}
+
+Applying Lemma~\ref{lem:contact} with the constant trial $G \equiv 0$
+($D \equiv 0$) yields the crude uniform bound
+\begin{equation}\label{eq:crude-L}
+  |L| \le \sup_{x \in (-1,1)} \bigl|4 + (4x - 2m)c + p(x)c^2\bigr|
+  \le 4 + 8q + q^2 < 14
+\end{equation}
+for all $|m| \le 2$ and $c \in [0,q]$ (proved in \texttt{KerrWitness.lean} as
+\texttt{RegularGround.crude}). Since $|L - P_m(c)| \le K_m q^{N+1} < 1$, both
+$|L| \le 15$ and $|P_m(c)| \le 15$.
+
+To transfer~\eqref{eq:tail-bound} to the quartic extremal envelope $F(c,m,L)$
+without invoking the mean value theorem, we apply the algebraic
+divided-difference identity (proved as \texttt{quartic\_lipschitz} in
+\texttt{KerrTransfer.lean}):
+\begin{equation}\label{eq:div-diff}
+  F(c,m,L) - F(c,m,P) = (L - P)\Bigl[(L+P)\bigl(L^2 + P^2 + 4 + 40c(m-c)\bigr)
+  + 4(L^2 + LP + P^2) + 48c(m+c)\Bigr].
+\end{equation}
+For $|c| \le q = 33/32$, $|m| \le 2$, and $|L|, |P| \le 15$, the bracketed
+factor is bounded in absolute value by
+\[
+  30\bigl(2 \cdot 15^2 + 4 + 40q(2+q)\bigr) + 4(3 \cdot 15^2) + 48q(2+q) < 24000.
+\]
+Hence \texttt{Kerr.transfer} and \texttt{Kerr.Ground.Valid.radial\_envelopes}
+yield the exact polynomial lower and upper envelopes
+\begin{equation}\label{eq:envelopes}
+  F\bigl(c,m,P_m(c)\bigr) - 24000 K_m c^{N+1}
+  \le F(c,m,L)
+  \le F\bigl(c,m,P_m(c)\bigr) + 24000 K_m c^{N+1}
+\end{equation}
+for all $c \in [0,q]$ and $m \in \{-2,-1,0,1,2\}$.
+
+\section{Exact Certificates, Witness, and Negative Mutation Check}
+\label{sec:certs}
+
+\subsection{Lean~4.33.1 Quadratic Minorant and Horner Certificates}
+\label{sec:lean-certs}
+
+In the Lean~4.33.1 development, all five ground-sector lower bounds on
+$[0, 33/32]$ are verified directly inside the Lean kernel via integer
+arithmetic (\texttt{decide +kernel}, with zero \texttt{native\_decide}):
+\begin{itemize}
+\item \textbf{Non-critical sectors ($m \le 1$):}
+  For $m \in \{-2,-1,0,1\}$, the modules \texttt{KerrHorner} and
+  \texttt{KerrGroundBounds} certify $F(c,m,P_m(c)) - 24000 K_m c^{11} > 151$
+  across $[0, 33/32]$ via exact integer Horner interval bounds
+  (\texttt{subdivide\_sound}): sectors $m \in \{-2,-1,0\}$ pass at
+  subdivision depth~$0$ (a single interval covering $[0,33/32]$), and $m = 1$
+  passes at subdivision depth~$3$.
+\item \textbf{Critical ground sector ($m = 2$):}
+  Define the degree-$80$ rational lower envelope
+  \[
+    E(c) := F\bigl(c, 2, P_2(c)\bigr) - 24000 K_2 c^{21},
+    \qquad
+    t := \frac{92331}{125000} = 0.738648.
+  \]
+  In \texttt{KerrQuadratic.lean}, two fraction-free synthetic divisions of the
+  integer-cleared polynomial $E(c)$ by $125000 c - 92331$, followed by a single
+  integer Horner lower bound on the resulting quotient over the entire interval
+  $[0, 33/32]$, prove (\texttt{Kerr.Ground.quadratic\_bound})
+  \begin{equation}\label{eq:quad-minorant}
+    E(c) > 150.572505988 - \frac{3}{100000}|c - t| + 52(c - t)^2
+    \qquad \text{for all } c \in [0, 33/32].
+  \end{equation}
+  Completing the square in~\eqref{eq:quad-minorant} yields
+  \begin{equation}\label{eq:strict-margin}
+    E(c) > 150.572505988 - \frac{(3/10^5)^2}{4 \cdot 52}
+    > \frac{1505725059001}{10^{10}} = 150.5725059001,
+  \end{equation}
+  supplying a uniform strict margin of $10^{-10}$ above $150.5725059$.
+  Because this uniform margin holds across every frequency and mode, taking the
+  infimum preserves strict inequality: $b_* \ge 150.5725059001 > 150.5725059$.
+  Moreover, whenever $|c - t| \ge 48/10^6$---which covers both
+  $[0,\, 7386/10000]$ and $[7387/10000,\, 33/32]$ since
+  $t = 0.738648$---the right-hand side of~\eqref{eq:quad-minorant} strictly
+  exceeds $150.5725061$, simultaneously proving~\eqref{eq:critical-window}
+  (\texttt{Kerr.critical\_window}).
+\end{itemize}
+
+\subsection{Independent Rational Bernstein Certificates (Python and C++17)}
+\label{sec:bernstein}
+
+As an independent certificate family, both external exact-arithmetic verifiers
+certify strict positivity of a univariate rational polynomial $r(c)$ on a
+closed rational interval $[a,b]$ by applying the affine map $c = a + (b-a)u$
+($u \in [0,1]$), converting monomial coefficients $a_i$ to the degree-$n$
+Bernstein basis $b_k = \sum_{i=0}^{k} a_i \binom{k}{i}/\binom{n}{i}$, and
+clearing denominators by a positive integer factor. If $\min_k b_k > 0$, then
+$r(c) > 0$ throughout $[a,b]$ since the Bernstein basis polynomials are
+nonnegative and sum to $1$. Otherwise, if $\min(b_0,b_n) > 0$, exact
+integer-scaled midpoint de Casteljau subdivision bisects the interval (its
+soundness is itself formalized in \texttt{KerrCore.lean} as
+\texttt{Kerr.casteljau\_bisect}); endpoint failure or depth exhaustion aborts
+with nonzero exit status.
+
+On $[0, 33/32]$, the Bernstein verifier certifies:
+\begin{itemize}
+\item $F > 151$ in $1$ Bernstein leaf per sector for each $m \in \{-2,-1,0,1\}$;
+\item $F > 1505725059/10^7$ in $13$ closed Bernstein leaves for $m = 2$,
+  whose minimum unscaled leaf coefficient supplies a strictly positive uniform
+  margin for the infimum;
+\item $F > 1505725061/10^7$ on both $[0,\, 3693/5000]$ and
+  $[7387/10000,\, 33/32]$, independently confirming~\eqref{eq:critical-window}.
+\end{itemize}
+
+\subsection{Strictly Subextremal Witness and Negative Mutation Check}
+\label{sec:witness}
+
+To prove the upper bound of Theorem~\ref{thm:main} strictly inside the
+subextremal domain $|a| < M$, take
+\begin{equation}\label{eq:witness-params}
+  M = 1, \qquad \ell = m = 2, \qquad
+  t = c = \frac{92331}{125000}, \qquad
+  u = \omega = t + 10^{-12}, \qquad
+  a = \frac{t}{u} < 1.
+\end{equation}
+At $c = t$, the order-$20$ trial~\eqref{eq:tail-bound} encloses the shifted
+angular eigenvalue in the rational interval
+\[
+  -\frac{8023981101}{10^{10}} < L(t,2,2) < -\frac{8023981100}{10^{10}}.
+\]
+Evaluating the upper envelope~\eqref{eq:envelopes} at $c = t$ gives
+$F(t,2,L) < 15057250602/10^8$, and adding the strictly positive subextremal
+correction $144(u^2 - t^2) = 144(2t \cdot 10^{-12} + 10^{-24})$ yields
+\begin{equation}\label{eq:witness-bound}
+  \Ctwo\bigl(1,\, t/u,\, u,\, 2,\, 2\bigr)
+  = F(t,2,L) + 144(u^2 - t^2)
+  < \frac{15057250605}{10^8} = 150.57250605
+  < \frac{1505725061}{10^7}.
+\end{equation}
+This witness is kernel-checked in \texttt{KerrWitness.lean}
+(\texttt{Kerr.Ground.witness\_bound}) and in both external verifiers.
+
+As a negative mutation (sensitivity) test, replacing only the target lower
+endpoint $150.5725059$ by $150.57250605$---a value strictly between the proved
+endpoints and above the admissible witness~\eqref{eq:witness-bound}---causes
+both verifiers to exit with status~$1$ (\texttt{Bernstein certificate failed})
+during the critical $(\ell,m) = (2,2)$ check immediately after passing
+$(\ell,m) = (2,1)$ with identical stdout prefixes.
+
+\section{Lean~4.33.1 Formalization and Explicit Trust Boundary}
+\label{sec:lean}
+
+The complete proof is formalized in 13 Lean~4.33.1 modules
+(\texttt{leanprover/lean4:v4.33.1}, Mathlib commit
+\texttt{0df444a360ea}\footnote{Full Mathlib commit hash:
+\texttt{0df444a360eaa60ab8c11dca51a86af692955474}.}), totaling 1{,}396 lines of
+code and 76 theorems and lemmas. Rebuilt cleanly from scratch with
+\texttt{-j1} and \texttt{-DwarningAsError=true}, all 13 modules elaborate and
+typecheck in $62.93\text{ s}$ with \texttt{0 sorry}, \texttt{0 native\_decide},
+and \texttt{0} custom axioms. Table~\ref{tab:lean-modules} gives the complete
+module-by-module inventory.
+
+\begin{table}[htbp]
+\centering
+\caption{Complete module inventory of the 13-file Lean~4.33.1 formalization
+(total: 1{,}396~LOC, 76 theorems/lemmas, \texttt{0 sorry},
+\texttt{0 native\_decide}, \texttt{0} custom axioms).}
+\label{tab:lean-modules}
+\small
+\begin{tabular}{@{}lrr>{\raggedright\arraybackslash}p{0.56\textwidth}@{}}
+\toprule
+Module & LOC & Thms & Mathematical content \\
+\midrule
+\texttt{KerrCore} & 227 & 12 & Product identity (\texttt{radial\_product}), extremal envelope (\texttt{extremal\_le\_radial}), high-frequency cutoff (\texttt{large\_frequency}), Jacobi flux identity, Wronskian contact (\texttt{sturm\_contact}), \texttt{ground\_enclosure}, \texttt{casteljau\_bisect} \\
+\texttt{KerrAngular} & 85 & 4 & Jacobi weight derivative, interior operator conjugation (\texttt{conjugate}), regular factor ODE, abstract Rayleigh--Ritz shift (\texttt{minmax\_shift}) \\
+\texttt{KerrModes} & 78 & 5 & Excited-mode certificates for all 27 finite sectors $\ell \in \{3,4,5\}$ (\texttt{excited\_small}) and infinite orthant tail $\ell \ge 6$ (\texttt{excited\_tail}) \\
+\texttt{KerrPolynomial} & 180 & 7 & Integer polynomial evaluation over $\mathbb{R}$, rational endpoint scaling, lower-envelope polynomial lifting (\texttt{lowerPoly\_spec}) \\
+\texttt{KerrGroundData} & 121 & 0 & Exact rational coefficients, denominators, and tail majorants $A_m/B_m$ for the five $\ell = 2$ ground trials \\
+\texttt{KerrHorner} & 76 & 3 & Integer Horner interval lower-bound soundness (\texttt{horner\_sound}, \texttt{subdivide\_sound}) and synthetic division specification (\texttt{divide\_spec}) \\
+\texttt{KerrResidual} & 193 & 10 & Bivariate polynomial differentiation, order-$N$ coefficient cancellation (\texttt{cancellation\_spec}), exact tail residual majorization \\
+\texttt{KerrTrials} & 61 & 8 & Primitive exponential trial construction, \texttt{Valid.encloses}, kernel validation of all five ground trials (\texttt{negTwo\_valid} through \texttt{two\_valid}) \\
+\texttt{KerrTransfer} & 44 & 2 & Exact algebraic divided-difference bound (\texttt{quartic\_lipschitz}, constant $24000$) and envelope transfer (\texttt{transfer}) \\
+\texttt{KerrWitness} & 67 & 4 & Constant-trial crude bound (\texttt{RegularGround.crude}), \texttt{Valid.radial\_envelopes}, and subextremal witness (\texttt{witness\_bound}) \\
+\texttt{KerrQuadratic} & 105 & 11 & Double fraction-free synthetic division at $t = 92331/125000$, global quadratic minorant~\eqref{eq:quad-minorant}, left/right window bounds \\
+\texttt{KerrGroundBounds} & 38 & 5 & Closed-interval Horner lower bounds $> 151$ for $m \in \{-2,-1,0,1\}$ (\texttt{negTwo\_floor} through \texttt{one\_floor}) \\
+\texttt{KerrFloor} & 121 & 5 & \texttt{AngularSpectrum} interface, mode split, reflection symmetry, \texttt{mode\_floor}, \texttt{floor\_enclosure}, and \texttt{critical\_window} \\
+\midrule
+\textbf{Total (13 modules)} & \textbf{1{,}396} & \textbf{76} & \textbf{0 \texttt{sorry}, 0 \texttt{native\_decide}, standard kernel axioms only} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The three top-level exported theorems audited in \texttt{KerrFloor.lean} are:
+\begin{itemize}
+\item \texttt{Kerr.floor\_enclosure}: for every \texttt{S : AngularSpectrum},
+  proves the strict rational enclosure
+  $1505725059/10^7 < \inf(\mathrm{values}\ S) < 1505725061/10^7$.
+\item \texttt{Kerr.critical\_window}: proves that every regular ground mode at
+  $m = 2$, $c \in [0,33/32]$ with $F(c,2,L) \le 1505725061/10^7$ satisfies
+  $7386/10000 < c < 7387/10000$.
+\item \texttt{Kerr.casteljau\_bisect}: proves soundness of midpoint de Casteljau
+  Bernstein subdivision.
+\end{itemize}
+For all three theorems, \texttt{\#print axioms} reports strictly the standard
+Lean foundation
+\[
+  \bigl\{\texttt{propext},\ \texttt{Classical.choice},\ \texttt{Quot.sound}\bigr\},
+\]
+with no custom axioms, no \texttt{sorryAx}, and no compiler-trusted
+\texttt{Lean.ofReduceBool} (all decidable integer checks use kernel reduction
+via \texttt{decide +kernel}).
+
+\subsection{Explicit Analytic Trust Boundary (\texttt{AngularSpectrum})}
+\label{sec:trust-boundary}
+
+For complete transparency, \texttt{Kerr.floor\_enclosure} takes as input an
+instance of the structure \texttt{AngularSpectrum} (\texttt{KerrFloor.lean},
+lines~10--16), which packages exactly four textbook regular Sturm--Liouville
+and Teukolsky--Starobinsky spectral properties of the physical angular
+operator:
+\begin{enumerate}
+\item \texttt{reflection}: $L(-m,\ell,-c) = L(m,\ell,c)$ for all
+  $m,\ell \in \mathbb{Z}$ and $c \in \mathbb{R}$.
+\item \texttt{angular\_nonneg}: $B(c,m,L(m,\ell,c)) \ge 0$ for all
+  $\ell \ge 2$, $|m| \le \ell$, and $c \in \mathbb{R}$.
+\item \texttt{comparison}: $L(m,\ell,c) \ge \ell(\ell+1) - 2 - (4+2m)c$ for
+  all $\ell \ge 2$, $|m| \le \ell$, and $c \in [0, 33/32]$.
+\item \texttt{ground}: for all $|m| \le 2$ and $c \in [0, 33/32]$, existence
+  of a \texttt{RegularGround m c (L m 2 c)} witness (an interior-positive
+  solution $w_m g$ of $\mathcal{L}_{c,m}(w_m g) = L w_m g$ with
+  $g, g' \in C([-1,1])$).
+\end{enumerate}
+
+Every one of these four properties is a standard theorem of regular
+Sturm--Liouville theory and~\cite{CasalsTdC2021}, and the supporting interior
+lemmas (\texttt{conjugate}, \texttt{sturm\_contact}, \texttt{minmax\_shift},
+and \texttt{radial\_product}) are already proved in Lean. Constructing the unbounded self-adjoint spin-weighted
+spheroidal operator on $L^2(-1,1)$ inside Mathlib to instantiate
+\texttt{AngularSpectrum} directly from the Kerr PDE remains an open
+formalization project; conditional on \texttt{AngularSpectrum}, the entire
+quantitative proof of Theorem~\ref{thm:main} is unconditionally kernel-checked
+in Lean~4.33.1.
+
+\section{Dual-Language Exact Verification Suite and Reproducibility}
+\label{sec:verifiers}
+
+Independent of the Lean~4.33.1 formalization, the archival artifact~\cite{Garman2026Zenodo}
+provides two separate exact-arithmetic implementations that reconstruct every
+quasimode, tail majorant, excited-mode polynomial, Bernstein certificate, and
+strictly subextremal witness from scratch:
+\begin{itemize}
+\item \textbf{Python/SymPy (\texttt{seed/verify\_kerr.py}):} exact rational
+  arithmetic using SymPy~1.14.0 (\texttt{sp.Rational}, \texttt{sp.Poly} over
+  $\mathbb{Q}$).
+\item \textbf{C++17 (\texttt{verify\_kerr.cpp}, \texttt{exact.hpp}):}
+  a standalone verifier linked against OpenSSL \texttt{BIGNUM}
+  (\texttt{-lcrypto}) and compiled under \texttt{-std=c++17} \texttt{-O2}
+  \texttt{-Wall} \texttt{-Wextra} \texttt{-Werror} with fatal UBSan
+  (\texttt{-fsanitize=undefined} and \texttt{-fno-sanitize-recover=undefined}),
+  using affine Horner change of variables and factorial denominator clearing.
+\end{itemize}
+Executing \texttt{./check\_verifiers.sh} compiles and runs both
+implementations, asserts byte-for-byte stdout equality via \texttt{cmp}, and
+runs the negative mutation test at $150.57250605$ on both binaries. Both
+verifiers emit the identical 601-byte verification receipt with SHA-256 digest
+\[
+  \texttt{4e8a4a9b2f2e84e95b7ddfe953d05dc946b532c9b45dc2e4b747e683205bc17e}.
+\]
+No floating-point arithmetic, numerical eigenvalue solver, or fitted sample
+enters any comparison in the Lean proof or either external verifier. All 13
+Lean~4.33.1 modules, build scripts, and dual-language verifiers are openly
+archived on Zenodo~\cite{Garman2026Zenodo} and in the public repository
+\url{https://github.com/idirectships/general-relativity-black-hole-theorems}.
+
+\FloatBarrier
+
+\begin{thebibliography}{11}
+
+\bibitem{CasalsTdC2021}
+M.~Casals and R.~Teixeira da Costa,
+\emph{Hidden spectral symmetries and mode stability of subextremal Kerr(--de Sitter) black holes},
+Classical and Quantum Gravity \textbf{38} (2021), 165016,
+\href{https://arxiv.org/abs/2102.06734}{\texttt{arXiv:2102.06734}}.
+
+\bibitem{Chandrasekhar1983}
+S.~Chandrasekhar,
+\emph{The Mathematical Theory of Black Holes},
+International Series of Monographs on Physics, Vol.~69,
+Oxford University Press, Oxford, 1983.
+
+\bibitem{DafermosHolzegelRodnianski2019}
+M.~Dafermos, G.~Holzegel, and I.~Rodnianski,
+\emph{Boundedness and decay for the Teukolsky equation on Kerr spacetimes I: The case $|a| \ll M$},
+Annals of PDE \textbf{5} (2019), 2,
+\href{https://arxiv.org/abs/1711.07944}{\texttt{arXiv:1711.07944}}.
+
+\bibitem{deMouraUllrich2021}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean~4 Theorem Prover and Programming Language},
+in \emph{Automated Deduction -- CADE 28},
+Lecture Notes in Computer Science, Vol.~12699,
+Springer, 2021, pp.~625--635.
+
+\bibitem{Garman2026Zenodo}
+D.~Garman,
+\emph{Sharp Uniform Enclosure of the Spin-2 Kerr Teukolsky--Starobinsky Constant: Lean 4.33.1 Formalization and Dual-Language Exact Verifiers},
+Zenodo, 2026,
+\href{https://doi.org/10.5281/zenodo.24669305}{doi:\allowbreak 10.5281/\allowbreak zenodo.24669305}.
+
+\bibitem{PressTeukolsky1973}
+W.~H.~Press and S.~A.~Teukolsky,
+\emph{Perturbations of a rotating black hole. II. Dynamical stability of the Kerr metric},
+Astrophysical Journal \textbf{185} (1973), 649--674.
+
+\bibitem{ShlapentokhRothmanTeixeiraDaCosta2020}
+Y.~Shlapentokh-Rothman and R.~Teixeira da Costa,
+\emph{Boundedness and decay for the Teukolsky equation on Kerr in the full subextremal range $|a| < M$: frequency space analysis},
+\href{https://arxiv.org/abs/2007.07211}{\texttt{arXiv:2007.07211}} (2020).
+
+\bibitem{StarobinskyChurilov1973}
+A.~A.~Starobinsky and S.~M.~Churilov,
+\emph{Amplification of electromagnetic and gravitational waves scattered by a rotating black hole},
+Zh.\ Eksp.\ Teor.\ Fiz.\ \textbf{65} (1973), 3--11
+[Sov.\ Phys.\ JETP \textbf{38} (1974), 1--5].
+
+\bibitem{Teukolsky1973}
+S.~A.~Teukolsky,
+\emph{Perturbations of a rotating black hole. I. Fundamental equations for gravitational, electromagnetic, and neutrino-field perturbations},
+Astrophysical Journal \textbf{185} (1973), 635--648.
+
+\bibitem{TeukolskyPress1974}
+S.~A.~Teukolsky and W.~H.~Press,
+\emph{Perturbations of a rotating black hole. III. Interaction of the hole with gravitational and electromagnetic radiation},
+Astrophysical Journal \textbf{193} (1974), 443--461.
+
+\bibitem{Whiting1989}
+B.~F.~Whiting,
+\emph{Mode stability of the Kerr black hole},
+Journal of Mathematical Physics \textbf{30} (1989), 1301--1305.
+
+\end{thebibliography}
+
+\end{document}

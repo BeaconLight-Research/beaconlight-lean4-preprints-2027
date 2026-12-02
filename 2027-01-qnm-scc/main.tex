@@ -1,0 +1,1123 @@
+\ifx\XeTeXrevision\undefined
+  \pdfoutput=1
+\fi
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdfauthor={Drew Garman},
+  pdftitle={Certified Quasinormal Mode Enclosures and Strong Cosmic Censorship in Charged and Rotating de Sitter Black Holes}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Certified Quasinormal Mode Enclosures and Strong Cosmic Censorship\\
+in Charged and Rotating de Sitter Black Holes}
+\author{Drew Garman\\
+\small BeaconLight Research, Garman Unified Systems}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained framework of certified spectral enclosures for linear
+quasinormal modes (QNMs) and Strong Cosmic Censorship (SCC) across charged and
+rotating four-dimensional de Sitter black holes: Reissner--Nordstr\"om--de Sitter
+(RNdS), Kerr--Newman--de Sitter (KNdS), and rotating Kerr--de Sitter (KdS).
+The verification obeys an explicit two-layer trust boundary: (i) all Frobenius
+and ordinary Taylor-chart shooting, Neumann-tail bounds, dual-number frequency
+derivatives, interior Cauchy-horizon Wronskians, and nested Rouch\'e contour
+margins execute in zero-float, outward-rounded $2^{-120}$ integer-dyadic
+arithmetic (\texttt{python3 -I -S}, AST-gated in the coupled studies), while
+(ii) five Lean~4.33.1 modules (55 public theorems, 550~LOC, \texttt{0 sorry},
+\texttt{0 native\_decide}, standard kernel axioms only) formally certify the
+Neumann-tail induction, quartic horizon factorizations, Kodama--Ishibashi root
+identities, $\beta \lessgtr 1/2$ threshold equivalences, and interval-ordering
+inequalities. Five main results are established: (1) on a closed two-parameter
+RNdS rectangle, a certified $\ell=1$ neutral scalar mode bounds the exterior
+spectral gap ratio by $\beta < 0.3321049 < 1/3$ across 178 charts while the
+photon-sphere ratio exceeds $1/2$; (2) on a closed KNdS parameter box, a
+transmitted axisymmetric scalar dipole crosses $\beta_1 = 1/2$ uniquely and
+transversely at $a_* \in (453/2048, 455/2048)$, localized on a refined fiber to
+$14880698 < 2^{26} a_* < 14880699$; (3) at $\ell=2$ on near-extremal RNdS,
+coupled Kodama--Ishibashi gravito-electromagnetic modes $(\Phi_+, \Phi_-)$ and
+the neutral scalar $S$ satisfy the strict transmitted hierarchy
+$1/2 < \beta_S < \beta_{\Phi_+} < \beta_{\Phi_-}$ with
+$\beta_{\Phi_+} - \beta_S \ge 0.470483$; (4) across three RNdS charge slices
+($r_- \in \{3/4, 13/16, 57/64\}$), 36 transmitted modes ($\ell \in \{2,3,4\}$
+plus an $\ell=2$ overtone window) exhibit an explicit Slice~B SCC window
+$\beta_S < 1/2 < \beta_{\Phi_+} < \beta_{\Phi_-}$, an $\ell=2$ overtone
+inversion $\beta_{\Phi_+} < \beta_S < \beta_{\Phi_-}$, charge monotonicity,
+and a $10^{-5}$ de Sitter ladder; and (5) on slow-rotation near-Nariai KdS
+boxes, nested Rouch\'e isolation certifies 16 coupled spin-weight modes
+($s \in \{0,\pm 1,\pm 2\}$, $\ell \in \{1,2\}$, $m=\pm 1$) with uniform Zeeman
+split $\operatorname{Re}(\omega_+ - \omega_-) \in [4194047, 4196609]/2^{48}$,
+a strict real-frequency hierarchy, and an explicit algebraic derivation
+correcting a printed sign erratum in Eq.~(3.1) of Suzuki--Takasugi--Umetsu
+(1998).
+\end{abstract}
+
+\section{Introduction, Physical Context, and Trust Boundary}
+\label{sec:intro}
+
+Penrose's Strong Cosmic Censorship (SCC) conjecture~\cite{Penrose} asserts that
+for generic asymptotically flat or cosmological initial data, the maximal Cauchy
+development of Einstein's equations is inextendible beyond its Cauchy horizon
+as a suitably regular spacetime. In Christodoulou's modern $H^1_{\mathrm{loc}}$
+formulation~\cite{Christodoulou}, failure of extendibility as a weak solution
+with locally square-integrable Christoffel symbols corresponds, for linear
+perturbation fields on subextremal de Sitter black holes, to blow-up of the
+local $H^1$ energy at the Cauchy horizon. While the $C^0$ stability of the Kerr
+Cauchy horizon~\cite{DafermosLuk} and the global nonlinear stability of slowly
+rotating Kerr--de Sitter exteriors~\cite{HintzVasyActa} establish the geometric
+setting, linear wave analysis near cosmological Cauchy horizons~\cite{HintzVasy}
+and nonlinear spherical Einstein--Maxwell-scalar studies~\cite{LukOh} show that
+regularity at the inner horizon $r_-$ is governed by the dimensionless spectral
+gap ratio
+\begin{equation}
+  \beta := \frac{\alpha_{\mathrm{gap}}}{\kappa_-}, \qquad
+  \alpha_{\mathrm{gap}} := \inf_{\omega \neq 0} (-\operatorname{Im}\omega),
+\end{equation}
+where $\kappa_-$ is the Cauchy-horizon surface gravity. For an individual
+quasinormal mode (QNM) with damping rate $s = -\operatorname{Im}\omega > 0$
+whose transmission amplitude onto the singular branch $(r - r_-)^{+s/(2\kappa_-)}$
+at the right future Cauchy horizon is nonzero, its transverse derivative scales
+as $(r - r_-)^{\beta - 1}$ and fails to lie in $L^2_{\mathrm{loc}}$ if and only
+if $\beta \le 1/2$.
+
+Numerical studies by Cardoso, Costa, Destounis, Hintz, and Jansen~\cite{CCDHJ},
+Dias, Reall, and Santos~\cite{DRS18,DRS19}, Dias, Eperon, Reall, and
+Santos~\cite{DERS}, and Davey, Dias, and Sola Gil~\cite{DDSG} mapped out a rich
+landscape of photon-sphere, de Sitter, and near-extremal QNM families across
+RNdS, KdS, and KNdS spacetimes, revealing that charged de Sitter black holes can
+violate the $H^1_{\mathrm{loc}}$ linear scalar SCC threshold ($\beta > 1/2$)
+near extremality, whereas coupled gravito-electromagnetic perturbations and
+rotation shift the regularity hierarchy substantially. Because these transitions
+occur in near-extremal regimes where $r_+ - r_-$ or $r_c - r_+$ is small and
+multiple Frobenius branches interact near $\beta = 1/2$, floating-point
+shooting alone cannot exclude spurious numerical roots, hidden Frobenius
+resonances ($s/\kappa_j \in \mathbb{Z}$), or vanishing interior transmission.
+
+This paper consolidates five self-contained, exact-arithmetic spectral
+enclosures across RNdS, KNdS, and KdS black holes into a unified analytical
+and computational treatment. Every master ODE, Frobenius recurrence, Neumann
+remainder estimate, Schur contraction, Rouch\'e count, and algebraic identity is
+presented explicitly below.
+
+\paragraph{Unified notation.}
+Throughout the paper, horizon radii are strictly ordered as
+$0 < r_- < r_+ < r_c$ (inner Cauchy, event, and cosmological horizons), with
+fourth negative quartic root $r_4 = -(r_- + r_+ + r_c)$. The symbol $a \ge 0$
+denotes the Kerr or Kerr--Newman spin parameter exclusively (never a horizon
+radius; shifted inner-horizon coordinates are denoted $b$). We write
+$h := \Lambda/3 > 0$, $\alpha := h a^2$, and $\Xi := 1 + \alpha$. Surface
+gravities are $\kappa_j > 0$ ($j \in \{-, +, c\}$). Purely damped modes have
+$\omega = -i s$ with $s > 0$ and per-mode regularity ratio $\beta := s/\kappa_-$.
+Exterior matching determinants are denoted $\mathcal{D}(s)$ and interior
+Cauchy-horizon transmission Wronskians $\mathcal{J}(s)$. In rotating KdS
+(Section~\ref{sec:kds}), $\epsilon := (r_c - r_+)/2 > 0$ parameterizes the
+near-Nariai separation and $v := (\Xi/\epsilon)[(1+a^2)\omega - a m]$ denotes
+the scaled Nariai frequency.
+
+\paragraph{Explicit two-layer trust boundary.}
+To keep the verification architecture completely transparent to referees, we
+separate all machine-checked claims into two distinct layers summarized in
+Table~\ref{tab:trust}:
+\begin{itemize}
+  \item \textbf{Layer 1 (Zero-float $2^{-120}$ dyadic ODE and spectral engine):}
+    Standalone Python~3 standard-library verifiers executed in isolated mode
+    (\texttt{python3 -I -S}, with an AST self-gate forbidding float/complex
+    literals, true division, negative exponents, and numeric libraries in the
+    coupled studies). They perform directed outward-rounded integer-dyadic
+    interval arithmetic on a $2^{-120}$ grid to certify Frobenius and ordinary
+    Taylor-chart shooting, Neumann-tail bounds, dual-number frequency
+    derivatives, Cauchy-horizon Wronskians $\mathcal{J}$, Temple/Hellmann--Feynman
+    angular bounds, and nested Schur/Rouch\'e contour margins, cross-checked by
+    independent \texttt{--alt} replays and \texttt{--mutate} negative controls.
+  \item \textbf{Layer 2 (Lean~4.33.1 kernel):}
+    Five standalone Lean~4.33.1 modules totaling 55 public theorems (550~LOC)
+    compiled with \texttt{0 sorry}, \texttt{0 native\_decide}, and standard
+    axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+    They formalize the Neumann-tail geometric induction (\texttt{NeumannTail.lean}),
+    exact quartic horizon factorizations, Kodama--Ishibashi coupling-root
+    identities, $\beta \lessgtr 1/2$ threshold equivalences, and kernel-checked
+    ordering, monotonicity, Zeeman-split, and margin theorems on the transcribed
+    integer enclosures.
+\end{itemize}
+Analytic continuation across ordinary points, the implicit function theorem,
+complex-analytic monodromy, and Rouch\'e's theorem are standard paper-level
+theorems whose finite numerical hypotheses are discharged by Layer~1; they are
+not formalized inside Lean. Physically, every theorem certifies explicit modes
+in bounded parameter boxes and makes no claim regarding global all-mode spectral
+gaps, generic initial-data excitation, or nonlinear stability.
+
+\begin{table}[htbp]
+\centering
+\caption{Overview of the five consolidated studies and the explicit two-layer
+trust boundary (Layer~1: zero-float $2^{-120}$ dyadic \texttt{python3 -I -S}
+verifier; Layer~2: Lean~4.33.1 kernel, \texttt{0 sorry}, \texttt{0 native\_decide}).}
+\label{tab:trust}
+\smallskip
+{\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{2.2cm}l@{}}
+\toprule
+Study / Spacetime & Layer~1 ($2^{-120}$ dyadic engine) & Layer~2 (Lean~4.33.1 kernel) & Lean Size & Archive \\
+\midrule
+RNdS scalar $\ell=1$ (Sec.~\ref{sec:rnds-scalar}) &
+178 charts ($N=18$), $D(s)$ sign change, $\beta < 0.3321049 < 1/3$, photon sphere $>1/2$ &
+Neumann-tail budget, coefficient decay, omitted-tail sum (\texttt{NeumannTail.lean}) &
+3 thms (95~LOC) &
+\cite{GarmanRNdS} \\
+\addlinespace[3pt]
+KNdS $\beta_1=1/2$ dipole (Sec.~\ref{sec:knds}) &
+Temple/HF angular bounds, 178 ext.\ + 70 int.\ charts, unique $a_*$ ($2^{-26}$), $\mathcal{J}\neq 0$ &
+Carter quartic factorization, $\kappa_-$ slope, $\beta \lessgtr 1/2$ bridge, slab margins &
+7 thms (56~LOC) &
+\cite{GarmanKNdS} \\
+\addlinespace[3pt]
+RNdS $\ell=2$ spin-$s$ (Sec.~\ref{sec:rnds-l2}) &
+$u=1/r$ Frobenius charts, $S,\Phi_+,\Phi_-$ isolation, $\mathcal{J}\neq 0$, 12/12 mutants &
+Horizon/$d(u)$ factorizations, KI Vieta/monotonicity, strict margins &
+14 thms (137~LOC) &
+\cite{GarmanRNdSSpin} \\
+\addlinespace[3pt]
+RNdS 36-mode $\Phi_\pm$ (Sec.~\ref{sec:rnds-36}) &
+36 modes across 3 slices, Slice~B window, overtone inversion, $10^{-5}$ ladder, 26/26 mutants &
+Quartic/$q_\pm$ identities, uncharged limit, 5 kernel-checked table theorems &
+11 thms (112~LOC) &
+\cite{GarmanRepo} \\
+\addlinespace[3pt]
+KdS 16-mode spin-$s$ (Sec.~\ref{sec:kds}) &
+Triangular-pivot Schur + nested Rouch\'e ($s \in \{0,\pm 1,\pm 2\}$), STU erratum, 16/16 mutants &
+Nariai discriminants, $\pm s$ isospectrality, Zeeman sign, main/\texttt{Alt} ordering &
+20 thms (150~LOC) &
+\cite{GarmanKdSSpin} \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Unified Exact-Dyadic Analytic Engine}
+\label{sec:engine}
+
+All five studies rest on two rigorous analytic engines implemented in exact
+integer-dyadic arithmetic: (A) Fuchsian Frobenius and ordinary Taylor-chart
+continuation with a geometric Neumann-tail remainder bound (Studies 2--5), and
+(B) triangular-pivot weighted-$\ell^1$ Schur contraction with nested inner/outer
+Rouch\'e counting (Study 6).
+
+\subsection{Outward-Rounded \texorpdfstring{$2^{-120}$}{2\textasciicircum(-120)} Dyadic Arithmetic and Dual Jets}
+
+Fix the dyadic precision $P = 2^{120}$. Every real quantity is enclosed in an
+interval $[n_{\mathrm{lo}}, n_{\mathrm{hi}}]/P$ with exact Python arbitrary-precision
+integers $n_{\mathrm{lo}} \le n_{\mathrm{hi}}$. Addition and subtraction are
+exact. Multiplication forms the four exact integer products of the endpoints and
+divides by $P$ using floor division for the lower endpoint and ceiling division
+for the upper endpoint. Division encloses the reciprocal of any interval
+bounded away from zero before multiplying. Rational inputs are rounded outward
+once on entry.
+
+To certify monotonicity of matching determinants ($\partial_s \mathcal{D} \neq 0$)
+and transverse threshold crossings ($\mathrm{d}F/\mathrm{d}a > 0$) without finite
+differences, the engine propagates first-order dual intervals (jets)
+$x + \varepsilon \dot{x}$ ($\varepsilon^2 = 0$), where $\dot{x} = 2^{-16}\partial x$
+for a chosen directional derivative, equipped with the submultiplicative norm
+$\|x + \varepsilon \dot{x}\| := |x| + |\dot{x}|$.
+
+\subsection{Fuchsian First-Order Reduction and Neumann-Tail Bound}
+\label{sec:neumann}
+
+Each radial equation in Sections~\ref{sec:rnds} and~\ref{sec:knds} takes the
+polynomial first-order form $P(r)\,\partial_r Y = \widetilde{A}(r) Y$ (or its
+inverse-radius counterpart $d(u)\,\partial_u Y = \widetilde{B}(u) Y$) with
+$\operatorname{tr}\widetilde{A} = 0$. On a local chart $r = c + \Delta z$
+($z \in [0, 1]$), rescaling the second component by $1/c$ yields
+$P\,\partial_z Y = A(z) Y$.
+\begin{itemize}
+  \item At a regular singular horizon $c \in \{r_-, r_+, r_c\}$ (where $P(c)=0$,
+    $P'(c)\neq 0$), define $H(z) := (P(c+\Delta z)/z)/(\Delta P'(c))$ and
+    $B(z) := A(z)/(\Delta P'(c))$.
+  \item At an ordinary point $c$ (where $P(c) \neq 0$), define
+    $H(z) := P(c+\Delta z)/P(c)$ and $B(z) := z A(z)/P(c)$.
+\end{itemize}
+In both cases $H(0) = 1$ and the system reads $z H(z)\,\partial_z Y = B(z) Y$.
+Expanding $Y(z) = z^e \sum_{n \ge 0} v_n z^n$ (with Frobenius exponent
+$e = -s/(2\kappa_j)$ and $v_0 = (1, e P'(c)/c)^{\mathsf{T}}$ at a horizon, or
+$e = 0$ with both standard basis vectors at an ordinary point) and letting
+$k \ge \max(\deg H, \deg B)$ gives the exact recurrence
+\begin{equation}
+\label{eq:frob-rec}
+  \bigl((n + e)I - B_0\bigr) v_n
+  = \sum_{j=1}^{\min(k, n)} \bigl[B_j - (n - j + e) H_j I\bigr] v_{n-j}
+  \qquad (n \ge 1),
+\end{equation}
+where $H(z) = \sum_{j=0}^k H_j z^j$ and $B(z) = \sum_{j=0}^k B_j z^j$.
+
+\begin{lemma}[Neumann-tail geometric remainder bound]
+\label{lem:neumann}
+Equip $\mathbb{R}^2$ (or its first-order dual-jet extension) with the
+$\ell^\infty$ vector norm and induced operator norm $\|\cdot\|$. Define
+$S := \sum_{j=1}^k 2^j \|H_j\|$ and $T := \sum_{j=1}^k 2^j \|B_j\|$.
+Suppose $1 \le k \le N$, $S < 1$, $N + 1 > \|e\| + \|B_0\|$, and
+\begin{equation}
+\label{eq:tail-budget}
+  (N + 1)(1 - S) \ge \|e\|(1 + S) + \|B_0\| + T.
+\end{equation}
+With $C := \max_{N - k < i \le N} 2^i \|v_i\|$, every coefficient for $n > N$
+satisfies $\|v_n\| \le C 2^{-n}$, the series $\sum_{n \ge 0} v_n z^n$ converges
+analytically on $|z| < 2$, and the omitted tail at $z = 1$ obeys
+\begin{equation}
+\label{eq:tail-sum}
+  \left\|\sum_{n > N} v_n\right\| \le C 2^{-N}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any $n > N$, write $(n + e)I - B_0 = n\bigl(I - (B_0 - eI)/n\bigr)$. Since
+$\|B_0 - eI\| \le \|B_0\| + \|e\| < N + 1 \le n$, the Neumann series yields
+$\|((n+e)I - B_0)^{-1}\| \le (n - \|e\| - \|B_0\|)^{-1}$. Because $1 - S > 0$
+and $n \ge N + 1$, inequality~\eqref{eq:tail-budget} implies
+$(n + \|e\|)S + T \le n - \|e\| - \|B_0\|$.
+Proceed by strong induction on $n > N$. For every $1 \le j \le k$, the index
+$n - j$ either lies in the seed window $(N - k, N]$ or satisfies $N < n - j < n$,
+so $\|v_{n-j}\| \le C 2^{-(n-j)}$. Since $|n - j + e| \le n + \|e\|$, applying
+the triangle inequality to~\eqref{eq:frob-rec} gives
+\[
+  \|v_n\| \le \frac{1}{n - \|e\| - \|B_0\|}
+  \sum_{j=1}^k \bigl(\|B_j\| + (n + \|e\|)\|H_j\|\bigr) C 2^{-(n-j)}
+  = C 2^{-n} \frac{(n + \|e\|)S + T}{n - \|e\| - \|B_0\|}
+  \le C 2^{-n}.
+\]
+Summing $\sum_{n > N} C 2^{-n} = C 2^{-N}$ establishes~\eqref{eq:tail-sum} and
+uniform convergence on compact subsets of $|z| < 2$, justifying evaluation at
+$z = 1$.
+\end{proof}
+
+\begin{remark}
+The abstract Banach-space form of Lemma~\ref{lem:neumann} is formalized in
+Lean~4.33.1 in \texttt{NeumannTail.lean} (theorems \texttt{chart\_budget},
+\texttt{coefficient\_decay}, and \texttt{omitted\_tail}). For ordinary charts
+written directly as
+\[
+  \Bigl(1 + \sum_{j \ge 1} \tilde{d}_j t^j\Bigr) Y'(t)
+  = \Bigl(\sum_{j \ge 0} \tilde{B}_j t^j\Bigr) Y(t),
+\]
+the same induction with $d_u = \sum_{j \ge 1} 2^j \|\tilde{d}_j\| < 1$ and
+$(N+1)(1 - d_u) \ge 2 \sum_{j \ge 0} 2^j \|\tilde{B}_j\|$ bounds the tail at
+$t = 1$ by $\max_{N - k < i \le N} \lceil \|v_i\| / 2^{N-i} \rceil$.
+\end{remark}
+
+\paragraph{Chart chaining and Wronskian invariance.}
+Between adjacent charts centered at $c$ and $c + \Delta$, the step $|\Delta|$
+is chosen as a dyadic fraction at most $1/12$ (or $1/14$, $1/16$ in alternative
+replays) of the distance to the nearest singular root. At each chart boundary,
+the second component of $Y$ is multiplied by $c/(c+\Delta)$ to reset the
+reference radius, and ordinary charts propagate a $2 \times 2$ fundamental
+matrix by interval matrix multiplication. Since $\operatorname{tr} A(z) = 0$,
+Abel's identity guarantees that the Wronskian determinant $\mathcal{D}(s) = \det(Y_+, Y_c)$
+is independent of the exterior matching point $\xi_* \in (0, 1)$, providing an
+exact conservation check across distinct matching points. Whenever the indicial
+exponent difference $s/\kappa_j$ is strictly enclosed away from $\mathbb{Z}$,
+the Frobenius solutions depend real-analytically on $s$ and the metric
+parameters.
+
+\subsection{Triangular-Pivot Schur Contraction and Nested Rouch\'e Isolation}
+\label{sec:rouche}
+
+For rotating KdS perturbations (Section~\ref{sec:kds}), stripping the regular
+singular pole and horizon factors produces polynomial chart operators
+$L y = A y'' + B y' + C y$ on the weighted-$\ell^1$ Hardy algebra
+$X_\rho = \{ y(x) = \sum_{n \ge 0} c_n x^n : \|y\|_\rho := \sum_{n \ge 0} |c_n|\rho^n < \infty \}$,
+which is a Banach algebra under pointwise multiplication ($\|fg\|_\rho \le \|f\|_\rho \|g\|_\rho$).
+Write $L = L_b + L_p$, where the base operator $L_b$ is upper-triangular in the
+monomial basis with diagonal $d_n = -(n - k)(n + k + 2M_0 + 1)$ ($M_0 = \max(|m|,|s|)$,
+Jacobi pivot $k = \ell - M_0 \in \{0, 1\}$) and only degree-lowering off-diagonal
+terms, while $L_p$ is a small parameter perturbation.
+
+Let $P$ project onto the pivot coordinate $x^k$ and $Q = I - P$. Setting
+$T := \operatorname{diag}(1/d_n)_{n \neq k}$ and $R := (Q L T - I)|_{QX_\rho}$,
+if the induced $\ell^1_\rho$ operator norm satisfies $q := q_b + q_p < 1$
+(verified column-by-column exactly for $n \le 64$ plus an analytic tail bound
+for $n > 64$), then $I + R$ is invertible on $QX_\rho$. Normalizing $c_k = 1$,
+the kernel condition $L y = 0$ is equivalent to the scalar Schur complement
+equation
+\begin{equation}
+\label{eq:schur}
+  s_{\mathrm{Schur}} := [L x^k]_k - P L T (I + R)^{-1} Q L x^k = 0.
+\end{equation}
+Crucially, because $L_b$ only lowers polynomial degree, its $O(1)$ entries on
+degrees $n < k$ cannot feed back into the pivot row $k$; only the high-degree
+tail $z_{>k}$ of $z = (I+R)^{-1} Q L x^k$ contributes through $L_b$, yielding
+the sharp remainder bound
+$|s_{\mathrm{Schur}} - [L x^k]_k| \le \varepsilon_s := b_\varphi \|z_{>k}\|_\rho + q_p \|z\|_\rho$
+(whereas the naive bound $q\eta/(1-q)$ fails for $k \ge 1$).
+
+\begin{lemma}[Nested inner/outer Rouch\'e isolation]
+\label{lem:rouche}
+Suppose on a closed parameter box and product disk
+$\{|v - v_{0c}| \le H\} \times \{|\lambda - \lambda_0| \le L\}$:
+\begin{enumerate}
+  \item \emph{(Inner angular count)} For every $v$ with $|v - v_{0c}| \le H$ and
+    every $\lambda$ on the circle $|\lambda - \lambda_0| = L$,
+    $|s_{\mathrm{ang}}(\lambda, v) - (\lambda - \lambda_0)| < L$.
+  \item \emph{(Outer radial count)} Substituting any $\lambda$ with
+    $|\lambda - \lambda_0| \le L$ into the radial Schur complement, for every
+    $v$ on the circle $|v - v_{0c}| = H$,
+    $|s_{\mathrm{rad}}(v, \lambda) - F_{s,\ell}(v)| < \min_{|v - v_{0c}| = H} |F_{s,\ell}(v)|$,
+    where $F_{s,\ell}(v) = v^2 + i v - c_{s,\ell}$ has a unique simple zero
+    $v_0(s,\ell)$ inside $|v - v_{0c}| < H$.
+\end{enumerate}
+Then there exists a unique simple holomorphic angular branch $\lambda(v)$ in
+$|\lambda - \lambda_0| < L$ for all $|v - v_{0c}| \le H$, and a unique simple
+coupled resonance $(\lambda(v_*), v_*)$ in the product disk.
+\end{lemma}
+
+\begin{proof}
+For fixed $v$, $\lambda \mapsto \lambda - \lambda_0$ has a unique simple zero at
+$\lambda_0$ with modulus $L$ on the boundary circle, so Rouch\'e's theorem gives
+a unique simple zero $\lambda(v)$ of $s_{\mathrm{ang}}(\cdot, v)$ inside
+$|\lambda - \lambda_0| < L$, which is holomorphic in $v$ by the implicit
+function theorem. Composing $v \mapsto s_{\mathrm{rad}}(v, \lambda(v))$ yields a
+holomorphic function on $|v - v_{0c}| \le H$ satisfying the second Rouch\'e
+inequality on $|v - v_{0c}| = H$, hence possessing a unique simple zero $v_*$
+inside the disk.
+\end{proof}
+
+\section{Static Charged de Sitter Black Holes (RNdS)}
+\label{sec:rnds}
+
+\subsection{Background Geometry and Master Equations}
+
+Consider the static four-dimensional Reissner--Nordstr\"om--de Sitter metric
+\begin{equation}
+  g = -f(r)\,dt^2 + f(r)^{-1}\,dr^2 + r^2\,d\Omega^2, \qquad
+  f(r) = 1 - \frac{2M}{r} + \frac{Q^2}{r^2} - h r^2 = \frac{\Delta(r)}{r^2},
+\end{equation}
+with $h = \Lambda/3 > 0$. For three simple positive horizons
+$0 < r_- < r_+ < r_c$, the absence of a cubic term in
+$\Delta(r) = -h r^4 + r^2 - 2Mr + Q^2$ forces the fourth root to be
+$r_4 = -\Sigma$, where $\Sigma := r_- + r_+ + r_c$. Writing
+$P_2 := r_- r_+ + r_+ r_c + r_- r_c$ and $P_3 := r_- r_+ r_c$, the exact
+factorization
+\begin{equation}
+\label{eq:rnds-quartic}
+  \Delta(r) = -h (r - r_-)(r - r_+)(r - r_c)(r + \Sigma)
+\end{equation}
+uniquely determines the physical parameters and surface gravities:
+\begin{equation}
+  h = \frac{1}{\Sigma^2 - P_2}, \qquad
+  M = \frac{h}{2}(\Sigma P_2 - P_3), \qquad
+  Q^2 = h P_3 \Sigma, \qquad
+  \kappa_j = \frac{|\Delta'(r_j)|}{2 r_j^2} \quad (j \in \{-,+,c\}).
+\end{equation}
+
+For purely damped perturbations with time dependence $e^{-s t}$ ($s > 0$,
+$\omega = -i s$), the neutral massless scalar field $\Box_g \phi = 0$ separates
+into
+\begin{equation}
+\label{eq:rnds-scalar}
+  \frac{d}{dr}\!\left(\Delta(r)\frac{d\phi}{dr}\right)
+  = \left(\ell(\ell+1) + \frac{s^2 r^4}{\Delta(r)}\right)\phi.
+\end{equation}
+For coupled linear gravitational and electromagnetic perturbations of angular
+degree $\ell \ge 2$, the axial (and isospectral polar) sectors decouple via the
+Chandrasekhar--Mellor--Moss--Kodama--Ishibashi transformation~\cite{Chandra,MellorMoss,KodamaIshibashi,DRS19}
+into two master fields $\Phi_+, \Phi_-$ obeying
+\begin{equation}
+\label{eq:rnds-phi}
+  \left(f(r)\frac{d}{dr}\right)^2 \Phi_\pm = \bigl(s^2 + V_\pm(r)\bigr)\Phi_\pm, \qquad
+  V_\pm(r) = \frac{f(r)}{r^2}\!\left[\ell(\ell+1) - \frac{q_\pm}{r} + \frac{4Q^2}{r^2}\right],
+\end{equation}
+where $\mu^2 := (\ell-1)(\ell+2)$ and $q_\pm$ are the two real roots of
+\begin{equation}
+\label{eq:ki-quad}
+  P_{\mathrm{KI}}(q) := q^2 - 6Mq - 4\mu^2 Q^2 = 0, \qquad
+  q_\pm = 3M \mp \sqrt{9M^2 + 4\mu^2 Q^2}.
+\end{equation}
+Here $\Phi_+$ carries the smaller root $q_+ < 0$ (reducing to the
+electromagnetic potential $q = 0$ as $Q \to 0$) and $\Phi_-$ carries the larger
+root $q_- > 0$ (reducing to the Regge--Wheeler gravitational potential $q = 6M$
+as $Q \to 0$). To avoid floating-point square roots, strict monotonicity of
+$P_{\mathrm{KI}}(q)$ on $(-\infty, 3M]$ and $[3M, \infty)$ isolates each root
+inside an exact dyadic bracket by opposite endpoint signs. To eliminate the
+$1/r^4$ potential term, set $u = 1/r$ and
+\begin{equation}
+  d(u) := -u^2 f(1/u) = -Q^2(u - u_c)(u - u_+)(u - u_-)(u - u_4),
+\end{equation}
+where $u_j = 1/r_j$ and $u_4 = -1/\Sigma$. Then $f\,\partial_r = d(u)\,\partial_u$
+and $V_\pm(1/u) = -d(u)\,g_\pm(u)$ with $g_\pm(u) = \ell(\ell+1) - q_\pm u + 4Q^2 u^2$,
+converting~\eqref{eq:rnds-phi} into the exact polynomial Fuchsian system
+\begin{equation}
+  d(u)\,\partial_u \Phi_\pm = W_\pm, \qquad
+  d(u)\,\partial_u W_\pm = \bigl(s^2 - d(u)\,g_\pm(u)\bigr)\Phi_\pm.
+\end{equation}
+
+\subsection{Scalar \texorpdfstring{$\ell=1$}{l=1} Spectral Gap Bound and Photon-Sphere Comparison}
+\label{sec:rnds-scalar}
+
+Fixing length units by $r_c - r_+ = 29$ and parameterizing the shifted horizon
+radii by $(r_-, r_+, r_c) = (b + d, 1 + d, 30 + d)$, we certify a finite-angular
+mode across a macroscopic two-parameter rectangle.
+
+\begin{theorem}[RNdS scalar $\ell=1$ spectral gap bound~\cite{GarmanRNdS}]
+\label{thm:rnds-scalar}
+On the closed parameter rectangle
+\[
+  \left|b - \frac{17}{20}\right| \le \frac{1}{500}, \qquad
+  |d| \le \frac{1}{500}, \qquad
+  (r_-, r_+, r_c) = (b + d, 1 + d, 30 + d),
+\]
+every RNdS metric admits a purely damped $\ell=1$ neutral massless scalar QNM
+$\omega = -i s$ satisfying
+\[
+  \frac{159}{5000} < s < \frac{67}{2000}, \qquad
+  \beta \le \frac{s}{\kappa_-} < \frac{3321049}{10^7} < \frac{1}{3}.
+\]
+At the central metric $(b, d) = (17/20, 0)$, the mode is localized to width
+$10^{-13}$:
+\[
+  323072840151 < 10^{13} s < 323072840152.
+\]
+Throughout the rectangle, the photon-sphere Lyapunov exponent
+$\lambda_{\mathrm{ph}}$ obeys $\lambda_{\mathrm{ph}}/(2\kappa_-) > 1/2$.
+\end{theorem}
+
+\begin{proof}[Proof outline and certified enclosures]
+With $e = -s/(2\kappa_h)$ at $h \in \{r_+, r_c\}$, the verifier checks
+$0 < s/\kappa_+ < 1$ and $1 < s/\kappa_c < 2$ uniformly over the rectangle and
+frequency bracket, preventing Frobenius resonances. Partitioning $x = r - d$
+from $x = 1$ (119 charts) and $x = 30$ (59 charts) to the matching radius
+$r_* = 8 + d$ (178 charts total) at order $N = 18$ and applying
+Lemma~\ref{lem:neumann} on the $2^{-120}$ grid yields opposite-sign enclosures
+for $\mathcal{D}(s) = \det(Y_+, Y_c)$:
+on the full rectangle, $\mathcal{D}(159/5000) \in (89, 311)$ and
+$\mathcal{D}(67/2000) \in (-297, -114)$; at the central metric,
+$10^{12}\mathcal{D}(s_{\mathrm{lo}}) \in [1246, 1247]$ and
+$10^{12}\mathcal{D}(s_{\mathrm{hi}}) \in [-25067, -25065]$. Continuity in $s$
+gives a QNM in the open bracket, and outward-rounded interval division yields
+$(67/2000)/\kappa_- \le 3321049/10^7 < 1/3$. For the photon sphere, the larger
+root $\rho$ of $r^2 - 3Mr + 2Q^2 = 0$ is bracketed in $(9/5, 39/20)$; from
+$\lambda_{\mathrm{ph}}^2 = f(\rho)(1 - 2Q^2/\rho^2)/\rho^2$, the verifier
+encloses $10^4 \lambda_{\mathrm{ph}}^2 \in [243, 556]$ and
+$10^4 \kappa_-^2 \in [101, 112]$, proving $\lambda_{\mathrm{ph}}/(2\kappa_-) > 1/2$.
+\end{proof}
+
+\subsection{Certified \texorpdfstring{$\ell=2$}{l=2} Spin-\texorpdfstring{$s$}{s} Hierarchy}
+\label{sec:rnds-l2}
+
+Normalizing $r_+ = 1$ and taking the near-extremal box
+$\mathcal{B}_2 := \{(r_-, r_c) : |r_- - 57/64| \le 2^{-24},\; |r_c - 30| \le 2^{-24}\}$
+(where $\kappa_- \approx 0.068573$), we compare the neutral scalar $S$ and the
+coupled gravito-electromagnetic branches $\Phi_+, \Phi_-$ at $\ell = 2$.
+
+\begin{theorem}[RNdS $\ell=2$ spin-$s$ hierarchy~\cite{GarmanRNdSSpin}]
+\label{thm:rnds-l2}
+For every $(r_-, r_c) \in \mathcal{B}_2$, each of the three $\ell=2$ radial
+systems $S, \Phi_+, \Phi_-$ admits a unique simple purely damped QNM in its
+bracket in Table~\ref{tab:rnds-l2} (with fixed-sign $\partial_s \mathcal{D} \neq 0$
+and $s/\kappa_j \notin \mathbb{Z}$), has strictly nonzero interior
+Cauchy-horizon transmission Wronskian $\mathcal{J}(s)$, and satisfies the strict
+hierarchy
+\[
+  \frac{1}{2} < \beta_S < \beta_{\Phi_+} < \beta_{\Phi_-}, \qquad
+  \beta_{\Phi_+} - \beta_S \ge 0.470483 > \frac{2}{5}, \qquad
+  \beta_{\Phi_-} - \beta_{\Phi_+} \ge 9.5 \times 10^{-4}.
+\]
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified $\ell=2$ RNdS purely damped mode enclosures over $\mathcal{B}_2$.}
+\label{tab:rnds-l2}
+\smallskip
+{\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Mode & Frequency bracket for $s$ & Certified $\beta = s/\kappa_-$ & $\operatorname{sgn}(\partial_s\mathcal{D})$ & Interior $\mathcal{J}$ \\
+\midrule
+$S$ ($\ell=2$) & $[67694,\, 67718] \cdot 2^{-20}$ & $[0.941443,\, 0.941779]$ & $< 0$ & $> 0.22$ \\
+$\Phi_+$ ($\ell=2$) & $[101548,\, 101572] \cdot 2^{-20}$ & $[1.412262,\, 1.412598]$ & $> 0$ & $> 0.40$ \\
+$\Phi_-$ ($\ell=2$) & $[101641,\, 101665] \cdot 2^{-20}$ & $[1.413555,\, 1.413892]$ & $> 0$ & $> 0.015$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+All three branches sit strictly above $\beta = 1/2$ on $\mathcal{B}_2$ (admitting
+finite-energy extensions across the Cauchy horizon by the vector-type
+sufficiency criterion of~\cite{DRS19}), with an $O(10^{-3})$ charge-induced
+splitting between $\Phi_+$ and $\Phi_-$. Recomputing $\mathcal{D}$ at two
+distinct matching points ($\xi_* = 1/2$ and $\xi_* = 3/4$) yields overlapping
+enclosures, and the independent \texttt{--alt} replay ($N=24$, divisor $16$)
+reproduces all bounds.
+
+\subsection{Thirty-Six Transmitted Coupled Modes Across Three Charge Slices}
+\label{sec:rnds-36}
+
+Extending the $u = 1/r$ Frobenius engine across three near-extremal charge
+slices with $r_+ = 1$, $r_c = 30$, and
+\begin{align*}
+  \text{Slice A: } x_0 &= \frac{3}{4} \; \Bigl(\frac{Q^2}{M^2} \approx 0.980\Bigr), &
+  \text{Slice B: } x_0 &= \frac{13}{16} \; \Bigl(\frac{Q^2}{M^2} \approx 0.990\Bigr), \\
+  \text{Slice C: } x_0 &= \frac{57}{64} \; \Bigl(\frac{Q^2}{M^2} \approx 0.998\Bigr), & &
+\end{align*}
+let $\mathcal{B}(x_0)$ denote the closed box $|r_- - x_0| \le 2^{-40}$,
+$|r_c - 30| \le 2^{-40}$.
+
+\begin{theorem}[RNdS 36-mode $\Phi_\pm$ and scalar landscape~\cite{GarmanRepo}]
+\label{thm:rnds-36}
+For every slice $X \in \{A, B, C\}$, every $(r_-, r_c) \in \mathcal{B}(x_0)$,
+and each of the 12 modes across the three fields $\{S, \Phi_+, \Phi_-\}$
+(the $\ell \in \{2,3,4\}$ fundamentals together with the $\ell=2$ overtone
+window, 36 modes in total):
+\begin{enumerate}
+  \item \emph{Isolation and transmission:} On an explicit dyadic bracket of
+    width $2^{-24}$, $\mathcal{D}(s)$ changes sign strictly with
+    $\partial_s \mathcal{D} \neq 0$, isolating a unique simple QNM, and the
+    interior Cauchy-horizon Wronskian $\mathcal{J}(s)$ is strictly nonzero.
+  \item \emph{Fundamental hierarchy:} For every slice and every
+    $\ell \in \{2,3,4\}$, the enclosures in Table~\ref{tab:rnds-36-fund} are
+    strictly disjoint and satisfy $\beta_S(\ell) < \beta_{\Phi_+}(\ell) < \beta_{\Phi_-}(\ell)$.
+  \item \emph{Strong Cosmic Censorship $\beta = 1/2$ window:} For the $\ell=2$
+    fundamentals: on Slice~A, $\beta_S < \beta_{\Phi_+} < \beta_{\Phi_-} \le 439166/10^6 < 1/2$;
+    on Slice~B,
+    \[
+      \beta_S \in \frac{[457487, 457488]}{10^6} < \frac{1}{2}
+      < \frac{686232}{10^6} \le \beta_{\Phi_+} < \beta_{\Phi_-};
+    \]
+    and on Slice~C, $1/2 < 941615/10^6 \le \beta_S < \beta_{\Phi_+} < \beta_{\Phi_-}$.
+  \item \emph{Overtone-window inversion ($\ell=2$):} In the window
+    $s \in (4.2, 4.36)\,\kappa_c$, the scalar and $\Phi_+$ order strictly
+    inverts to $\beta_{\Phi_+} < \beta_S < \beta_{\Phi_-}$ on all three slices
+    (Table~\ref{tab:rnds-36-win}).
+  \item \emph{Charge monotonicity and de Sitter ladder:} For every mode,
+    $\beta_A < \beta_B < \beta_C$ with disjoint enclosures. On every slice and
+    for $\ell \in \{2,3\}$, the enclosures of $\beta_S(\ell+1)$ and
+    $\beta_{\Phi_+}(\ell)$ lie within a total span strictly less than $10^{-5}$.
+\end{enumerate}
+All 36 modes are independently re-certified on the tighter box radius $2^{-44}$
+at order $N = 22$, divisor $14$, and shifted matching point $\xi_* = 5/8$.
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified outward-rounded enclosures for $10^6 \beta = 10^6 s/\kappa_-$
+of the 27 fundamental modes ($\ell \in \{2,3,4\}$) across RNdS Slices~A, B, and~C.}
+\label{tab:rnds-36-fund}
+\smallskip
+{\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Slice & $\ell$ & $10^6 \beta_S$ & $10^6 \beta_{\Phi_+}$ & $10^6 \beta_{\Phi_-}$ \\
+\midrule
+A ($r_-=3/4$)   & 2 & $[292544, 292545]$ & $[438818, 438820]$ & $[439165, 439166]$ \\
+A ($r_-=3/4$)   & 3 & $[438816, 438818]$ & $[585090, 585091]$ & $[585275, 585276]$ \\
+A ($r_-=3/4$)   & 4 & $[585089, 585090]$ & $[731362, 731363]$ & $[731486, 731487]$ \\
+\midrule
+B ($r_-=13/16$) & 2 & $[457487, 457488]$ & $[686232, 686234]$ & $[686814, 686816]$ \\
+B ($r_-=13/16$) & 3 & $[686231, 686232]$ & $[914976, 914977]$ & $[915286, 915288]$ \\
+B ($r_-=13/16$) & 4 & $[914975, 914976]$ & $[1143719, 1143721]$ & $[1143927, 1143929]$ \\
+\midrule
+C ($r_-=57/64$) & 2 & $[941615, 941617]$ & $[1412424, 1412425]$ & $[1413725, 1413727]$ \\
+C ($r_-=57/64$) & 3 & $[1412423, 1412425]$ & $[1883231, 1883233]$ & $[1883927, 1883929]$ \\
+C ($r_-=57/64$) & 4 & $[1883231, 1883233]$ & $[2354039, 2354041]$ & $[2354506, 2354507]$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified outward-rounded enclosures for $10^6 \beta$ in the $\ell=2$
+overtone window ($4.2\text{--}4.36\,\kappa_c$), showing the strict inversion
+$\beta_{\Phi_+} < \beta_S < \beta_{\Phi_-}$.}
+\label{tab:rnds-36-win}
+\smallskip
+{\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Slice & $10^6 \beta_{\Phi_+}$ & $10^6 \beta_S$ & $10^6 \beta_{\Phi_-}$ \\
+\midrule
+A ($r_-=3/4$)   & $[585282, 585283]$ & $[585370, 585371]$ & $[586199, 586201]$ \\
+B ($r_-=13/16$) & $[915292, 915294]$ & $[915444, 915445]$ & $[916831, 916833]$ \\
+C ($r_-=57/64$) & $[1883930, 1883932]$ & $[1884275, 1884277]$ & $[1887372, 1887374]$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Charged Rotating de Sitter Black Holes (KNdS)}
+\label{sec:knds}
+
+\subsection{Geometry, Separated Equations, and Temple/Hellmann--Feynman Bounds}
+
+In Kerr--Newman--de Sitter spacetime ($a > 0$, $Q > 0$, $\Lambda = 3h > 0$),
+with ordered horizon radii $(r_-, r_+, r_c)$ and elementary symmetric sums
+$\Sigma = r_- + r_+ + r_c$, $P_2 = r_- r_+ + r_+ r_c + r_- r_c$,
+$P_3 = r_- r_+ r_c$, the Carter horizon quartic factorizes identically as
+\begin{equation}
+\label{eq:knds-quartic}
+  \Delta_r(r) = (r^2 + a^2)(1 - h r^2) - 2Mr + Q^2
+  = -h(r - r_-)(r - r_+)(r - r_c)(r + \Sigma),
+\end{equation}
+which uniquely reconstructs the metric parameters and surface gravities:
+\begin{equation}
+  h = (\Sigma^2 - P_2 + a^2)^{-1}, \quad
+  M = \frac{h(\Sigma P_2 - P_3)}{2}, \quad
+  Q^2 = h P_3 \Sigma - a^2, \quad
+  \kappa_j = \frac{|\Delta_r'(r_j)|}{2\Xi(r_j^2 + a^2)},
+\end{equation}
+with $\Xi = 1 + \alpha$, $\alpha = h a^2$. At fixed horizon radii,
+$dQ^2/da = -2a(1 + h^2 P_3 \Sigma) < 0$, so increasing spin trades off against
+charge along each slice.
+
+Using the time coordinate of~\cite{DDSG} with $e^{-i\omega t}$ ($\omega = -i s$),
+$u = \cos\theta$, and $A := (\Xi a s)^2$, the axisymmetric ($m = 0$) neutral
+massless scalar equation separates into the coupled Sturm--Liouville and radial
+system
+\begin{equation}
+\label{eq:knds-sep}
+\begin{aligned}
+  L_s Y &= -\partial_u\bigl[(1 - u^2)(1 + \alpha u^2) Y'\bigr]
+           - A \frac{1 - u^2}{1 + \alpha u^2} Y = \lambda Y, \\
+  (\Delta_r R')' &= \left[\lambda + \frac{(\Xi s)^2 (r^2 + a^2)^2}{\Delta_r}\right] R.
+\end{aligned}
+\end{equation}
+Restricting $L_s$ to odd axisymmetric functions ($Y(0) = 0$) isolates a simple
+lowest eigenvalue $\lambda_1(s)$ with second odd eigenvalue $\lambda_2 \ge 12 - A$
+by min--max comparison against the round sphere. For the trial function
+proportional to $u$, the Rayleigh quotient $\mu$ satisfies
+$2 + \frac{2}{5}\alpha - \frac{2}{5}A \le \mu \le 2 + \frac{2}{5}\alpha - \frac{2A}{5(1+\alpha)}$,
+and the normalized residual at $2$ has norm at most $2\alpha + A$. Temple's
+inequality then certifies
+\begin{equation}
+  \mu - \frac{(2\alpha + A)^2}{12 - A - \mu} \le \lambda_1(s) \le \mu,
+\end{equation}
+while differentiating the quadratic form via Hellmann--Feynman yields the exact
+derivative bound
+\begin{equation}
+  |\dot{\lambda}_1| \le |\dot{\alpha}|(\lambda_1 + A) + |\dot{A}| + A|\dot{\alpha}|,
+\end{equation}
+enclosing $\partial_s \lambda_1$ and $\partial_a \lambda_1$ without
+differentiating the trial-function estimate.
+
+\subsection{Unique Transverse \texorpdfstring{$\beta_1 = 1/2$}{beta\_1 = 1/2} Dipole Crossing}
+
+Fix units by $r_c - r_+ = 29$ and define the closed coarse parameter box
+\begin{equation}
+  \left|b - \frac{57}{64}\right| \le 2^{-20}, \qquad
+  |d| \le 2^{-20}, \qquad
+  \frac{3}{16} \le a \le \frac{1}{4}, \qquad
+  (r_-, r_+, r_c) = (b + d, 1 + d, 30 + d).
+\end{equation}
+
+\begin{theorem}[Unique transverse KNdS $\beta_1 = 1/2$ crossing~\cite{GarmanKNdS}]
+\label{thm:knds-coarse}
+Every metric in the closed coarse box admits a unique simple purely damped
+neutral massless scalar QNM $\omega = -i s$ in the lowest odd axisymmetric
+sector ($\ell=1, m=0$ continuation) with $s \in [2109, 2122]\cdot 2^{-16}$,
+depending real-analytically on $(b, d, a)$. For each $(b, d)$ in the box, there
+exists a unique spin $a_*(b, d) \in [3/16, 1/4]$ at which
+$\beta_1 = s/\kappa_- = 1/2$; the threshold graph $a_*(b, d)$ is real-analytic
+and satisfies
+\[
+  \frac{453}{2048} < a_*(b, d) < \frac{455}{2048}.
+\]
+Throughout the box, the interior Cauchy-horizon Wronskian satisfies
+$2^{20}\mathcal{J} \in [-69106, -44521] < 0$; hence the mode fails to lie in
+$H^1_{\mathrm{loc}}$ at the right future Cauchy horizon for $a \le a_*$ and has
+finite local $H^1$ energy there for $a > a_*$.
+\end{theorem}
+
+\begin{theorem}[Fine $2^{-26}$ localization and secant bounds~\cite{GarmanKNdS}]
+\label{thm:knds-fine}
+On the refined horizon fiber $|b - 57/64| \le 2^{-41}$, $|d| \le 2^{-41}$, the
+unique crossing spin satisfies
+\[
+  14880698 < 2^{26} a_*(b, d) < 14880699.
+\]
+For $232500 \le 2^{20} a \le 232522$ and $a \neq a_*$, the secant slope (and
+limiting derivative $\partial_a \beta_1$ on the crossing graph) obeys
+\[
+  \frac{1}{4} < \frac{\beta_1 - 1/2}{a - a_*} < \frac{7}{25}.
+\]
+\end{theorem}
+
+\begin{proof}[Proof outline and certified enclosures]
+Shooting on 178 exterior charts (119 from $r_+$, 59 from $r_c$ to $r_* = 8+d$)
+and 70 interior charts (35 per side between $r_-$ and $r_+$) certifies
+$\mathcal{D}(2109/2^{16}) \in [41, 55]$,
+$\mathcal{D}(2122/2^{16}) \in [-48, -35]$, and
+$\partial_s \mathcal{D} \in [-657415, -268330]$, giving existence, uniqueness,
+and analyticity of $s(b, d, a)$. Setting $F(a) := \mathcal{D}(\kappa_-(a)/2, a)$,
+the verifier certifies $dF/da > 0$ on the three central spin cells
+$[27,28]/128$, $[28,29]/128$, $[29,30]/128$ (enclosed in $[3943, 9510]$,
+$[4737, 11049]$, $[5740, 12987]$) and opposite signs
+$1024 F(453/2048) \in [-5628, -2888]$ and
+$1024 F(455/2048) \in [1983, 4737]$.
+On the refined fiber with $s \in [33846, 33855]\cdot 2^{-20}$, the verifier
+encloses
+\[
+  \partial_s \mathcal{D} \in [-456301, -440914], \qquad
+  F' \in [7611, 7645], \qquad
+  2^{24}\mathcal{J} \in [-900052, -896939],
+\]
+together with $2^{24} F(14880698/2^{26}) \in [-683, -294]$ and
+$2^{24} F(14880699/2^{26}) \in [1224, 1613]$, from which the mean value theorem
+gives the secant enclosure $(1/4, 7/25)$ and the slab bounds in
+Table~\ref{tab:knds}.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified coarse ($2^{20}\beta_1$) and fine ($2^{32}\beta_1$, note
+$2^{31} = 2147483648$) KNdS dipole slab enclosures.}
+\label{tab:knds}
+\smallskip
+{\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Spin slab & Certified enclosure & Consequence \\
+\midrule
+Coarse $a \in [24/128, 27/128]$ & $2^{20}\beta_1 \in [513926, 522948]$ & Exterior neutral scalar gap $\le 522948/2^{20} < 1/2$ \\
+Coarse $a \in [30/128, 32/128]$ & $2^{20}\beta_1 \in [526216, 534208]$ & Transmitted dipole ratio $\beta_1 \ge 526216/2^{20} > 1/2$ \\
+Fine $2^{20} a \in [232500, 232505]$ & $2^{32}\beta_1 \in [2147471634, 2147477399]$ & Strictly below $1/2$ ($< 2^{31}$) \\
+Fine $2^{20} a \in [232517, 232522]$ & $2^{32}\beta_1 \in [2147490079, 2147495851]$ & Strictly above $1/2$ ($> 2^{31}$) \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Rotating Kerr--de Sitter Black Holes (KdS)}
+\label{sec:kds}
+
+\subsection{Coupled Teukolsky Equations and the STU (1998) Eq.~(3.1) Sign Erratum}
+
+On a rotating Kerr--de Sitter black hole ($Q = 0$, $a > 0$, $h = \Lambda/3 > 0$)
+with Boyer--Lindquist dependence $e^{-i\omega t + i m \varphi}$, let
+$\alpha = h a^2$, $\Xi = 1 + \alpha$, $\xi = a\omega$,
+$K = \omega(r^2 + a^2) - a m$, and $D(x) = 1 + \alpha x^2$ ($x = \cos\theta$).
+Linearized perturbations of spin weight $s \in \{0, \pm 1, \pm 2\}$ separate
+into the radial and angular Teukolsky equations~\cite{Teukolsky,STU}:
+\begin{equation}
+\label{eq:kds-rad}
+  \Delta_r^{-s}\frac{d}{dr}\bigl(\Delta_r^{s+1} R_s'\bigr)
+  + \left[\frac{\Xi^2 K^2 - i s \Xi K \Delta_r'}{\Delta_r}
+  + 4 i s \Xi \omega r - 2h \mu_s r^2 + 2s(1 - \alpha) - \lambda\right] R_s = 0,
+\end{equation}
+where $\mu_s = (s+1)(2s+1)$ for $s \neq 0$ and $\mu_0 = 0$ (minimally coupled
+scalar), coupled via $\lambda = \lambda_{s,\ell,m}(\xi, \alpha)$ to the
+five-regular-singular-point spin-weighted de Sitter spheroidal equation
+\begin{multline}
+\label{eq:kds-ang}
+  \frac{d}{dx}\bigl[D(1 - x^2) S_s'\bigr]
+  + \biggl\{\lambda - s(1 - \alpha) + \frac{\Xi^2 \xi^2}{\alpha} - 2\alpha \kappa x^2 \\
+  + \frac{\Xi}{D}\left[2s(\alpha m - \Xi\xi)x - \frac{\Xi^2 \xi^2}{\alpha}
+  + 2m\Xi\xi + s^2\right]
+  - \frac{\Xi^2 m^2}{D(1 - x^2)} - \frac{\Xi(s^2 + 2smx)}{1 - x^2}\biggr\} S_s = 0,
+\end{multline}
+with $\kappa = 1$ for $s \neq 0$ and $\kappa = 0$ for $s = 0$.
+
+\begin{proposition}[Erratum in Eq.~(3.1) of Suzuki--Takasugi--Umetsu~\cite{STU}]
+\label{prop:stu}
+In the printed angular equation~(3.1) of~\cite{STU}, the term inside the
+$\Xi/D$ bracket printed as $-2m(1+\alpha)\xi$ carries a sign error; the exact
+coefficient is $+2m(1+\alpha)\xi = +2m\Xi\xi$, as written in~\eqref{eq:kds-ang}.
+\end{proposition}
+
+\begin{proof}
+We verify the sign by two independent algebraic checks:
+\begin{enumerate}
+  \item \emph{Direct expansion of the separated operator (Eq.~(2.7) of~\cite{STU}).}
+    In the separated $\theta$-operator, the azimuthal--frequency square enters as
+    \[
+      -\frac{\Xi^2}{D(1 - x^2)}\bigl[m - \xi(1 - x^2)\bigr]^2
+      = -\frac{\Xi^2 m^2}{D(1 - x^2)}
+      + \frac{2m\Xi^2 \xi}{D}
+      - \frac{\Xi^2 \xi^2 (1 - x^2)}{D}.
+    \]
+    Because of the overall minus sign, the cross term is
+    $+\frac{\Xi}{D}(+2m\Xi\xi)$, with a strictly positive sign.
+  \item \emph{Kerr limit $\alpha \to 0$ (Teukolsky~\cite{Teukolsky}, Eq.~(4.10)).}
+    As $\alpha \to 0$, we have $\Xi \to 1$, $D(x) = 1 + \alpha x^2 \to 1$, and
+    \[
+      \frac{\Xi^2\xi^2}{\alpha}\left(1 - \frac{\Xi}{D}\right)
+      = \frac{\Xi^2\xi^2(x^2 - 1)}{D} \longrightarrow \xi^2 x^2 - \xi^2,
+      \qquad
+      s^2 - \frac{m^2 + s^2 + 2smx}{1 - x^2} = -\frac{(m + sx)^2}{1 - x^2}.
+    \]
+    Hence~\eqref{eq:kds-ang} reduces at $\alpha = 0$ to
+    \[
+      \frac{d}{dx}\bigl[(1 - x^2) S_s'\bigr]
+      + \left[\xi^2 x^2 - 2s\xi x + (\lambda - s - \xi^2 + 2m\xi)
+      - \frac{(m + sx)^2}{1 - x^2}\right] S_s = 0.
+    \]
+    Meanwhile, setting $h = \alpha = 0$ in~\eqref{eq:kds-rad} gives radial
+    separation constant $\lambda_{\mathrm{Teuk}} = \lambda - 2s$. In
+    Teukolsky's standard convention~\cite{Teukolsky},
+    $\lambda_{\mathrm{Teuk}} = A_{s\ell m} + \xi^2 - 2m\xi$, so
+    $A_{s\ell m} + s = \lambda - s - \xi^2 + 2m\xi$, matching~\eqref{eq:kds-ang}
+    identically. The printed sign $-2m(1+\alpha)\xi$ would instead produce
+    $A_{s\ell m} + s = \lambda - s - \xi^2 - 2m\xi$, violating the Kerr
+    Teukolsky separation identity by $4m\xi$.
+\end{enumerate}
+Inside the verifier,~\eqref{eq:kds-ang} passes exact three-point rational
+matching against the separated operator for all $s \in \{-2,\dots,2\}$,
+$m = \pm 1$ to within $2^{-90}$, whereas the printed sign fails immediately.
+\end{proof}
+
+\subsection{Near-Nariai 16-Mode Spin-\texorpdfstring{$s$}{s} Hierarchy and Zeeman Split}
+
+Normalize the mean horizon radius $(r_+ + r_c)/2 = 1$, so $r_+ = 1 - \epsilon$
+and $r_c = 1 + \epsilon$ ($\epsilon > 0$). With $p = 1 - \epsilon^2$,
+$h = (1 - a^2/p)/(4 - p + a^2)$, and $b_0 = -a^2/(hp)$, the horizon quartic is
+$\Delta_r(r) = h[\epsilon^2 - (r - 1)^2](r^2 + 2r + b_0)$. Define the scaled
+Nariai frequency $v := (\Xi/\epsilon)[(1 + a^2)\omega - a m]$, so that
+$\omega = m a/(1 + a^2) + t v$ with $t = \epsilon/(\Xi(1 + a^2))$.
+Consider the closed slow-rotation near-Nariai box
+\begin{equation}
+  \mathcal{B}_{\mathrm{KdS}} := \Bigl\{(\epsilon, a) :
+  2^{-24} \le \epsilon \le 2^{-24} + 2^{-37},\;\;
+  2^{-27} \le a \le 2^{-27} + 2^{-38}\Bigr\},
+\end{equation}
+and the independent control box
+$\mathcal{B}_{\mathrm{alt}} := [3 \cdot 2^{-26}, 3 \cdot 2^{-26} + 2^{-38}] \times [5 \cdot 2^{-29}, 5 \cdot 2^{-29} + 2^{-39}]$.
+
+Stripping regular singular factors
+$S_s = (1 - x)^{|m+s|/2}(1 + x)^{|m-s|/2} y_{\mathrm{ang}}(x)$ and
+$R_s = (1 + \tilde{x})^{-s}\exp(\int i\tilde{x} U/G\,d\tilde{x}) y_{\mathrm{rad}}(\tilde{x})$
+(with $\tilde{x} = (r-1)/\epsilon$, $\Delta_r/\epsilon^2 = (1-\tilde{x}^2)G$,
+$U = v + \Xi\omega(2\tilde{x} + \epsilon\tilde{x}^2)$) yields polynomial charts
+whose remaining singularities ($D = 0$ and $G = 0$) lie at $|x| \gtrsim 2^{20}$,
+far outside the Hardy radii $\rho_{\mathrm{ang}} = 4$, $\rho_{\mathrm{rad}} = 8$.
+At $\alpha = \epsilon = 0$, the radial chart collapses to
+$F_{s,\ell}(v) = v^2 + i v - c_{s,\ell}$, reproducing the Cardoso--Lemos Nariai
+spectra~\cite{CardosoLemos} with $c_{s,\ell} = \ell(\ell+1)$ for
+$s \in \{0, \pm 1\}$ and $c_{\pm 2, 2} = 4$ ($\pm s$ isospectrality), Nariai
+roots $v_0(s,\ell) = (\sqrt{4 c_{s,\ell} - 1} - i)/2$, and angular eigenvalues
+$\lambda_0(s,\ell) = \ell(\ell+1) - s(s - 1)$.
+
+\begin{theorem}[KdS 16-mode spin-$s$ hierarchy and Zeeman split~\cite{GarmanKdSSpin}]
+\label{thm:kds}
+For every $(\epsilon, a) \in \mathcal{B}_{\mathrm{KdS}}$ and each of the 16
+modes $(s, \ell, m)$ with $s \in \{0, \pm 1, \pm 2\}$, $\ell \in \{1, 2\}$,
+$|s| \le \ell$, and $m \in \{+1, -1\}$ (with $s = 0$ minimally coupled):
+\begin{enumerate}
+  \item \emph{Coupled isolation:} Applying Lemma~\ref{lem:rouche} with
+    $L = 2^{-42}$ (worst angular Rouch\'e ratio $\approx 0.30$) and
+    $H = 2^{-17}$ (worst radial Rouch\'e ratio $\approx 0.70$ at $s = \pm 2$)
+    certifies a unique simple coupled resonance $(\lambda_{s,\ell,m}, \omega_{s,\ell,m})$
+    inside $|v - v_{0c}(s,\ell)| \le 2^{-17}$, $|\lambda - \lambda_0(s,\ell)| \le 2^{-42}$
+    (with $|v_{0c} - v_0| \le 2^{-121}$).
+  \item \emph{Enclosures and uniform Zeeman splitting:} Every mode satisfies the
+    outward-rounded $2^{-48}$ enclosures of Table~\ref{tab:kds}, with positive
+    damping $-\operatorname{Im}\omega \in [8388479, 8389761]/2^{48}$ and
+    uniform rotational Zeeman split
+    \[
+      \operatorname{Re}\bigl(\omega(m=+1) - \omega(m=-1)\bigr)
+      \in \frac{[4194047,\, 4196609]}{2^{48}}.
+    \]
+  \item \emph{Strict real-frequency hierarchy:} For both signs $m \in \{+1, -1\}$,
+    \[
+      \operatorname{Re}\omega(\ell=1,\, s \in \{0,\pm 1\})
+      < \operatorname{Re}\omega(\ell=2,\, s = \pm 2)
+      < \operatorname{Re}\omega(\ell=2,\, s \in \{0,\pm 1\}).
+    \]
+\end{enumerate}
+Analogous disjoint hierarchy and Zeeman splitting hold on $\mathcal{B}_{\mathrm{alt}}$
+($H = 2^{-16}$, $L = 2^{-40}$, $\rho_{\mathrm{ang}} = 3$, $\rho_{\mathrm{rad}} = 9$).
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{Certified $2^{-48}$ dyadic enclosures for all 16 coupled KdS modes on
+$\mathcal{B}_{\mathrm{KdS}}$ (values multiplied by $2^{48}$).}
+\label{tab:kds}
+\smallskip
+{\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+Mode sector & $m$ & $2^{48}\operatorname{Re}\omega$ & $2^{48}(-\operatorname{Im}\omega)$ \\
+\midrule
+$\ell = 1,\; s \in \{0, \pm 1\}$ & $+1$ & $[24291194,\, 24295184]$ & $[8388479,\, 8389761]$ \\
+$\ell = 1,\; s \in \{0, \pm 1\}$ & $-1$ & $[20095866,\, 20099856]$ & $[8388479,\, 8389761]$ \\
+$\ell = 2,\; s = \pm 2$          & $+1$ & $[34585963,\, 34591210]$ & $[8388479,\, 8389761]$ \\
+$\ell = 2,\; s = \pm 2$          & $-1$ & $[30390635,\, 30395882]$ & $[8388479,\, 8389761]$ \\
+$\ell = 2,\; s \in \{0, \pm 1\}$ & $+1$ & $[42327374,\, 42333566]$ & $[8388479,\, 8389761]$ \\
+$\ell = 2,\; s \in \{0, \pm 1\}$ & $-1$ & $[38132046,\, 38138238]$ & $[8388479,\, 8389761]$ \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+\section{Verification Architecture, Negative Controls, and Scope Limits}
+\label{sec:verify}
+
+All five verifiers and Lean~4.33.1 modules are openly archived in a single
+reproducible repository~\cite{GarmanRepo} with permanent Zenodo DOIs for the
+individual companions~\cite{GarmanRNdS,GarmanKNdS,GarmanRNdSSpin,GarmanKdSSpin}.
+Each Python verifier executes in isolated standard-library mode
+(\texttt{python3 -I -S}), exits~0 on both default and independent \texttt{--alt}
+replays (varying series order, chart divisor, matching point, or parameter box),
+and exits~1 under \texttt{--mutate} negative-control suites (rejecting 12/12
+mutants in Study~4, 26/26 in Study~5, and 16/16 in Study~6, including AST
+float/division probes, swapped bracket signs, reversed hierarchies, wrong
+pivots, conformal $s=0$, and the printed STU Eq.~(3.1) sign typo). All five
+Lean~4.33.1 modules compile with \texttt{-DwarningAsError=true},
+\texttt{0 sorry}, and \texttt{0 native\_decide}, depending solely on standard
+kernel axioms.
+
+\paragraph{Scope boundaries.}
+For complete clarity: (i) on RNdS and KNdS, certifying a single mode with
+$\beta < 1/2$ upper-bounds the exterior spectral gap for that linear sector,
+whereas certifying modes with $\beta > 1/2$ does not rule out lower-lying modes
+elsewhere in the complex plane (no global spectral-gap lower bound or nonlinear
+SCC verdict is claimed); (ii) coupled gravito-electromagnetic KNdS
+($a \neq 0, Q \neq 0$) has no known exact separation and is not treated via any
+Dudley--Finley approximation; (iii) on KdS, Theorem~\ref{thm:kds} treats the
+narrow slow-rotation near-Nariai boxes $\mathcal{B}_{\mathrm{KdS}}$ and
+$\mathcal{B}_{\mathrm{alt}}$ for $\ell \le 2$, $m = \pm 1$, minimally coupled
+$s = 0$, leaving equal-$(\ell, m)$ degeneracies among $s \in \{0, \pm 1\}$,
+$\pm s$ isospectrality, and $m = \pm 1$ damping ordering unresolved inside the
+certified disks.
+
+\FloatBarrier
+{\raggedright
+\begin{thebibliography}{22}
+
+\bibitem{Penrose}
+R.~Penrose,
+Structure of space-time,
+in \emph{Battelle Rencontres}, eds.\ C.~M.~DeWitt and J.~A.~Wheeler,
+W.~A.~Benjamin, New York (1968), 121--235.
+
+\bibitem{Christodoulou}
+D.~Christodoulou,
+\emph{The Formation of Black Holes in General Relativity},
+EMS Monographs in Mathematics, European Mathematical Society (2009).
+
+\bibitem{DafermosLuk}
+M.~Dafermos and J.~Luk,
+The interior of dynamical vacuum black holes I: The $C^0$-stability of the Kerr Cauchy horizon,
+\href{https://arxiv.org/abs/1710.01722}{arXiv:1710.01722} (2017).
+
+\bibitem{CCDHJ}
+V.~Cardoso, J.~L.~Costa, K.~Destounis, P.~Hintz, and A.~Jansen,
+Quasinormal modes and strong cosmic censorship,
+\emph{Phys.\ Rev.\ Lett.} \textbf{120} (2018), 031103,
+\href{https://arxiv.org/abs/1711.10502}{arXiv:1711.10502}.
+
+\bibitem{DRS18}
+O.~J.~C.~Dias, H.~S.~Reall, and J.~E.~Santos,
+Strong cosmic censorship: taking the rough with the smooth,
+\emph{JHEP} \textbf{10} (2018), 001,
+\href{https://arxiv.org/abs/1805.00297}{arXiv:1805.00297}.
+
+\bibitem{DRS19}
+O.~J.~C.~Dias, H.~S.~Reall, and J.~E.~Santos,
+Strong cosmic censorship for charged de Sitter black holes with a scalar field / Einstein--Maxwell perturbations,
+\emph{Class.\ Quantum Grav.} \textbf{36} (2019), 045005,
+\href{https://arxiv.org/abs/1808.02895}{arXiv:1808.02895}.
+
+\bibitem{DERS}
+O.~J.~C.~Dias, F.~C.~Eperon, H.~S.~Reall, and J.~E.~Santos,
+Strong cosmic censorship in de Sitter space,
+\emph{Phys.\ Rev.\ D} \textbf{97} (2018), 104060,
+\href{https://arxiv.org/abs/1801.09694}{arXiv:1801.09694}.
+
+\bibitem{DDSG}
+A.~Davey, O.~J.~C.~Dias, and D.~Sola~Gil,
+Strong cosmic censorship in Kerr--Newman--de Sitter,
+\href{https://arxiv.org/abs/2404.03724}{arXiv:2404.03724} (2024).
+
+\bibitem{HintzVasy}
+P.~Hintz and A.~Vasy,
+Analysis of linear waves near the Cauchy horizon of cosmological black holes,
+\emph{J.\ Math.\ Phys.} \textbf{58} (2017), 081509,
+\href{https://arxiv.org/abs/1512.08004}{arXiv:1512.08004}.
+
+\bibitem{HintzVasyActa}
+P.~Hintz and A.~Vasy,
+The global non-linear stability of the Kerr--de Sitter family of black holes,
+\emph{Acta Math.} \textbf{220} (2018), 1--206,
+\href{https://arxiv.org/abs/1606.04014}{arXiv:1606.04014}.
+
+\bibitem{LukOh}
+J.~Luk and S.-J.~Oh,
+Strong cosmic censorship in spherical symmetry for two-ended asymptotically flat initial data I: The interior of the black hole region,
+\emph{Ann.\ of Math.} \textbf{190} (2019), 1--116,
+\href{https://arxiv.org/abs/1702.05715}{arXiv:1702.05715}.
+
+\bibitem{Teukolsky}
+S.~A.~Teukolsky,
+Perturbations of a rotating black hole. I. Fundamental equations for gravitational, electromagnetic, and neutrino-field perturbations,
+\emph{Astrophys.\ J.} \textbf{185} (1973), 635--647.
+
+\bibitem{Chandra}
+S.~Chandrasekhar,
+\emph{The Mathematical Theory of Black Holes},
+Oxford University Press (1983), Ch.~5.
+
+\bibitem{MellorMoss}
+F.~Mellor and I.~Moss,
+Stability of black holes in de Sitter space,
+\emph{Phys.\ Rev.\ D} \textbf{41} (1990), 403--409.
+
+\bibitem{KodamaIshibashi}
+H.~Kodama and A.~Ishibashi,
+Master equations for perturbations of generalized static black holes with charge in higher dimensions,
+\emph{Prog.\ Theor.\ Phys.} \textbf{111} (2004), 29--73,
+\href{https://arxiv.org/abs/hep-th/0308128}{arXiv:hep-th/0308128}.
+
+\bibitem{STU}
+H.~Suzuki, E.~Takasugi, and H.~Umetsu,
+Perturbations of Kerr--de Sitter black holes and Heun's equations,
+\emph{Prog.\ Theor.\ Phys.} \textbf{100} (1998), 491--505,
+\href{https://arxiv.org/abs/gr-qc/9805064}{arXiv:gr-qc/9805064}.
+
+\bibitem{CardosoLemos}
+V.~Cardoso and J.~P.~S.~Lemos,
+Quasinormal modes of the near extremal Schwarzschild--de Sitter black hole,
+\emph{Phys.\ Rev.\ D} \textbf{67} (2003), 084020,
+\href{https://arxiv.org/abs/gr-qc/0301078}{arXiv:gr-qc/0301078}.
+
+\bibitem{GarmanRNdS}
+D.~Garman,
+A certified scalar quasinormal mode on a two-parameter family of Reissner--Nordstr\"om--de Sitter exteriors,
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24678343}.
+
+\bibitem{GarmanKNdS}
+D.~Garman,
+Certified unique $\beta = 1/2$ crossing for a transmitted Kerr--Newman--de Sitter scalar dipole,
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24683510}.
+
+\bibitem{GarmanRNdSSpin}
+D.~Garman,
+Purely damped spin-$s$ modes of Reissner--Nordstr\"om--de Sitter black holes: certified ordering of the scalar and gravito-electromagnetic $\ell=2$ branches,
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24694512}.
+
+\bibitem{GarmanKdSSpin}
+D.~Garman,
+Certified coupled spin-weight quasinormal mode hierarchy and Zeeman splitting on rotating Kerr--de Sitter black holes,
+Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24695236}.
+
+\bibitem{GarmanRepo}
+D.~Garman,
+Certified General Relativity: Exact-arithmetic verifiers, Lean~4.33.1 formalizations, and RNdS 36-mode coupled $\Phi_\pm$ archive (\texttt{fusions/15-rnds-electromagnetic-gravitational-scc/}),
+GitHub repository (2026), \url{https://github.com/idirectships/general-relativity-black-hole-theorems}.
+
+\end{thebibliography}
+}
+
+\end{document}

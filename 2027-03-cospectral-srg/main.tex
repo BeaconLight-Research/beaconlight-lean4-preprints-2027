@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\title{A six-point upper bound for the Zhou relaxation on cospectral strongly regular graphs}
+\author{Drew Garman}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A weighted six-point inequality gives the upper bound $576/17$ for the
+Shrikhande graph $S$, matching its previously reported rational witness.
+The cospectral rook graph has Zhou ceiling $32$, although both maximum
+cuts equal $32$. Whether the curvature-constrained optimum $E(S)=32$
+remains open. We also give a short proof of the known Clebsch value.
+\end{abstract}
+\section{Metric relaxations}
+Let $P$ be a pseudometric, represented by a symmetric matrix with entries in $[0,1]$, zero diagonal and $P_{ij}\le P_{ik}+P_{kj}$. Write $L_G(P)$ for its sum over unordered edges. The Zhou feasible set $\mathcal Z(G)$ also imposes
+\[
+4\sum_{i<j}u_i u_j P_{ij}\le(\textstyle\sum_i u_i)^2\qquad(u\ge0),
+\]
+equivalently copositivity of $J-2P$, where $J$ is all ones. The subset $\mathcal F(G)$ requires $P$ to be realized by distances between labelled points of a $\mathrm{CAT}(0)$ space. Put $Z(G)=\sup_{\mathcal Z(G)}L_G$ and $E(G)=\sup_{\mathcal F(G)}L_G$. Their application to graph tensor rank uses the spectral wire metric results of Zhou and Anand \cite[Theorem 2.2]{zhou} and \cite[Theorem 2.3]{anand}. Our equalities concern the relaxations themselves.
+
+A cut gives a line metric on $\{0,1\}\subset\mathbb R$. Its support inequality is $4st\le(s+t)^2$ for the two color-class masses. Thus $\operatorname{MaxCut}(G)\le E(G)\le Z(G)$. Since $\mathcal Z(G)$ is convex, averaging over automorphisms preserves feasibility and the objective.
+\section{Two graphs on the four-by-four torus}
+Use coordinates $(x,y)\in(\mathbb Z/4)^2$ and labels $4x+y$. In the rook graph $R=K_4\mathbin{\square}K_4$ distinct vertices agree in one coordinate. The Shrikhande graph $S$ has differences in $D=\{\pm(1,0),\pm(0,1),\pm(1,1)\}$.
+Both have degree six. Two distinct rook vertices have two common neighbors, by inspecting their rows and columns. In $S$ each nonzero difference occurs twice among ordered differences of elements of $D$. Hence both have parameters $(16,6,2,2)$ and adjacency matrix satisfying $A^2=4I+2J$. On the complement of the constants the roots are $2,-2$. Dimension and trace give multiplicities $6,9$, respectively.
+Each graph has $48\cdot2/3=32$ triangles and $\binom{16}{2}/2=60$ four-cycles by counting opposite vertex pairs. The neighborhoods of the origin induce $2K_3$ and $C_6$, respectively (in $S$ the cyclic order is $(1,0),(1,1),(0,1)$ followed by their negatives). Each rook edge therefore has adjacent common neighbors, whereas each Shrikhande edge has nonadjacent common neighbors. The eight rook cliques of order four account for all $24$ chorded four-cycles. Each Shrikhande edge is the unique chord of one cycle. The induced counts are therefore $36$ and $12$.
+
+\begin{theorem}
+$E(R)=Z(R)=32<576/17=Z(S)$.
+\end{theorem}
+\begin{proof}
+Unit weights on each rook row and column bound its six-edge sum by four. These eight cliques partition the edges, and coloring by parity of $x+y$ cuts four edges per clique.
+
+For $S$, translations, coordinate interchange, negation and $(x,y)\mapsto(x,x-y)$ preserve adjacency. Their difference orbits off the diagonal are $D$, the three nonzero even vectors, and the six remaining vectors, as one checks on $(1,0),(2,0),(1,2)$. Denote the corresponding averaged distances by $a,b,c$. Vector addition gives $b+c\ge a$ from $(0,2)+(1,2)$ and $2c\ge a$ from $(1,2)+(2,1)$. Place weights $(1,3,1,3,3,1)$ on labels $(0,1,2,5,6,10)$. The unordered pair products in the three orbits sum to $45,3,9$. Thus
+\[
+36\ge45a+3b+9c\ge51a,
+\]
+since $3(b+c)+6c\ge 3a+3a$. This gives $48a\le576/17$.
+
+The SRG companion calls its witness optimal \cite[Table 1]{srg}.
+Its exact principal-submatrix tests certify feasibility, while the
+reported matching objective comes from a cutting-plane LP
+\cite[Family 3, Shrikhande entry]{garman}. The six-point inequality
+above supplies an analytic upper bound. For the converse take $a=12/17$ and $b=c=6/17$. The triangle inequalities follow from $a=2c$. The matrix $17(J-2P)=5J+12(I-A)$ is copositive by the exact support calculation below. This gives the required edge sum.
+\end{proof}
+\paragraph{Exact support calculation.}
+Write $M=5J+12(I-A)$. If its minimum on the probability simplex were negative, choose a minimizer of smallest support $U$. Stationarity gives $M_U x=\mu \mathbf1$ with $x>0$ and $\mu<0$. Every kernel vector of $M_U$ is then orthogonal to $\mathbf1$, by symmetry. A nonzero kernel direction would reach the boundary at constant objective, contradicting minimality. Hence $M_U$ is nonsingular and $M_U^{-1}\mathbf1<0$ componentwise. The following Python calculation in SymPy excludes this case in exact arithmetic. The listing uses Python 3.9.6 and SymPy 1.14.0. It prints the number of support orbits, nonsingular systems solved, and labelled subsets covered, in that order. The triples are $(4155,2695,65535)$ for $S$, $(155,22,32767)$ for $KG(6,2)$ and $(155,96,32767)$ for $T(6)$.
+{\small
+\begin{verbatim}
+from itertools import combinations, permutations
+from sympy import Matrix, ones, eye
+
+def check(A, j, t, actions, expected):
+    n = A.rows
+    M = j*ones(n) + t*(eye(n)-A)
+    seen = set()
+    orbits = solved = 0
+    for k in range(1, n+1):
+        for U in combinations(range(n), k):
+            if U in seen:
+                continue
+            orbits += 1
+            for p in actions:
+                seen.add(tuple(sorted(p[i] for i in U)))
+            B = M.extract(U, U)
+            if B.det(method='domain-ge') != 0:
+                solved += 1
+                if max(B.inv(method='DM')*ones(k, 1)) < 0:
+                    raise ValueError(U)
+    if (orbits, len(seen)) != (expected, 2**n-1):
+        raise ValueError("incomplete orbit cover")
+    print(orbits, solved, len(seen))
+
+V = range(16)
+def shift(i, a):
+    return 4*((i//4+a//4)%4)+(i+a)%4
+D = (1, 3, 4, 12, 5, 15)
+A = Matrix(16, 16, lambda i,j: int(j in [shift(i,d) for d in D]))
+check(A, 5, 12, [[shift(i,a) for i in V] for a in V], 4155)
+
+pairs = list(combinations(range(6), 2))
+actions = [[pairs.index(tuple(sorted((p[i], p[j]))))
+            for i,j in pairs] for p in permutations(range(6))]
+for size, j, t in [(0, 1, 3), (1, 3, 5)]:
+    def adjacent(i, k):
+        return int(len(set(pairs[i]) & set(pairs[k])) == size)
+    check(Matrix(15, 15, adjacent), j, t, actions, 155)
+\end{verbatim}
+}
+\paragraph{Effect of curvature.}
+Parity of $x$ cuts $32$ Shrikhande edges. In either graph the least eigenvalue bounds every cut by $(48-(-2)16/2)/2=32$, by applying the Rayleigh bound to its sign vector. For $S$ the certified four-point bound $E(S)\le169/5$ \cite[Table 1, Shrikhande row, and Family 3]{garman} gives $Z(S)-E(S)\ge7/85$, whereas the rook gap vanishes. The interval $32\le E(S)\le169/5$ leaves open whether $E(S)=E(R)=32$. The earlier certificate
+\cite{srg} uses the labels $4x+y$ and the six steps $D$ above.
+In its release directory run
+{\small
+\begin{verbatim}
+gzip -dc shrikhande_cert_data.txt.gz > shrikhande.txt
+python3 verify_srg_cert.py shrikhande.txt
+\end{verbatim}
+}
+The four-point weak-duality check covers 192 leaves after 191 splits,
+with 2826 cuts and maximum depth 13. Its largest leaf bound is
+\[\frac{1771765021791693}{52428800000000}\le\frac{169}{5}.\]
+\section{The Clebsch graph}
+The control following the Shrikhande entry in \cite[Family 3]{garman}
+reports the following value. We give a weighted-star proof.
+\begin{theorem}
+For the Clebsch graph $C$ of parameters $(16,5,0,2)$, we have
+\[
+\operatorname{MaxCut}(C)=E(C)=Z(C)=32.
+\]
+\end{theorem}
+\begin{proof}
+Use the quotient of $\mathbb F_2^5$ by the all-ones vector, with unit coordinate steps. Every nonzero class is uniquely represented by a singleton or a pair. Thus adjacent vertices have no common neighbor and vertices at distance two have two. Translations and coordinate permutations reduce the Zhou variables to an edge length $a$ and a nonedge length $b$. Two disjoint pairs sum to a singleton in the quotient, so $2b\ge a$. Weight a vertex by three and each of its five neighbors by one. The support inequality gives $16\ge15a+10b\ge20a$, whence $40a\le32$. Parity on the first four coordinates descends to the quotient and cuts all eight edges in each of four directions.
+\end{proof}
+\section{Two exact optima on fifteen vertices}
+\begin{proposition}
+$Z(KG(6,2))=135/4$ and $Z(T(6))=75/2$.
+\end{proposition}
+\begin{proof}
+On the two-subsets of a six-set, let disjointness define $KG(6,2)$ and intersection in one point define its complement $T(6)$. Write $W_{\rm exact}=L_G(P^*)$ for a rational Zhou witness. The fifteen perfect matchings of $K_6$ partition the edges of $KG(6,2)$ into triangles. Unit weights bound each triangle sum by $9/4$, giving $W_{\rm exact}\le33.75$ for every witness. For $T(6)$ the six stars of $K_6$ partition the edges into five-cliques, giving the ceiling $6(25/4)=37.5$. 
+For explicit witnesses, give edges length $t$ and nonedges length $t/2$.
+Then $J-2P=(1-t)J+t(I-A)$. The last two calls in the listing test positive multiples of this matrix
+for $t=3/4$ and $5/8$, respectively. Each covers 155 orbits of
+32767 nonempty subsets. Since the two lengths satisfy the triangle
+inequalities, the resulting edge sums $45(3/4)$ and $60(5/8)$
+attain the respective clique ceilings.
+\end{proof}
+A curvature gap for either graph would follow from a four-point
+upper bound strictly below its Zhou ceiling.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{anand} E. Anand, \emph{The Asymptotic Rank of the Five-Cycle Tensor}, arXiv:2611.36285 (2026).
+\bibitem{garman} D. Garman, \emph{Intrinsic Bruhat--Tits CAT(0) Four-Point Inequalities and Exact-Rational Graph Tensor-Rank Bounds Across Eighteen Graphs}, manuscript (2026).
+\bibitem{srg} D. Garman, SRG and circulant certificate archive,
+\texttt{idirectships/solved-conjectures}, release
+\texttt{cat0-srg-circulant-tensor-rank-v1.0.0},
+subdirectory \texttt{solves/cat0-srg-circulant-tensor-rank}.
+\bibitem{zhou} H. Zhou, \emph{Asymptotic Rank of Weighted Graph Tensors via Completely Positive Bounds}, arXiv:2610.34273 (2026).
+\end{thebibliography}
+\end{document}

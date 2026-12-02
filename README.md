@@ -1,0 +1,100 @@
+# BeaconLight Research — 2027 Preprints and Lean 4.33.1 Formalization Archive
+
+This repository collects eight arXiv-ready LaTeX preprints (`main.tex` and compiled `main.pdf`) and nine standalone Lean 4.33.1 modules (107 formalized theorems; zero `sorry`, zero `native_decide`, zero custom axioms) from BeaconLight Research spanning general relativity, extremal combinatorics, algebraic geometry, spectral graph theory, and discrete geometry. Every result separates its unconditional theorem statements from any conditional hypotheses or computational certificate layers so that mathematicians and referees can audit each claim directly.
+
+## Master Index of Preprints and Lean 4.33.1 Modules
+
+| Directory | Open Problem / Conjecture | New Bound / Exact Result | Prior Benchmark | Lean 4.33.1 Module (`0 sorry`, `0` custom axioms) | Scope | Files |
+|---|---|---|---|---|---|---|
+| [`2027-01-qnm-scc/`](2027-01-qnm-scc/) | Quasinormal modes (QNMs) and Strong Cosmic Censorship (SCC) in RNdS, KNdS, and KdS black holes | Certified $2^{-120}$ dyadic spectral enclosures across 36 RNdS modes, 16 KdS spin-$s$ modes, and unique transverse KNdS $\beta_1 = 1/2$ crossing $14880698 < 2^{26} a_*(b,d) < 14880699$ | Cardoso–Costa–Destounis–Hintz–Jansen (2018); Dias–Reall–Santos (2018) floating-point QNM studies | 5 companion modules (55 theorems, 550 LOC) in [`general-relativity-black-hole-theorems`](https://github.com/idirectships/general-relativity-black-hole-theorems) | Unconditional on stated closed parameter boxes (two-layer trust boundary: dyadic certificate + Lean 4 algebraic lemmas) | [PDF](2027-01-qnm-scc/main.pdf) · [TeX](2027-01-qnm-scc/main.tex) |
+| [`2027-01-kerr-bstar/`](2027-01-kerr-bstar/) | Uniform subextremal infimum $b_*$ of the spin-2 Kerr Teukolsky–Starobinsky constant | Strict rational enclosure $1505725059/10^7 < b_* < 1505725061/10^7$ (width $2 \times 10^{-7}$); unique extremal sector $(\ell,m) = (2,2)$ | Casals–Teixeira da Costa (2021) qualitative positivity $b_* > 0$ | Companion Lean 4.33.1 formalization in [`general-relativity-black-hole-theorems`](https://github.com/idirectships/general-relativity-black-hole-theorems) | Unconditional over the full subextremal parameter and mode domain | [PDF](2027-01-kerr-bstar/main.pdf) · [TeX](2027-01-kerr-bstar/main.tex) |
+| [`2027-02-erdos-128/`](2027-02-erdos-128/) | Erdős Problem #128 (sparse halves in triangle-free graphs; conjectured $\beta(G) \le 1/50$) | Universal bound $\beta(G) \le 2449/100000 = 0.02449$; exact $1/50$ for weighted $A_3$ blow-ups and two-pentagon mixtures | Balogh–Clemen–Lidický (2022) $\beta(G) \le 0.024842$ (flag algebras); Erdős–Faudree–Pach–Spencer (1988) $1/25$ | [`Erdos128Witness.lean`](2027-02-erdos-128/Erdos128Witness.lean) (6 theorems) | Unconditional universal bound (rational interval cover + Lean 4 witness/margin verification) | [PDF](2027-02-erdos-128/main.pdf) · [TeX](2027-02-erdos-128/main.tex) |
+| [`2027-02-klein-e220/`](2027-02-klein-e220/) | Hodge conjecture for Klein eightfolds at denominator $d = 220$ (Pastrana–Villaflor table) | Integral coefficient identity reducing all four exceptional degree classes $m \equiv 30, 130, 150, 190 \pmod{220}$ to a single degree-110 Fermat fourfold character | Pastrana–Villaflor (2026) character table leaving denominators 220 and 2046 open | [`Challenge/Basic.lean`](2027-02-klein-e220/Challenge/Basic.lean) (17 theorems) | Unconditional reduction identity; geometric algebraicity conditional on algebraicity of $b=(19,29,39,55,79,109)$ on $X_{110}^4$ | [PDF](2027-02-klein-e220/main.pdf) · [TeX](2027-02-klein-e220/main.tex) |
+| [`2027-03-alan-lew-conjecture-1-5/`](2027-03-alan-lew-conjecture-1-5/) | Alan Lew's Conjecture 1.5 (partial sums of upper Laplacian eigenvalues of simplicial complexes) | Integer face cutoff $m \le k + \lfloor k\sqrt{k-1}/2 \rfloor$ in every dimension; sharp at $m = 10$ for abstract signed adjacency matrices at $k = 5$ | Lew (2020) Conjecture 1.5; Duval–Reiner (2002); Aharoni–Berger–Meshulam (2005) | [`AlanLewConj15.lean`](2027-03-alan-lew-conjecture-1-5/AlanLewConj15.lean) (12 theorems) | Unconditional for $m \le N(k)$ and abstract signed graphs; distinguishes verified $12/7$ arithmetic from unreproduced spectral coverage | [PDF](2027-03-alan-lew-conjecture-1-5/main.pdf) · [TeX](2027-03-alan-lew-conjecture-1-5/main.tex) |
+| [`2027-03-cospectral-srg/`](2027-03-cospectral-srg/) | Zhou relaxation $Z(G)$ and asymptotic tensor rank on cospectral strongly regular graphs | Six-point upper bound $Z(S) = 576/17 > 32 = Z(R) = E(R)$ separating Shrikhande $S$ from $4 \times 4$ rook graph $R$; short proof of Clebsch value $E(C) = Z(C) = 32$ | Zhou (2025) relaxation; Anand (2025) tensor-rank framework | [`CospectralSRG.lean`](2027-03-cospectral-srg/CospectralSRG.lean) (6 theorems) | Unconditional for $Z(S) = 576/17$, $Z(R) = 32$, and $E(C) = Z(C) = 32$; whether curvature-constrained $E(S) = 32$ remains open | [PDF](2027-03-cospectral-srg/main.pdf) · [TeX](2027-03-cospectral-srg/main.tex) |
+| [`2027-04-tammes-spherical-codes/`](2027-04-tammes-spherical-codes/) | Tammes problem and optimal spherical codes in dimensions $3 \le d \le 10$ | Delsarte LP sharpness for $A(5, 1/5) = 16$ and $A(6, 1/4) = 27$; degree-6 root isolation on $S^3$ ($N=26$); rotated orthoplex antiprism family classifying tight-frame collapse exclusively to cube $(2,1)$ and $5$-demicube $(4,4)$ | Delsarte–Goethals–Seidel (1977); Ballinger et al. (2009); Ericson–Zinoviev (2001) | [`TammesExactCerts.lean`](2027-04-tammes-spherical-codes/TammesExactCerts.lean) (13 theorems), [`TammesOrthoplexFamily.lean`](2027-04-tammes-spherical-codes/TammesOrthoplexFamily.lean) (12 theorems) | Unconditional exact algebraic constructions and Lean 4 arithmetic/root-isolation proofs | [PDF](2027-04-tammes-spherical-codes/main.pdf) · [TeX](2027-04-tammes-spherical-codes/main.tex) |
+| [`2027-05-borsuk-distlap-polytopes/`](2027-05-borsuk-distlap-polytopes/) | Borsuk's partition conjecture ($d = 4, 5, 6$) near Jung's bound and Distance-Laplacian Brouwer conjecture on polytope graphs | Rational $(d+1)$-ball covers for $R^2 \ge 123/320$ ($d=4$), $51/125$ ($d=5$), $17/40$ ($d=6$); explicit ball covers for $5$-demicube and $2_{21}$; Distance-Laplacian Brouwer verification for 24-cell, $5$-demicube, $2_{21}$, and 600-cell | Jung (1901); Chalmers (2003); Aalipour et al. (2016) Distance-Laplacian conjecture | [`BorsukDistLap.lean`](2027-05-borsuk-distlap-polytopes/BorsukDistLap.lean) (5 theorems), [`BorsukPolytopesRound6.lean`](2027-05-borsuk-distlap-polytopes/BorsukPolytopesRound6.lean) (28 theorems) | Conditional on $R^2 \ge r_0(d)$ for general diameter-1 sets; unconditional for the named finite polytope vertex sets and distance-Laplacian spectra | [PDF](2027-05-borsuk-distlap-polytopes/main.pdf) · [TeX](2027-05-borsuk-distlap-polytopes/main.tex) |
+| [`2027-05-klein-e2046-lean4/`](2027-05-klein-e2046-lean4/) | Hodge conjecture for Klein eightfolds at denominator $d = 2046$ (Pastrana–Villaflor table) | Core-Lean verification of integer linear relation $Ax = b$ (633 nonzero integer entries across 1,023 coordinates) with multiplier $1$ for all four exceptional degree residues | Pastrana–Villaflor (2026) character table (remaining denominator 2046) | [`KleinE2046Skeleton.lean`](2027-05-klein-e2046-lean4/KleinE2046Skeleton.lean) (8 theorems, core Lean only) | Unconditional finite integer-matrix identity $Ax = b$; geometric algebraicity of columns remains separate | [Lean](2027-05-klein-e2046-lean4/KleinE2046Skeleton.lean) |
+
+## 30-Second Independent Verification Guide
+
+All Lean modules in this repository were verified with **Lean 4.33.1** (`0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms).
+
+### Allowed Axioms
+
+Every theorem depends solely on a subset of the three standard Lean 4 kernel axioms:
+- `propext`
+- `Classical.choice`
+- `Quot.sound`
+
+No `Lean.ofReduceBool` (`native_decide`), no `sorryAx`, and no user-declared `axiom` statements appear anywhere in the repository.
+
+### 1. Core-Lean Modules (Zero Mathlib Required)
+
+`2027-02-klein-e220/Challenge/Basic.lean` and `2027-05-klein-e2046-lean4/KleinE2046Skeleton.lean` use only core Lean 4.33.1:
+
+```bash
+lean 2027-02-klein-e220/Challenge/Basic.lean
+lean 2027-05-klein-e2046-lean4/KleinE2046Skeleton.lean
+```
+
+### 2. Mathlib Modules
+
+From any Lean 4.33.1 project directory with `Mathlib` configured in `lakefile.toml` / `lakefile.lean`:
+
+```bash
+lake env lean /path/to/beaconlight-lean4-preprints-2027/2027-02-erdos-128/Erdos128Witness.lean
+lake env lean /path/to/beaconlight-lean4-preprints-2027/2027-03-alan-lew-conjecture-1-5/AlanLewConj15.lean
+lake env lean /path/to/beaconlight-lean4-preprints-2027/2027-03-cospectral-srg/CospectralSRG.lean
+lake env lean /path/to/beaconlight-lean4-preprints-2027/2027-04-tammes-spherical-codes/TammesExactCerts.lean
+lake env lean /path/to/beaconlight-lean4-preprints-2027/2027-04-tammes-spherical-codes/TammesOrthoplexFamily.lean
+lake env lean /path/to/beaconlight-lean4-preprints-2027/2027-05-borsuk-distlap-polytopes/BorsukDistLap.lean
+lake env lean /path/to/beaconlight-lean4-preprints-2027/2027-05-borsuk-distlap-polytopes/BorsukPolytopesRound6.lean
+```
+
+### 3. Axiom and Hygiene Audit
+
+To confirm the absence of `sorry`, `admit`, `native_decide`, and custom `axiom` declarations across all `.lean` files:
+
+```bash
+grep -rnE '\b(sorry|admit|native_decide)\b|^axiom\b' --include='*.lean' .
+```
+
+Expected output: empty (exit status 1). To inspect the exact axiom footprint of any theorem, append `#print axioms <Namespace.theorem_name>` to a temporary copy and run `lake env lean`.
+
+## Frequently Asked Questions (FAQ)
+
+### Does `2027-02-erdos-128` improve on Balogh–Clemen–Lidický (0.024842) for Erdős Problem #128?
+Yes. Theorem 1 in [`2027-02-erdos-128/main.pdf`](2027-02-erdos-128/main.pdf) proves unconditionally that every finite simple triangle-free graph $G$ of order $n$ contains $\lfloor n/2 \rfloor$ vertices spanning at most $\frac{2449}{100000} n^2 = 0.02449\, n^2$ edges, improving on the Balogh–Clemen–Lidický (2022) flag-algebra bound $0.024842\, n^2$. The conjectured sharp constant $1/50 = 0.02$ remains open in general and is proved here for all weighted blow-ups of the Andrásfai graph $A_3$ and all mixtures of two uniform pentagons with triangle-free crossing edges.
+
+### Are all Lean 4 proofs in this repository `sorry`-free and `native_decide`-free?
+Yes. All nine `.lean` files (107 theorems total) compile cleanly under Lean 4.33.1 with `0 sorry`, `0 admit`, `0 native_decide`, and `0` custom axioms. Finite arithmetic checks use kernel-checked `decide` or `decide +kernel`, depending only on standard Lean 4 kernel axioms (`propext`, `Classical.choice`, `Quot.sound`).
+
+### Which results are unconditional and which are conditional?
+- **Unconditional:** The universal Erdős #128 bound $\beta(G) \le 0.02449$; the spin-2 Kerr Teukolsky–Starobinsky enclosure $150.5725059 < b_* < 150.5725061$; the RNdS/KNdS/KdS QNM enclosures on their stated closed parameter boxes; the Alan Lew Conjecture 1.5 cutoff $m \le k + \lfloor k\sqrt{k-1}/2 \rfloor$ and abstract signed-graph sharpness at $k = 5, m = 10$; the Zhou relaxation separation $Z(R) = 32 < 576/17 = Z(S)$ and Clebsch equality $E(C) = Z(C) = 32$; all Tammes spherical-code constructions, Delsarte LP sharpness checks, and rotated orthoplex antiprism tight-frame classifications; the finite polytope ball covers and Distance-Laplacian Brouwer verifications for the 24-cell, 5-demicube, $2_{21}$, and 600-cell; and the finite integer linear identities for Klein eightfolds at denominators $d = 220$ and $d = 2046$.
+- **Conditional / Partial:** The general Borsuk $(d+1)$-ball covers in $d \in \{4, 5, 6\}$ are conditional on the circumradius lower bounds $R^2 \ge 123/320$, $51/125$, and $17/40$ respectively (general sets below those thresholds remain open). For Klein eightfolds at $d = 220$, geometric algebraicity is conditional on the algebraicity of the degree-110 Fermat fourfold character $b = (19, 29, 39, 55, 79, 109)$; at $d = 2046$, `KleinE2046Skeleton.lean` certifies the finite integer linear identity $Ax = b$ with multiplier 1, while geometric algebraicity of the column generators is treated separately. For cospectral SRGs, whether the curvature-constrained optimum $E(S) = 32$ remains open.
+
+### How can a mathematician independently verify, critique, or endorse these preprints?
+Every manuscript is distributed as self-contained LaTeX (`main.tex`) alongside its compiled PDF (`main.pdf`) and Lean 4.33.1 verification modules. Independent verification requires only a standard TeX distribution (e.g., Tectonic or TeX Live) and Lean 4.33.1. See the section below for direct contact and issue reporting.
+
+## For Mathematicians and Referees (Validation, Critique, and arXiv Endorsement)
+
+- **Author:** Drew Garman — BeaconLight Research (`dru@drewgarman.dev`)
+- **Refutation, Counterexamples, and Referee Reports:** Please open a GitHub Issue on this repository or email `dru@drewgarman.dev` with the directory name, theorem/lemma number, and line reference. Confirmed errors or tighter bounds are documented transparently in the repository history.
+- **arXiv Endorsement:** Mathematicians with endorsement privileges in `math.CO`, `math.MG`, `math.AG`, `gr-qc`, or `math-ph` who have audited any preprint above and are willing to endorse arXiv submission may contact `dru@drewgarman.dev`.
+
+## Sibling Repositories (`idirectships`)
+
+Additional full certificate archives, auxiliary Python exact-arithmetic scripts, and earlier 2026 formalizations are maintained in the sibling repositories:
+
+1. [`idirectships/solved-conjectures`](https://github.com/idirectships/solved-conjectures) — Master index of machine-verified mathematics, Lean 4 proofs, and exact-arithmetic certificates.
+2. [`idirectships/general-relativity-black-hole-theorems`](https://github.com/idirectships/general-relativity-black-hole-theorems) — Certified General Relativity results across six black-hole pillars (including companion Lean 4 modules for `2027-01-qnm-scc` and `2027-01-kerr-bstar`).
+3. [`idirectships/erdos-170-19-610-certified-proofs`](https://github.com/idirectships/erdos-170-19-610-certified-proofs) — Machine-checked certificates and Lean 4 formalizations for open Erdős problems (#170, #19, #610).
+4. [`idirectships/alan-lew-conjecture-1-5`](https://github.com/idirectships/alan-lew-conjecture-1-5) — Formalized proof and exact certificates for Alan Lew's Conjecture 1.5 ($r \le 5, k \le 4$) in Lean 4.33.1.
+5. [`idirectships/spectral-graph-and-simplicial-theorems`](https://github.com/idirectships/spectral-graph-and-simplicial-theorems) — Certified bounds and counterexamples in spectral graph theory, simplicial complexes, and Steklov eigenvalues.
+6. [`idirectships/quantum-mub10-ame84-and-borsuk4`](https://github.com/idirectships/quantum-mub10-ame84-and-borsuk4) — Exact-arithmetic obstructions in quantum information ($\mathrm{AME}(8,4)$, $\mathbb{C}^{10}$ MUBs) and discrete geometry (Borsuk $d = 4$).
+
+## License
+
+- **Lean 4.33.1 source code (`*.lean`):** MIT License (see [`LICENSE`](LICENSE)).
+- **Manuscripts and documentation (`*.tex`, `*.pdf`, `*.md`):** Creative Commons Attribution 4.0 International (CC-BY-4.0).

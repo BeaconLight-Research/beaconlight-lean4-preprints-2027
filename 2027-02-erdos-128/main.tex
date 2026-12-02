@@ -1,0 +1,869 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{
+  hidelinks,
+  pdftitle={A Universal Sparse-Half Bound for Triangle-Free Graphs and Two Sharp Families},
+  pdfauthor={Drew Garman}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{A Universal Sparse-Half Bound for Triangle-Free Graphs and Two Sharp Families}
+\author{Drew Garman}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a triangle-free graph of order $n$, some $\lfloor n/2\rfloor$
+vertices span at most $2449n^2/100000$ edges. We prove the
+deletion, completion and cut-switch inequalities for a hypothetical
+counterexample and exclude their parameter space by a rational interval cover.
+Two weighted classes attain the conjectured
+constant $1/50$: blow-ups of the eight-vertex Andr\'asfai graph and
+mixtures of two uniform pentagons with arbitrary triangle-free crossing
+edges. The family certificates interpolate compatible halves on a
+simplex and on a segment, respectively. Complete bipartite graphs give an exact obstruction to two fixed
+hyperplane-rounding schemes. A maximum cut of a pentagon shows why restricting odd Gram moments to edges loses positivity.
+\end{abstract}
+
+\section{Sparse halves}
+
+For a finite simple graph $G = (V, E)$ on $n \ge 1$ vertices, let $e(S)$ denote the number of edges induced by $S \subseteq V$, and define the normalized sparse-half parameter
+\[
+\beta(G) \;=\; \frac{1}{n^2}\min_{\substack{S \subseteq V \\ |S| = \lfloor n/2\rfloor}} e(S).
+\]
+The sparse-half conjecture of Erd\H{o}s~\cite{Erdos} asserts that $\beta(G) \le 1/50$ for every finite triangle-free graph $G$, attained asymptotically by balanced blow-ups of the $5$-cycle $C_5$. Balogh, Clemen, and Lidick\'y~\cite{BCL} established the maximum-cut density budgets used as external inputs below.
+
+For related cut problems see \cite{EFPS,EGS}. Razborov obtained the
+universal bound $27/1024$ and proved the conjecture for several graph
+classes \cite{Halves}. Bedenknecht, Mota, Reiher, and Schacht proved it
+for graphs homomorphic to any Andr\'asfai graph \cite{BMRS}.
+Our $A_3$ calculation gives a finite certificate for this special case.
+This paper revises the manuscript of November 30, 2026 in \cite{Code},
+which already stated the proposed universal constant, both family bounds
+and the cut obstructions. We correct the shifted square and simplex
+coordinates, add the rounding obstruction, and distinguish the interval
+calculation from the graph inequalities needed to apply it.
+
+\begin{theorem}[Universal sparse-half bound]\label{thm:universal}
+For every finite simple triangle-free graph $G$,
+$\beta(G)\le2449/100000$.
+\end{theorem}
+
+For weights $w_i\ge0$ summing to one, a fractional half has masses
+$0\le h_i\le w_i$ summing to $1/2$. Its cost is $h^\top A h/2$,
+where $A$ is the adjacency matrix. Write $\beta(G,w)$ for the minimum.
+\begin{theorem}[Exact $1/50$ families]\label{thm:families}
+The sharp weighted bound $\beta \le 1/50$ holds for:
+\begin{enumerate}
+\item Every nonnegative vertex weighting $w \in \Delta_7$ of the $8$-vertex Andr\'asfai graph $A_3$ (the $3$-regular triangle-free circulant on $\mathbb{Z}_8$ with cyclic edge differences $\{3,4,5\}$), with equality at uniform weightings of induced pentagons.
+\item Every convex mixture of two uniform $5$-cycles joined by any triangle-free crossing relation (including shared vertices), certified across all $25{,}531$ valid crossing relations.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[Disproved maximum-cut shortcuts]\label{prop:shortcuts}
+Let $X, Y$ be a maximum cut of a finite triangle-free graph, with $S_v = |N(v) \cap X|/|X|$ and $d_v = |N(v) \cap Y|/|Y|$ for $v \in Y$.
+\begin{enumerate}
+\item On $C_5$ with maximum cut $X = \{0,2\}$ and $Y = \{1,3,4\}$, we have $Z = \mathbb{E}[S] = 2/3$ and $Z_e = \mathbb{E}[dS]/\mathbb{E}[d] = 1/2$, yet the oriented $Y$-edge cubic sum
+\[
+\frac{1}{|Y|^2}\sum_{(v,w)\in \vec{E}(Y)} \bigl(1 - 2(S_v + S_w)\bigr)^3 \;=\; -\frac{2}{9} \;<\; 0.
+\]
+Hence positivity of the cubic crossing form need not hold on the edge set.
+\item On the $6$-vertex triangle-free graph with edge set $\{(0,4),(1,4),(1,5),(2,3),(2,5),(3,4)\}$ and maximum cut $X=\{0,1,2\}$, $Y=\{3,4,5\}$, let $\operatorname{walk}(v) = \frac{1}{|Y|}\sum_{w\in N_Y(v)} S_w$. Then
+\[
+\operatorname{Var}\bigl(\operatorname{walk}(v) \mid d_v = 1/3\bigr) \;=\; \frac{1}{324} \;>\; \frac{2}{729} \;=\; \frac{\operatorname{Var}(S)}{9}.
+\]
+Hence a naive conditional walk-variance contraction bound fails even on a $6$-vertex maximum cut.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[Proof of Proposition~\ref{prop:shortcuts}]
+The pentagon cut misses just one edge, whose two crossing columns are
+opposites. In the second graph the odd cycle $1,4,3,2,5,1$ forces
+every cut to miss an edge, and the displayed cut misses just one.
+In order $3,4,5$ the two vectors are $S=(1,2,2)/3$ and $d=(1,1,0)/3$.
+The two equally likely conditional walks are $2/9,1/9$, with variance
+$(1/9)^2/4$. Directly $\operatorname{Var}(S)=2/81$.
+\end{proof}
+
+\section{Fractional relaxation, external inputs, and maximum-cut notation}
+
+Consider the fractional relaxation minimizing $\sum_{\{u,v\}\in E} h_u h_v$ over $h \in [0,1]^V$ with $\sum_{v\in V} h_v = n/2$. Transferring mass between two fractional vertices changes the objective by a quadratic with nonpositive leading coefficient (zero on nonedges, negative on edges), so an endpoint costs no more. Iteration leaves at most one fractional vertex; for odd $n$, discarding that vertex yields an integral subset of size $\lfloor n/2\rfloor$ with no greater edge count. Averaging within twin classes proves fractional invariance under uniform blow-ups, and a maximum cut lifts to a maximum cut because its crossing objective is multilinear in the class fractions.
+
+Assume for contradiction that a finite triangle-free graph satisfies $\beta(G) > T := 2449/100000$, and pass to a sufficiently large even uniform blow-up. Fix a maximum cut $(X, Y)$ with $|X|/n = x \le y = 1 - x$, internal edge masses $q = e(X)/n^2$ and $j = e(Y)/n^2$, crossing mass $b = e(X,Y)/n^2 = xyZ$, and total edge mass $m = q + j + b$. Set $k = 1/2 - x$ and $a = k/y$. We invoke the following bounds:
+\begin{itemize}
+\item \textbf{Cut budgets \cite{BCL}:} $q + j \le I := 2/47$ in general, and $q + j \le 1/25$ whenever $m \ge M := 3197/20000$. Thus in the general branch we may impose $m \le M$.
+\end{itemize}
+BCL use $e(G)/\binom n2$, which tends to $2m$ from above on blow-ups. Thus $2m\ge0.3197$ suffices even at equality. Applying their large-order theorem to
+arbitrarily large even uniform blow-ups and taking the limit removes
+any vanishing error, since normalized optimal cut cost is invariant.
+A strict integer counterexample persists because its fractional minimum
+is at least its integer minimum and the two coincide at even order.
+
+\begin{lemma}[Independent-set completion]
+An independent set of mass $s\in[1/3,1/2]$ yields a fractional half of
+cost at most $P(s)=s(1/2-s)/2+2(3/8-s)_+^2$.
+\end{lemma}
+\begin{proof}
+Take a maximum independent set of mass $u\ge s$. For $u\ge1/2$ use
+an independent half. Otherwise grow the set, adjoining vertices of
+normalized degree at most $1/2-u$ into the current set until it has
+mass $1/2$ or growth stops at mass $t$. Reaching a half costs at most
+$(1/2-u)^2\le u(1/2-u)/2$. In the latter case apply the two cases of
+\cite[Sec.~4.5]{Halves}, as extended in \cite{Completion}.
+Vertices outside the grown set with degree into it exceeding $t/2$
+are independent, hence have mass at most $u$. Choose mass $1-u-t$
+from the remaining outside vertices. If a vertex of the grown set
+has at least $1/2-t$ neighbors there, complete from that independent
+neighborhood. The cost is at most
+\[
+ g(t)=(1/2-u)(t-u)+t(1/2-t)/2 .
+\]
+On $[u,1/2]$ its maximum is at $\max(u,3/4-u)$, giving $P(u)$.
+In the other case choose a uniform root in the grown set. Include
+its neighbors in the selected outside set and pad uniformly from the
+rest of that set, as in \cite[Sec.~4.5, Case 2]{Halves}. Write
+$d=1-u-t$, $k_0=1/2-u$, $h_0=1/2-t$ and $r$ for the mean mass
+of these neighbors. Each outside vertex has normalized degree
+$z\in[k_0,t/2]$ into the grown set, so $r\le d/2$.
+The expected cost of edges from the grown set to the included
+neighbors is $(d/t)\mathbb E z^2\le(k_0+t/2)r-k_0d/2$ by the
+chord bound. For a root with neighbor mass $e$, padding costs at
+most $t(h_0-e)/2+e(h_0-e)+(h_0-e)^2/4$, by the outside degree
+bound, the complete bipartite bound and Mantel's theorem. This is
+concave in $e$, so averaging replaces $e$ by $r$. Adding the
+growth cost $k_0(t-u)$ yields a concave quadratic in $r$ with
+derivative $(t-u)/4$ at $r=d/2$. Substitution of that upper endpoint
+gives $u(1/2-u)/2+(1-3u)(t-u)/2-3(t-u)^2/16\le u(1/2-u)/2$.
+Both branches of $P$ decrease, giving $P(u)\le P(s)$.
+Rational weights follow by even blow-ups. For real weights approximate
+within the polytope fixing the independent set mass at least $1/3$
+by rational weights, taking a convergent subsequence of the resulting
+halves; capacities, total mass and cost pass to the limit.
+\end{proof}
+
+Deleting all $X$-edges and restoring them costs at most $q$, so
+$q>T-P(x)$ for $x\ge1/3$ in a counterexample. The archived classifier
+instead uses $F(s)=s(1/2-s)/2+(3/8-s)_+^2/2$ and the cap
+$D=9/16-8T=18329/50000$. In particular $F(D)=T$ whereas
+$P(D)=0.0245963446>T$. The difference comes from the interior
+maximum of $g$, and affects both the original boxes and their
+densified subproblems. For the revised calculation use $D=3673/10000$ throughout:
+$P(D)=0.024488935<T$ and $P$ decreases. With this choice the
+degree and independent-set caps follow directly from the lemma.
+
+If $x=1/2$ both sides are halves, whence $q+j>2T>I$.
+For $x \le 1/3$, a uniform half inside $Y$ has cost $j/(4y^2) > T$, so $j > 4Ty^2 \ge 4T(2/3)^2 = 2449/56250 > 2/47 = I$, immediately excluding $x \le 1/3$ in both branches. Hence $x \in [1/3, 1/2]$.
+
+Write $B_{iv} \in \{0,1\}$ for crossing adjacency ($i\in X, v\in Y$) and $A_{vw} \in \{0,1\}$ for internal $Y$-adjacency, with uniform probability expectations on the indicated sides:
+\[
+R_i = \mathbb{E}_v[B_{iv}],\quad
+S_v = \mathbb{E}_i[B_{iv}],\quad
+Z = \mathbb{E}[R] = \mathbb{E}[S],\quad
+d_v = \mathbb{E}_w[A_{vw}],\quad
+p = \mathbb{E}[d] = \frac{2j}{y^2},\quad
+Z_e = \frac{\mathbb{E}[dS]}{p}.
+\]
+The uniform half on $Y$ gives $p > 8T$. Since $G$ is triangle-free, the $X$-neighborhoods of adjacent $Y$-vertices are disjoint, so $S_v + S_w \le 1$ on every $Y$-edge and $Z_e \le 1/2$.
+
+\section{Universal certificate for \texorpdfstring{$T = 2449/100000$}{T = 2449/100000}}
+
+The accompanying Python classifier evaluates the following inequalities in rational arithmetic.
+
+\subsection{Five-position cubic Gram certificate and shifted refinement}
+Assign crossing signs $W_{iv} = 1 - 2B_{iv} \in \{-1,+1\}$ and set $C_{vw} = \mathbb{E}_i[W_{iv}W_{iw}]$. Sampling three independent roots in $X$ with replacement gives
+\[
+\mathbb{E}_{v,w}\bigl[C_{vw}^3\bigr]
+\;=\;
+\mathbb{E}_{i_1,i_2,i_3}\!\left[\bigl(\mathbb{E}_v[W_{i_1v}W_{i_2v}W_{i_3v}]\bigr)^2\right]
+\;\ge\; 0.
+\]
+By the nonnegative cubic mean, we have $\mathbb{E}[C^2] \ge \mathbb{E}[C^2(1-C)]$. On a $Y$-edge $vw$, triangle-freeness forces $C_{vw} = 1 - 2(S_v + S_w)$. As $1-C\ge0$, nonedge contributions may be discarded. On edges $v=1-C$ has mean $4Z_e$. Applying Jensen's inequality to the convex minorant $v(v-1)_+^2 \le v(v-1)^2$ on $v \ge 0$ yields the cubic Gram saving
+\begin{equation}\label{eq:cube}
+\mathbb{E}[C^2] \;\ge\; 4pZ_e(4Z_e - 1)_+^2.
+\end{equation}
+Inside the row-variance partition of the general branch, we combine \eqref{eq:cube} with a shifted nonnegative square $(1-C)(C - \theta)^2$ at $\theta = 1/12$: expanding $(1-C)(C-\theta)^2 \ge 0$ and using $\mathbb{E}[C^3]\ge 0$ gives
+\[
+(1 + 2\theta)\,\mathbb{E}[C^2] \;\ge\; \mathbb{E}\bigl[(1-C)(C-\theta)^2\bigr] + (2\theta + \theta^2)\,\mathbb{E}[C] - \theta^2,
+\]
+where the shifted edge minorant is $v(v-1+\theta)_+^2$ and $\mathbb{E}[C] = \mathbb{E}_i[(1-2R_i)^2] = (1-2Z)^2 + 4\operatorname{Var}(R)$ directly couples the row variance $\operatorname{Var}(R)$ into the crossing-loss saving.
+
+\subsection{Rooted neighborhood switches and imbalance penalty}
+Sample $(i,v) \in X \times Y$ independently. Move $N_Y(i)$ across the cut; if $B_{iv}=1$ also move $N_X(v)$, and if $B_{iv}=0$ move $X \setminus N_X(v)$. For any crossing edge $wj$, the verifier checks by exhaustive truth table over $\{0,1\}^3$ that $wj$ is lost precisely when the three bits $(B_{iv}, B_{wv}, B_{ij})$ have even parity, i.e., $2\,\mathbf{1}_{\text{lost}} = 1 + W_{iv}W_{wv}W_{ij}$. Averaging over all roots yields crossing loss bounded by
+\[
+xy\!\left(\frac{Z}{2} + \frac{4e_R e_S - \mathbb{E}[C^2]}{4}\right),
+\qquad
+e_R = \mathbb{E}\bigl|R - \tfrac{1}{2}\bigr|,\quad
+e_S = \mathbb{E}\bigl|S - \tfrac{1}{2}\bigr|.
+\]
+Indeed multiplying the three signs by $B_{wj}=(1-W_{wj})/2$ introduces a
+four-sign cycle of mean $\mathbb E C^2$. Averaging the remaining three
+signs first over $w,j$ gives $\mathbb E W_{iv}(1-2S_v)(1-2R_i)$,
+at most $4e_Re_S$ by independence of $i,v$.
+For a cut with larger mass $L=1/2+h$, let $j',q'$ be the larger
+and smaller internal costs, and $t=h/L$. Taking a uniform half in
+the larger side gives $j'>4TL^2$. Taking the whole smaller side
+and fraction $t$ of the larger gives $q'+t(m-q'-j')+t^2j'>T$.
+Thus $q'+j'>(T-tm)/(1-t)+(1+t)j'$.
+Every cut of imbalance $h = \bigl|\frac{1}{2} - |X'|/n\bigr|$ has internal mass at least $2T + (8T - 2m)h + 8Th^2$, obtained by eliminating the crossing mass between the uniform half on the larger side and the uniform completion of the smaller side. Comparing the expected internal mass of the switched cut (on all roots, on crossing-edge roots, and on the larger-side half with independent $X$-part) against this imbalance floor yields the \texttt{signed-cut}, \texttt{edge-root}, and \texttt{larger-side} contradictions.
+
+\begin{lemma}[Loss on edge roots]
+Write $s,t$ for the standard deviations of $S,d$, let $d\le d_*$,
+and set $K_{vj}=\mathbb E_u A_{vu}A_{uj}$,
+$H_{vj}=\mathbb E_i B_{iv}B_{ij}$, $m_{vj}=S_v+S_j$.
+All root averages in this lemma include the multiplier $B_{iv}$;
+their total weight is $Z$. The crossing loss divided by $xy$ is
+\[
+ \mathbb E\{m_{vj}^2/8-2(H_{vj}-m_{vj}/4)^2\}.
+\]
+\end{lemma}
+\begin{proof}
+On a root edge $iv$ the edge $wj$ is lost when exactly one of
+$B_{wv},B_{ij}$ is one. Averaging against $B_{iv}B_{wj}$ over
+$i,w$ gives $H_{vj}(m_{vj}-2H_{vj})$. On $Y$-edges $H=0$, and
+Jensen gives an edge contribution at least $pZ_e^2/2$ to the
+subtracted square including its factor two. Off edges project
+$H-m/4$ onto $K$ (zero on edges). Its squared norm is at least
+$(\mathbb E[(H-m/4)K])_+^2/\mathbb E K^2$, interpreted as zero
+when the denominator vanishes. Indeed
+$\mathbb E HK=\mathbb E_{iu}(\mathbb E_v B_{iv}A_{vu})^2
+\ge(pZ_e)^2/(1-Z)$ since the inner average vanishes on $iu$-edges.
+Viewing $A$ as the normalized averaging operator, its norm is at
+most $d_*$ by Cauchy--Schwarz and symmetry. Thus
+$\|Ad-p^2\|_2\le(d_*+p)t$ by writing
+$Ad-p^2=A(d-p)+p(d-p)$. This bounds
+$\mathbb E mK/4=\mathbb E[S(Ad)]/2$ above by
+$[Z(p^2+t^2)+(d_*+p)st]/2$.
+Finally $K\le(d_v+d_j)/2$ gives
+$\mathbb E K^2\le\mathbb E_{vu} A_{vu}d_v d_u\le\mathbb E d^3
+\le p^3+(2p+d_*)t^2$ by expansion around $p$.
+These bounds give the path projection in the edge-root test.
+
+For the alternative loss bound write the edge-root multiplier as
+$(1-W_{iv})/2$. The signed correction to half the all-root loss is
+$-\mathbb E[B_{wj}W_{iv}(1+W_{iv}W_{wv}W_{ij})]/4$.
+Expanding $B_{wj}$ gives the upper bound
+$Z/2-1/8+e_Re_S-\mathbb E C^2/8$ for the edge-root loss in units
+of $xy$: the two three-sign terms have magnitude at most $4e_Re_S$,
+and the two-sign products on independent positions have mean
+$(1-2Z)^2\ge0$.
+\end{proof}
+
+\begin{lemma}[Internal gains]
+Let $r^2=\operatorname{Var}(R)$, $D_i$ be the relative internal
+degree on $X$, and $d_*'$ the cap on total degree in old units.
+Set $g=x^2\mathbb E D_i R_i$. The all-root gains in $X,Y$ are
+$g,2jZ_e$. On edge roots the gains are at least
+$Zg-qs/2$ and $y^2[pZZ_e+pr^2-tr/2]$, respectively.
+\end{lemma}
+\begin{proof}
+An internal edge crosses after switching precisely when the opposite
+root hits one endpoint. It cannot hit both. Complementing the set
+moved from $X$ does not affect this parity. For fixed $v$ the
+$X$ gain lies in $[0,q]$, so weighting by $S_v$ loses at most $qs/2$
+relative to $Zg$. For the $Y$ gain the weighted expression is
+$y^2\mathbb E_i R_i\mathbb E_j B_{ij}d_j$. Expand around $Z,p$;
+the covariance remainder has magnitude at most $rt/2$, since
+$|\mathbb E_j B_{ij}(d_j-p)|\le t\sqrt{R_i(1-R_i)}$.
+Completing the square yields $pr^2-tr/2\ge-t^2/(16p)$.
+If $R\le U$, then
+$g=2Uq-x^2\mathbb E D_i(U-R_i)$. Local cut optimality and total
+degree give $xD_i\le\min(yR_i,d_*'-yR_i,d_*'/2)$.
+Each bound gives a separate lower estimate for $g$.
+Alternatively $g\ge2Zq-x^2r\sqrt{\operatorname{Var}(D_i)}$.
+On internal edges the endpoint degrees sum to at most one, whence
+$\mathbb E D_i^2\le\mathbb E D_i/2$ and
+$\operatorname{Var}(D_i)\le1/16$.
+\end{proof}
+\subsection{Local irregular bounds, latent bins, and one-class densification}
+To control irregular cuts without assuming constant degrees, the verifier combines:
+\begin{enumerate}
+\item \textbf{Shifted profile parameterization:} On each interval $[l,r] \subseteq [1/3,1/2]$, we parameterize the internal $Y$-mass via $b_{\mathrm{off}} = xj/(1-x) - T$, sharpening the lower bound on $H = (T-q)/(kx)$ via exact Bernstein ratios over $[l,r]$.
+\item \textbf{Independent-pool cap and latent $8$-bin cover:} Every independent pool $P_0 \subset Y$ (including $\{S > 1/2\}$) has relative mass at most
+\[
+U \;=\; \min\!\left\{\frac{D}{y},\; 1 - \frac{p}{2w},\; \frac{1}{2} + \frac{\sigma_d}{2p},\; \frac{1}{2} + \frac{\max(0,\text{excess})}{2ap}\right\},
+\qquad
+w = \frac{p/2 - 4T(1-a)^2}{a}.
+\]
+Here $\sigma_d^2=\operatorname{Var}(d)$ and $\text{excess}=p(1/2-a)-4T(1-a)^2$. When $p > 9a/8$ and $0 < H \le 1/2$, the size of the independent upper tail $\{S > 1/2\}$ is covered by $8$ rational subintervals of $[0, U]$, tightening $e_S$.
+\item \textbf{Row-variance $8$-bin coupling:} Covering $\operatorname{Var}(R) \in [0, Z(U-z)]$ by $8$ rational subintervals simultaneously couples $\operatorname{Var}(R)$ into the $X$-residue, the $Y$-gain, the imbalance $e_R$, and the shifted Gram saving (\texttt{row-variance}).
+\item \textbf{One-class densification:} In narrow general-branch boxes ($z > 9/20$, $r - l < 1/500$), writing $z$ for the lower crossing-density endpoint and $q_{\mathrm{floor}}$ for the lower endpoint of the $q+j$ stratum, adding a single independent vertex class of relative mass $\delta \in \{1/50, 1/40, 7/250, 3/100\}$ joined to the neighborhood of a maximum-degree vertex forces a tighter degree cap (when $q_{\mathrm{floor}}>(1+\delta)^2/25$) $\min\bigl(D,\, [M(1+\delta)^2 - q_{\mathrm{floor}} - l(1-l)z]/\delta\bigr)$ across four strata of the internal budget $q+j \in [0, I]$ (\texttt{densification}).
+\end{enumerate}
+
+\begin{lemma}[Deletion and the two profile minima]
+Put $a=1-1/(2y)$, $p_0=8T$, and $e=(p-p_0)/2$.
+Write $d=d_v$ and $L_v=\mathbb E_w A_{vw}d_w$. Define
+$w=(p/2-4T(1-a)^2)/a$. In a strict counterexample,
+\[
+ L_v < \begin{cases}p/2-4T(1-d)^2& d\le a,\\ wd& d\ge a.\end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Measure edges in $Y$ in units of $|Y|^2$. The independent set
+$N_Y(v)$ meets mass $L_v$ of edges. If $d\le a$, omit that set
+and take fraction $(1-a)/(1-d)$ elsewhere. If $d\ge a$, omit
+fraction $a/d$ of that set, taking all other vertices.
+Both halves cost more than $T/y^2=4T(1-a)^2$ in these units.
+\end{proof}
+By symmetry $\mathbb E L_v=\mathbb E d^2$. Subtract
+$(p_0-2e)(d-p)$ from $d^2$ minus each displayed upper bound.
+The resulting piecewise quadratic has strictly negative mean. On the
+two pieces its expressions are respectively
+\[
+ (1+4T)d^2-2p_0d+p_0^2-4e^2+e(2d-1),\qquad
+ d^2+(4Ta-2p_0-e(1/a-2))d+p_0^2-4e^2 .
+\]
+For a box let $a_-\le a\le a_+\le1/4$ and
+$e_+=(2J/(1-r)^2-p_0)/2$, where $J$ bounds $j$ above.
+Here $2J/(1-r)^2$ bounds $p$ above. If $e_+\le0$ the uniform
+half excludes the box. Otherwise substituting $e_+$ decreases both
+expressions: $2d-1\le0$ on the first piece and $1/a-2\ge0$ on the
+second. In the second expression lowering $a$ to $a_->0$ decreases
+the linear coefficient. Minimize on $[0,a_+]$ and $[a_-,1]$ by
+clipping the quadratic vertex to each interval. Two nonnegative
+minima contradict the strict mean inequality. This proves the
+outside-deletion part of the \texttt{profile} rule.
+
+\begin{lemma}[Degree variance and independent pools]
+Write $V=\operatorname{Var}(d)$, $E=a(w-p)$ and
+$A_0=e/a+4Ta$. Then
+\[
+ V < pE/a+A_0\mathbb E(a-d)_+ .
+\]
+\end{lemma}
+\begin{proof}
+For $d\le a$ the difference between the first deletion bound and
+$wd$ is $(a-d)(e/a+4Td)$. Take expectations and subtract $p^2$.
+The shortfall mean is at most $(a-p)_++\sqrt V/2$, since the mean
+positive and negative deviations from $p$ coincide. When $p>a$
+it is also at most $V/[4(p-a)]$ by completing a square pointwise.
+The first bound and $A_0\sqrt V/2\le V/2+A_0^2/8$ give the
+\texttt{moment} test. The second gives the \texttt{regular} test
+when $A_0<4(p-a)$ and $E\le0$. In a box, upper-bound $A_0$ and
+$E$ separately; for $E<0$ multiply by a lower bound for $p/a$.
+Also $E=p(1/2-a)-4T(1-a)^2=b_{\rm off}/y^2$.
+
+If an independent set has relative mass $u$ in $Y$, $1-u>a$
+(otherwise it contains a half). Omit fraction $a/(1-u)$ from its
+complement. Each edge meets that complement, so its retained
+fraction is at most $1-a/(1-u)$. Comparison with $4T(1-a)^2$
+gives $u<1-p/(2w)$. This implies
+$u\le1/2+E_+/(2ap)$, by considering $w\le p$ and $w>p$.
+Also $pu-\sqrt V/2\le\mathbb E[d\mathbf1_{\rm set}]\le p/2$
+by Cauchy--Schwarz and independence. Finally $u\le D/y$ by independent-set completion; the restriction lemma below
+gives the same bound with a sharpened cap in a stratum. Every crossing row is such a set, so its mean
+$Z$ cannot exceed the least of these upper bounds
+(\texttt{pool-size}).
+\end{proof}
+
+\begin{lemma}[Row completion and the root discriminant]
+Suppose $R_i\le U$ and $Z+a<1$. If every row complement has
+mass at least $a$, write $s=\sqrt{\operatorname{Var}(S)}$,
+$t=\sqrt{\operatorname{Var}(d)}$ and $K_0=a^2j/(1-U)$.
+Then
+\[
+ kx s^2 < (1-Z)(q+kxZ-T)+K_0(1-2Z_e).
+\]
+\end{lemma}
+\begin{proof}
+Choose root $i$ with probability proportional to $1-R_i$, include
+all of $X$ and take fraction $a/(1-R_i)$ outside its row in $Y$.
+The expected crossing mass is $kx(Z-\mathbb E S^2)/(1-Z)$.
+An internal edge survives outside the row for a fraction
+$1-S_v-S_w$ of roots, by disjointness. In its expected cost one
+factor $1-R_i$ cancels, and the remaining reciprocal is at most
+$1/(1-U)$. Averaging the strict cost inequality gives the result.
+Here feasibility follows from $U\le D/y<1-a$ for the stated cap.
+Since $p(Z_e-Z)=\operatorname{Cov}(S,d)$, we have
+$Z-st/p\le Z_e\le\min(1/2,Z+st/p)$. Substitution gives a
+quadratic in $s$ with linear term $-2K_0ts/p$. A negative
+discriminant or nonpositive upper root excludes the box
+(\texttt{root}); incompatible bounds on $Z_e$ give
+\texttt{covariance}. For the interval quadratic first bound its
+leading coefficient below by $l(1/2-r)$ and its linear magnitude
+above. In $(1-Z)(q+kxZ-T)$ use the larger $1-Z$ endpoint for a
+nonnegative slack bound and the smaller endpoint for a negative one.
+The tighter lower estimates on $Z_e$ used by the implementation
+require additional neighborhood-completion estimates.
+\end{proof}
+\paragraph{Completing from and outside neighborhoods.}
+Write $H=(T-q)/(kx)$ and $s^2=\operatorname{Var}(S)$,
+$t^2=\operatorname{Var}(d)$. Outside row $i$ of relative complement
+size $c=1-R_i$, delete fraction $a/c$ to obtain a half in $Y$.
+Writing $L=\mathbb E_v B_{iv}d_v$, its cost in $Y$ units is
+$(1-a/c)^2(p/2-L)+(1-a/c)L>4T(1-a)^2$. Solving for $L$ and
+using convexity of $1/(c-a)$ under averaging gives
+\[
+ p Z_e>p-w(1-Z+a)+a\,4T(1-a)^2/(1-Z-a).
+\]
+For another completion put $V_v=\mathbb E_j A_{vj}S_j$. Take $X$
+and fraction $a/d$ of the independent neighborhood if $d\ge a$,
+giving $V_v>Hd$. If $d<a$, take all neighbors and fraction
+$b=(a-d)/(1-d)$ elsewhere in $Y$. The crossing term in units $xy$
+is $(1-b)V_v+bZ$, and the internal term in $Y$ units is
+$b(1-b)L_v+b^2p/2$. By the deletion lemma
+$(1-b)L_v+bp/2\le p/2-4T(1-a)^2$. Rearranging gives
+\[
+ V_v\ge Hd-\epsilon(a-d)_+,\qquad
+ \epsilon=[(Z-H)_++(y/x)(p/2-4T(1-a)^2)]/(1-a).
+\]
+Averaging bounds $pZ_e$ using the two shortfall estimates above.
+For a lower bound on $H$ use $q\le I-j$ or $q\le M-j-xyZ$;
+after substituting $j=(T+b_{\rm off})(1-x)/x$, the denominator
+is $x^2(1/2-x)$. In the numerator the offset has coefficient
+$1-x>0$. Expand numerator and denominator in the cubic Bernstein
+basis on $[l,r]$. Since the basis is nonnegative, the ratio is at
+least the least ratio of corresponding coefficients for positive
+denominator coefficients. These tests are used only when $r<1/2$.
+
+\paragraph{The eight tail intervals.}
+Let $P_0=\{S>1/2\}$, $u=|P_0|/|Y|$, and
+$J_0=\mathbb E(S-1/2)_+$. Disjoint neighborhoods on edges imply
+$P_0$ is independent and $V_v\le d(1-S_v)$.
+Set $B=(\min(1,D/x)-1+H)_+$.
+Then $(S_v-1+H)_+\le\min(B,\epsilon(a-d)_+/d)$
+with cap $B$ at zero. For $p>9a/8$ and positive $B,\epsilon$, put
+$d_0=\epsilon a/(B+\epsilon)$. The right side is bounded by
+$B(d-p)^2/(p-d_0)^2$: below $d_0$ use the cap, and on $(d_0,a)$
+differentiate $(a-d)/[d(p-d)^2]$. Its derivative has the sign of
+$-ap+3ad-2d^2\le0$. Thus $J_0\le(1/2-H)_+u+Bt^2/(p-d_0)^2$.
+
+Put $n_0=1-u$. Outside $P_0$ the internal edge mass in $Y$ units
+is $e_0\le\min(p/2,p/2-pu+t/2)$. Uniform completion there gives
+$J_0< Z-H-u(1/2-H)+(ay/x)e_0/n_0$. To discount a row by
+$\lambda\in\{1/2,3/4,1\}$ take inclusion proportional to
+$g=\mathbf1_{Y\setminus P_0}(1-\lambda B_{iv})$. Its mean
+$c_i\ge n_0-\lambda U\ge a$ ensures feasibility. Multiply the
+half-cost inequality by $c_i$ and average. For the mean $v$ of
+$S$ outside $P_0$, Jensen gives
+\[
+ n_0(H-v)(1-\lambda v)
+ <(ay/x)[(1-\lambda)e_0+\lambda p(1-2Z_e)/2]/(n_0-\lambda U).
+\]
+Indeed an edge meets at most one row member, giving the stated
+averaged edge bound. When $v<H$ use $1-\lambda v\ge1-\lambda H$;
+otherwise the crossing term alone suffices.
+
+For $n_0\ge2a$ split the outside set into its intersection with a
+row and its complement. When both sizes exceed $a$, choose a part
+with probability proportional to size and complete uniformly in it.
+Every vertex has marginal $a/n_0$. Multiplying expected internal
+cost by $n_0/a$ charges at most one per edge outside the row and
+zero per edge meeting it. If one part has size $b<a$, choose it
+whole with probability $a/n_0$ and pad from the other; otherwise
+complete uniformly in the other. The marginals remain $a/n_0$.
+Each edge within a part is charged at most one by its marginal;
+edges within the row are absent. The only extra charge on crossing
+edges is at most $(a-b)/(n_0-b)$ times their mass, bounded by
+$pb+t\sqrt b$ by Cauchy--Schwarz. Maximizing the two products
+$b(a-b)$ and $\sqrt b(a-b)$ gives $a^2/4$ and
+$2a^{3/2}/(3\sqrt3)<2a^{3/2}/5$. Averaging over rows therefore
+bounds the charge by
+\[
+ p(1-2Z_e)/2+
+ [pa^2/4+2ta^{3/2}/5]/(n_0-a).
+\]
+This gives the short-pool repair in the third tail test. For each
+of the eight intervals for $u$, take the least upper estimate for
+$J_0$, then their maximum. Use $e_S=1/2-Z+2J_0$.
+\paragraph{From gains to switched half costs.}
+Write $P=(2m-8T)_+$. The all-root internal cost is at most
+the crossing loss plus $q-g+j(1-2Z_e)$. The switched imbalance
+is at most $y|R-1/2|+x|S-1/2|$, since each moved fraction is a
+neighborhood or its complement. Jensen and the cut floor give the
+\texttt{signed-cut} test after maximizing $Ph-8Th^2$ up to this
+mean imbalance bound (vertex $P/(16T)$).
+On edge roots the total internal cost is bounded by
+$(q+j)Z$ plus weighted loss minus weighted gains. Here
+\[
+ \mathbb E[B_{iv}h]\le y\mathbb E[R|R-1/2|]+x\mathbb E[S|S-1/2|].
+\]
+The first term before multiplication by $y$ is at most
+$Z/2-Z^2-r^2+2Z(U-1/2)_+$. The second is bounded by
+Cauchy--Schwarz, or by splitting at $1/2$ and using $S\le D/x$.
+Dropping the nonnegative quadratic floor gives \texttt{edge-root}.
+Combining the gain estimates and the $-r^2$ in the penalty bound
+leaves the quadratic $(y^2p+Py)r^2-
+(y^2t/2+Zx^2\sqrt{\operatorname{Var}(D_i)})r$.
+Minimizing by completing the square gives the mixed gain in the code.
+
+On an edge root consider the side of mass $L=xS_v+y(1-R_i)$
+with independent $X$ part. Its weighted internal cost is $Zj$
+minus the weighted $Y$ gain plus half the weighted crossing loss:
+interchanging the marked edge and the root exchanges the two possible
+orientations of a lost edge. If $L\ge1/2$, uniform thinning gives
+cost $>4TL^2$. If $L=1/2-h$, the two half tests on the complementary
+cut give cost $>T+(4T-2m)h+4Th^2$. In the general branch
+$2M-4T<1/4$. Thus in both cases the cost exceeds
+$T+4T(L-1/2)-(1/4-4T)(1/2-L)_+$.
+The signed first moment is
+$\mathbb E[B_{iv}(L-1/2)]=kZ(1-2Z)+xs^2-yr^2$.
+The weighted shortfall is at most
+$yZ(U-1/2)_++x\min(1/16,(e_S+1/2-Z)/4)$ by splitting $R,S$
+at $1/2$. Discard $xs^2$ and combine the $r^2$ terms with the
+$Y$ gain. Maximizing $y^2tr/2-y(yp-4T)r^2$ on
+$0\le r\le\sqrt{Z(U-Z)}$ gives the verifier's upper estimates
+by dropping the quadratic when favorable or completing its square.
+This proves the underlying \texttt{larger-side} comparison for $m\le M$.
+
+Finally $r^2\le Z(U-Z)$ follows from $R^2\le UR$. In each of eight
+closed variance bins use its lower endpoint in the positive variance
+gain, the signed row moment and the shifted Gram lower bound, and its
+upper endpoint in the standard-deviation errors. The
+\texttt{row-variance} return requires one of the all-root and
+edge-root comparisons to exclude every bin. All-root averages have
+total weight one, while the edge-root floor has constant term $2TZ$.
+\begin{lemma}[Restriction and interval coverage]
+For any valid degree cap and internal budget the densification step
+preserves every counterexample, provided its recursive classifier does.
+\end{lemma}
+\begin{proof}
+After uniform replication to clear denominators, add an independent class of mass $\delta$ adjacent to the neighbors
+of a maximum-degree vertex of degree mass $d_*$. Triangle-freeness
+is preserved. Restricting any augmented cut leaves a cut of the old
+graph whose internal cost is at least $q+j$. If $q+j\ge f>
+(1+\delta)^2/25$, the dense BCL bound thus forces the new density
+below $M$. Since $m\ge f+l(1-l)z$,
+$d_*<[M(1+\delta)^2-f-l(1-l)z]/\delta$. The same argument bounds the mass of \emph{any} independent set:
+join the new class to that set instead, still creating no triangle.
+The restriction and old-edge lower bound are identical, and the new
+edge mass is $\delta$ times the set's mass. This extra observation
+permits the improved cap on $P_0$ as well as on rows.
+The four closed strata
+have successive endpoints $0,21/500,423/10000,53/1250,I$;
+every possible internal cost belongs to one. Reclassifying each
+with its own floor, ceiling and cap suffices.
+
+Initially $-T\le b_{\rm off}\le rI/(1-r)-T$ and $0\le Z\le1$.
+For offset interval $[u,v]$, $j=(T+b_{\rm off})(1-x)/x$
+lies between $(T+u)(1-r)/r$ and $(T+v)(1-l)/l$.
+Intersect with $j>4T(1-r)^2$ and $j\le I-q_{\min}$, using the
+branch budget for $I$. Empty intersection gives \texttt{budget}.
+Inverting this relation tightens the offset. The degree cap bounds
+$Z$ by $D/(1-r)$, and the general branch gives
+$Z\le(M-j_{\min}-q_{\min})/[l(1-l)]$.
+The half taking $X$ and fraction $a$ of $Y$ has cost
+$q+kxZ+a^2j>T$, giving the lower crossing endpoint using
+$q\le I-j_{\min}$ and upper endpoints for $a,j,kx$.
+Empty offset or crossing interval gives \texttt{cross-budget}.
+Otherwise bisection on any axis gives two closed children whose
+union is the parent, including their common endpoint.
+\end{proof}
+\subsection{From continuous tests to rational boxes}
+For clarity write subscripts $-,+$ for endpoints, reserving unsubscripted
+letters for actual statistics. In \texttt{classify} the arguments
+$(l,r,j,J,z,Z)$ are the endpoints of $x,j,Z$ in that order. Thus
+$y_-=1-r$, $y_+=1-l$, $k_-=1/2-r$, $k_+=1/2-l$,
+$a_-=k_-/y_-$, $a_+=k_+/y_+$ and $(xy)_\pm=x_\pm(1-x_\pm)$.
+For a stratum $[f,B]$ the internal endpoints are
+\[
+ q_-=\max(0,T-P(l),f-j_+),\qquad q_+=B-j_- .
+\]
+In the general branch also intersect with $q\le M-j_--(xy)_-Z_-$.
+Thus reversed $q$ endpoints give the first \texttt{profile} exit.
+Intersect $[2j_-/y_+^2,2j_+/y_-^2]$ with $p\ge8T$ and with
+$[2(T+u)/(xy)_+,2(T+v)/(xy)_-]$ for offset interval $[u,v]$.
+Reversed endpoints give \texttt{density}; an upper bound at most
+$T$ on $q+a(xy)Z+a^2j$ gives \texttt{uniform}.
+
+The degree cap $d_*'$ bounds $d$ by $d_*'/y_-$; for any variable
+in $[0,c]$ with mean $p$, its variance is at most
+$\min(c^2/4,p(c-p))$. Intersect this with the deletion estimates.
+For the upper bound on $E=b_{\rm off}/y^2$ divide $v$ by $y_-^2$
+if $v\ge0$, otherwise by $y_+^2$. In applying the neighborhood
+estimates use the computed lower threshold throughout in place of $H$.
+It is legitimate to start at zero since $q\le I-j<I-T<T$.
+Use the computed upper $B,\epsilon,a$ together in the tail envelope,
+and $p_-$ in its squared denominator, before evaluating the envelope
+at their joint breakpoint. The eight tail intervals use the independent-set cap
+$d_*'/y_-$ justified by augmenting at an arbitrary independent set.
+
+In the discriminant first enlarge $K_0$ to $a_+^2 j_+/(1-U)$
+while $1-2Z_e\ge0$, then substitute $Z_e\ge Z_--st/p_-$.
+For the slack $q+kxZ-T$, use also $q+ab\le B-j+a(M-B)$,
+which follows by writing $q+ab=(1-a)(q+j)+am-j$.
+In $kx(Z-H)$ use $(kx)_+=k_+r$ for a nonnegative upper bound
+on $Z-H$, and $(kx)_-=k_-l$ otherwise. Tighten $q_-$ using
+the uniform and row completions, dropping $kx s^2\ge0$ in the
+latter. Reversed $q$ bounds now give \texttt{internal-budget}.
+A lower $Z_e>1/2$ gives \texttt{edge-cover}.
+The average total degrees on the two sides are $yZ+2q/x$ and
+$xZ+2j/y$. Either exceeding $d_*'$ gives \texttt{degree}.
+Multiply $xS+yd\le d_*'$ by $S$ and by $d$ and take means:
+\[
+ xs^2\le d_*'Z-ypZ_e-xZ^2,\qquad
+ yt^2\le p(d_*'-xZ_e)-yp^2.
+\]
+If either bound is negative, \texttt{degree-moment} applies.
+The tightened covariance test is called \texttt{degree-\allowbreak covariance}.
+These subsidiary returns can also occur inside a stratum.
+
+In the switch estimates the upper bounds for $e_R,e_S$ start at
+$1/2-Z_-+2(U-1/2)_+ Z_+/U$ and
+$\sqrt{\max_\pm(1/2-Z_\pm)^2+s_+^2}$.
+The first follows by the chord bound for $(R-1/2)_+$ on $[0,U]$.
+Within a variance bin $[v_l,v_u]$ the two further deductions from
+$g=2Uq-x^2\mathbb E D_i(U-R_i)$ charge at most
+\[
+ xy[Z(U-Z)-r^2],\qquad
+ x[(d_*'-yZ)(U-Z)+yr^2]
+\]
+respectively against $2Uq$. The factors in the products are
+nonnegative on feasible points. Use $v_l$ in the subtraction
+and $v_u$ in the addition. For the residue $q-g$, a signed coefficient
+$1-2U$ or $1-2Z_-$ multiplies $q_+$ if positive, $q_-$ otherwise.
+The shifted bias uses $(1-2Z_+)_+^2+4v_l$. For the edge-root column
+moment, splitting at $1/2$ gives the bound
+$(e_S+1/2-Z)/4+\min(1,d_*'/x)(e_S+Z-1/2)/2$.
+For the larger-side test upper-bound $(j-T)Z$ using $Z_+$ if
+$j_+\ge T$ and $Z_-$ otherwise. Lower-bound $kZ(1-2Z)$ using
+$1-2Z_+$ and the lower product $k_-Z_-$ if that sign is
+nonnegative, the upper product $k_+Z_+$ otherwise. In
+$y(yp-4T)$ use $y_-p_--4T$ times $y_-$ or $y_+$ according
+as that lower bound is nonnegative or negative. In both edge-root
+comparisons $B-2T<0$ multiplies $Z_-$. Take the upper penalty
+$(2m_+-8T)_+$ before combining the variance terms. All other
+products of nonnegative factors use lower endpoints in savings
+and upper endpoints in costs, and all positive divisors use the
+opposite endpoints. Every square-root upper endpoint is rounded up.
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Return label & Contradicted necessary condition \\
+\midrule
+\texttt{budget}, \texttt{cross-budget} & Nonempty mass, offset and crossing intervals \\
+\texttt{profile} & Independent-set completion or outside-deletion minima \\
+\texttt{regular}, \texttt{moment} & Deletion variance inequality \\
+\texttt{pool-size} & Mean row size at most independent-pool cap \\
+\texttt{root}, \texttt{covariance} & Row-completion quadratic and covariance interval \\
+\texttt{signed-cut} & All-root internal cost and imbalance floor \\
+\texttt{edge-root} & Edge-weighted internal cost and imbalance floor \\
+\texttt{larger-side} & Signed size and cost of the independent-$X$ side \\
+\texttt{row-variance} & All-root or edge-root comparison in each bin \\
+\texttt{densification} & Restriction followed by exclusion in every stratum \\
+\bottomrule
+\end{tabular}
+\end{center}
+\subsection{Branch-and-bound coverage and negative control}
+Partitioning $x \in [1/3, 1/2]$ into $64$ initial intervals of width $1/384$ (preserving the profile bend $3/8$) and running exact rational branch-and-bound in $(x, b_{\mathrm{off}}, Z)$ returns the following counts for the revised classifier:
+\begin{itemize}
+\item \textbf{Dense branch ($m \ge M$, $q+j \le 1/25$):} $65$ classified cases ($44$ \texttt{budget}, $21$ \texttt{profile}).
+\item \textbf{General branch ($m \le M$, $q+j \le 2/47$):} $52{,}165$ classified cases across $13$ active contradiction rules ($32{,}282$ \texttt{densification}, $14{,}451$ \texttt{row-variance}, $2{,}814$ \texttt{signed-cut}, $1{,}266$ \texttt{larger-side}, $465$ \texttt{root}, $281$ \texttt{edge-root}, $260$ \texttt{regular}, $231$ \texttt{covariance}, $49$ \texttt{moment}, $42$ \texttt{profile}, $22$ \texttt{budget}, $1$ \texttt{cross-budget}, and $1$ \texttt{pool-size}).
+\end{itemize}
+Each total includes one preliminary $x\le1/3$ case. The 64 initial
+intervals produce 64 dense and 52,164 general terminal boxes.
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:universal}]
+A counterexample persists under an even blow-up and admits a maximum
+cut in one of the two budgets. The endpoint cases have been excluded.
+Its statistics therefore belong to an initial box of that branch.
+At every subdivision at least one child retains them. Each terminal
+return contradicts a necessary inequality in the concordance,
+including every inner return in a densification stratum. The exact
+finite cover leaves no possible box.
+\end{proof}
+All square-root upper bounds use outward-rounded integer square roots (\texttt{math.isqrt} at scale $10^{10}$). Running the negative control \texttt{--mutate} (disabling the cubic Gram saving \eqref{eq:cube}) fails immediately at the exact singleton $(x, j, Z) = (51/125, 179/5000, 241/500)$, before the cover runs. The switch disables both the unshifted and shifted savings and changes the verdict at this point.
+
+\section{Exact \texorpdfstring{$1/50$}{1/50} family proofs}
+
+For a probability vector $w$ on a graph with adjacency matrix $A$,
+write $\beta(G,w)$ for the minimum of $h^\top Ah/2$ subject to
+$0\le h\le w$ and $\sum h_i=1/2$. On the uniform pentagon the
+mass-transfer argument leaves two full classes of mass $1/5$ and
+one class of mass $1/10$. Adjacent full classes already cost $1/25$.
+Two independent full classes form a dominating set, so the third class
+costs at least $1/50$. The vector $(2,0,2,0,1)/10$ attains $1/50$.
+This example proves sharpness for both families.
+
+\subsection{All weightings of the Andr\'asfai graph \texorpdfstring{$A_3$}{A3}}
+Following Andr\'asfai \cite{And}, let $A_3$ be the $8$-vertex triangle-free circulant on $\mathbb{Z}_8$ with edges at cyclic differences $\{3,4,5\}$. Every consecutive triple $\{i, i+1, i+2\}$ in $\mathbb{Z}_8$ is an independent set of $A_3$. For any probability weighting $w \in \Delta_7$, if some consecutive triple has mass $s \ge 2/5$, then a half inside the triple costs zero for $s\ge1/2$; for $s<1/2$ the independent-set bound gives $\beta(A_3, w) \le \frac{1}{2}s(\frac{1}{2}-s) \le 1/50$.
+
+Otherwise $w_i + w_{i+1} + w_{i+2} \le 2/5$ for all $i \in \mathbb{Z}_8$. Define the eight cyclic shifts $v^{(j)} \in \Delta_7$ of $\frac{1}{10}(0,2,0,2,2,0,2,2)$. The eight cyclic triple sums determine a vector: zero triple sums imply $w_i=w_{i+3}$ for all $i$, hence a constant vector, necessarily zero. Direct linear algebra (verified in \texttt{andrasfai\_three()}) shows that the triple sums of $v^{(j)}$ equal $4/10 - (2/10)\delta_{ij}$, and the explicit affine inverse expresses every standard basis vector $e_u$ as $\sum_{j=0}^7 \bigl(2 - 5\,\mathbf{1}_{(u-j)\bmod 8 < 3}\bigr) v^{(j)}$. The barycentric coordinates $\lambda_i=2-5(w_i+w_{i+1}+w_{i+2})$ are nonnegative and sum to $16-15=1$. Hence the polytope $\{w \in \Delta_7 : w_i + w_{i+1} + w_{i+2} \le 2/5\ \forall i\}$ is the simplex spanned by $\{v^{(0)}, \dots, v^{(7)}\}$.
+
+Consider the barycentric subdivision of this $7$-simplex: each maximal simplex corresponds to a nested chain $S_1 \subset S_2 \subset \dots \subset S_8$ of nonempty subsets of $\{0,\dots,7\}$ with $|S_r| = r$, whose vertices are the barycenters $w(S_r) = \frac{1}{r}\sum_{j\in S_r} v^{(j)}$. Fixing the first index by cyclic rotation of $\mathbb{Z}_8$, there are $7! = 5{,}040$ maximal chains. On every one of the $5{,}040$ chains, the verifier constructs fractional halves $h(S_r)$ supported on $w(S_r)$ (each with total mass $1/2$ and coordinates in $[0, w(S_r)]$) satisfying the pairwise bilinear inequalities
+\[
+h(S_r)^\top A_3 h(S_{r'}) \;\le\; \frac{1}{25} \qquad (1 \le r \le r' \le 8).
+\]
+For any convex combination $w = \sum_{r=1}^8 \lambda_r w(S_r)$ in the simplex, $h = \sum_{r=1}^8 \lambda_r h(S_r)$ is a valid fractional half for $w$ with unordered edge cost $\frac{1}{2} h^\top A_3 h \le \frac{1}{50}(\sum_r \lambda_r)^2 = 1/50$. Equality $1/50$ is attained at $v^{(0)}$, whose support is an induced $5$-cycle.
+
+\subsection{All convex mixtures of two uniform pentagons}
+Let $G$ be a convex mixture with weights $\lambda$ and $1-\lambda$ of two uniform $5$-cycles $C_5^{(1)}$ and $C_5^{(2)}$, joined by any triangle-free crossing relation $B \in \{0,1\}^{5\times 5}$ (including the case of shared vertices, where identical vertices have identical neighborhoods and no edge between them). Triangle-freeness requires each row of $B$ to be an independent set in $C_5$ ($11$ admissible masks) and adjacent rows to be disjoint; exhaustive enumeration confirms exactly $25{,}531$ admissible relations $B$.
+
+For shared vertices first split each into labelled twins and pull back
+adjacency. Adding the two selected masses at each identified vertex
+preserves capacities and the quadratic cost by distributivity.
+On a single uniform $5$-cycle, an optimal fractional half has weights $\frac{1}{10}h$ with $h \in \{0,1,2\}^5$, $\sum_j h_j = 5$, and $\sum_j h_j h_{j+1} = 2$ (internal unordered cost $1/50$). For every one of the $25{,}531$ relations $B$, \texttt{pentagon\_pairs()} finds a pair $(h_1, h_2)$ of optimal $C_5$ halves with $h_1^\top B h_2 \le 4$ (i.e., normalized crossing cost at most $\frac{4}{100}\lambda(1-\lambda) = \frac{1}{25}\lambda(1-\lambda)$). Hence the combined half $(\lambda \frac{h_1}{10}, (1-\lambda)\frac{h_2}{10})$ has total unordered edge cost at most
+\[
+\frac{1}{50}\lambda^2 + \frac{1}{50}(1-\lambda)^2 + \frac{1}{25}\lambda(1-\lambda) \;=\; \frac{1}{50}.
+\]
+
+
+\section{A closed-form obstruction to hyperplane rounding}
+Let $A$ and $D$ denote adjacency and degree matrices, and $\rho$ the
+spectral radius. Two explicit Gram matrices for graphs without isolates
+are $I-A/\rho$ and $I-D^{-1/2}AD^{-1/2}$. Both are positive semidefinite
+with unit diagonal. Given unit Gram vectors, a Gaussian hyperplane
+selects the vertices with positive projection. A median split instead
+selects the $n/2$ largest projections when $n$ is even.
+
+\begin{theorem}
+On $K_{d,d}$, $d\ge2$, either matrix gives an expected normalized
+hemisphere edge cost of
+\[
+ H_d=\frac1{16}-\frac{\arcsin(1/d)}{8\pi}.
+\]
+The expected median-split cost is at least $H_d-1/(4\sqrt{2d})$.
+In particular both expectations exceed $2449/100000$ at $d=256$,
+although the graph has an independent half.
+\end{theorem}
+\begin{proof}
+Regularity gives the same matrix $I-A/d$ in both cases, with row
+sums zero; projecting onto the orthogonal complement of the constants
+has no effect. Along an edge the inner product is $-1/d$. By rotational
+symmetry in the plane spanned by a pair, signs differ with probability
+$\arccos(-1/d)/\pi$. Both are positive with probability
+$1/4-\arcsin(1/d)/(2\pi)$. Multiplying by $d^2/(2d)^2$ gives $H_d$.
+For the number $N$ of positive projections, distinct indicator
+covariances are zero on nonedges and negative on edges. Consequently
+$\operatorname{Var}(N)\le 2d/4$. The median split changes precisely
+$|N-d|$ memberships almost surely, at a cost difference of at most
+$d|N-d|$ edges. Cauchy--Schwarz gives the stated error after division
+by $(2d)^2$. Finally $\arcsin(1/d)\le\pi/6$, so $H_d\ge1/24$,
+and $1/(4\sqrt{512})<1/64$. Thus the median expectation is greater
+than $5/192>2449/100000$.
+\end{proof}
+
+This example rules out a uniform expected-cost guarantee from either
+fixed matrix and a single median split. An independent-set branch
+handles the example, and repeated rounding can return cheaper halves.
+\subsection{Edge-restricted Gram inequalities}
+
+\begin{theorem}
+Let $f(t)=\sum_{k=0}^d a_k t^{2k+1}$, where $a_k\ge0$ and
+$\sum_k a_k>0$. For every crossing sign matrix the entrywise matrix
+$f[C]$ is positive semidefinite. Nevertheless a triangle-free graph
+admits a maximum cut for which
+\[
+ |Y|^{-2}\sum_{(v,w)\in\vec E(Y)} f(C_{vw})
+ =-\tfrac29\sum_k a_k .
+\]
+\end{theorem}
+\begin{proof}
+Write $u_v=(W_{iv})_{i\in X}/\sqrt{|X|}$. For each $k$, the Gram
+matrix of the tensor powers $u_v^{\otimes(2k+1)}$ has entries
+$C_{vw}^{2k+1}$. For the second assertion use the pentagon cut of
+Proposition~\ref{prop:shortcuts}. Its four crossing edges are optimal
+since an odd cycle cannot be bipartite. Its unique internal edge is
+$34$; the crossing columns at $3$ and $4$ are negatives of each other.
+Thus $C_{34}=-1$ and the two orientations contribute $2f(-1)/9$.
+\end{proof}
+The obstruction applies simultaneously to every choice of the
+coefficients above. An argument requiring a nonnegative edge sum must
+bring in information beyond these odd powers. Rooted flag matrices in
+the sense of Razborov \cite{Flags} allow mixed moments and additional
+linear constraints. The obstruction alone does not imply that every
+proof of the conjecture must use semidefinite programming.
+
+\section{Flag-algebra bounds and extremal blow-ups}
+Color vertices by a maximum cut. On a rooted edge $uv$, its two open
+neighborhoods are disjoint independent sets. Placing one on each side
+and retaining the colors elsewhere cannot improve the maximum cut.
+The two-colored order-five calculation uses this inequality among 186
+cut constraints, with 212 graph types and 18 positive semidefinite
+blocks. The reported rational dual gives $29/1000=0.029000$ without
+external cut budgets. Rational $LDL^\top$ elimination gave positive
+pivots in every block and nonpositive residuals on every graph type.
+The reported floating optimum of the same program was $0.028969$.
+
+On the smaller side take all vertices, and on $Y$ take fraction
+$\alpha(1-S_w)$ at $w$, where $\alpha=k/[y(1-Z)]$.
+This adds mass $k$. In a putative counterexample every degree is
+below $1/2$ (a larger neighborhood contains an independent half),
+so $yZ=b/x<1/2$ and $\alpha\le1$ for $0<x<1/2$.
+On the pentagon cut above $\alpha=1/2$: the two ends of the
+internal edge receive fraction $1/4$ and the remaining vertex zero.
+The cost is $(2/4+1/16)/25=9/400$.
+With 20 bins for $\alpha$, the floating objective was $0.028921$
+without cut budgets. With BCL it was $0.027072$ in the general branch
+and $0.027250$ in the dense branch. Both are below the $1/36$
+pentagon barrier for uniform completion. These two objectives have
+only numerical verification.
+
+The 14 entries in the search were $C_5$, its one-vertex duplication, $C_6$,
+$K_{3,3}$, $C_7$, $A_3$, Wagner, $C_8$, Gr\"otzsch minus two
+vertices, $C_9$, Petersen, Gr\"otzsch, $A_4$ and Clebsch, with
+$A_3$ and Wagner listed under their two presentations.
+Across these templates, endpoint enumeration minimized the
+half cost for each tested weighting. Multistart simplex optimization
+found no value above $1/50$; the search over weights was heuristic.
+The uniform pentagon and Petersen graph attain $1/50$. For Petersen,
+represent vertices by pairs of a five-set, joining disjoint pairs.
+A five-vertex set with at most one edge would contain an independent
+four-set. Four pairwise intersecting pairs form a star, and every
+pair outside it misses two star members. A star plus one pair attains
+two edges. Endpoint transfer therefore gives $2/100$.
+For uniform Clebsch the Shor relaxation with reformulation-linearization
+constraints returned $1/64$, matching the enumerated half cost
+to solver precision. The zero gap here also has a rational proof.
+Realize Clebsch on the four-bit vectors with generators the four
+unit vectors and the all-ones vector. A character of weight $t$ has
+eigenvalue $4-2t+(-1)^t$, so $A+3I-J/2\succeq0$, with $J$ the
+all-ones matrix. In unnormalized inclusion coordinates the Shor
+moment matrix $X$ satisfies $X\succeq zz^\top$, $\sum z_i=8$
+and $X_{ii}\le z_i$ by the box RLT inequalities. Hence
+$\langle A,X\rangle\ge\langle J,X\rangle/2-3\operatorname{tr}X
+\ge32-24=8$. The even-parity half contains just four matching
+edges, attaining $8/(2\cdot16^2)=1/64$.
+
+\section{Computational certificate}
+The original verifier, both imported modules and its transcripts are archived together
+\cite{Code}. The accompanying revised verifier uses the corrected profile and cap. With Python 3.12, run the following in the ancillary directory
+to reproduce the cover (exit 0) and its negative control (exit 1).
+\begin{verbatim}
+python3 -I -S hard_certificate_v2.py
+python3 -I -S hard_certificate_v2.py --mutate
+\end{verbatim}
+Lean 4.33.1 kernel verification of all six statements in
+\texttt{Erdos128Witness.lean} passed with zero custom axioms.
+These statements check witness masses and costs, mixture arithmetic,
+and rational comparisons. Optimality uses the family proof above.
+
+The second command terminates at the uncovered singleton specified above.
+
+\begin{thebibliography}{10}
+\bibitem{Erdos} P.~Erd\H{o}s, Problems and results in graph theory and
+combinatorial analysis, \emph{Congressus Numerantium} XV (1976), 169--192.
+\bibitem{EFPS}
+P.~Erd\H{o}s, R.~Faudree, J.~Pach, and J.~Spencer,
+How to make a graph bipartite,
+\emph{J.~Combin.~Theory Ser.~B} \textbf{45} (1988), 86--98.
+
+\bibitem{BCL}
+J.~Balogh, F.~C.~Clemen, and B.~Lidick\'y,
+Max cuts in triangle-free graphs,
+in \emph{Extended Abstracts EuroComb 2021}, Trends in Mathematics,
+509--514 (2021). \href{https://arxiv.org/abs/2103.14179}{Theorem 2 and finite blow-up argument}.
+\bibitem{EGS} P.~Erd\H{o}s, E.~Gy\H{o}ri, and M.~Simonovits,
+How many edges should be deleted to make a triangle-free graph bipartite?,
+in \emph{Sets, Graphs and Numbers}, Colloq. Math. Soc. J. Bolyai 60 (1992), 239--263.
+\bibitem{And} B.~Andr\'asfai, Graphentheoretische Extremalprobleme,
+\emph{Acta Math. Acad. Sci. Hungar.} 15 (1964), 413--438.
+\bibitem{BMRS} W.~Bedenknecht, G.~O.~Mota, C.~Reiher, and M.~Schacht,
+On the local density problem for graphs of given odd-girth,
+\emph{J. Graph Theory} 90 (2019), 137--149.
+\bibitem{Flags} A.~A.~Razborov, Flag algebras,
+\emph{J. Symbolic Logic} 72 (2007), 1239--1282.
+\bibitem{Halves} A.~A.~Razborov, More about sparse halves in triangle-free
+graphs, \emph{Sb. Math.} 213 (2022), 109--128.
+\bibitem{Completion} pma1999, \emph{A cut and independent-set bound for sparse halves},
+\href{https://github.com/pma1999/erdos-128-sparse-halves}{manuscript and verification}.
+\bibitem{Code} D.~Garman, Exact sparse-half certificates,
+\href{https://github.com/idirectships/solved-conjectures/tree/5194baae561e3ed249623b129687b4f4fa18bd6e/solves/erdos-128-sparse-half}{versioned source and verification transcripts}.
+\end{thebibliography}
+
+\end{document}

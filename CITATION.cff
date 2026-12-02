@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+title: "BeaconLight Research 2027 Preprints and Lean 4.33.1 Formalization Archive"
+message: "If you use these preprints, exact certificates, or Lean 4.33.1 modules in your research, please cite this repository as below."
+type: dataset
+authors:
+  - family-names: Garman
+    given-names: Drew
+    email: dru@drewgarman.dev
+    affiliation: BeaconLight Research
+repository-code: "https://github.com/idirectships/beaconlight-lean4-preprints-2027"
+url: "https://github.com/idirectships/beaconlight-lean4-preprints-2027"
+date-released: "2026-12-01"
+license: MIT
+keywords:
+  - lean4
+  - mathlib
+  - formal-verification
+  - erdos-problems
+  - combinatorics
+  - discrete-geometry
+  - spherical-codes
+  - tammes-problem
+  - borsuk-conjecture
+  - distance-laplacian
+  - spectral-graph-theory
+  - algebraic-geometry
+  - general-relativity
+  - arxiv-preprints
+  - mathematics
