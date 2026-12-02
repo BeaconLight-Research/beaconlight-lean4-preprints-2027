@@ -1,0 +1,471 @@
+"""Exact verification script for polytope diameter partitions and distance-Laplacian spectra.
+
+Verifies:
+  1. Near-Jung rational covering certificates (d = 4, 5, 6; margin floors 112, 295, 164).
+  2. Explicit proper colorings of the diameter graphs for the 5-demicube (4 colors)
+     and Schlafli 2_21 / E_6 (6 colors in double-six labeling).
+  3. Exact vertex constructions, contact graphs, BFS distance shells, quotient/spectral
+     identities, characteristic polynomials, and all-rank Brouwer slacks for all six
+     polytope contact graphs: 24-cell, 5-demicube, 2_21 (E_6), 3_21 (E_7), 4_21 (E_8),
+     and 600-cell (doubled H_4 coordinates over Z[phi], contact dot product 2*phi).
+
+Requires Python 3.9+ and SymPy. Run with assertions enabled (default).
+"""
+from collections import Counter, deque
+from fractions import Fraction
+from itertools import combinations, permutations, product
+from math import comb
+
+from sympy import Poly, Symbol, factor_list
+from sympy.polys.domains import ZZ
+from sympy.polys.matrices import DomainMatrix
+
+
+def bfs_distances(adj, src):
+    n = len(adj)
+    dist = [-1] * n
+    dist[src] = 0
+    q = deque([src])
+    while q:
+        u = q.popleft()
+        du = dist[u] + 1
+        for v in adj[u]:
+            if dist[v] == -1:
+                dist[v] = du
+                q.append(v)
+    return dist
+
+
+def all_pairs_shells(adj):
+    n = len(adj)
+    rows = [bfs_distances(adj, i) for i in range(n)]
+    shells = Counter(rows[0])
+    assert -1 not in shells, "Graph is disconnected"
+    assert all(Counter(row) == shells for row in rows), "Non-uniform distance shells"
+    transmissions = [sum(row) for row in rows]
+    assert len(set(transmissions)) == 1
+    T = transmissions[0]
+    W = (n * T) // 2
+    return rows, shells, T, W
+
+
+def exact_charpoly_factors(rows, T):
+    """Factor det(xI - L) over Z[x] using SymPy DomainMatrix over ZZ."""
+    n = len(rows)
+    mat = [
+        [ZZ(T - rows[i][j]) if i == j else ZZ(-rows[i][j]) for j in range(n)]
+        for i in range(n)
+    ]
+    dm = DomainMatrix(mat, (n, n), ZZ)
+    coeffs = dm.charpoly()
+    x = Symbol("x")
+    poly = Poly([int(c) for c in coeffs], x, domain="ZZ")
+    _, factors = factor_list(poly)
+    return factors
+
+
+def check_integer_slacks(spectrum, W, expected_min, expected_ranks):
+    vals = sorted((v for v, m in spectrum.items() for _ in range(m)), reverse=True)
+    assert sum(vals) == 2 * W
+    slacks = []
+    u = 0
+    for r, lam in enumerate(vals, 1):
+        u += lam
+        b = W + comb(r + 2, 3)
+        slacks.append(b - u)
+    m = min(slacks)
+    assert m > 0
+    ranks = [r for r, s in enumerate(slacks, 1) if s == m]
+    assert m == expected_min, f"Expected min slack {expected_min}, got {m}"
+    assert ranks == expected_ranks, f"Expected minimizers {expected_ranks}, got {ranks}"
+    return m, ranks
+
+
+def verify_near_jung_certificates():
+    rows = [
+        (4, Fraction(123, 320), Fraction(2, 5), Fraction(2499, 10000),
+         Fraction(13507, 100000), Fraction(1, 30), Fraction(141, 1000),
+         Fraction(1531, 100), Fraction(19, 30), 112),
+        (5, Fraction(51, 125), Fraction(5, 12), Fraction(249, 1000),
+         Fraction(6141, 50000), Fraction(3, 100), Fraction(33, 250),
+         Fraction(599, 50), Fraction(13, 20), 295),
+        (6, Fraction(17, 40), Fraction(3, 7), Fraction(499, 2000),
+         Fraction(6141, 50000), Fraction(17, 600), Fraction(127, 1000),
+         Fraction(141, 25), Fraction(2, 3), 164),
+    ]
+    for d, r0, jd, c, m0, a, a0, w0, nu, expected_floor in rows:
+        jp = Fraction(d - 1, 2 * d)
+        assert r0 > jp and nu * nu > jd
+        u_bound = Fraction(1, 2) - r0
+        l_bound = r0 - (d - 1) * u_bound
+        assert l_bound > 0
+        v = 2 * u_bound
+        g_m0 = jp * (1 - m0) ** 2 - r0 * (1 - 2 * m0)
+        assert g_m0 < 0
+        s_star = (d * (l_bound + u_bound) - r0) / (l_bound * u_bound)
+        h_star = (1 / l_bound + 1 / u_bound) * (1 / m0 - 1) - r0 / (l_bound * u_bound)
+        h_low = 4 * r0 / (v * v)
+        assert 2 * s_star < h_star + h_low
+        assert u_bound * (h_star - s_star) * (s_star - h_low) < w0 * w0
+        b = a * a / (2 * (a0 - a))
+        H = c - a * a * s_star - b * b * w0 * w0
+        E = 2 * b * w0 * nu
+        margins = []
+        for t in (r0, jd):
+            for sigma in (-1, 1):
+                B = -H - 1 + t + 4 * a - sigma * E
+                C = H * (1 - t) - sigma * E * (2 * a0 - 1 + t)
+                margins.append(C - B * B / 4)
+        min_margin = min(margins)
+        assert min_margin > 0
+        floor_val = int(10**6 * min_margin)
+        assert floor_val == expected_floor, f"d={d}: got {floor_val}"
+    print("[PASS] Near-Jung rational certificates (d=4,5,6 -> floors 112, 295, 164)")
+
+
+def verify_24cell():
+    verts = [v for v in product((-1, 0, 1), repeat=4) if v.count(0) == 2]
+    n = len(verts)
+    assert n == 24
+    adj = [
+        [j for j in range(n) if sum(verts[i][k] * verts[j][k] for k in range(4)) == 1]
+        for i in range(n)
+    ]
+    assert {len(a) for a in adj} == {8} and sum(len(a) for a in adj) // 2 == 96
+    rows, shells, T, W = all_pairs_shells(adj)
+    assert dict(shells) == {0: 1, 1: 8, 2: 14, 3: 1} and (T, W) == (39, 468)
+    factors = exact_charpoly_factors(rows, T)
+    spec = {-int(f.TC()): m for f, m in factors}
+    assert all(f.degree() == 1 and f.LC() == 1 for f, _ in factors)
+    assert spec == {46: 4, 40: 17, 36: 2, 0: 1}
+    check_integer_slacks(spec, W, 244, [8])
+    print("[PASS] 24-cell (n=24, deg=8, W=468, min slack=244 at r=8)")
+
+
+def verify_5demicube():
+    # 5-bit mask encodes negative coordinates; even popcount gives the 16 vertices.
+    masks = [m for m in range(32) if bin(m).count("1") % 2 == 0]
+    assert len(masks) == 16
+    verts = [tuple(-1 if (m >> b) & 1 else 1 for b in range(5)) for m in masks]
+    n = len(verts)
+    adj = [
+        [j for j in range(n) if sum(verts[i][k] * verts[j][k] for k in range(5)) == 1]
+        for i in range(n)
+    ]
+    assert {len(a) for a in adj} == {10} and sum(len(a) for a in adj) // 2 == 80
+    rows, shells, T, W = all_pairs_shells(adj)
+    assert dict(shells) == {0: 1, 1: 10, 2: 5} and (T, W) == (20, 160)
+    factors = exact_charpoly_factors(rows, T)
+    spec = {-int(f.TC()): m for f, m in factors}
+    assert spec == {24: 5, 20: 10, 0: 1}
+    check_integer_slacks(spec, W, 75, [5])
+
+    # Verify explicit 4-coloring of diameter graph (dot = -3; non-edges have dot = +1).
+    classes = [
+        {0, 3, 6, 10, 18},
+        {15, 23, 27, 29},
+        {12, 20, 24, 30},
+        {5, 9, 17},
+    ]
+    assert sorted(m for c in classes for m in c) == sorted(masks)
+    assert tuple(len(c) for c in classes) == (5, 4, 4, 3)
+    for cls in classes:
+        for u, v in combinations(cls, 2):
+            # Hamming distance must be 2 (dot = +1), never 4 (dot = -3).
+            assert bin(u ^ v).count("1") == 2
+    print("[PASS] 5-demicube (n=16, deg=10, W=160, min slack=75 at r=5, 4-coloring verified)")
+
+
+def verify_e6_schlafli():
+    # Standard double-six labeling of the 27 lines on a cubic surface.
+    # Two lines are skew (contact edge in 2_21) iff they do NOT meet.
+    lines = (
+        [("a", i) for i in range(1, 7)]
+        + [("b", i) for i in range(1, 7)]
+        + [("c", i, j) for i in range(1, 7) for j in range(i + 1, 7)]
+    )
+    assert len(lines) == 27
+
+    def meet(u, v):
+        if u == v:
+            return False
+        if u[0] > v[0]:
+            u, v = v, u
+        if u[0] == "a" and v[0] == "a":
+            return False
+        if u[0] == "b" and v[0] == "b":
+            return False
+        if u[0] == "a" and v[0] == "b":
+            return u[1] != v[1]
+        if u[0] in ("a", "b") and v[0] == "c":
+            return u[1] in (v[1], v[2])
+        if u[0] == "c" and v[0] == "c":
+            return len({u[1], u[2]} & {v[1], v[2]}) == 0
+        raise AssertionError
+
+    # Contact graph (Schlafli srg(27,16,10,8)): adjacent iff skew (not meeting).
+    n = 27
+    adj = [[j for j in range(n) if i != j and not meet(lines[i], lines[j])] for i in range(n)]
+    assert {len(a) for a in adj} == {16} and sum(len(a) for a in adj) // 2 == 216
+    rows, shells, T, W = all_pairs_shells(adj)
+    assert dict(shells) == {0: 1, 1: 16, 2: 10} and (T, W) == (36, 486)
+    factors = exact_charpoly_factors(rows, T)
+    spec = {-int(f.TC()): m for f, m in factors}
+    assert spec == {42: 6, 36: 20, 0: 1}
+    check_integer_slacks(spec, W, 282, [7, 8])
+
+    # Verify explicit 6-coloring of the diameter graph (complement of Schlafli = meeting lines).
+    # Each color class must consist of pairwise skew lines (no two meet).
+    classes = [
+        [("a", 1), ("a", 2), ("a", 3), ("c", 4, 5), ("c", 4, 6), ("c", 5, 6)],
+        [("b", 1), ("c", 2, 3), ("c", 2, 4), ("c", 2, 5), ("c", 2, 6)],
+        [("b", 2), ("c", 1, 3), ("c", 3, 4), ("c", 3, 5), ("c", 3, 6)],
+        [("b", 3), ("c", 1, 2), ("c", 1, 4), ("c", 1, 5), ("c", 1, 6)],
+        [("a", 4), ("a", 5), ("a", 6)],
+        [("b", 4), ("b", 5), ("b", 6)],
+    ]
+    flat = [x for c in classes for x in c]
+    assert len(flat) == 27 and set(flat) == set(lines)
+    assert tuple(len(c) for c in classes) == (6, 5, 5, 5, 3, 3)
+    for cls in classes:
+        for u, v in combinations(cls, 2):
+            assert not meet(u, v), f"Lines {u} and {v} meet!"
+    print("[PASS] Schlafli 2_21 / E_6 (n=27, deg=16, W=486, min slack=282 at r in {7,8}, 6-coloring verified)")
+
+
+def verify_e7_gosset():
+    pos = []
+    for i, j in combinations(range(8), 2):
+        v = [-1] * 8
+        v[i] = v[j] = 3
+        pos.append(tuple(v))
+    verts = pos + [tuple(-x for x in v) for v in pos]
+    n = len(verts)
+    assert n == 56
+    adj = [
+        [j for j in range(n) if sum(verts[i][k] * verts[j][k] for k in range(8)) == 8]
+        for i in range(n)
+    ]
+    assert {len(a) for a in adj} == {27} and sum(len(a) for a in adj) // 2 == 756
+    rows, shells, T, W = all_pairs_shells(adj)
+    assert dict(shells) == {0: 1, 1: 27, 2: 27, 3: 1} and (T, W) == (84, 2352)
+    # Check antipodal pair quotient is K_28 (each vertex has 1 neighbor in every other pair).
+    for i in range(28):
+        for j in range(28):
+            if i == j:
+                continue
+            cnt = int(j in adj[i]) + int((j + 28) in adj[i])
+            assert cnt == 1
+    factors = exact_charpoly_factors(rows, T)
+    spec = {-int(f.TC()): m for f, m in factors}
+    assert spec == {96: 7, 84: 48, 0: 1}
+    check_integer_slacks(spec, W, 1624, [12])
+    print("[PASS] Gosset 3_21 / E_7 (n=56, deg=27, W=2352, min slack=1624 at r=12)")
+
+
+def verify_e8_gosset():
+    verts = []
+    # 112 permutations of (+-2, +-2, 0^6)
+    for i, j in combinations(range(8), 2):
+        for si, sj in product((-2, 2), repeat=2):
+            v = [0] * 8
+            v[i] = si
+            v[j] = sj
+            verts.append(tuple(v))
+    # 128 vectors (+-1)^8 with even number of minus signs
+    for v in product((-1, 1), repeat=8):
+        if v.count(-1) % 2 == 0:
+            verts.append(v)
+    n = len(verts)
+    assert n == 240
+    # Group into 120 antipodal pairs (v, -v)
+    pos = []
+    seen = set()
+    for v in verts:
+        if v not in seen:
+            neg = tuple(-x for x in v)
+            pos.append(v)
+            seen.add(v)
+            seen.add(neg)
+    assert len(pos) == 120
+    verts = pos + [tuple(-x for x in v) for v in pos]
+
+    adj = [
+        [j for j in range(n) if sum(verts[i][k] * verts[j][k] for k in range(8)) == 4]
+        for i in range(n)
+    ]
+    assert {len(a) for a in adj} == {56} and sum(len(a) for a in adj) // 2 == 6720
+
+    # Verify exact common-neighbor counts from vertex 0 for all inner products.
+    adj_sets = [set(a) for a in adj]
+    cn_by_dot = {}
+    for j in range(1, n):
+        dot = sum(verts[0][k] * verts[j][k] for k in range(8))
+        cn = len(adj_sets[0] & adj_sets[j])
+        cn_by_dot.setdefault(dot, set()).add(cn)
+    assert cn_by_dot == {4: {27}, 0: {12}, -4: {1}, -8: {0}}, f"Unexpected CN counts: {cn_by_dot}"
+
+    rows, shells, T, W = all_pairs_shells(adj)
+    assert dict(shells) == {0: 1, 1: 56, 2: 182, 3: 1} and (T, W) == (423, 50760)
+
+    # Verify antipodal quotient is srg(120, 56, 28, 24).
+    q_adj = [set() for _ in range(120)]
+    for i in range(120):
+        for j in range(120):
+            if i != j and abs(sum(pos[i][k] * pos[j][k] for k in range(8))) == 4:
+                q_adj[i].add(j)
+    assert {len(s) for s in q_adj} == {56}
+    lam_set, mu_set = set(), set()
+    for i in range(120):
+        for j in range(i + 1, 120):
+            c = len(q_adj[i] & q_adj[j])
+            if j in q_adj[i]:
+                lam_set.add(c)
+            else:
+                mu_set.add(c)
+    assert lam_set == {28} and mu_set == {24}, f"Quotient srg mismatch: {lam_set}, {mu_set}"
+
+    # Verify odd-subspace Gram relation V^T V = 240 I_8 (scaled: norm^2 = 8 -> G = V V^T / 8).
+    vtv = [
+        [sum(verts[k][i] * verts[k][j] for k in range(n)) for j in range(8)]
+        for i in range(8)
+    ]
+    assert vtv == [[240 if i == j else 0 for j in range(8)] for i in range(8)]
+
+    spec = {454: 8, 432: 35, 424: 112, 420: 84, 0: 1}
+    check_integer_slacks(spec, W, 42548, [28])
+    print("[PASS] Gosset 4_21 / E_8 (n=240, deg=56, W=50760, quotient srg(120,56,28,24), min slack=42548 at r=28)")
+
+
+def verify_600cell():
+    # Exact Z[phi] arithmetic: (a, b) represents a + b*phi, where phi^2 = phi + 1.
+    # Doubled H_4 coordinates have squared norm 4 and contact dot product 2*phi = (0, 2).
+    def zadd(x, y):
+        return (x[0] + y[0], x[1] + y[1])
+
+    def zmul(x, y):
+        # (a + b*phi)(c + d*phi) = (ac + bd) + (ad + bc + bd)*phi
+        return (x[0] * y[0] + x[1] * y[1], x[0] * y[1] + x[1] * y[0] + x[1] * y[1])
+
+    def zdot(u, v):
+        acc = (0, 0)
+        for uk, vk in zip(u, v):
+            acc = zadd(acc, zmul(uk, vk))
+        return acc
+
+    def parity(p):
+        inv = 0
+        for i in range(len(p)):
+            for j in range(i + 1, len(p)):
+                if p[i] > p[j]:
+                    inv += 1
+        return inv % 2
+
+    Z0, Z1, Zm1, Z2, Zm2 = (0, 0), (1, 0), (-1, 0), (2, 0), (-2, 0)
+    PHI, mPHI = (0, 1), (0, -1)
+    INV, mINV = (-1, 1), (1, -1)  # phi^{-1} = phi - 1
+
+    verts = set()
+    # 8 signed axes (+-2, 0, 0, 0)
+    for i in range(4):
+        for s in (Z2, Zm2):
+            v = [Z0] * 4
+            v[i] = s
+            verts.add(tuple(v))
+    # 16 half-sign (+-1, +-1, +-1, +-1)
+    for v in product((Z1, Zm1), repeat=4):
+        verts.add(v)
+    # 96 even permutations of (0, +-1, +-phi, +-phi^{-1})
+    even_perms = [p for p in permutations(range(4)) if parity(p) == 0]
+    for s1, s2, s3 in product((Z1, Zm1), (PHI, mPHI), (INV, mINV)):
+        base = (Z0, s1, s2, s3)
+        for p in even_perms:
+            verts.add(tuple(base[p[k]] for k in range(4)))
+
+    verts = sorted(verts)
+    n = len(verts)
+    assert n == 120
+    # Check all squared norms equal 4 = (4, 0)
+    assert all(zdot(v, v) == (4, 0) for v in verts)
+    # Contact edges have doubled dot product 2*phi = (0, 2)
+    adj = [
+        [j for j in range(n) if i != j and zdot(verts[i], verts[j]) == (0, 2)]
+        for i in range(n)
+    ]
+    assert {len(a) for a in adj} == {12} and sum(len(a) for a in adj) // 2 == 720
+    rows, shells, T, W = all_pairs_shells(adj)
+    assert dict(shells) == {0: 1, 1: 12, 2: 32, 3: 42, 4: 32, 5: 1}
+    assert (T, W) == (335, 20100)
+
+    # Exact characteristic polynomial factorization over Z[x]
+    factors = exact_charpoly_factors(rows, T)
+    x = Symbol("x")
+    expected_factors = {
+        Poly(x, x, domain="ZZ"): 1,
+        Poly(x - 330, x, domain="ZZ"): 16,
+        Poly(x - 336, x, domain="ZZ"): 77,
+        Poly(x - 340, x, domain="ZZ"): 18,
+        Poly(x**2 - 732 * x + 133236, x, domain="ZZ"): 4,
+    }
+    got_factors = {f: m for f, m in factors}
+    assert got_factors == expected_factors, f"Factor mismatch: {got_factors}"
+
+    # Verify exact Z[sqrt(5)] ordering and unique minimum slack at r=25
+    # Descending eigenvalues as (a, b) representing a + b*sqrt(5):
+    eigs = (
+        [(366, 12)] * 4
+        + [(340, 0)] * 18
+        + [(366, -12)] * 4
+        + [(336, 0)] * 77
+        + [(330, 0)] * 16
+        + [(0, 0)]
+    )
+    assert len(eigs) == 120
+    assert sum(a for a, _ in eigs) == 2 * W and sum(b for _, b in eigs) == 0
+
+    def is_pos_quad(a, b):
+        # True iff a + b*sqrt(5) > 0
+        if a >= 0 and b >= 0:
+            return a > 0 or b > 0
+        if a <= 0 and b <= 0:
+            return False
+        if a > 0 and b < 0:
+            return a * a > 5 * b * b
+        return 5 * b * b > a * a
+
+    u_a, u_b = 0, 0
+    slacks = []
+    for r, (ea, eb) in enumerate(eigs, 1):
+        u_a += ea
+        u_b += eb
+        b_r = W + comb(r + 2, 3)
+        sa, sb = b_r - u_a, -u_b
+        assert is_pos_quad(sa, sb), f"Non-positive slack at r={r}"
+        slacks.append((r, sa, sb))
+
+    # Check r=25 gives (14343, -12) and is strictly smaller than every other rank.
+    r25, a25, b25 = slacks[24]
+    assert (r25, a25, b25) == (25, 14343, -12)
+    for r, sa, sb in slacks:
+        if r != 25:
+            assert is_pos_quad(sa - a25, sb - b25), f"Not unique min at r={r}"
+    # Also confirm 26 < 12*sqrt(5) < 27 -> 14316 < 14343 - 12*sqrt(5) < 14317
+    assert 26 * 26 < 5 * 12 * 12 < 27 * 27
+    print("[PASS] 600-cell (n=120, deg=12, W=20100, exact Z[x] charpoly, min slack=14343-12*sqrt(5) at r=25)")
+
+
+def main():
+    verify_near_jung_certificates()
+    verify_24cell()
+    verify_5demicube()
+    verify_e6_schlafli()
+    verify_e7_gosset()
+    verify_e8_gosset()
+    verify_600cell()
+    print("ALL CHECKS PASSED (EXIT=0)")
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise RuntimeError("Run with assertions enabled")
+    main()

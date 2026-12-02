@@ -4,6 +4,7 @@
 - **arXiv Categories:** `math.MG` (primary), `math.CO` (cross-list)
 - **MSC2020:** `52A37`, `05C50`, `52B11`
 - **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)
+- **Exact Python Verification Script:** [`verify_polytope_spectra.py`](verify_polytope_spectra.py) (verifies near-Jung certificates, explicit 4- and 6-colorings, vertex constructions over $\mathbb{Z}$ and $\mathbb{Z}[\phi]$, BFS shells, $E_8$ quotient $\mathrm{srg}(120,56,28,24)$, exact $\mathbb{Z}[x]$ characteristic polynomial factorizations, and all-rank Brouwer slacks)
 - **Lean 4.33.1 Modules:**
   - [`BorsukDistLap.lean`](BorsukDistLap.lean) (5 theorems; `0 sorry`, `0 native_decide`, standard axioms only)
   - [`BorsukPolytopesRound6.lean`](BorsukPolytopesRound6.lean) (28 theorems/lemmas; `0 sorry`, `0 native_decide`, standard axioms only)
@@ -17,7 +18,7 @@
 
 ## Prior Record
 
-- H. Jung (1901) circumradius bound $R^2 \le d / (2(d+1))$; L. R. Chalmers (2003) on 4-dimensional Borsuk partitions; G. Aalipour, A. Abiad, Z. Berikkyzy, S. Butler, et al. (2016) Distance-Laplacian Brouwer conjecture; S. Huang (2026) sufficient order threshold $\lceil 4(D_g + 1)^3 / 9 \rceil$.
+- H. Jung (1901) circumradius bound $R^2 \le d / (2(d+1))$; L. R. Chalmers (2026) and A. Tolmachev (2026) on low-dimensional Borsuk bounds ($b_4 \le 6$); G. Aalipour, A. Abiad, Z. Berikkyzy, J. Cummings, J. De Silva, W. Gao, K. Heysse, L. Hogben, F. H. J. Kenter, J. C.-H. Lin, and M. Tait (*Linear Algebra Appl.* **497**, 2016) on distance spectra of graphs (including the halved-cube, Schläfli, and Gosset $3_{21}$ graphs); Y. Zhou, L. Wang, and Y. Chai (*Comput. Appl. Math.* **44**, 2025) Distance-Laplacian Brouwer conjecture; S. Huang (*AIMS Math.* **11**, 2026) sufficient order threshold $\lceil 4(D_g + 1)^3 / 9 \rceil$.
 
 ## Scope (Unconditional vs. Conditional)
 
