@@ -64,4 +64,24 @@ theorem universal_489_thresholds :
     (1/25 : Rat) / (4 * (2/3) * (2/3)) = 9/400 ∧
     (9/400 : Rat) < 76/3125 := by decide +kernel
 
+-- Headline Round 8 universal constant 61/2500 = 0.024400 (D = 46/125 = 0.3680).
+theorem universal_61_2500_comparison :
+    (1/50 : Rat) < 76/3125 ∧
+    (76/3125 : Rat) < 61/2500 ∧
+    (61/2500 : Rat) < 489/20000 ∧
+    (489/20000 : Rat) < 2449/100000 ∧
+    (2449/100000 : Rat) < 27/1024 := by decide +kernel
+
+theorem universal_61_2500_margins :
+    (61/2500 : Rat) - 1/50 = 11/2500 ∧
+    (489/20000 : Rat) - 61/2500 = 1/20000 ∧
+    (2449/100000 : Rat) - 61/2500 = 9/100000 := by decide +kernel
+
+theorem universal_61_2500_thresholds :
+    completionEnvelopeBelowBend (46/125) = 12193/500000 ∧
+    completionEnvelopeBelowBend (46/125) < 61/2500 ∧
+    4 * (61/2500 : Rat) * (2/3) * (2/3) = 244/5625 ∧
+    (244/5625 : Rat) > 2/47 ∧
+    2 * (3197/20000 : Rat) > 8 * (61/2500) := by decide +kernel
+
 end Erdos128Witness

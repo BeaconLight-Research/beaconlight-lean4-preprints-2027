@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from certificate import HALF, I, M, excluded_y, sqrt_up
 
 T = F(2449, 100000)
-D = F(3673,10000)
+D = F(3673, 10000)
 BEND = F(3, 8)
 
 
@@ -28,8 +28,10 @@ def lower_q(left):
     return max(F(0), T - (left * (HALF-left) + 4*max(0, BEND-left)**2) / 2)
 
 
-def classify(l, r, j, J, z, Z, dense, use_cube, offset=None, budget_cap=I, internal_floor=F(0), degree_cap=D):
+def classify(l, r, j, J, z, Z, dense, use_cube, offset=None, budget_cap=I, internal_floor=F(0), degree_cap=None):
     """Lower/upper endpoints [l,r] for x, [j,J] for internal Y mass, [z,Z] for crossing density."""
+    if degree_cap is None:
+        degree_cap = D
     y, Y = 1-r, 1-l
     k, K = HALF-r, HALF-l
     a, A = k/y, K/Y
@@ -262,8 +264,9 @@ def classify(l, r, j, J, z, Z, dense, use_cube, offset=None, budget_cap=I, inter
     return 'row-variance'
 
 
-def check_box(l,r,j,J,z,Z,dense,use_cube,low,high):
-    rule = classify(l,r,j,J,z,Z,dense,use_cube,(low,high))
+def check_box(l,r,j,J,z,Z,dense,use_cube,low,high,degree_cap=None):
+    eff_cap = D if degree_cap is None else degree_cap
+    rule = classify(l,r,j,J,z,Z,dense,use_cube,(low,high),degree_cap=eff_cap)
     if rule:
         return rule
     Y = 1-l
@@ -271,7 +274,7 @@ def check_box(l,r,j,J,z,Z,dense,use_cube,low,high):
         # Densify by one new independent class, then restrict its cut back to G.
         edges = [F(0), F(21,500), F(423,10000), F(53,1250), I]
         for floor, top in zip(edges, edges[1:]):
-            cap = D
+            cap = eff_cap
             for added in (F(1,50),F(1,40),F(7,250),F(3,100)):
                 if floor > (1+added)**2/25:
                     cap = min(cap,(M*(1+added)**2-floor-l*Y*z)/added)
@@ -504,7 +507,7 @@ def main():
             for part in workers.map(shifted_cover,jobs):
                 counts.update(part)
             print('dense' if dense else 'general',sum(counts.values()),dict(sorted(counts.items())),flush=True)
-    print('universal bound',T,'improvement',F(491,20000)-T,'gap',T-F(1,50))
+    print('completed interval cover at', T)
 
 
 if __name__ == '__main__':
