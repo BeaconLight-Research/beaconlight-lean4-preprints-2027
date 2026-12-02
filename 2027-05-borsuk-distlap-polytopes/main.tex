@@ -27,14 +27,18 @@ four and six colors yield barycenter ball covers with normalized squared
 radii $1/5$ and $5/24$, both strictly below $1/4$; splitting one or two
 parts gives six- and seven-ball covers with ratios $3/16$ and $1/5$.
 On the contact-graph side, we compute exact distance-Laplacian spectra,
-all-rank Brouwer slacks, and complete minimizer sets for four polytope
-graphs: the $24$-cell (unique least slack $244$ at rank $r=8$), the
+all-rank Brouwer slacks, and complete minimizer sets for six polytope
+graphs, including the full $E_6\to E_7\to E_8$ Gosset exceptional
+sequence: the $24$-cell (unique least slack $244$ at rank $r=8$), the
 $5$-demicube (unique least slack $75$ at $r=5$), the Schl\"afli graph
-of $2_{21}$ (tied least slack $282$ at $r\in\{7,8\}$), and the
-$600$-cell, whose exact $\mathbb{Z}[\sqrt{5}]$ spectrum contains
-$366\pm 12\sqrt{5}$ and attains its unique least slack $14343-12\sqrt{5}$
-at $r=25$. A recalled sixteen-vertex tree from~\cite{rank} provides a
-rank-eight contrast in the opposite direction.
+of $2_{21}$ ($E_6$; tied least slack $282$ at $r\in\{7,8\}$), the
+Gosset polytope $3_{21}$ ($E_7$; unique least slack $1624$ at $r=12$),
+the Gosset root polytope $4_{21}$ ($E_8$; unique least slack $42548$ at
+$r=28$), and the $600$-cell, whose exact $\mathbb{Z}[\sqrt{5}]$
+spectrum contains $366\pm 12\sqrt{5}$ and attains its unique least
+slack $14343-12\sqrt{5}$ at $r=25$. A recalled sixteen-vertex tree
+from~\cite{rank} provides a rank-eight contrast in the opposite
+direction.
 \end{abstract}
 
 \section{Diameters, distances, and scope}
@@ -75,7 +79,7 @@ Huang~\cite{huang} proved that \eqref{eq:brouwer} holds whenever
 $n\ge\lceil 4(D_g+1)^3/9\rceil$ for a graph of diameter $D_g$,
 classified diameter-two graphs completely (finding the two exceptions
 $K_{1,3}$ at $r=2$ and $K_{1,4}$ at $r=3$), and supplied small tree
-violations. Comparing our four polytope contact graphs against Huang's
+violations. Comparing our six polytope contact graphs against Huang's
 order threshold gives:
 \begin{itemize}
 \item For $D_g=2$, $\lceil 4\cdot 3^3/9\rceil = 12$, below both $n=16$
@@ -87,22 +91,27 @@ order threshold gives:
 \item For $D_g=5$, $\lceil 4\cdot 6^3/9\rceil = 96$, below $n=120$
   ($600$-cell), so qualitative validity of~\eqref{eq:brouwer} is again
   implied by~\cite{huang}.
-\item For $D_g=3$, $\lceil 4\cdot 4^3/9\rceil = 29$, above $n=24$
-  ($24$-cell), so the $24$-cell lies below Huang's sufficient order
-  bound.
+\item For $D_g=3$, $\lceil 4\cdot 4^3/9\rceil = 29$, which lies above
+  $n=24$ ($24$-cell) and below both $n=56$ (Gosset $3_{21}$, margin
+  $+27$) and $n=240$ (Gosset $4_{21}$, margin $+211$). Thus the
+  $24$-cell lies below Huang's sufficient order bound, while qualitative
+  validity of~\eqref{eq:brouwer} for $3_{21}$ and $4_{21}$ is implied
+  by~\cite{huang}.
 \end{itemize}
 Accordingly, the new contributions of this paper are: (i)~a unified
 proof of the conditional near-Jung covers from~\cite{four,higher}
 (Theorem~\ref{th:cover}); (ii)~explicit finite-configuration covers for
 the $5$-demicube and $2_{21}$ vertex sets inside the omitted radius
-regime $[1/4,r_0)$ (Corollary~\ref{cor:finite}); (iii)~exact
-distance-Laplacian spectra, multiplicities, exact slacks, and complete
-minimizing-rank sets for all four polytope contact graphs, including
-the exact $\mathbb{Z}[\sqrt{5}]$ spectrum and unique least slack
-$14343-12\sqrt{5}$ at $r=25$ for the $600$-cell
-(Theorem~\ref{th:24cell} and Proposition~\ref{prop:fourpolytopes}); and
-(iv)~kernel-checked Lean~4.33.1 arithmetic certificate modules
-verifying all rank inequalities and covering ratios. In
+regime $[1/4,r_0)$ together with antipodal $2$-colorings for the four
+centrally symmetric vertex sets (Corollary~\ref{cor:finite});
+(iii)~exact distance-Laplacian spectra, multiplicities, exact slacks,
+and complete minimizing-rank sets for all six polytope contact graphs,
+completing the $E_6\to E_7\to E_8$ Gosset exceptional sequence
+($2_{21}$, $3_{21}$, $4_{21}$) alongside the $24$-cell, $5$-demicube,
+and $600$-cell (Theorem~\ref{th:24cell} and
+Proposition~\ref{prop:sixpolytopes}); and (iv)~kernel-checked
+Lean~4.33.1 arithmetic certificate modules verifying all rank
+inequalities and covering ratios. In
 Section~\ref{sec:tree} we recall the sixteen-vertex branching tree
 from~\cite{rank} as a rank-eight contrast; the shared rank eight with
 the $24$-cell minimizer is a numerical comparison rather than a theorem
@@ -251,8 +260,8 @@ $[r_0,J_d]$ cannot be reduced below $d+1$.
 Optimal thresholds $r_0$, optimal ball radii $c$, and sharpness at
 individual interior radii $\rho\in[r_0,J_d)$ remain separate questions.
 The range $1/4\le R^2<r_0$ lies outside Theorem~\ref{th:cover}, and we
-next record how four symmetric finite vertex sets behave inside that
-omitted interval.
+next record how six symmetric finite vertex sets behave at or below
+that threshold.
 
 \section{Finite vertex-set covers below the near-Jung threshold}
 \begin{corollary}\label{cor:finite}
@@ -279,12 +288,17 @@ $R^2=\frac{1}{2(1-t_{\min})}$. In particular:
   normalized squared radius $5/24<1/4$, and splitting the $6$-part into
   $3+3$ yields a $7$-part barycenter ball cover with class sizes
   $(5,5,5,3,3,3,3)$ and maximum normalized squared radius $1/5<1/4$.
-\item For the vertex sets of the regular $24$-cell ($|X|=24$) and
-  regular $600$-cell ($|X|=120$) in $\mathbb{R}^4$, one has
-  $t_{\min}=-1$ and $R^2=1/4<123/320$. Their diameter graphs are
-  matchings of $12$ and $60$ antipodal edges, respectively, so a proper
-  $2$-coloring gives a strict diameter partition of each finite vertex
-  set.
+\item For the centrally symmetric vertex sets of the regular $24$-cell
+  ($|X|=24$) and regular $600$-cell ($|X|=120$) in $\mathbb{R}^4$, the
+  Gosset polytope $3_{21}$ ($|X|=56$) in $\mathbb{R}^7$, and the Gosset
+  root polytope $4_{21}$ ($|X|=240$) in $\mathbb{R}^8$, one has
+  $t_{\min}=-1$ and $R^2=1/4$. Their diameter graphs are matchings of
+  $12$, $60$, $28$, and $120$ antipodal edges, respectively, so any
+  proper $2$-coloring gives a strict diameter partition of each finite
+  vertex set ($\chi=2<d+1$). For $3_{21}$ and $4_{21}$, the minimum
+  non-antipodal inner products are $-1/3$ and $-1/2$, so every
+  antipodal $2$-coloring has maximum intra-part squared-distance ratio
+  $2/3<1$ and $3/4<1$, respectively.
 \end{enumerate}
 \end{corollary}
 
@@ -327,10 +341,13 @@ below certifies $\chi=4$. For $2_{21}$, the diameter graph is the
 complement of the Schl\"afli graph $\mathrm{srg}(27,16,10,8)$, whose
 chromatic number is $\chi=6$ (certified below by an explicit
 $6$-coloring and independently by exhaustive branch-and-bound ruling
-out $5$-colorings). For the $24$-cell and $600$-cell, the diameter
+out $5$-colorings). For the $24$-cell, $600$-cell, $3_{21}$, and $4_{21}$, the diameter
 pairs are precisely the antipodal pairs $\{x,-x\}$, so choosing one
 vertex from each pair for each of two classes gives a strict diameter
-partition of the finite vertex set.
+partition of the finite vertex set; for $3_{21}$ and $4_{21}$, the
+normalized non-antipodal inner products lie in $\{1/3,-1/3\}$ and
+$\{1/2,0,-1/2\}$, giving maximum intra-part squared-distance ratios
+$(1-(-1/3))/(1-(-1))=2/3$ and $(1-(-1/2))/(1-(-1))=3/4$.
 \end{proof}
 
 These examples settle individual finite vertex sets inside $[1/4,r_0)$
@@ -341,7 +358,7 @@ in item~3, a two-coloring gives a strict diameter partition of the
 finite vertex set, whereas a two-ball cover would require separate
 centers and radii.
 
-\section{Distance-Laplacian spectra of four polytope contact graphs}
+\section{Distance-Laplacian spectra of six polytope contact graphs}
 We now turn to the contact graphs defined by the maximum off-diagonal
 Gram entry $t^*$, using graph shortest-path distance throughout. We
 first prove the $24$-cell case directly by antipodal decomposition,
@@ -409,18 +426,21 @@ unique minimum is
 In particular, \eqref{eq:brouwer} holds strictly at every rank.
 \end{proof}
 
-We now assemble the full four-polytope spectral comparison, adding the
-$5$-demicube, Schl\"afli $2_{21}$, and $600$-cell contact graphs.
+We now assemble the full six-polytope spectral comparison, adding the
+$5$-demicube, the entire $E_6\to E_7\to E_8$ Gosset exceptional
+sequence ($2_{21}$, $3_{21}$, $4_{21}$), and the $600$-cell contact
+graph.
 
-\begin{proposition}\label{prop:fourpolytopes}
+\begin{proposition}\label{prop:sixpolytopes}
 For the contact graphs of the $24$-cell, $5$-demicube, Schl\"afli
-polytope $2_{21}$, and $600$-cell, the shortest-path graph parameters,
-descending distance-Laplacian spectra (with multiplicities in
-parentheses), strict Brouwer rank counts, and complete minimum-slack
-sets are as follows:
+polytope $2_{21}$ ($E_6$), Gosset polytope $3_{21}$ ($E_7$), Gosset
+root polytope $4_{21}$ ($E_8$), and $600$-cell, the shortest-path
+graph parameters, descending distance-Laplacian spectra (with
+multiplicities in parentheses), strict Brouwer rank counts, and
+complete minimum-slack sets are as follows:
 \begin{center}
 \small
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 Contact graph & $(n,\deg,|E|,D_g)$ & $(T,W)$ &
@@ -431,8 +451,13 @@ Least $\Delta_r$ (minimizers)\\
 $46^{(4)},40^{(17)},36^{(2)},0$ & $244$ at $r=8$\\
 5-demicube & $(16,10,80,2)$ & $(20,160)$ &
 $24^{(5)},20^{(10)},0$ & $75$ at $r=5$\\
-Schl\"afli $2_{21}$ & $(27,16,216,2)$ & $(36,486)$ &
+Schl\"afli $2_{21}$ ($E_6$) & $(27,16,216,2)$ & $(36,486)$ &
 $42^{(6)},36^{(20)},0$ & $282$ at $r\in\{7,8\}$\\
+Gosset $3_{21}$ ($E_7$) & $(56,27,756,3)$ & $(84,2352)$ &
+$96^{(7)},84^{(48)},0$ & $1624$ at $r=12$\\
+Gosset $4_{21}$ ($E_8$) & $(240,56,6720,3)$ & $(423,50760)$ &
+$\begin{array}{@{}c@{}}454^{(8)},432^{(35)},\\
+424^{(112)},420^{(84)},0\end{array}$ & $42548$ at $r=28$\\
 600-cell & $(120,12,720,5)$ & $(335,20100)$ &
 $\begin{array}{@{}c@{}}(366+12\sqrt{5})^{(4)},340^{(18)},\\
 (366-12\sqrt{5})^{(4)},336^{(77)},330^{(16)},0\end{array}$ &
@@ -441,7 +466,7 @@ $14343-12\sqrt{5}$ at $r=25$\\
 \end{tabular}
 \end{center}
 In every case \eqref{eq:brouwer} holds strictly at all $n$ ranks
-($24/24$, $16/16$, $27/27$, and $120/120$).
+($24/24$, $16/16$, $27/27$, $56/56$, $240/240$, and $120/120$).
 \end{proposition}
 
 \begin{proof}
@@ -481,6 +506,61 @@ For Schl\"afli $2_{21}$, the increments at $r=7,8,9$ are
 $\binom{8}{2}-36=-8<0$, $\binom{9}{2}-36=0$, and
 $\binom{10}{2}-36=+9>0$. The vanishing increment at $r=8$ gives the
 exact tie $\Delta_7=(486+84)-288=282$ and $\Delta_8=(486+120)-324=282$.
+
+\smallskip\noindent\textit{Gosset $3_{21}$ ($E_7$) and $4_{21}$ ($E_8$).}
+Realize the $56$ vertices of $3_{21}$ in the $7$-dimensional hyperplane
+$\sum_{i=1}^8 x_i=0$ of $\mathbb{R}^8$ as the $28$ permutations of
+$(3,3,-1,-1,-1,-1,-1,-1)$ together with their $28$ negatives (common
+squared norm $24$). The off-diagonal inner products are $8,-8,-24$
+(normalized $1/3,-1/3,-1$), giving $27$-regular contact adjacency at
+$x^\top y=8$ ($756$ edges) and antipodal pairs at $-24$. Every
+non-antipodal nonneighbor ($x^\top y=-8$) has common neighbors with
+$x$, while antipodes have none, so the uniform distance shells are
+$(1,27,27,1)$, yielding $D_g=3$, $T=27+54+3=84$, $W=56\cdot 84/2=2352$,
+$D=2J-2I-A+P$, and $\mathcal{L}=86I+A-P-2J$. Letting
+$G=\frac{1}{24}VV^\top$ be the normalized Gram matrix, one has
+$G=I-P+\frac13(A-AP)$. On the $28$-dimensional odd subspace ($Pf=-f$,
+$Jf=0$), $G=2I+\frac23 A$ and hence $\mathcal{L}=84I+\frac32 G$. By
+$S_8$-symmetry, $G$ acts on the $7$-dimensional coordinate image as
+$56/7=8$ and vanishes on its $21$-dimensional odd complement, giving
+odd eigenvalues $96^{(7)}$ and $84^{(21)}$. On the $28$-dimensional
+even subspace ($Pf=f$), each antipodal pair meets every other pair in
+exactly one edge, so $A$ acts as the complete graph $K_{28}$ with
+eigenvalues $27^{(1)},(-1)^{(27)}$; substituting into
+$\mathcal{L}=85I+A-2J$ gives even eigenvalues $0^{(1)}$ and
+$84^{(27)}$. Combining both subspaces yields $96^{(7)},84^{(48)},0$.
+The slack increments at $r=12,13$ are $\binom{13}{2}-84=-6<0$ and
+$\binom{14}{2}-84=+7>0$, so the unique minimum is
+$\Delta_{12}=(2352+364)-(7\cdot 96+5\cdot 84)=2716-1092=1624$.
+
+Realize the $240$ vertices of $4_{21}$ ($E_8$ root polytope) in
+$\mathbb{R}^8$ as the $112$ permutations of $(\pm 2,\pm 2,0^6)$
+together with the $128$ vectors $(\pm 1)^8$ having an even number of
+minus signs (common squared norm $8$). The off-diagonal inner products
+are $4,0,-4,-8$ (normalized $1/2,0,-1/2,-1$), giving $56$-regular
+contact adjacency at $x^\top y=4$ ($6720$ edges) and antipodes at $-8$.
+Every pair at inner product $0$ ($126$ vertices) or $-4$ ($56$
+vertices) shares at least one common neighbor with $x$ ($12$ and $1$
+common neighbors, respectively), while antipodes share none. Thus the
+uniform distance shells are $(1,56,182,1)$, giving $D_g=3$,
+$T=56+364+3=423$, $W=240\cdot 423/2=50760$, $D=2J-2I-A+P$, and
+$\mathcal{L}=425I+A-P-2J$. Letting $G=\frac18 VV^\top=I-P+\frac12(A-AP)$,
+on the $120$-dimensional odd subspace ($Pf=-f$, $Jf=0$) we have
+$G=2I+A$ and $\mathcal{L}=424I+G$. Since $G$ has rank $8$ and trace
+$240$, symmetry gives eigenvalue $240/8=30$ (multiplicity $8$) and $0$
+(multiplicity $112$), yielding odd eigenvalues $454^{(8)}$ and
+$424^{(112)}$. On the $120$-dimensional even subspace ($Pf=f$), two
+antipodal pairs $\{x,-x\},\{y,-y\}$ are adjacent iff $|x^\top y|=4$,
+forming the strongly regular quotient $\mathrm{srg}(120,56,28,24)$. Its
+eigenvalues on $\mathbf{1}^\perp$ satisfy $x^2-4x-32=(x-8)(x+4)=0$;
+solving for multiplicities via $\tr A_{\mathrm{even}}=0$ yields
+$56^{(1)},8^{(35)},(-4)^{(84)}$. Substituting into
+$\mathcal{L}=424I+A-2J$ gives even eigenvalues $0^{(1)}$, $432^{(35)}$,
+and $420^{(84)}$. Combining both subspaces produces
+$454^{(8)},432^{(35)},424^{(112)},420^{(84)},0$. The slack increments
+at $r=28,29$ are $\binom{29}{2}-432=406-432=-26<0$ and
+$\binom{30}{2}-432=435-432=+3>0$, so the unique minimum is
+$\Delta_{28}=(50760+4060)-(8\cdot 454+20\cdot 432)=54820-12272=42548$.
 
 \smallskip\noindent\textit{600-cell.}
 Construct the $120$ unit vertices of the $600$-cell directly from the
@@ -555,31 +635,32 @@ $790$. By the Ky Fan maximum principle, $U_8\ge 790>787$.
 As noted in~\cite{rank} and recorded in the accompanying build receipt,
 bisection on the integer characteristic polynomial of this tree also
 gives the exact dyadic enclosure $54007/64<U_8\le 54011/64$. Unlike the
-four low-diameter polytope contact graphs in
-Proposition~\ref{prop:fourpolytopes}, whose transmissions are uniform
+six low-diameter polytope contact graphs in
+Proposition~\ref{prop:sixpolytopes}, whose transmissions are uniform
 and whose slacks remain large at every rank, the branching tree has
 diameter $14$ and concentrates transmission at its two ends.
 
 \smallskip\noindent\textit{Computational and Lean~4.33.1 verification.}
 All exact rational constants in Theorem~\ref{th:cover} were replayed
 in exact rational arithmetic, confirming the three completed-square
-margin floors $112$, $295$, and $164$. For the four polytopes in
-Corollary~\ref{cor:finite} and Proposition~\ref{prop:fourpolytopes},
-exact coordinate construction (over $\mathbb{Q}$ and $\mathbb{Z}[\phi]$),
-breadth-first search, integer characteristic-polynomial factorization,
-and barycenter radius verification reproduce every entry of the table
-and all minimizing ranks.
+margin floors $112$, $295$, and $164$. For the six polytopes in
+Corollary~\ref{cor:finite} and Proposition~\ref{prop:sixpolytopes},
+exact coordinate construction (over $\mathbb{Z}$, $\mathbb{Q}$, and
+$\mathbb{Z}[\phi]$), breadth-first search, integer
+characteristic-polynomial factorization, and barycenter radius
+verification reproduce every entry of the table and all minimizing
+ranks.
 
-To provide machine-checked arithmetic certificates, two Lean~4.33.1
-modules built against Mathlib~v4.33.1 accompany the manuscript:
+To provide machine-checked arithmetic certificates, three Lean~4.33.1
+modules built against Mathlib~v4.33.1 accompany the manuscript ($60$
+theorems and $11$ helper lemmas; $71$ proven declarations total):
 \begin{itemize}
 \item \texttt{BorsukDistLap.lean} ($5$ theorems): verifies the shell
   transmission ($T=39$), Wiener index ($W=468$), spectral trace
   ($2W=936$), strict Brouwer inequality at all $24/24$ one-based ranks,
   and unique minimum slack $244$ at $r=8$ for the $24$-cell.
 \item \texttt{BorsukPolytopesRound6.lean} ($26$ theorems and $2$ helper
-  lemmas, comprising $27$ polytope-namespace declarations plus a
-  closed-form binomial identity): verifies the shell totals, spectral
+  lemmas; $28$ proven declarations): verifies the shell totals, spectral
   traces, strict Brouwer inequalities at all $16/16$, $27/27$, and
   $120/120$ one-based ranks, minimizing ranks ($r=5$, $r\in\{7,8\}$,
   and $r=25$), rational covering ratios ($1/5,3/16,5/24,1/5<1/4$), and
@@ -587,8 +668,16 @@ modules built against Mathlib~v4.33.1 accompany the manuscript:
   certificates and exact \texttt{Real} proofs over $\mathbb{Z}[\sqrt{5}]$
   showing $U_r<B_r$ at all $120$ ranks and $\Delta_{25}=14343-12\sqrt{5}
   >14316>14315$.
+\item \texttt{BorsukGossetE7E8.lean} ($29$ theorems and $9$ helper
+  lemmas; $38$ proven declarations): verifies the exact $D_g=3$ Huang
+  order threshold ($\lceil 4\cdot 4^3/9\rceil = 29$) and margins ($+27$
+  for $3_{21}$ and $+211$ for $4_{21}$), shell totals, multiplicity
+  sums, spectral traces, Frobenius traces, strict and non-strict
+  Brouwer inequalities at all $56/56$ and $240/240$ one-based ranks,
+  unique minimum slacks ($1624$ at $r=12$ and $42548$ at $r=28$), and
+  antipodal $2$-coloring squared-distance ratios ($2/3<1$ and $3/4<1$).
 \end{itemize}
-Both modules compile with \texttt{-DwarningAsError=true}, zero
+All three modules compile with \texttt{-DwarningAsError=true}, zero
 \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only.
 We emphasize their scope: these modules formally verify the finite
 arithmetic and real-radical inequalities from the given ordered spectra,
@@ -596,7 +685,7 @@ shell counts, and covering ratios; graph construction from coordinates,
 breadth-first search, polynomial factorization, exhaustive
 chromatic-number lower bounds, the tree witness, and the near-Jung
 covering theorem (formalized separately in~\cite{higher}) lie outside
-these two modules.
+these three modules.
 
 \begin{thebibliography}{9}
 \bibitem{aalipour} G. Aalipour, A. Abiad, Z. Berikkyzy, S. Butler,
