@@ -777,13 +777,13 @@ theorem tetraAntiprism_code {k s : ℕ} {M : Fin k → Fin k → Option (Fin 4)}
 (`chi(g^r) = r mod 4`, indexed by `3*a + b in Fin 9` representing `a + b*x`). -/
 private def chi9 : Fin 9 → Fin 4
   | ⟨0, _⟩ => 0
-  | ⟨1, _⟩ => 2  -- x = g^2
-  | ⟨2, _⟩ => 2  -- 2x = g^6
+  | ⟨1, _⟩ => 2  -- x = g^6
+  | ⟨2, _⟩ => 2  -- 2x = g^2
   | ⟨3, _⟩ => 0  -- 1 = g^0
   | ⟨4, _⟩ => 1  -- 1 + x = g^1
-  | ⟨5, _⟩ => 3  -- 1 + 2x = g^7
+  | ⟨5, _⟩ => 3  -- 1 + 2x = g^3
   | ⟨6, _⟩ => 0  -- 2 = g^4
-  | ⟨7, _⟩ => 3  -- 2 + x = g^3
+  | ⟨7, _⟩ => 3  -- 2 + x = g^7
   | ⟨8, _⟩ => 1  -- 2 + 2x = g^5
 
 /-- Explicit `10 x 10` Paley generalized weighing matrix `GW(10, 9; Z_4)` over `F_9`. -/
