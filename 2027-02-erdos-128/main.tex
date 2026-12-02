@@ -20,18 +20,18 @@
 
 \begin{abstract}
 In a triangle-free graph of order $n$, some $\lfloor n/2\rfloor$
-vertices span at most $61n^2/2500 = 0.0244n^2$ edges. We first prove the
+vertices span at most $487n^2/20000 = 0.02435n^2$ edges. We first prove the
 deletion, completion and cut-switch inequalities for a hypothetical
 counterexample, whose standalone rational interval cover already yields
 $\beta(G) \le 2449/100000 = 0.02449$. Combining the elementary cover on
 the $64$-slice partition of $[1/3,1/2]$ with rational
 Cholesky certificates in the three-colored order-five flag algebra
 (verified under \texttt{python3 -O} via float-generated constraint tables
-snapped to exact rationals within $7.1 \times 10^{-15}$ of exact grid
+snapped to exact rationals within $8.9 \times 10^{-15}$ of exact grid
 denominators together with pure \texttt{Fraction}/\texttt{int} Cholesky
-verification) closes all $194$ surviving general-branch leaves ($301$
+verification) closes all $562$ surviving general-branch leaves ($905$
 exact semidefinite certificates) and all $65$ dense-branch leaves at
-$61/2500$; on the dense branch ($m \ge 3197/20000$, $q+j \le 1/25$), a
+$487/20000$; on the dense branch ($m \ge 3197/20000$, $q+j \le 1/25$), a
 self-contained elementary deletion calculation further gives
 $\beta(G) \le 76/3125 = 0.02432$.
 Two weighted classes attain the conjectured
@@ -50,12 +50,12 @@ For a finite simple graph $G = (V, E)$ on $n \ge 1$ vertices, let $e(S)$ denote 
 \]
 The sparse-half conjecture of Erd\H{o}s~\cite{Erdos} asserts that $\beta(G) \le 1/50$ for every finite triangle-free graph $G$, attained asymptotically by balanced blow-ups of the $5$-cycle $C_5$. Balogh, Clemen, and Lidick\'y~\cite[Theorem~2]{BCL} established the maximum-cut density budgets ($q+j \le 2/47$ in general and $q+j \le 1/25$ for edge density at least $3197/20000$) used as external inputs below.
 
-For related make-bipartite and local-density problems see \cite{EFPS,EGS}. Earlier progress on sparse halves in triangle-free graphs was obtained by Krivelevich~\cite{Kriv} and Keevash and Sudakov~\cite{KS}. Razborov obtained the published universal sparse-half bound $27/1024 \approx 0.026367$ and proved the conjecture for several graph classes~\cite{Halves}. Bedenknecht, Mota, Reiher, and Schacht proved it for graphs homomorphic to any Andr\'asfai graph~\cite{BMRS}. Our $A_3$ calculation gives a finite certificate for this special case. This paper revises the manuscript of November 30, 2026 in \cite{Code}, which already stated the $2449/100000$ universal constant, both family bounds and the cut obstructions. We correct the completion envelope and degree cap, give the graph inequalities supporting the revised classifier, add the hyperplane-rounding obstruction, and upgrade the universal bound to $61/2500 = 0.024400$ via three-colored order-five flag-algebra Cholesky certificates (verified under \texttt{python3 -O} from float-generated constraint tables snapped to exact rationals within $7.1 \times 10^{-15}$ of exact grid denominators and pure \texttt{Fraction}/\texttt{int} Cholesky arithmetic). Theorem~\ref{thm:universal} is computer-assisted and relies on two external inputs: the maximum-cut density budgets of Balogh, Clemen, and Lidick\'y~\cite[Theorem~2]{BCL}, and the independent-set completion argument of Razborov~\cite[Sec.~4.5]{Halves} as extended in the unrefereed repository~\cite{Completion} (pinned at commit \texttt{2193a4a06a4ec288a53ae986cdca5c1082abf1bb}, with a self-contained proof reproduced in Lemma~\ref{lem:completion}).
+For related make-bipartite and local-density problems see \cite{EFPS,EGS}. Earlier progress on sparse halves in triangle-free graphs was obtained by Krivelevich~\cite{Kriv} and Keevash and Sudakov~\cite{KS}. Razborov obtained the published universal sparse-half bound $27/1024 \approx 0.026367$ and proved the conjecture for several graph classes~\cite{Halves}. Bedenknecht, Mota, Reiher, and Schacht proved it for graphs homomorphic to any Andr\'asfai graph~\cite{BMRS}. Our $A_3$ calculation gives a finite certificate for this special case. This paper revises the manuscript of November 30, 2026 in \cite{Code}, which already stated the $2449/100000$ universal constant, both family bounds and the cut obstructions. We correct the completion envelope and degree cap, give the graph inequalities supporting the revised classifier, add the hyperplane-rounding obstruction, and upgrade the universal bound to $487/20000 = 0.024350$ via three-colored order-five flag-algebra Cholesky certificates (verified under \texttt{python3 -O} from float-generated constraint tables snapped to exact rationals within $8.9 \times 10^{-15}$ of exact grid denominators and pure \texttt{Fraction}/\texttt{int} Cholesky arithmetic). Theorem~\ref{thm:universal} is computer-assisted and relies on two external inputs: the maximum-cut density budgets of Balogh, Clemen, and Lidick\'y~\cite[Theorem~2]{BCL}, and the independent-set completion argument of Razborov~\cite[Sec.~4.5]{Halves} as extended in the unrefereed repository~\cite{Completion} (pinned at commit \texttt{2193a4a06a4ec288a53ae986cdca5c1082abf1bb}, with a self-contained proof reproduced in Lemma~\ref{lem:completion}).
 
 \begin{theorem}[Universal sparse-half bound]\label{thm:universal}
 For every finite simple triangle-free graph $G$,
 \[
-\beta(G) \;\le\; \frac{61}{2500} \;=\; 0.0244.
+\beta(G) \;\le\; \frac{487}{20000} \;=\; 0.02435.
 \]
 Moreover, the standalone elementary rational interval cover alone certifies
 $\beta(G) \le 2449/100000 = 0.02449$, and for any triangle-free graph whose
@@ -104,7 +104,7 @@ $(1/9)^2/4$. Directly $\operatorname{Var}(S)=2/81$.
 
 Consider the fractional relaxation minimizing $\sum_{\{u,v\}\in E} h_u h_v$ over $h \in [0,1]^V$ with $\sum_{v\in V} h_v = n/2$. Transferring mass between two fractional vertices changes the objective by a quadratic with nonpositive leading coefficient (zero on nonedges, negative on edges), so an endpoint costs no more. Iteration leaves at most one fractional vertex; for odd $n$, discarding that vertex yields an integral subset of size $\lfloor n/2\rfloor$ with no greater edge count. Averaging within twin classes proves fractional invariance under uniform blow-ups, and a maximum cut lifts to a maximum cut because its crossing objective is multilinear in the class fractions.
 
-Assume for contradiction that a finite triangle-free graph satisfies $\beta(G) > T$, where $T = 2449/100000$ in the standalone elementary cover (Section~\ref{sec:elem}) and $T = 61/2500$ in the hybrid flag-algebra closure (Section~\ref{sec:round7}), and pass to a sufficiently large even uniform blow-up. Fix a maximum cut $(X, Y)$ with $|X|/n = x \le y = 1 - x$, internal edge masses $q = e(X)/n^2$ and $j = e(Y)/n^2$, crossing mass $b = e(X,Y)/n^2 = xyZ$, and total edge mass $m = q + j + b$. Set $k = 1/2 - x$ and $a = k/y$. We invoke the following bounds:
+Assume for contradiction that a finite triangle-free graph satisfies $\beta(G) > T$, where $T = 2449/100000$ in the standalone elementary cover (Section~\ref{sec:elem}) and $T = 487/20000$ in the hybrid flag-algebra closure (Section~\ref{sec:round7}), and pass to a sufficiently large even uniform blow-up. Fix a maximum cut $(X, Y)$ with $|X|/n = x \le y = 1 - x$, internal edge masses $q = e(X)/n^2$ and $j = e(Y)/n^2$, crossing mass $b = e(X,Y)/n^2 = xyZ$, and total edge mass $m = q + j + b$. Set $k = 1/2 - x$ and $a = k/y$. We invoke the following bounds:
 \begin{itemize}
 \item \textbf{Cut budgets \cite{BCL}:} $q + j \le I := 2/47$ in general, and $q + j \le 1/25$ whenever $m \ge M := 3197/20000$. Thus in the general branch we may impose $m \le M$.
 \end{itemize}
@@ -164,12 +164,12 @@ $P(D)\approx 0.0245963446>T$. The difference comes from the interior
 maximum of $g$, and affects both the original boxes and their
 densified subproblems. For the revised elementary calculation at $T = 2449/100000$
 we use $D=3673/10000$ throughout ($P(D) = 0.024488935 < 2449/100000$), and for
-the universal $T = 61/2500 = 0.024400$ proof we use the conservative cap
-$D = 46/125 = 0.3680$ ($P(D) = 12193/500000 = 0.02438600 < 61/2500$ and $2M = 3197/10000 > 8T$).
+the universal $T = 487/20000 = 0.024350$ proof we use the conservative cap
+$D = 1473/4000 = 0.368250$ ($P(D) = 779187/32000000 = 0.02434959375 < 487/20000$, exact margin $13/32000000 = 4.0625 \times 10^{-7}$, and $2M = 3197/10000 > 8T$).
 Since $P$ decreases, the degree and independent-set caps follow directly from the lemma.
 
 If $x=1/2$ both sides are halves, whence $q+j>2T>I$.
-For $x \le 1/3$, a uniform half inside $Y$ has cost $j/(4y^2) > T$, so $j > 4Ty^2 \ge 4T(2/3)^2$; at $T = 61/2500$ this gives $j > 976/22500 = 244/5625 \approx 0.043378 > 2/47 = I$ (and a fortiori at $T = 2449/100000$, where $4T(2/3)^2 = 2449/56250 > 2/47$), immediately excluding $x \le 1/3$ in both branches. Hence $x \in [1/3, 1/2]$.
+For $x \le 1/3$, a uniform half inside $Y$ has cost $j/(4y^2) > T$, so $j > 4Ty^2 \ge 4T(2/3)^2$; at $T = 487/20000$ this gives $j > 487/11250 \approx 0.043289 > 2/47 = I$ (and a fortiori at $T = 2449/100000$, where $4T(2/3)^2 = 2449/56250 > 2/47$), immediately excluding $x \le 1/3$ in both branches. Hence $x \in [1/3, 1/2]$.
 
 Write $B_{iv} \in \{0,1\}$ for crossing adjacency ($i\in X, v\in Y$) and $A_{vw} \in \{0,1\}$ for internal $Y$-adjacency, with uniform probability expectations on the indicated sides:
 \[
@@ -685,7 +685,7 @@ finite cover leaves no possible box.
 All square-root upper bounds use outward-rounded integer square roots (\texttt{math.isqrt} at scale $10^{10}$). Running the negative control \texttt{--mutate} (disabling the cubic Gram saving \eqref{eq:cube}) fails immediately at the exact singleton $(x, j, Z) = (51/125, 179/5000, 241/500)$, before the cover runs. The switch disables both the unshifted and shifted savings and changes the verdict at this point.
 
 \subsection{Elementary dense-branch proof of \texorpdfstring{$\beta(G) \le 76/3125 = 0.02432$}{beta(G) <= 76/3125}}
-Using only the cut budget $q+j \le 1/25$ (neither $m \ge M$ nor the degree cap $D$ is needed), and therefore covering the entire dense branch ($m \ge M = 3197/20000$), the deletion lemma alone yields the sharper bound $\beta(G) \le 76/3125 = 0.024320$ (reproduced in pure \texttt{Fraction} arithmetic by \texttt{verifier/verify\_61\_2500\_and\_dense\_76.py}):
+Using only the cut budget $q+j \le 1/25$ (neither $m \ge M$ nor the degree cap $D$ is needed), and therefore covering the entire dense branch ($m \ge M = 3197/20000$), the deletion lemma alone yields the sharper bound $\beta(G) \le 76/3125 = 0.024320$ (reproduced in pure \texttt{Fraction} arithmetic by \texttt{verifier/verify\_487\_20000\_and\_dense\_76.py}):
 \begin{proof}[Proof of the dense-branch $76/3125$ bound in Theorem~\ref{thm:universal}]
 Set $c = 76/3125$. For $x \le 1/3$, the uniform fractional half in $Y$ has cost at most $(1/25)/(4(2/3)^2) = 9/400 = 0.0225 < c$. On $x \in [1/3, 1/2]$, partition into the same $64$ intervals $[x_-, x_+]$ of width $1/384$ and set
 \[
@@ -798,7 +798,7 @@ the sense of Razborov \cite{Flags} allow mixed moments and additional
 linear constraints. The obstruction alone does not imply that every
 proof of the conjecture must use semidefinite programming.
 
-\section{Flag-algebra bounds, universal \texorpdfstring{$61/2500$}{61/2500} closure, and extremal blow-ups}\label{sec:round7}
+\section{Flag-algebra bounds, universal \texorpdfstring{$487/20000$}{487/20000} closure, and extremal blow-ups}\label{sec:round7}
 Color vertices by a maximum cut. On a rooted edge $uv$, its two open
 neighborhoods are disjoint independent sets. Placing one on each side
 and retaining the colors elsewhere cannot improve the maximum cut.
@@ -819,7 +819,7 @@ where $Y_{\mathrm{low}}$ is chosen to minimize the internal edge density $e(S) =
 \item \textbf{Exact degree-$\le 5$ sparse-half rules ($\beta(G) \ge T$):} Direct $S$-half, $Y_{\mathrm{high}}$-half, $Y$-half, random half, $3$-part fractional halves $W_3(w_0,w_1)$ on the $5\times 5$ rational grid $\{0, 1/4, 1/2, 3/4, 1\}^2$, and the degree-$5$ vertex-conditioned halves: Rule~A ($N(v) \cup \operatorname{rand}_{1/2-d(v)}(\overline{N}(v))$), $S_v$, $T_v$ ($(X \setminus N(v)) \cup \operatorname{rand}_{y_1+d_X(v)}(Y \setminus N(v))$), $R_v$ ($N(v) \cup \operatorname{rand}_{1/2-d(v)}(Y \setminus N(v))$), and the pure-$Y$ neighborhood completion rule $U_v$, which deletes $N_Y(v)$ and pads uniformly in $Y \setminus N_Y(v)$ to mass $1/2$ (yielding $e(Y \setminus N_Y(v)) \ge 4T(y - d_Y(v))^2$ whenever $y - d_Y(v) \ge 1/2$, linearized in degree $5$ via the exact fractional-deletion envelope).
 \end{enumerate}
 
-For each flag type $\sigma_t$ ($t = 1, \dots, 49$) with flag basis vector $f_t$, let $[\![f_t f_t^\top]\!]_H$ denote the symmetric matrix whose $(i,j)$-entry is the averaged (unlabeled) density of the $\sigma_t$-flag product $f_{t,i} f_{t,j}$ in $H \in \mathcal{F}_5^{(3)}$~\cite{Flags}. Every target-dependent inequality (sparse-half rules, imbalance floors, and box-offset bounds) enters linearly in the target $T$ in the homogenized form $\mathcal{L}_r(\phi; T) := F_r(\phi) - T\,G_r(\phi) \ge 0$, where constant terms are homogenized via $\sum_{H \in \mathcal{F}_5^{(3)}} \phi(H) = 1$, while target-independent constraints have $G_r \equiv 0$. Every exact rational certificate in this section is verified under \texttt{python3 -O} (\texttt{\_\_debug\_\_=False}, explicit \texttt{ArithmeticError} checks throughout) from float-generated constraint tables snapped to exact rationals (verified within $7.1 \times 10^{-15}$ of exact grid denominators) together with pure Python \texttt{fractions.Fraction} and arbitrary-precision integer Cholesky verification of the exact Farkas / flag-algebra dual identity
+For each flag type $\sigma_t$ ($t = 1, \dots, 49$) with flag basis vector $f_t$, let $[\![f_t f_t^\top]\!]_H$ denote the symmetric matrix whose $(i,j)$-entry is the averaged (unlabeled) density of the $\sigma_t$-flag product $f_{t,i} f_{t,j}$ in $H \in \mathcal{F}_5^{(3)}$~\cite{Flags}. Every target-dependent inequality (sparse-half rules, imbalance floors, and box-offset bounds) enters linearly in the target $T$ in the homogenized form $\mathcal{L}_r(\phi; T) := F_r(\phi) - T\,G_r(\phi) \ge 0$, where constant terms are homogenized via $\sum_{H \in \mathcal{F}_5^{(3)}} \phi(H) = 1$, while target-independent constraints have $G_r \equiv 0$. Every exact rational certificate in this section is verified under \texttt{python3 -O} (\texttt{\_\_debug\_\_=False}, explicit \texttt{ArithmeticError} checks throughout the core verifier and certificate routines) from float-generated constraint tables snapped to exact rationals (verified within $8.9 \times 10^{-15}$ of exact grid denominators) together with pure Python \texttt{fractions.Fraction} and arbitrary-precision integer Cholesky verification of the exact Farkas / flag-algebra dual identity
 \begin{equation}\label{eq:farkas-dual}
 \sum_{t=1}^{49} \bigl\langle Q_t,\, [\![f_t f_t^\top]\!]_H \bigr\rangle
 \;+\; \sum_{r} \lambda_r\, \mathcal{L}_r(H; T)
@@ -833,61 +833,65 @@ Q_t \;=\; D_{\mathrm{sc}}^{-2} L_{\mathrm{int},t} L_{\mathrm{int},t}^\top \;=\; 
 \]
 with lower-triangular integer factors $L_{\mathrm{int},t}$ having strictly positive diagonals $L_{\mathrm{int},t}[i,i] > 0$, unit-lower-triangular factors $\tilde{L}_t$ defined by $\tilde{L}_t[i,j] = L_{\mathrm{int},t}[i,j]/L_{\mathrm{int},t}[j,j]$ ($i \ge j$, $\tilde{L}_t[i,i]=1$), and exact rational positive diagonals $D_t[i] = (L_{\mathrm{int},t}[i,i]/D_{\mathrm{sc}})^2 > 0$. Here $\lambda_r \in \mathbb{Q}_{\ge 0}$ are nonnegative rational multipliers on the valid linear inequalities $\mathcal{L}_r(\phi; T) \ge 0$, and $\mu_e \in \mathbb{Q}$ are multipliers on the exact equalities $\mathcal{E}_e(\phi) = 0$. Since every feasible flag-density vector $\phi \in \Delta(\mathcal{F}_5^{(3)})$ satisfies $\sum_H \phi(H)\,\operatorname{lhs}_{\mathbb{Q}}(H) \ge 0$, the strict inequality $\max_{H \in \mathcal{F}_5^{(3)}} \operatorname{lhs}_{\mathbb{Q}}(H) < 0$ is an exact Farkas proof that no triangle-free counterexample with $\beta(G) > T$ exists in the specified parameter box.
 
-\subsection{Universal closure at \texorpdfstring{$T = 61/2500 = 0.024400$}{T = 61/2500}}
-To upgrade Theorem~\ref{thm:universal} from $2449/100000 = 0.024490$ to $T = 61/2500 = 0.024400$ (a strict improvement of $90 \times 10^{-6}$ over Section~\ref{sec:elem}, $442 \times 10^{-6}$ below Balogh--Clemen--Lidick\'y's $0.024842$, and more than $1.96 \times 10^{-3}$ below Razborov's $27/1024 \approx 0.026367$), we set the conservative max-degree cap $D = 46/125 = 0.3680$ ($P(D) = 12193/500000 = 0.02438600 < 61/2500$, $2M = 3197/10000 > 8T$), apply an exact zero-gap split along $\mathrm{offset} = 0$ at recursion depth $\ge 4$ on boxes straddling $0$ in the SDP slices, and adjoin three exact rational constraints to the three-colored $N=5$ program on the surviving general-branch leaves (derived in Appendix~\ref{app:constraints}):
+\subsection{Universal closure at \texorpdfstring{$T = 487/20000 = 0.024350$}{T = 487/20000}}
+To upgrade Theorem~\ref{thm:universal} from $2449/100000 = 0.024490$ to $T = 487/20000 = 0.024350$ (a strict improvement of $140 \times 10^{-6}$ over Section~\ref{sec:elem}, $492 \times 10^{-6}$ below Balogh--Clemen--Lidick\'y's $0.024842$, and more than $2.01 \times 10^{-3}$ below Razborov's $27/1024 \approx 0.026367$), we set the conservative max-degree cap $D = 1473/4000 = 0.368250$ ($P(D) = 779187/32000000 = 0.02434959375 < 487/20000$, exact margin $13/32000000 = 4.0625 \times 10^{-7}$, and $2M = 3197/10000 > 8T$), apply an exact zero-gap split along $\mathrm{offset} = 0$ at recursion depth $\ge 4$ on boxes straddling $0$ in the SDP slices, and adjoin three exact rational constraints to the three-colored $N=5$ program on the surviving general-branch leaves (derived in Appendix~\ref{app:constraints}):
 \begin{enumerate}
-\item \textbf{Exact degree-$5$ vertex-cloning densification:} Whenever $q+j \ge f > (1+\alpha)^2/25$ (with $\alpha \in \{111/5000, 11/1000, 1/200\}$ on the upper stratum $q+j \in [418/10000, 2/47]$), cloning any vertex $v$ by weight $\alpha$ cannot push the new density above $M$, yielding $\bigl(M(1+\alpha)^2 - m - \alpha d(v)\bigr) F_3^{(1)}(v) \ge 0$.
+\item \textbf{Exact degree-$5$ vertex-cloning densification:} Whenever $q+j \ge f > (1+\alpha)^2/25$ (with $\alpha \in \{31/2500, 3/500\}$ on the middle stratum $q+j \in [410/10000, 418/10000]$ and $\alpha \in \{111/5000, 11/1000, 1/200\}$ on the upper stratum $q+j \in [418/10000, 2/47]$), cloning any vertex $v$ by weight $\alpha$ cannot push the new density above $M$, yielding $\bigl(M(1+\alpha)^2 - m - \alpha d(v)\bigr) F_3^{(1)}(v) \ge 0$.
 \item \textbf{Exact degree-$4$ edge-rooted switched cuts (\texttt{SW1}/\texttt{SW2}):} Applying the quadratic AM--GM bound $|h| \le \lambda/2 + h^2/(2\lambda)$ to the switched cut $B_2(u,v) = N_X(v) \cup (Y \setminus N_Y(u))$ gives linear-in-$T$ degree-$4$ imbalance-floor inequalities.
 \item \textbf{Exact convex-secant and McCormick degree-$3$ moment bounds:} On each surviving leaf $(x_-,x_+,j_-,j_+,Z_-,Z_+)$ with exact offset interval $[\mathrm{low},\mathrm{high}]$ for $xj/(1-x) - T$, we extract exact rational upper bounds on $\operatorname{Var}(d_Y)$ and $\operatorname{Var}(S)$ and an exact lower bound $Z_e \ge Z_{e,\min}$ via pure \texttt{Fraction} arithmetic, linearizing the convex terms $4j^2/y$ and $b^2/y$ ($b = m - q - j$) by affine secant planes $Au + Bv + C$ verified in exact \texttt{Fraction} arithmetic at all four box corners $(u_\pm, v_\pm)$, lower-bounding the trilinear term $2Z_e j x \ge 2Z_{e,\min} j x$ by the two exact bilinear McCormick lower-envelope planes for $jx$ on $[x_-,x_+]\times[j_-,j_+]$, and adding the four exact McCormick linear inequalities for $(T+\mathrm{low})(1-x) \le xj \le (T+\mathrm{high})(1-x)$.
 \end{enumerate}
 
-Replaying the exact $64$-slice partition $x \in [1/3, 1/2]$ (width $1/384$) from scratch at $T = 61/2500$, $D = 46/125$ yields:
+Replaying the exact $64$-slice partition $x \in [1/3, 1/2]$ (width $1/384$) from scratch at $T = 487/20000$, $D = 1473/4000$ yields:
 \begin{itemize}
-\item \textbf{Structural foundations ($x \le 1/3$ and combinatorics):} $4T(2/3)^2 = 244/5625 \approx 0.043378 > 2/47 = I$ excludes $x \le 1/3$ in both branches.
-\item \textbf{Dense branch ($m \ge M = 3197/20000$, $q+j \le 1/25$):} $65/65$ leaves killed ($0$ survivors) by the elementary classifier at $T = 61/2500$, $D = 46/125$, and independently certified down to $76/3125 = 0.024320 < 61/2500$ by the deletion-lemma proof in Section~\ref{sec:elem}.
-\item \textbf{General branch ($m \le M = 3197/20000$, $q+j \le 2/47$, $x \in [1/3, 1/2]$):} $2{,}820$ total leaves across all $64$ slices with $0$ uncovered gaps:
+\item \textbf{Structural foundations ($x \le 1/3$ and combinatorics):} $4T(2/3)^2 = 487/11250 \approx 0.043289 > 2/47 = I$ excludes $x \le 1/3$ in both branches.
+\item \textbf{Dense branch ($m \ge M = 3197/20000$, $q+j \le 1/25$):} $65/65$ leaves killed ($0$ survivors) by the elementary classifier at $T = 487/20000$, $D = 1473/4000$, and independently certified down to $76/3125 = 0.024320 < 487/20000$ by the deletion-lemma proof in Section~\ref{sec:elem}.
+\item \textbf{General branch ($m \le M = 3197/20000$, $q+j \le 2/47$, $x \in [1/3, 1/2]$):} $1{,}400$ total leaves across all $64$ slices with $0$ uncovered gaps:
   \begin{itemize}
-  \item $46/64$ slices ($0\text{--}17$, $36\text{--}63$; $2{,}504$ leaves including the root budget leaf) are closed entirely by the elementary classifier with explicit degree cap $D = 46/125$.
-  \item The remaining $18/64$ slices ($18\text{--}35$; $122$ elementary leaves plus $194$ surviving SDP leaves) are closed across the exact contiguous $q+j$ partition $[0, 410/10000] \cup [410/10000, 418/10000] \cup [418/10000, 2/47]$ ($194 \times 3 = 582$ sub-slices total) by $281$ elementary offset-moment kills plus $301/301$ exact rational three-colored $N=5$ Cholesky certificates (scale $D_{\mathrm{sc}} = 10^8$).
+  \item $42/64$ slices ($0\text{--}15$, $38\text{--}63$; $678$ leaves including the root budget leaf) are closed entirely by the elementary classifier with explicit degree cap $D = 1473/4000$.
+  \item The remaining $22/64$ slices ($16\text{--}37$; $160$ elementary leaves plus $562$ surviving SDP leaves) are closed across the exact contiguous $q+j$ partition $[0, 410/10000] \cup [410/10000, 418/10000] \cup [418/10000, 2/47]$ ($562 \times 3 = 1{,}686$ sub-slices total) by $781$ elementary offset-moment kills plus $905/905$ exact rational three-colored $N=5$ Cholesky certificates (scale $D_{\mathrm{sc}} = 10^8$).
   \end{itemize}
 \end{itemize}
-Independent \texttt{python3 -O} disk re-verification of the complete certificate bundle (\texttt{round8\_\allowbreak universal\_\allowbreak 61\_\allowbreak 2500\_\allowbreak exact\_\allowbreak certs.pkl.gz}, $13.7\,\mathrm{MiB}$, $14{,}343{,}720$ bytes; SHA-256 given in Section~\ref{sec:cert}) using float-generated constraint tables snapped to exact rationals (verified within $7.1 \times 10^{-15}$ of exact grid denominators) together with pure \texttt{Fraction}/\texttt{int} Cholesky verification checks all $1{,}251$ graphs $\times$ $301$ certificates and all $49$ flag-type PSD blocks $\times$ $301$ certificates ($837.91\,\mathrm{s}$ unloaded on $3$ cores) with worst exact dual residual $\max_H \operatorname{lhs}_{\mathbb{Q}}(H) \approx -1.089692 \times 10^{-8} < -1.08 \times 10^{-8} < 0$ and minimum exact Cholesky diagonal $\min D_t = 5491^2 / 10^{16} \approx 3.015108 \times 10^{-9} > 3.015 \times 10^{-9} > 0$. Table~\ref{tab:round7-slices} summarizes all $18$ SDP slices.
+Independent \texttt{python3 -O} disk re-verification of the complete certificate bundle (\texttt{round9\_\allowbreak universal\_\allowbreak 487\_\allowbreak 20000\_\allowbreak exact\_\allowbreak certs.pkl.gz}, $38.2\,\mathrm{MiB}$, $40{,}073{,}030$ bytes; SHA-256 given in Section~\ref{sec:cert}) using float-generated constraint tables snapped to exact rationals (verified within $8.9 \times 10^{-15}$ of exact grid denominators) together with pure \texttt{Fraction}/\texttt{int} Cholesky verification checks all $1{,}251$ graphs $\times$ $905$ certificates and all $49$ flag-type PSD blocks $\times$ $905$ certificates ($2{,}202.40\,\mathrm{s}$ wall-clock on $3$ cores) with worst exact dual residual $\max_H \operatorname{lhs}_{\mathbb{Q}}(H) \approx -2.168990 \times 10^{-10} < -2.16 \times 10^{-10} < 0$ and minimum exact Cholesky diagonal $\min D_t = 2601^2 / 10^{16} = 6.765201 \times 10^{-10} > 6.765 \times 10^{-10} > 0$. Table~\ref{tab:round7-slices} summarizes all $22$ SDP slices.
 
 \begin{table}[ht]
 \centering\small
-\caption{Per-slice summary of the $18$ general-branch $x$-slices requiring three-colored $N=5$ exact rational Cholesky certificates at $T = 61/2500 = 0.024400$ ($D = 46/125$, $D_{\mathrm{sc}} = 10^8$). The other $46/64$ slices ($2{,}504$ leaves including the root budget leaf) are closed purely by the elementary classifier. Each of the $194$ SDP leaves is split into $3$ contiguous $q+j$ sub-slices ($582$ total): the \emph{Certs} column counts the $301$ sub-slices closed by exact SDP certificates, while the remaining $582 - 301 = 281$ sub-slices are closed by elementary offset-moment contradictions. Shown bounds on worst residuals are strict conservative upper bounds (closer to zero than the exact rational value).}
+\caption{Per-slice summary of the $22$ general-branch $x$-slices requiring three-colored $N=5$ exact rational Cholesky certificates at $T = 487/20000 = 0.024350$ ($D = 1473/4000$, $D_{\mathrm{sc}} = 10^8$). The other $42/64$ slices ($678$ leaves including the root budget leaf) are closed purely by the elementary classifier. Each of the $562$ SDP leaves is split into $3$ contiguous $q+j$ sub-slices ($1{,}686$ total): the \emph{Certs} column counts the $905$ sub-slices closed by exact SDP certificates, while the remaining $1{,}686 - 905 = 781$ sub-slices are closed by elementary offset-moment contradictions. Shown bounds on worst residuals are strict conservative upper bounds (closer to zero than the exact rational value).}
 \label{tab:round7-slices}
 \begin{tabular}{lcrrrc}
 \toprule
 Slice & $x$-interval & Elem. & SDP & Certs & Worst $\max_H \operatorname{lhs}_{\mathbb{Q}}(H)$ \\
 \midrule
-18 & $[0.38021, 0.38281]$ & 3 & 7 & 12 & $< -4.18 \times 10^{-6}$ \\
-19 & $[0.38281, 0.38542]$ & 3 & 7 & 12 & $< -3.14 \times 10^{-6}$ \\
-20 & $[0.38542, 0.38802]$ & 4 & 9 & 15 & $< -2.63 \times 10^{-6}$ \\
-21 & $[0.38802, 0.39062]$ & 4 & 9 & 15 & $< -2.52 \times 10^{-6}$ \\
-22 & $[0.39062, 0.39323]$ & 4 & 12 & 21 & $< -2.70 \times 10^{-6}$ \\
-23 & $[0.39323, 0.39583]$ & 4 & 10 & 15 & $< -3.21 \times 10^{-6}$ \\
-24 & $[0.39583, 0.39844]$ & 6 & 14 & 23 & $< -5.12 \times 10^{-6}$ \\
-25 & $[0.39844, 0.40104]$ & 8 & 13 & 21 & $< -4.42 \times 10^{-6}$ \\
-26 & $[0.40104, 0.40365]$ & 8 & 10 & 16 & $< -1.50 \times 10^{-6}$ \\
-27 & $[0.40365, 0.40625]$ & 9 & 12 & 19 & $< -2.01 \times 10^{-6}$ \\
-28 & $[0.40625, 0.40885]$ & 9 & 14 & 22 & $< -3.15 \times 10^{-7}$ \\
-29 & $[0.40885, 0.41146]$ & 9 & 14 & 23 & $< -1.08 \times 10^{-8}$ \\
-30 & $[0.41146, 0.41406]$ & 9 & 16 & 24 & $< -4.86 \times 10^{-7}$ \\
-31 & $[0.41406, 0.41667]$ & 10 & 14 & 21 & $< -4.03 \times 10^{-6}$ \\
-32 & $[0.41667, 0.41927]$ & 8 & 13 & 18 & $< -5.57 \times 10^{-6}$ \\
-33 & $[0.41927, 0.42188]$ & 8 & 9 & 12 & $< -8.10 \times 10^{-7}$ \\
-34 & $[0.42188, 0.42448]$ & 8 & 7 & 8 & $< -4.02 \times 10^{-6}$ \\
-35 & $[0.42448, 0.42708]$ & 8 & 4 & 4 & $< -4.72 \times 10^{-6}$ \\
+16 & $[0.37500, 0.37760]$ & 3 & 7 & 13 & $< -2.23 \times 10^{-6}$ \\
+17 & $[0.37760, 0.38021]$ & 2 & 8 & 15 & $< -2.48 \times 10^{-6}$ \\
+18 & $[0.38021, 0.38281]$ & 2 & 8 & 14 & $< -3.35 \times 10^{-7}$ \\
+19 & $[0.38281, 0.38542]$ & 4 & 10 & 18 & $< -2.37 \times 10^{-7}$ \\
+20 & $[0.38542, 0.38802]$ & 4 & 20 & 37 & $< -9.67 \times 10^{-8}$ \\
+21 & $[0.38802, 0.39062]$ & 4 & 21 & 39 & $< -3.87 \times 10^{-8}$ \\
+22 & $[0.39062, 0.39323]$ & 4 & 18 & 33 & $< -6.04 \times 10^{-8}$ \\
+23 & $[0.39323, 0.39583]$ & 5 & 25 & 48 & $< -5.60 \times 10^{-8}$ \\
+24 & $[0.39583, 0.39844]$ & 8 & 27 & 48 & $< -1.13 \times 10^{-7}$ \\
+25 & $[0.39844, 0.40104]$ & 7 & 27 & 47 & $< -5.88 \times 10^{-8}$ \\
+26 & $[0.40104, 0.40365]$ & 8 & 30 & 49 & $< -1.71 \times 10^{-8}$ \\
+27 & $[0.40365, 0.40625]$ & 8 & 39 & 64 & $< -3.70 \times 10^{-8}$ \\
+28 & $[0.40625, 0.40885]$ & 12 & 52 & 86 & $< -2.16 \times 10^{-10}$ \\
+29 & $[0.40885, 0.41146]$ & 15 & 53 & 91 & $< -2.22 \times 10^{-8}$ \\
+30 & $[0.41146, 0.41406]$ & 13 & 54 & 91 & $< -2.15 \times 10^{-9}$ \\
+31 & $[0.41406, 0.41667]$ & 12 & 51 & 76 & $< -2.52 \times 10^{-9}$ \\
+32 & $[0.41667, 0.41927]$ & 9 & 43 & 57 & $< -7.07 \times 10^{-8}$ \\
+33 & $[0.41927, 0.42188]$ & 8 & 33 & 39 & $< -1.36 \times 10^{-7}$ \\
+34 & $[0.42188, 0.42448]$ & 8 & 14 & 17 & $< -2.17 \times 10^{-8}$ \\
+35 & $[0.42448, 0.42708]$ & 8 & 11 & 12 & $< -6.83 \times 10^{-7}$ \\
+36 & $[0.42708, 0.42969]$ & 8 & 7 & 7 & $< -1.03 \times 10^{-7}$ \\
+37 & $[0.42969, 0.43229]$ & 8 & 4 & 4 & $< -1.54 \times 10^{-6}$ \\
 \midrule
-Total (18 SDP) & --- & 122 & 194 & 301 & $< -1.08 \times 10^{-8}$ \\
-Total (64 slices) & $[1/3, 1/2]$ & 2,626 & 194 & 301 & $< -1.08 \times 10^{-8}$ \\
+Total (22 SDP) & --- & 160 & 562 & 905 & $< -2.16 \times 10^{-10}$ \\
+Total (64 slices) & $[1/3, 1/2]$ & 838 & 562 & 905 & $< -2.16 \times 10^{-10}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\begin{proof}[Completion of Theorem~\ref{thm:universal} at $T = 61/2500$]
-Assume a finite simple triangle-free graph satisfies $\beta(G) > 61/2500$. Passing to a sufficiently large even uniform blow-up, a maximum cut $(X,Y)$ satisfies $x \in [1/3, 1/2]$ (since $x \le 1/3$ is excluded by $4T(2/3)^2 = 244/5625 > 2/47$) and belongs to either the dense branch ($m \ge M$, $q+j \le 1/25$) or the general branch ($m \le M$, $q+j \le 2/47$). The dense branch is excluded by $65/65$ elementary leaves (and independently at $76/3125 < 61/2500$ by the deletion lemma). In the general branch, the exact zero-gap $64$-slice partition produces $2{,}820$ leaves: $2{,}626$ are closed by elementary rational contradictions (with explicit degree cap $D = 46/125$), and every one of the $194$ surviving leaves is partitioned contiguously in $q+j$ into $[0, 410/10000]$, $[410/10000, 418/10000]$, and $[418/10000, 2/47]$. Each of the $582$ sub-slices is closed either by an elementary offset-moment contradiction ($281$ sub-slices) or by an exact Farkas dual certificate \eqref{eq:farkas-dual} with $\max_H \operatorname{lhs}_{\mathbb{Q}}(H) < -1.08 \times 10^{-8} < 0$ and $\min D_t > 3.015 \times 10^{-9} > 0$ ($301$ sub-slices). No counterexample remains.
+\begin{proof}[Completion of Theorem~\ref{thm:universal} at $T = 487/20000$]
+Assume a finite simple triangle-free graph satisfies $\beta(G) > 487/20000$. Passing to a sufficiently large even uniform blow-up, a maximum cut $(X,Y)$ satisfies $x \in [1/3, 1/2]$ (since $x \le 1/3$ is excluded by $4T(2/3)^2 = 487/11250 > 2/47$) and belongs to either the dense branch ($m \ge M$, $q+j \le 1/25$) or the general branch ($m \le M$, $q+j \le 2/47$). The dense branch is excluded by $65/65$ elementary leaves (and independently at $76/3125 < 487/20000$ by the deletion lemma). In the general branch, the exact zero-gap $64$-slice partition produces $1{,}400$ leaves: $838$ are closed by elementary rational contradictions (with explicit degree cap $D = 1473/4000$), and every one of the $562$ surviving leaves is partitioned contiguously in $q+j$ into $[0, 410/10000]$, $[410/10000, 418/10000]$, and $[418/10000, 2/47]$. Each of the $1{,}686$ sub-slices is closed either by an elementary offset-moment contradiction ($781$ sub-slices) or by an exact Farkas dual certificate \eqref{eq:farkas-dual} with $\max_H \operatorname{lhs}_{\mathbb{Q}}(H) < -2.16 \times 10^{-10} < 0$ and $\min D_t > 6.765 \times 10^{-10} > 0$ ($905$ sub-slices). No counterexample remains.
 \end{proof}
 
 \subsection{Dense-branch three-colored order-five SDP benchmarks}
@@ -938,13 +942,13 @@ $\langle A,X\rangle\ge\langle J,X\rangle/2-3\operatorname{tr}X
 edges, attaining $8/(2\cdot16^2)=1/64$.
 
 \section{Computational certificates}\label{sec:cert}
-All verification scripts and the exact certificate bundle are archived in the \texttt{verifier/} directory of \cite{Code} (requiring Python~$\ge 3.10$, e.g.\ Python~3.12, for \texttt{int.bit\_count}). The following pure standard-library commands reproduce (i) the standalone $2449/100000$ elementary cover ($65$ dense and $52{,}165$ general cases, exit~$0$) and its negative control (exit~$1$ at $(51/125, 179/5000, 241/500)$), and (ii) the standalone $76/3125$ dense-branch elementary deletion proof together with the zero-gap $61/2500$ partition replay and integer-Cholesky bundle check under \texttt{python3 -O -I -S} (exit~$0$, $\approx 12\,\mathrm{s}$):
+All verification scripts and the exact certificate bundle are archived in the \texttt{verifier/} directory of \cite{Code} (requiring Python~$\ge 3.10$, e.g.\ Python~3.12, for \texttt{int.bit\_count}). The following pure standard-library commands reproduce (i) the standalone $2449/100000$ elementary cover ($65$ dense and $52{,}165$ general cases, exit~$0$) and its negative control (exit~$1$ at $(51/125, 179/5000, 241/500)$), and (ii) the standalone $76/3125$ dense-branch elementary deletion proof together with the zero-gap $487/20000$ partition replay and integer-Cholesky bundle check under \texttt{python3 -O -I -S} (exit~$0$, $\approx 10\,\mathrm{s}$):
 \begin{verbatim}
 python3 -O -I -S hard_certificate_v2.py
 python3 -O -I -S hard_certificate_v2.py --mutate
-python3 -O -I -S verify_61_2500_and_dense_76.py
+python3 -O -I -S verify_487_20000_and_dense_76.py
 \end{verbatim}
-The complete universal $61/2500$ certificate archive (\texttt{round8\_\allowbreak universal\_\allowbreak 61\_\allowbreak 2500\_\allowbreak exact\_\allowbreak certs.pkl.gz}, $13.7\,\mathrm{MiB}$, $14{,}343{,}720$ bytes) stores all $194$ surviving general-branch leaves and all $301$ exact rational Cholesky duals; its full flag-algebra contraction replay script \texttt{verify\_\allowbreak round8\_\allowbreak universal\_\allowbreak 61\_\allowbreak 2500\_\allowbreak from\_\allowbreak disk.py} checks all $1{,}251$ graphs and $49$ flag-type PSD blocks per certificate under \texttt{python3 -O} via float-generated constraint tables snapped to exact rationals (verified within $7.1 \times 10^{-15}$ of exact grid denominators) together with pure \texttt{Fraction} and arbitrary-precision integer Cholesky verification ($837.91\,\mathrm{s}$ unloaded on $3$ cores). The SHA-256 digests of the archived files are:
+The complete universal $487/20000$ certificate archive (\texttt{round9\_\allowbreak universal\_\allowbreak 487\_\allowbreak 20000\_\allowbreak exact\_\allowbreak certs.\allowbreak pkl.gz}, $38.2\,\mathrm{MiB}$, $40{,}073{,}030$ bytes) stores all $562$ surviving general-branch leaves and all $905$ exact rational Cholesky duals; its full flag-algebra contraction replay script \texttt{verify\_\allowbreak round9\_\allowbreak universal\_\allowbreak 487\_\allowbreak 20000\_\allowbreak from\_\allowbreak disk.py} checks all $1{,}251$ graphs and $49$ flag-type PSD blocks per certificate under \texttt{python3 -O} via float-generated constraint tables snapped to exact rationals (verified within $8.9 \times 10^{-15}$ of exact grid denominators) together with pure \texttt{Fraction} and arbitrary-precision integer Cholesky verification ($2{,}202.40\,\mathrm{s}$ wall-clock on $3$ cores). The SHA-256 digests of the archived files are:
 {\footnotesize\begin{verbatim}
 audit.py:
   cf88313716a3bd0f436fc9ccd98bfa3c7c693236956aafd567aa52a796969845
@@ -952,16 +956,16 @@ certificate.py:
   f4c01a869b58fa959f0f3b74fdc98d3eaefb01b48459576d212539a8de86fa38
 hard_certificate_v2.py:
   f511a1c68506ab9e7c21ae521c428f85771acfc4a799e73d6eb151bf5f187d77
-verify_61_2500_and_dense_76.py:
-  611460f18be01e5f08f4d6fcbc5e35077f330684240be932888f09252e312a41
-verify_round8_universal_61_2500_from_disk.py:
-  cd55c87e8d8f5fb707f058e0c7ed04d6c0333e2dd40d60c54dcdb781cca7075f
-round8_universal_61_2500_exact_certs.pkl.gz:
-  2286d188aad0340b999b83fb724f2fcbc9dc6e43b022ff7500dbf2a590542c9f
+verify_487_20000_and_dense_76.py:
+  0afca6e96d6da486b6fde0e8d5be0b390abdb0bbf2fb5e776787a697018f2c18
+verify_round9_universal_487_20000_from_disk.py:
+  d3fa68a2bed535c3a466c75ed5e0d9cc27d63da13e2965e6c08ee4186ce22d8a
+round9_universal_487_20000_exact_certs.pkl.gz:
+  da3bba3d5c7fc222250157f0c263e8b6b611c77384eeb2aaa39a50115b51ee48
 Erdos128Witness.lean:
-  6bd60cf04a463243e026302d7c4a91ca56fd48c0abff202e231ce132287c26e2
+  953e5f80a72da0cdac033e4cece280a134f7cede76c12baeface13a9fb43ca63
 \end{verbatim}}
-Lean 4.36.0 (\texttt{leanprover/lean4:v4.36.0}, \texttt{Std}-only) kernel verification of all twelve theorems in \texttt{Erdos128Witness.lean} passed with zero errors, zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only. These statements check the $C_5$ and $A_3$ witness masses and costs, two-pentagon mixture arithmetic, the $2449/100000$ and $489/20000$ comparisons, and the headline $61/2500$ and dense $76/3125$ rational comparisons, margins, and thresholds ($P(46/125) = 12193/500000 < 61/2500$, $4(61/2500)(2/3)^2 = 244/5625 > 2/47$, $2M > 8(61/2500)$, and $9/400 < 76/3125$).
+Lean 4.36.0 (\texttt{leanprover/lean4:v4.36.0}, \texttt{Std}-only) kernel verification of all fifteen theorems in \texttt{Erdos128Witness.lean} passed with zero errors, zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only. These statements check the $C_5$ and $A_3$ witness masses and costs, two-pentagon mixture arithmetic, the $2449/100000$, $489/20000$, and $61/2500$ comparisons, and the headline $487/20000$ and dense $76/3125$ rational comparisons, margins, and thresholds ($P(1473/4000) = 779187/32000000 < 487/20000$, $4(487/20000)(2/3)^2 = 487/11250 > 2/47$, $2M > 8(487/20000)$, and $9/400 < 76/3125$).
 
 \appendix
 \section{Validity of three-colored flag-algebra constraints}\label{app:constraints}

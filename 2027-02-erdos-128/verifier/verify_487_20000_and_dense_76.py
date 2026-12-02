@@ -1,15 +1,15 @@
 """
 Standalone Exact Verifier for:
   1. Elementary dense-branch bound beta(G) <= 76/3125 = 0.024320 (q+j <= 1/25).
-  2. Universal T = 61/2500 = 0.024400 (D = 46/125 = 0.3680) partition replay and
-     bundle verification (65/65 dense leaves, 2,820 general-branch leaves =
-     2,626 elementary kills + 194/194 SDP leaves across the contiguous q+j
+  2. Universal T = 487/20000 = 0.024350 (D = 1473/4000 = 0.368250) partition replay
+     and bundle verification (65/65 dense leaves, 1,400 general-branch leaves =
+     838 elementary kills + 562/562 SDP leaves across the contiguous q+j
      partition [0, 410/10000] U [410/10000, 418/10000] U [418/10000, 2/47],
-     281 elementary sub-slice kills + 301 exact rational Cholesky certificates).
+     781 elementary sub-slice kills + 905 exact rational Cholesky certificates).
 
 Pure Python >= 3.10 standard library (zero third-party dependencies; runs under
 `python3 -O -I -S`) using the shipped verifier modules hard_certificate_v2.py,
-certificate.py, and round8_universal_61_2500_exact_certs.pkl.gz.
+certificate.py, and round9_universal_487_20000_exact_certs.pkl.gz.
 
 All verification checks use explicit `if not ...: raise ArithmeticError(...)` so
 `python3 -O` cannot strip or bypass any check.
@@ -75,7 +75,7 @@ def _stdlib_reconstruct(_subtype, shape, _dtype):
 
 
 class _PureStdlibUnpickler(pickle.Unpickler):
-    """Loads round8_universal_61_2500_exact_certs.pkl.gz without requiring numpy."""
+    """Loads round9_universal_487_20000_exact_certs.pkl.gz without requiring numpy."""
 
     def find_class(self, module, name):
         if module in ('numpy._core.multiarray', 'numpy.core.multiarray') and name == '_reconstruct':
@@ -97,14 +97,14 @@ def load_bundle(path: Path):
             return _PureStdlibUnpickler(f).load()
 
 
-T_UNIVERSAL = F(61, 2500)
-D_UNIVERSAL = F(46, 125)
+T_UNIVERSAL = F(487, 20000)
+D_UNIVERSAL = F(1473, 4000)
 SDP_START_DEPTH = 4
 C_DENSE = F(76, 3125)
 BEND = F(3, 8)
-BUNDLE_PATH = SCRIPT_DIR / 'round8_universal_61_2500_exact_certs.pkl.gz'
+BUNDLE_PATH = SCRIPT_DIR / 'round9_universal_487_20000_exact_certs.pkl.gz'
 EXPECTED_BUNDLE_SHA256 = (
-    '2286d188aad0340b999b83fb724f2fcbc9dc6e43b022ff7500dbf2a590542c9f'
+    'da3bba3d5c7fc222250157f0c263e8b6b611c77384eeb2aaa39a50115b51ee48'
 )
 EXPECTED_DENSE_MIN = F(10555869694468174, 12551429450595703125)
 
@@ -167,6 +167,7 @@ def _replay_general_slice(args):
     hc.T = T_UNIVERSAL
     hc.D = D_UNIVERSAL
     hc.lower_q.cache_clear()
+    _require(hc.classify.__defaults__[-1] is None, 'hard_certificate_v2.classify must default degree_cap=None')
     budget = I
     counts = Counter()
     matched_keys = []
@@ -218,16 +219,17 @@ def _replay_general_slice(args):
     return slice_idx, counts, matched_keys
 
 
-def verify_universal_61_2500_replay() -> None:
-    """Replay the 61/2500 cover and validate the shipped certificate bundle."""
+def verify_universal_487_20000_replay() -> None:
+    """Replay the 487/20000 cover and validate the shipped certificate bundle."""
     t0 = time.time()
 
     # 1. Exact parameter inequalities
     p_d = P_completion(D_UNIVERSAL)
-    _require(p_d == F(12193, 500000) < T_UNIVERSAL, f'P(D)={p_d} >= T={T_UNIVERSAL}')
+    _require(p_d == F(779187, 32000000) < T_UNIVERSAL, f'P(D)={p_d} >= T={T_UNIVERSAL}')
+    _require(T_UNIVERSAL - p_d == F(13, 32000000), f'Unexpected margin T - P(D)={T_UNIVERSAL - p_d}')
     _require(2 * M > 8 * T_UNIVERSAL, f'2M={2*M} <= 8T={8*T_UNIVERSAL}')
     x_le_third_j = 4 * T_UNIVERSAL * F(2, 3) ** 2
-    _require(x_le_third_j == F(244, 5625) > I, f'4T(2/3)^2={x_le_third_j} <= I={I}')
+    _require(x_le_third_j == F(487, 11250) > I, f'4T(2/3)^2={x_le_third_j} <= I={I}')
 
     # 2. Bundle integrity (SHA-256) and metadata
     sha = hashlib.sha256(BUNDLE_PATH.read_bytes()).hexdigest()
@@ -239,10 +241,11 @@ def verify_universal_61_2500_replay() -> None:
     _require(bundle['I_EXACT'] == I, f"I_EXACT mismatch: {bundle['I_EXACT']}")
     sdp_leaves = bundle['sdp_leaves']
     sdp_slice_set = set(bundle['sdp_slices'])
-    _require(len(sdp_leaves) == 194, f'Expected 194 SDP leaves, got {len(sdp_leaves)}')
-    _require(len(sdp_slice_set) == 18, f'Expected 18 SDP slices, got {len(sdp_slice_set)}')
+    _require(len(sdp_leaves) == 562, f'Expected 562 SDP leaves, got {len(sdp_leaves)}')
+    _require(len(sdp_slice_set) == 22, f'Expected 22 SDP slices, got {len(sdp_slice_set)}')
 
-    # 3. Structural foundations & dense branch at T = 61/2500
+    # 3. Structural foundations & dense branch at T = 487/20000
+    _require(hc.classify.__defaults__[-1] is None, 'hard_certificate_v2.classify must default degree_cap=None')
     hc.T = T_UNIVERSAL
     hc.D = D_UNIVERSAL
     hc.lower_q.cache_clear()
@@ -270,13 +273,13 @@ def verify_universal_61_2500_replay() -> None:
             expected = by_slice.get(s_idx, set())
             _require(set(matched) == expected, f'Slice {s_idx} mismatch: {len(matched)} vs {len(expected)}')
             total_matched += len(matched)
-    _require(total_matched == 194, f'Expected 194 matched SDP leaves, got {total_matched}')
+    _require(total_matched == 562, f'Expected 562 matched SDP leaves, got {total_matched}')
     total_leaves = sum(gen_counts.values())
     elem_leaves = total_leaves - total_matched
-    _require(total_leaves == 2820 and elem_leaves == 2626, f'Unexpected leaf counts: {total_leaves}, {elem_leaves}')
+    _require(total_leaves == 1400 and elem_leaves == 838, f'Unexpected leaf counts: {total_leaves}, {elem_leaves}')
 
     # 5. Validate contiguous q+j partition, densification thresholds, dual signs,
-    #    and exact integer Cholesky positive-definiteness across all 301 certs.
+    #    and exact integer Cholesky positive-definiteness across all 905 certs.
     elem_subs = 0
     sdp_certs = 0
     min_L_diag_int = None
@@ -335,13 +338,13 @@ def verify_universal_61_2500_replay() -> None:
                     worst_lhs_Q = ml
                 sdp_certs += 1
 
-    _require(elem_subs == 281 and sdp_certs == 301, f'Expected 281 elem + 301 SDP, got {elem_subs} + {sdp_certs}')
+    _require(elem_subs == 781 and sdp_certs == 905, f'Expected 781 elem + 905 SDP, got {elem_subs} + {sdp_certs}')
     min_D_Q = F(min_L_diag_int * min_L_diag_int, 10**16)
     dt = time.time() - t0
     print(
-        f'[UNIVERSAL 61/2500] PASS ({dt:.2f}s, __debug__={__debug__}): '
+        f'[UNIVERSAL 487/20000] PASS ({dt:.2f}s, __debug__={__debug__}): '
         f'dense={sum(dense_counts.values())}/65; '
-        f'general={total_leaves} leaves ({elem_leaves} elem + {total_matched}/194 SDP); '
+        f'general={total_leaves} leaves ({elem_leaves} elem + {total_matched}/562 SDP); '
         f'sub-slices={elem_subs} elem + {sdp_certs} SDP certs (49 PSD blocks each); '
         f'min D_t={min_L_diag_int}^2/10^16 ({float(min_D_Q):.6e} > 0); '
         f'worst max_lhs_Q={float(worst_lhs_Q):+.6e} < 0',
@@ -351,7 +354,7 @@ def verify_universal_61_2500_replay() -> None:
 
 def main() -> None:
     verify_dense_76_3125()
-    verify_universal_61_2500_replay()
+    verify_universal_487_20000_replay()
 
 
 if __name__ == '__main__':
