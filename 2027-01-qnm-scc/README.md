@@ -7,29 +7,56 @@
 
 ## Main Theorem Statements
 
-1. **RNdS scalar $\ell=1$ and 36-mode $\Phi_\pm$/scalar enclosures:** On the stated closed horizon-parameter rectangles for Reissner–Nordström–de Sitter (RNdS), each mode admits a unique simple purely damped quasinormal mode in its certified bracket with fixed-sign $\partial_s \mathcal{D} \neq 0$.
-2. **KNdS transverse $\beta_1 = 1/2$ crossing:** On the refined Kerr–Newman–de Sitter (KNdS) horizon fiber $|b - 57/64| \le 2^{-41}$, $|d| \le 2^{-41}$, the unique crossing spin satisfies
+1. **RNdS scalar $\ell=1$ existence and spectral gap bound (Study 1):** On the stated closed two-parameter Reissner–Nordström–de Sitter (RNdS) rectangle, opposite-sign determinant enclosures certify the **existence** of a purely damped $\ell=1$ neutral scalar quasinormal mode in $(159/5000, 67/2000)$, upper-bounding the exterior scalar spectral gap ratio by $\beta_{\mathrm{gap}} < 0.3321049 < 1/3$ while the photon-sphere ratio exceeds $1/2$.
+2. **KNdS transverse $\beta_1 = 1/2$ crossing (Study 2):** On the refined Kerr–Newman–de Sitter (KNdS) horizon fiber $|b - 57/64| \le 2^{-41}$, $|d| \le 2^{-41}$, the unique simple transmitted dipole crossing spin satisfies
    $$14880698 < 2^{26} a_*(b, d) < 14880699$$
-   with certified non-vanishing secant slope across the crossing interval.
-3. **KdS 16-mode spin-$s$ hierarchy:** Across all 16 modes $(s, \ell, m)$ with $s \in \{0, \pm 1, \pm 2\}$, $\ell \in \{1, 2\}$, $|s| \le \ell$, $m \in \{+1, -1\}$, certified enclosures establish the spin-$s$ spectral hierarchy and Zeeman splitting on the stated closed $(\epsilon, a)$ box.
+   with certified secant slope in $(1/4, 7/25)$.
+3. **RNdS $\ell=2$ and 36-mode $\Phi_\pm$/scalar enclosures (Studies 3–4):** On the stated near-extremal RNdS boxes, dual-number derivative bounds ($\partial_s \mathcal{D} \neq 0$) certify a **unique simple** purely damped quasinormal mode in each bracket with nonzero interior Cauchy-horizon transmission $\mathcal{J} \neq 0$, establishing the Slice B SCC window $\beta_S < 1/2 < \beta_{\Phi_+} < \beta_{\Phi_-}$, the $\ell=2$ higher-window inversion, three-slice ordering $\beta_A < \beta_B < \beta_C$, and the $10^{-5}$ cross-$\ell$ proximity ladder.
+4. **KdS 16-mode spin-$s$ hierarchy (Study 5):** Across all 16 modes $(s, \ell, m)$ with $s \in \{0, \pm 1, \pm 2\}$, $\ell \in \{1, 2\}$, $|s| \le \ell$, $m \in \{+1, -1\}$, nested Schur/Rouché isolation certifies the spin-$s$ spectral hierarchy and Zeeman splitting on the stated closed $(\epsilon, a)$ boxes.
 
 ## Prior Record
 
-- V. Cardoso, J. L. Costa, K. Destounis, P. Hintz, and A. Jansen, *Quasinormal modes and Strong Cosmic Censorship*, Phys. Rev. Lett. **120** (2018), 031103.
-- O. J. C. Dias, H. S. Reall, and J. E. Santos, *Strong cosmic censorship for charged de Sitter black holes with a charged scalar field*, Class. Quant. Grav. **36** (2019), 045005.
+- V. Cardoso, J. L. Costa, K. Destounis, P. Hintz, and A. Jansen, *Quasinormal modes and Strong Cosmic Censorship*, Phys. Rev. Lett. **120** (2018), 031103 (`arXiv:1711.10502`).
+- O. J. C. Dias, H. S. Reall, and J. E. Santos, *Strong cosmic censorship: taking the rough with the smooth*, JHEP **10** (2018), 001 (`arXiv:1808.02895`, coupled Einstein–Maxwell perturbations).
+- O. J. C. Dias, H. S. Reall, and J. E. Santos, *Strong cosmic censorship for charged de Sitter black holes with a charged scalar field*, Class. Quant. Grav. **36** (2019), 045005 (`arXiv:1808.04832`).
+- H. Motohashi and S. Noda, *Exact solution for wave scattering from black holes: Formulation*, Prog. Theor. Exp. Phys. **2021** (2021), 083E03 (footnote 2, first noting the STU Eq. (3.1) sign erratum independently verified here).
 
 Those studies established the floating-point QNM picture for RNdS and KNdS; this preprint replaces floating-point root-finding with outward-rounded $2^{-120}$ integer-dyadic certificates and Lean 4.33.1 algebraic lemmas.
 
 ## Scope (Unconditional vs. Conditional)
 
-- **Unconditional** on the explicitly stated closed parameter boxes under the two-layer trust boundary documented in Section 1: (i) zero-float outward-rounded $2^{-120}$ integer-dyadic shooting and Rouché contour margins (`python3 -I -S`), and (ii) five Lean 4.33.1 modules (55 theorems, 550 LOC, `0 sorry`, `0 native_decide`, standard kernel axioms only).
-- **Outside scope:** Parameter regimes outside the stated closed boxes are not claimed.
+- **Two-layer trust boundary** on the explicitly stated closed parameter boxes (Section 1): (i) zero-float outward-rounded $2^{-120}$ integer-dyadic shooting and Rouché contour margins (`python3 -I -S`), and (ii) five Lean 4.33.1 modules (55 theorems, 550 LOC, `0 sorry`, `0 native_decide`, standard kernel axioms only). Analytic continuation, Rouché's theorem, and enclosure membership are paper-level or Layer 1 steps.
+- **Outside scope:** Parameter regimes outside the stated closed boxes, global all-mode spectral gap lower bounds, and nonlinear SCC verdicts are not claimed.
 
-## Lean 4.33.1 Verification
+## Lean 4.33.1 and Dyadic Verification
 
-The five companion Lean 4.33.1 modules and dyadic verification scripts are archived in [`BeaconLight-Research/general-relativity-black-hole-theorems`](https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems):
+The five companion Lean 4.33.1 modules and dyadic verification scripts are archived in [`BeaconLight-Research/general-relativity-black-hole-theorems`](https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems) (per-study commands from the repository root):
 
 ```bash
 git clone https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems.git
-cd general-relativity-black-hole-theorems && lake build
+cd general-relativity-black-hole-theorems
+
+# Study 1 (RNdS scalar l=1; default certificate only, no CLI flags; Lean uses Mathlib via Lake)
+python3 -I -S pillars/03-scc-rnds-qnm/verify.py
+(cd pillars/03-scc-rnds-qnm && lake update && lake exe cache get && lake env lean -DwarningAsError=true NeumannTail.lean)
+
+# Study 2 (KNdS dipole crossing; Std-only Lean 4.33.1)
+python3 -I -S fusions/10-knds-scc-dipole-crossing/verify_knds_scc.py
+python3 -I -S fusions/10-knds-scc-dipole-crossing/verify_knds_scc.py --alt
+lean -DwarningAsError=true fusions/10-knds-scc-dipole-crossing/Challenge/Basic.lean
+
+# Study 3 (RNdS l=2 spin-s hierarchy; Std-only Lean 4.33.1)
+python3 -I -S fusions/13-rnds-spin-hierarchy/verify_gr12_spin_qnm.py
+python3 -I -S fusions/13-rnds-spin-hierarchy/verify_gr12_spin_qnm.py --alt
+lean -DwarningAsError=true fusions/13-rnds-spin-hierarchy/Challenge/Basic.lean
+
+# Study 4 (RNdS 36-mode coupled Phi_+/-; Std-only Lean 4.33.1)
+python3 -I -S fusions/15-rnds-electromagnetic-gravitational-scc/verify_gr15_rnds_phi.py
+python3 -I -S fusions/15-rnds-electromagnetic-gravitational-scc/verify_gr15_rnds_phi.py --alt
+lean -DwarningAsError=true fusions/15-rnds-electromagnetic-gravitational-scc/Challenge/Basic.lean
+
+# Study 5 (KdS 16-mode spin-s hierarchy; Std-only Lean 4.33.1)
+python3 -I -S fusions/14-kds-spin-hierarchy/verify_gr14_kds_spin.py
+python3 -I -S fusions/14-kds-spin-hierarchy/verify_gr14_kds_spin.py --alt
+lean -DwarningAsError=true fusions/14-kds-spin-hierarchy/Challenge/Basic.lean
 ```
