@@ -190,6 +190,7 @@ def main():
                 require(tuple(res['alphas']) == tuple(alphas), 'Cert alphas mismatch')
                 certs_to_verify.append(res)
 
+    _get_worker_ctx()  # Build/warm local N=5 flag-algebra cache once before parallel verification
     worst_lhs_Q = None
     min_D_diag_Q = None
     with ProcessPoolExecutor(max_workers=args.workers) as ex:

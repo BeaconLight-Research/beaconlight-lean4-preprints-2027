@@ -16,7 +16,7 @@
    $$\beta(G) \le \frac{487}{20000} = 0.024350.$$
    - **Hybrid universal proof (Section 6.2):** At $T = 487/20000$ with conservative max-degree cap $D = 1473/4000 = 0.368250$ ($P(D) = 779187/32000000 = 0.02434959375 < 487/20000$, exact margin $13/32000000 = 4.0625 \times 10^{-7}$, $2M = 3197/10000 > 8T$, $4T(2/3)^2 = 487/11250 > 2/47$), the dense branch ($m \ge 3197/20000$, $q+j \le 1/25$) is closed across `65/65` leaves (`0` survivors), and the general branch ($m \le 3197/20000$, $q+j \le 2/47$, $x \in [1/3, 1/2]$) is partitioned into `1,400` leaves across `64` slices (`838` elementary kills + `562/562` surviving leaves closed across $[0, 410/10000] \cup [410/10000, 418/10000] \cup [418/10000, 2/47]$ by `781` elementary offset-moment kills and `905/905` exact rational Cholesky certificates in the three-colored order-five flag algebra, with `49` flag types / `76` $\operatorname{Aut}(\sigma)$-reduced solver blocks reassembled into `49` flag-type PSD matrices $Q_t$). Independent `python3 -O` (`__debug__=False`, explicit `ArithmeticError` checks in the core verifier and certificate routines) disk re-verification of `verifier/round9_universal_487_20000_exact_certs.pkl.gz` ($38.2\,\mathrm{MiB}$, `40,073,030` bytes; SHA-256 `da3bba3d5c7fc222250157f0c263e8b6b611c77384eeb2aaa39a50115b51ee48`) via float-generated constraint tables snapped to exact rationals (verified within $8.9 \times 10^{-15}$ of exact grid denominators) + pure `Fraction`/`int` Cholesky verification checks all `1,251` graphs and `49` flag-type PSD blocks per certificate (`2,202.40s` wall-clock on 3 cores) with worst dual residual `-2.168990e-10 < 0` and minimum Cholesky diagonal `2601^2 / 10^16 = 6.765201e-10 > 0`.
    - **Standalone elementary rational cover (Section 3):** Without semidefinite programming, `verifier/hard_certificate_v2.py` certifies $\beta(G) \le 2449/100000 = 0.024490$ across `65` dense and `52,165` general cases.
-   - **Elementary dense-branch bound (Section 3.6):** Using only the cut budget $q+j \le 1/25$ (covering the entire dense branch $m \ge 3197/20000$), the deletion lemma independently proves $\beta(G) \le 76/3125 = 0.024320$ (`39` budget intervals and `25` strictly positive quadratic minima on $[1/3, 1/2]$, smallest minimum `10555869694468174/12551429450595703125 > 0`, plus $9/400 < 76/3125$ on $x \le 1/3$), reproduced by `verifier/verify_61_2500_and_dense_76.py` and cross-checked by the seven-way corner-box SDP table (Section 6.3).
+   - **Elementary dense-branch bound (Section 3.6):** Using only the cut budget $q+j \le 1/25$ (covering the entire dense branch $m \ge 3197/20000$), the deletion lemma independently proves $\beta(G) \le 76/3125 = 0.024320$ (`39` budget intervals and `25` strictly positive quadratic minima on $[1/3, 1/2]$, smallest minimum `10555869694468174/12551429450595703125 > 0`, plus $9/400 < 76/3125$ on $x \le 1/3$), reproduced by `verifier/verify_487_20000_and_dense_76.py` and cross-checked by the seven-way corner-box SDP table (Section 6.3).
 2. **Exact $1/50$ families (Theorem 2):** The conjectured sharp constant $\beta \le 1/50$ holds for every nonnegative vertex weighting of the 8-vertex Andrásfai graph $A_3$ (`5,040` chains) and every mixture of two uniform pentagons with arbitrary triangle-free crossing edges (`25,531` relations).
 3. **Obstructions to rounding and odd-moment relaxations (Section 5):** Exact obstructions on $K_{d,d}$ ($d \ge 2$) for fixed hyperplane-rounding schemes (`thm:hyperplane`) and on a maximum cut of $C_5$ for edge-restricted odd Gram moments (`thm:gram`).
 
@@ -48,6 +48,16 @@ python3 -O -I -S hard_certificate_v2.py --mutate
 
 - `verify_487_20000_and_dense_76.py` exits `0` ($\approx 10\text{s}$), reproducing the $76/3125$ dense-branch deletion proof (`39` budget + `25` deletion kills, exact minimum `10555869694468174/12551429450595703125`), the `65/65` dense and `1,400`-leaf (`838` elem + `562/562` SDP) general partition at $487/20000$, and the exact integer-Cholesky positive-definiteness of all `905` certificates (`49` PSD blocks each, $\min D_t = 2601^2 / 10^{16}$).
 - `hard_certificate_v2.py` exits `0` (`65` dense + `52,165` general cases at $2449/100000$); `--mutate` exits `1` at $(x, j, Z) = (51/125, 179/5000, 241/500)$.
+
+### Full Flag-Algebra Contraction Replay (Python $\ge 3.10$ + `numpy` only; no `cvxpy`/`scipy` needed)
+
+```bash
+cd verifier
+python3 -O verify_round9_universal_487_20000_from_disk.py --workers 6
+```
+
+- Self-contained clean-checkout replay against `round9_universal_487_20000_exact_certs.pkl.gz` (SHA-256 `da3bba3d5c7fc222250157f0c263e8b6b611c77384eeb2aaa39a50115b51ee48`; `main.pdf` SHA-256 `5bf91f8030042f946f08806d866996574cc6f55e53e9b1d0bebb66fcbea974fb`).
+- Builds the three-colored $N=5$ flag algebra (`|F_5^(3)| = 1,251`, `49` types) locally into `verifier/.cache/` on first run and re-verifies all `1,400` general leaves (`838` elementary + `562/562` SDP matched), `781` elementary $q+j$ sub-slice closures, and `905/905` exact rational SDP contractions (`worst max_lhs_Q = -2.168990e-10 < 0`, `min D_diag = 6.765201e-10 > 0`).
 
 ### Lean 4.36.0 Verification (`Std`-only)
 
