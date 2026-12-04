@@ -1,0 +1,548 @@
+\ifx\XeTeXrevision\undefined
+  \pdfoutput=1
+\fi
+\documentclass[11pt]{article}
+
+\ifx\XeTeXrevision\undefined
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+\hbadness=2500
+
+\hypersetup{
+  pdfauthor={Drew Garman},
+  pdftitle={An Unconditional Flag-Algebra Bound of 19609/100000 for the Caccetta-Haggkvist Conjecture at k = 7}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cFone}{\mathcal{F}_{N-1}^{(1)}}
+\newcommand{\vecC}{\vec{C}}
+\newcommand{\us}{\textunderscore\allowbreak}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+\newcommand{\sha}[1]{{\ttfamily\footnotesize #1}}
+
+\title{An Unconditional Flag-Algebra Bound of $19609/100000$ for the\\
+Caccetta--H\"aggkvist Conjecture at $k = 7$}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove unconditionally that every finite simple directed graph $G$ on $n \ge 1$ vertices with minimum out-degree $\delta^+(G) \ge \frac{19609}{100000}\,n = 0.19609\,n$ contains a directed cycle of length at most $7$. This improves upon the previous best bound of $0.19856\,n$ due to Ismailescu, Lee, and Yang, closing $4.43\%$ of the remaining gap toward the conjectured $1978$ Caccetta--H\"aggkvist threshold of $n/7 \approx 0.14286\,n$.
+
+To eliminate all asymptotic $o(1)$ sampling errors and obtain an unconditional all-orders theorem valid for every $n \ge 1$, we combine exact rational out-regularization via $b$-fold independent-set blowups with i.i.d.\ uniform vertex sampling (with replacement), converting all $1{,}372$ out-regularity equations and all $41$ positive-semidefinite flag-algebra moment blocks across the $5{,}984$ non-isomorphic $\{\vecC_3,\vecC_4,\vecC_5,\vecC_6,\vecC_7\}$-free six-vertex oriented graphs into exact finite identities. The proof reduces to a $1.41\,\mathrm{MB}$ pure-integer Gram-factored certificate ($Q_b = W_b^{\top} W_b$, manifestly positive semidefinite) with exact minimum host margin $1{,}176{,}485{,}626{,}363{,}605{,}479{,}429 / (6.25 \times 10^{30}) \approx 1.8824 \times 10^{-10}$ (stated in full in Section~\ref{sec:verification}). We independently verify all $5{,}984/5{,}984$ hosts in zero-float arbitrary-precision arithmetic using two separate implementations---an AST-audited pure-Python standard-library verifier and a standalone C++17/GMP verifier compiled with AddressSanitizer and UndefinedBehaviorSanitizer using brute-force $6!$-permutation canonicalization---achieving byte-for-byte agreement across all $5{,}984$ exact host slacks ($0$ disagreements, FNV1a-64 digest \texttt{0x27fc4666ce5000b4}) and confirming that single-entry certificate mutations fail loudly.
+\end{abstract}
+
+\noindent\textbf{arXiv Categories:} \texttt{math.CO} (primary).\\
+\textbf{MSC 2020:} 05C20, 05C35 (primary); 05C38, 90C22 (secondary).\\
+\textbf{Keywords:} Caccetta--H\"aggkvist conjecture, directed girth, directed $7$-cycles, flag algebras, semidefinite programming, exact integer certificate, zero-float verification.
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+In $1978$, Caccetta and H\"aggkvist~\cite{CH1978} conjectured that every finite simple directed graph $G = (V, E)$ on $n \ge 1$ vertices with minimum out-degree $\delta^+(G) \ge n/k$ contains a directed cycle of length at most $k$. Writing $c_k$ for the infimum of all real constants $\alpha > 0$ such that every finite simple digraph on $n \ge 1$ vertices with $\delta^+(G) \ge \alpha n$ contains a directed cycle of length at most $k$, the conjecture asserts that $c_k = 1/k$ for every integer $k \ge 2$. Iterated lexicographic blowups of the directed $(k+1)$-cycle $\vecC_{k+1}$ contain no directed cycle of length at most $k$ and achieve minimum out-degree ratio
+\[
+  \frac{1}{k+1} + \frac{1}{(k+1)^2} + \frac{1}{(k+1)^3} + \cdots \;=\; \frac{1}{k},
+\]
+so $c_k \ge 1/k$ holds for every $k \ge 2$.
+
+For $k = 3$, Shen~\cite{Shen1998} proved $c_3 \le 3 - \sqrt{7} \approx 0.35425$ (and later established general additive-error bounds for arbitrary $k$ in~\cite{Shen2002}), before Razborov's flag-algebra calculus~\cite{Razborov2007,Razborov2013} enabled Hladk\'y, Kr\'a\v{l}, and Norin~\cite{HKN2017} to reach $0.3465$ and Uyar~\cite{Uyar2026} to certify the all-orders six-vertex bound $1453/4292 \approx 0.338537$ in Lean~4. For $k = 4, 5, 6$, our companion works~\cite{Garman2026k4,Garman2026k5,Garman2026k6} applied exact-integer six-vertex flag algebras to prove the unconditional all-orders bounds $c_4 \le 1047/4000 = 0.26175$, $c_5 \le 22107/100000 = 0.22107$, and $c_6 \le 4909/25000 = 0.19636$.
+
+For the $7$-cycle case $k = 7$ (conjectured threshold $1/7 \approx 0.14286$, matched asymptotically by iterated blowups of $\vecC_8$), Ismailescu, Lee, and Yang~\cite{ILY2020} combined combinatorial discharging with minimum feedback-arc-set estimates for digraphs of girth at least $8$ to establish the previous best bound $c_7 \le 0.19856$.
+
+In this paper we extend exact-integer six-vertex flag algebras to $k = 7$, improving upon $0.19856$ unconditionally for every finite order $n \ge 1$.
+
+\begin{theorem}[Unconditional all-orders bound for $k = 7$]
+\label{thm:main}
+Every finite simple directed graph $G$ on $n \ge 1$ vertices with minimum out-degree
+\begin{equation}\label{eq:main-bound}
+  \delta^+(G) \;\ge\; \frac{19609}{100000}\,n \;=\; 0.19609\,n
+\end{equation}
+contains a directed cycle of length at most $7$.
+\end{theorem}
+
+Relative to the conjectured extremal constant $1/7 = 0.142857\dots$, Theorem~\ref{thm:main} reduces the remaining excess from $0.19856 - 1/7 \approx 0.05570$ (Ismailescu--Lee--Yang~\cite{ILY2020}) to $0.19609 - 1/7 \approx 0.05323$, closing $4.43\%$ of the remaining gap ($\Delta = -0.00247$). Table~\ref{tab:records} and Figure~\ref{fig:progress} compare Theorem~\ref{thm:main} against the prior bound for $k = 7$.
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of upper bounds on the Caccetta--H\"aggkvist threshold for $k = 7$.}
+\label{tab:records}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+Result & Threshold $\alpha$ & $\alpha - 1/7$ & Gap Closed & Method / Verification \\
+\midrule
+Ismailescu et al.\ (2020)~\cite{ILY2020} & $0.19856$ & $0.05570$ & baseline & Feedback-arc-set discharging \\
+\textbf{Thm.~\ref{thm:main} ($N = 6$)} & \textbf{19609/100000 (0.19609)} & \textbf{0.05323} & \textbf{4.43\%} & \textbf{5,984 hosts, dual zero-float} \\
+Conjecture (1978)~\cite{CH1978} & $1/7$ ($0.14286$) & $0.00000$ & $100.00\%$ & Iterated $\vecC_8$ blowup \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >=Stealth
+]
+  % Coordinate mapping: x_cm = (alpha - 0.138) * 125 -> [0.14286, 0.19856] maps to [0.61, 7.57]
+  \pgfmathsetmacro{\xconj}{(0.142857 - 0.138)*125}
+  \pgfmathsetmacro{\xnsix}{(0.19609 - 0.138)*125}
+  \pgfmathsetmacro{\xily}{(0.19856 - 0.138)*125}
+
+  \begin{scope}[x=0.72cm, y=0.85cm]
+    % Subtle vertical reference lines
+    \foreach \val/\lbl in {0.14/0.14, 0.15/0.15, 0.16/0.16, 0.17/0.17, 0.18/0.18, 0.19/0.19, 0.20/0.20} {
+      \pgfmathsetmacro{\xpos}{(\val - 0.138)*125}
+      \draw[gray!22, line width=0.4pt] (\xpos, 0.35) -- (\xpos, 3.65);
+      \draw[gray!60, line width=0.5pt] (\xpos, 0.35) -- (\xpos, 0.23);
+      \node[below, text=black!75] at (\xpos, 0.21) {$\lbl$};
+    }
+
+    % Axis baseline
+    \draw[black!70, line width=0.6pt] (0.0, 0.35) -- (8.3, 0.35);
+    \node[below, font=\footnotesize\bfseries] at (4.15, -0.35) {Minimum out-degree threshold $\alpha$ (forcing a directed cycle of length $\le 7$)};
+
+    % Conjecture vertical reference line at 1/7
+    \draw[teal!70!black, dashed, line width=0.9pt] (\xconj, 0.35) -- (\xconj, 3.85);
+
+    % Subtle vertical guide at Present N=6 (0.19609) up to top improvement bracket
+    \draw[red!70!black!55, densely dotted, line width=0.7pt] (\xnsix, 2.24) -- (\xnsix, 3.92);
+    \draw[blue!45!black!55, densely dotted, line width=0.7pt] (\xily, 3.22) -- (\xily, 3.92);
+    \draw[<->, red!70!black, line width=0.75pt] (\xnsix, 3.88) -- (\xily, 3.88);
+    \node[above, font=\scriptsize\bfseries, text=red!70!black] at ({0.5*(\xnsix+\xily) - 0.9}, 3.90) {Gap closed: $4.43\%$ vs.\ ILY ($0.19856 \to 0.19609$)};
+
+    % Row 3: Ismailescu-Lee-Yang (2020)
+    \fill[blue!22!gray!35] (\xconj, 2.78) rectangle (\xily, 3.22);
+    \draw[blue!45!black!70, line width=0.6pt] (\xconj, 2.78) rectangle (\xily, 3.22);
+    \fill[blue!50!black] (\xily, 3.0) circle (2.1pt);
+    \node[left, anchor=east] at (-0.15, 3.0) {Ismailescu--Lee--Yang (2020)~\cite{ILY2020}};
+    \node[right, font=\scriptsize, text=black!85] at (\xily + 0.10, 3.0) {$0.19856$};
+
+    % Row 2: Present N=6 (highlight)
+    \fill[red!70!black!22] (\xconj, 1.76) rectangle (\xnsix, 2.24);
+    \draw[red!70!black, line width=0.9pt] (\xconj, 1.76) rectangle (\xnsix, 2.24);
+    \fill[red!70!black] (\xnsix, 2.0) circle (2.6pt);
+    \node[left, anchor=east, font=\footnotesize\bfseries] at (-0.15, 2.0) {Present work, $N=6$ (Thm.~\ref{thm:main})};
+    \node[right, font=\scriptsize\bfseries, text=red!70!black] at (\xnsix + 0.10, 2.0) {$19609/100000 = 0.19609$ \;($\Delta = -0.00247$)};
+
+    % Row 1: Caccetta-Haggkvist Conjecture (1978)
+    \fill[teal!70!black] (\xconj, 0.95) circle (2.6pt);
+    \node[left, anchor=east, text=teal!60!black, font=\footnotesize\bfseries] at (-0.15, 0.95) {Caccetta--H\"aggkvist (1978)~\cite{CH1978}};
+    \node[right, font=\scriptsize\bfseries, text=teal!60!black] at (\xconj + 0.10, 0.95) {$1/7 \approx 0.14286$ (conjectured extremal threshold)};
+  \end{scope}
+\end{tikzpicture}
+\caption{Progression of unconditional upper bounds on the Caccetta--H\"aggkvist threshold for $k = 7$, displaying excess $\alpha - 1/7$ above the $1978$ conjectured extremal value $1/7 \approx 0.14286$. Theorem~\ref{thm:main} improves on Ismailescu--Lee--Yang ($0.19856$) by $\Delta = -0.00247$, closing $4.43\%$ of the remaining gap.}
+\label{fig:progress}
+\end{figure}
+
+As in our companion $k = 4, 5, 6$ proofs~\cite{Garman2026k4,Garman2026k5,Garman2026k6}, our argument requires no continuous flag-algebra homomorphism theory, no Szemer\'edi regularity or removal lemma, and no asymptotic $n \to \infty$ threshold. Section~\ref{sec:reduction} gives the self-contained elementary reduction from any finite counterexample of order $n \ge 1$ to an exact probability distribution on $\cM_N$ satisfying exact linear out-regularity equations and exact finite sum-of-squares inequalities. Section~\ref{sec:system} details the exact host enumeration for $\{\vecC_3,\vecC_4,\vecC_5,\vecC_6,\vecC_7\}$-free oriented graphs and the $41$-block semidefinite system. Section~\ref{sec:rounding} describes the CSDP threshold search and exact-integer Gram rounding. Section~\ref{sec:verification} documents dual zero-float verification in Python and C++17/GMP (under AddressSanitizer and UndefinedBehaviorSanitizer), mandatory negative mutation tests, and cryptographic receipts.
+
+\section{Elementary All-Orders Reduction Without Asymptotic Error}
+\label{sec:reduction}
+
+Fix integers $k \ge 3$ and $N \ge 3$ (in our application, $k = 7$ and $N = 6$). A finite simple directed graph is \emph{oriented} if it has no self-loops and no directed $2$-cycles (anti-parallel arcs). Let $\cM_N$ denote the finite set of isomorphism classes of oriented graphs on $N$ vertices containing no directed cycle of length at most $k$ (equivalently, simple digraphs on $N$ vertices of directed girth at least $k+1$).
+
+\begin{lemma}[Oriented reduction and exact rational out-regularization]
+\label{lem:blowup}
+Let $\alpha = a/b \in \Q \cap (0, 1)$ with integers $a, b \ge 1$. Suppose $G = (V, E)$ is a finite simple directed graph on $n \ge 1$ vertices with $\delta^+(G) \ge \alpha n$ and no directed cycle of length at most $k$. Then there exists a finite oriented graph $H_0$ on $M = bn$ vertices containing no directed cycle of length at most $k$ such that every vertex $v \in V(H_0)$ has exact out-degree $d^+_{H_0}(v) = \alpha M = an$.
+\end{lemma}
+
+\begin{proof}
+Because $G$ is simple and contains no directed cycle of length at most $k$ (with $k \ge 3 > 2$), $G$ contains no self-loops and no directed $2$-cycles; hence $G$ is an oriented graph. Form the $b$-fold independent-set blowup $G[I_b]$ on vertex set $V \times \{1, \dots, b\}$ of cardinality $M = bn \ge 1$, placing a directed arc $(u, i) \to (v, j)$ if and only if $u \to v$ in $G$. Clearly $G[I_b]$ is simple and oriented.
+
+We claim that $G[I_b]$ contains no directed cycle of length at most $k$. Suppose $(u_1, i_1) \to (u_2, i_2) \to \dots \to (u_\ell, i_\ell) \to (u_1, i_1)$ is a directed cycle of length $\ell \in \{2, \dots, k\}$ in $G[I_b]$. Projecting onto the first coordinate produces a closed directed walk $u_1 \to u_2 \to \dots \to u_\ell \to u_1$ of length $\ell$ in $G$. A shortest closed directed subwalk of this walk has length $\ell' \in \{1, \dots, \ell\}$ and visits no repeated intermediate vertices, so it is a simple directed cycle of length $\ell' \le \ell \le k$ in $G$ (with $\ell' \ge 2$ since $G$ is loopless), contradicting the hypothesis on $G$.
+
+Every vertex $(u, i)$ of $G[I_b]$ has out-degree
+\[
+  d^+_{G[I_b]}(u, i) \;=\; b \, d^+_G(u) \;\ge\; b \cdot \frac{a}{b}\,n \;=\; an \;=\; \alpha M \in \Z_{\ge 0}.
+\]
+Deleting $b \, d^+_G(u) - an \ge 0$ arbitrary outgoing arcs from each vertex $(u, i)$ produces a spanning subgraph $H_0 \subseteq G[I_b]$ on $M = bn$ vertices that remains oriented and free of directed cycles of length at most $k$, and satisfies $d^+_{H_0}(v) = \alpha M$ for every $v \in V(H_0)$.
+\end{proof}
+
+Now let $H_0 = (V_0, E_0)$ be any finite oriented graph on $M \ge 1$ vertices with no directed cycle of length at most $k$ and uniform out-degree $d^+_{H_0}(v) = \alpha M$ for all $v \in V_0$. Draw an ordered $N$-tuple $\mathbf{X} = (X_1, \dots, X_N) \in V_0^N$ independently and uniformly at random \emph{with replacement} (each tuple carrying probability $M^{-N}$). Define the random directed graph $\Gamma(\mathbf{X})$ on vertex set $\{1, \dots, N\}$ by placing arc $i \to j$ ($i \ne j$) if and only if $(X_i, X_j) \in E_0$. Whenever $X_i = X_j$, no arc is placed between $i$ and $j$ because $H_0$ is loopless.
+
+\begin{lemma}[Exact i.i.d.\ sampling distribution and out-regularity equations]
+\label{lem:outreg}
+For every tuple $\mathbf{x} \in V_0^N$, the graph $\Gamma(\mathbf{x})$ is an oriented graph on $N$ vertices with no directed cycle of length at most $k$. Consequently,
+\[
+  p_H \;:=\; \Prob_{\mathbf{X} \sim U(V_0^N)}\bigl[\Gamma(\mathbf{X}) \cong H\bigr] \qquad (H \in \cM_N)
+\]
+defines a probability distribution on $\cM_N$ ($\sum_{H \in \cM_N} p_H = 1$, $p_H \ge 0$). Moreover, let $\cFone$ denote the set of isomorphism classes of $(N-1)$-vertex oriented graphs with one distinguished root vertex (i.e., $1$-flags) occurring as induced subgraphs of members of $\cM_N$. For each $F \in \cFone$ and $H \in \cM_N$, define
+\begin{align*}
+  B_{F,H} &\;:=\; \bigl|\{(v, u) \in V(H)^2 : v \ne u,\; (H - u)^{(v)} \cong F\}\bigr|, \\
+  A_{F,H} &\;:=\; \bigl|\{(v, u) \in V(H)^2 : v \ne u,\; v \to u \text{ in } H,\; (H - u)^{(v)} \cong F\}\bigr|,
+\end{align*}
+where $(H - u)^{(v)}$ denotes the $1$-flag obtained by deleting $u$ from $H$ and rooting at $v$. Then for every $F \in \cFone$,
+\begin{equation}\label{eq:outreg}
+  \sum_{H \in \cM_N} p_H \,\frac{A_{F,H} - \alpha B_{F,H}}{N(N-1)} \;=\; 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For any $\mathbf{x} = (x_1, \dots, x_N) \in V_0^N$, the injective map $i \mapsto (x_i, i)$ embeds $\Gamma(\mathbf{x})$ as an induced subgraph of the $N$-fold independent-set blowup $H_0[I_N]$. By the projection argument in Lemma~\ref{lem:blowup}, $H_0[I_N]$ is oriented and free of directed cycles of length at most $k$, hence so is $\Gamma(\mathbf{x})$. Thus $p \in \Delta(\cM_N)$ is well-defined for every $M \ge 1$ (without requiring any lower bound $M \ge N$ or $n \ge N$).
+
+Fix $F \in \cFone$. Because the law of $\mathbf{X} = (X_1, \dots, X_N)$ is invariant under all permutations of $\{1, \dots, N\}$, every ordered pair of distinct indices $(v, u)$ contributes the same expectation as $(v, u) = (1, 2)$. Writing $\mathbf{X}_{-2} := (X_1, X_3, \dots, X_N)$ and $\Gamma(\mathbf{X}_{-2})^{(1)}$ for the $1$-flag induced by $\mathbf{X}_{-2}$ rooted at coordinate $1$, we obtain
+\[
+  \sum_{H \in \cM_N} p_H \,\frac{A_{F,H} - \alpha B_{F,H}}{N(N-1)}
+  \;=\; \E_{\mathbf{X}}\!\left[\1\!\left(\Gamma(\mathbf{X}_{-2})^{(1)} \cong F\right)\bigl(\1(X_1 \to X_2) - \alpha\bigr)\right].
+\]
+Conditioning on $\mathbf{X}_{-2} = (x_1, x_3, \dots, x_N)$, the indicator $\1(\Gamma(\mathbf{X}_{-2})^{(1)} \cong F)$ is deterministic while $X_2$ is independent of $\mathbf{X}_{-2}$ and uniformly distributed on $V_0$ (with $\1(x_1 \to x_1) = 0$ since $H_0$ is loopless). Hence
+\[
+  \E_{X_2}\!\left[\1(x_1 \to X_2) - \alpha \mid \mathbf{X}_{-2}\right]
+  \;=\; \frac{d^+_{H_0}(x_1)}{M} - \alpha \;=\; \frac{\alpha M}{M} - \alpha \;=\; 0
+\]
+identically for every realization of $\mathbf{X}_{-2}$. Taking the outer expectation yields~\eqref{eq:outreg}.
+\end{proof}
+
+Next we establish exact finite sum-of-squares positivity of every flag-algebra moment block under i.i.d.\ sampling. A \emph{type specification} is a triple $b = (t, m, \sigma)$, where integers $t \ge 0$ and $m > t$ satisfy $s := m - t \ge 1$ and $L := 2m - t = t + 2s \le N$, and $\sigma$ is a fixed labeled oriented graph on $\{1, \dots, t\}$ (the empty graph when $t = 0$) with no directed cycle of length at most $k$. Let $\cF_m^\sigma = \{F_1, \dots, F_{d_b}\}$ be the set of isomorphism classes of $m$-vertex $\sigma$-flags (oriented graphs on $m$ vertices with $t$ labeled vertices inducing $\sigma$ in order, up to label-preserving isomorphism) occurring in $\cM_N$.
+
+For a host $H \in \cM_N$, consider all triples $(\theta, S_1, S_2)$ where $\theta = (\theta_1, \dots, \theta_t)$ is an injective $t$-tuple of vertices in $H$ and $S_1, S_2 \subseteq V(H) \setminus \{\theta_1, \dots, \theta_t\}$ are disjoint $s$-element subsets. The total number of such triples in $H$ is
+\begin{equation}\label{eq:denom-b}
+  \mathrm{denom}_b \;:=\; \frac{N!}{(N-t)!} \binom{N-t}{s}\binom{N-t-s}{s} \;=\; \frac{N!}{s!\, s!\, (N - L)!}.
+\end{equation}
+For $1 \le i, j \le d_b$, let $D_b^{(H)}(i, j)$ count those triples $(\theta, S_1, S_2)$ such that $\theta$ induces the exact labeled graph $\sigma$, the induced $\sigma$-flag on $\theta \cup S_1$ is isomorphic to $F_i$, and the induced $\sigma$-flag on $\theta \cup S_2$ is isomorphic to $F_j$. Clearly $D_b^{(H)}$ is a symmetric $d_b \times d_b$ non-negative integer matrix.
+
+\begin{lemma}[Exact finite sum-of-squares positivity]
+\label{lem:sos}
+Let $p \in \Delta(\cM_N)$ be the i.i.d.\ sampling distribution of Lemma~\ref{lem:outreg} for any finite oriented $\{\vecC_3, \dots, \vecC_k\}$-free graph $H_0$ on $M \ge 1$ vertices. For every type block $b = (t, m, \sigma)$ with $2m - t \le N$ and every integer matrix $W_b \in \Z^{r_b \times d_b}$, setting $Q_b := W_b^\top W_b \in \Z^{d_b \times d_b}$ gives
+\begin{equation}\label{eq:sos}
+  \sum_{H \in \cM_N} p_H \,\frac{1}{\mathrm{denom}_b}\,\bigl\langle Q_b, D_b^{(H)} \bigr\rangle \;\ge\; 0,
+\end{equation}
+where $\langle Q_b, D_b^{(H)} \rangle := \sum_{i=1}^{d_b} \sum_{j=1}^{d_b} (Q_b)_{ij} D_b^{(H)}(i, j)$.
+\end{lemma}
+
+\begin{proof}
+By permutation invariance of $\mathbf{X} = (X_1, \dots, X_N) \sim U(V_0^N)$, averaging over all $\mathrm{denom}_b$ triples $(\theta, S_1, S_2)$ equals the expectation for the single canonical choice $\theta^* = (1, \dots, t)$, $S_1^* = \{t+1, \dots, t+s\}$, and $S_2^* = \{t+s+1, \dots, t+2s\}$, which are pairwise disjoint subsets of $\{1, \dots, N\}$ since $t + 2s = L \le N$. Write $\mathbf{U} := (X_1, \dots, X_t)$, $\mathbf{Y}_1 := (X_{t+1}, \dots, X_{t+s})$, and $\mathbf{Y}_2 := (X_{t+s+1}, \dots, X_{t+2s})$. Let $\1_\sigma(\mathbf{U})$ indicate that the labeled graph induced by $\mathbf{U}$ on $\{1, \dots, t\}$ equals $\sigma$.
+
+For any $\mathbf{u} \in V_0^t$ with $\1_\sigma(\mathbf{u}) = 1$ and each $i \in \{1, \dots, d_b\}$, define the conditional flag probability
+\[
+  x_i(\mathbf{u}) \;:=\; \Prob_{\mathbf{Y} \sim U(V_0^s)}\!\bigl[\Gamma(\mathbf{u}, \mathbf{Y}) \cong_\sigma F_i\bigr] \in [0, 1],
+\]
+and assemble the column vector $x(\mathbf{u}) := (x_1(\mathbf{u}), \dots, x_{d_b}(\mathbf{u}))^\top \in \R^{d_b}$. Because $\mathbf{Y}_1$ and $\mathbf{Y}_2$ are conditionally independent and identically distributed given $\mathbf{U}$, every $(i, j)$ satisfies
+\begin{align*}
+  \sum_{H \in \cM_N} p_H \,\frac{D_b^{(H)}(i, j)}{\mathrm{denom}_b}
+  &\;=\; \E_{\mathbf{U}}\!\left[\1_\sigma(\mathbf{U}) \, \Prob_{\mathbf{Y}_1, \mathbf{Y}_2}\!\bigl(\Gamma(\mathbf{U}, \mathbf{Y}_1) \cong_\sigma F_i \text{ and } \Gamma(\mathbf{U}, \mathbf{Y}_2) \cong_\sigma F_j \;\big|\; \mathbf{U}\bigr)\right] \\
+  &\;=\; \E_{\mathbf{U}}\!\left[\1_\sigma(\mathbf{U})\, x_i(\mathbf{U})\, x_j(\mathbf{U})\right].
+\end{align*}
+Contracting against $Q_b = W_b^\top W_b$ therefore yields the exact identity
+\[
+  \sum_{H \in \cM_N} p_H \,\frac{\langle W_b^\top W_b, D_b^{(H)} \rangle}{\mathrm{denom}_b}
+  \;=\; \E_{\mathbf{U}}\!\left[\1_\sigma(\mathbf{U})\, x(\mathbf{U})^\top W_b^\top W_b \, x(\mathbf{U})\right]
+  \;=\; \E_{\mathbf{U}}\!\left[\1_\sigma(\mathbf{U})\, \bigl\|W_b\, x(\mathbf{U})\bigr\|_2^2\right] \;\ge\; 0. \qedhere
+\]
+\end{proof}
+
+Combining Lemmas~\ref{lem:blowup}, \ref{lem:outreg}, and~\ref{lem:sos} yields a purely finite integer contradiction principle valid for every $n \ge 1$ with zero asymptotic error terms.
+
+\begin{theorem}[Finite-integer contradiction principle]
+\label{thm:cert-principle}
+Fix integers $k \ge 3$, $N \ge 3$, positive integers $a, b, K \ge 1$ with $\alpha = a/b \in (0, 1)$, a finite collection $\mathcal{B}$ of type blocks $b' = (t, m, \sigma)$ satisfying $2m - t \le N$, an integer vector $y \in \Z^{\cFone}$, and integer Gram factors $W_{b'} \in \Z^{r_{b'} \times d_{b'}}$ ($b' \in \mathcal{B}$). Let
+\[
+  L_{\mathrm{den}} \;:=\; \operatorname{lcm}\!\Bigl(\{N(N-1)b\} \cup \{\mathrm{denom}_{b'} : b' \in \mathcal{B}\}\Bigr),
+\]
+and for each host $H \in \cM_N$ define the exact integer scaled dual slack
+\begin{equation}\label{eq:scaled-slack}
+  \tilde{S}(H) \;:=\; \frac{L_{\mathrm{den}}}{N(N-1)b} \sum_{F \in \cFone} y_F \bigl(b A_{F,H} - a B_{F,H}\bigr)
+  \;-\; \sum_{b' \in \mathcal{B}} \frac{L_{\mathrm{den}}}{\mathrm{denom}_{b'}}\,\bigl\langle W_{b'}^\top W_{b'},\, D_{b'}^{(H)} \bigr\rangle \;\in\; \Z.
+\end{equation}
+If $\tilde{S}(H) > 0$ for every $H \in \cM_N$, then every finite simple directed graph $G$ on $n \ge 1$ vertices with $\delta^+(G) \ge (a/b)\,n$ contains a directed cycle of length at most $k$.
+\end{theorem}
+
+\begin{proof}
+Suppose for contradiction that a finite simple digraph $G$ on $n \ge 1$ vertices satisfies $\delta^+(G) \ge (a/b)\,n$ and contains no directed cycle of length at most $k$. By Lemmas~\ref{lem:blowup} and~\ref{lem:outreg}, there exists $p \in \Delta(\cM_N)$ satisfying~\eqref{eq:outreg} for every $F \in \cFone$ and~\eqref{eq:sos} for every $b' \in \mathcal{B}$. Dividing~\eqref{eq:scaled-slack} by $K^2 L_{\mathrm{den}} > 0$ gives the normalized dual slack
+\[
+  S(H) \;:=\; \frac{\tilde{S}(H)}{K^2 L_{\mathrm{den}}}
+  \;=\; \frac{1}{K^2} \sum_{F \in \cFone} y_F \,\frac{A_{F,H} - \alpha B_{F,H}}{N(N-1)}
+  \;-\; \frac{1}{K^2} \sum_{b' \in \mathcal{B}} \frac{1}{\mathrm{denom}_{b'}}\,\bigl\langle W_{b'}^\top W_{b'},\, D_{b'}^{(H)} \bigr\rangle.
+\]
+Weighting by $p_H \ge 0$ ($\sum_H p_H = 1$) and applying~\eqref{eq:outreg} and~\eqref{eq:sos} yields
+\[
+  0 \;<\; \frac{\min_{H \in \cM_N} \tilde{S}(H)}{K^2 L_{\mathrm{den}}}
+  \;\le\; \sum_{H \in \cM_N} p_H\, S(H)
+  \;=\; 0 \;-\; \frac{1}{K^2} \sum_{b' \in \mathcal{B}} \sum_{H \in \cM_N} p_H \frac{\langle W_{b'}^\top W_{b'}, D_{b'}^{(H)} \rangle}{\mathrm{denom}_{b'}}
+  \;\le\; 0,
+\]
+a contradiction.
+\end{proof}
+
+\section{Exact Host Enumeration and Semidefinite System}
+\label{sec:system}
+
+\subsection{Host Enumeration and Cross-Checks}
+
+We enumerate $\cM_n$ inductively for $n = 2, 3, 4, 5, 6$ by extending each $(n-1)$-vertex host by one vertex with all $3^{n-1}$ arc orientations (absent, outgoing, incoming), rejecting any extension creating a directed cycle of length at most $k$ through the new vertex, and deduplicating up to isomorphism. Table~\ref{tab:hosts} reports the exact host cardinalities for $k = 3, 4, 5, 6, 7$.
+
+\begin{table}[ht]
+\centering
+\caption{Exact numbers of non-isomorphic oriented graphs on $n$ vertices with no directed cycle of length at most $k$.}
+\label{tab:hosts}
+\footnotesize
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+Order $n$ & $k = 3$ & $k = 4$ & $k = 5$ & $k = 6$ & $k = 7$ ($\{\vecC_3,\dots,\vecC_7\}$-free) & Reduction ($k = 6 \to k = 7$) \\
+\midrule
+2 & 2 & 2 & 2 & 2 & \textbf{2} & $0$ \\
+3 & 6 & 6 & 6 & 6 & \textbf{6} & $0$ \\
+4 & 32 & 31 & 31 & 31 & \textbf{31} & $0$ \\
+5 & 317 & 303 & 302 & 302 & \textbf{302} & $0$ \\
+6 & 6{,}583 & 6{,}003 & 5{,}985 & 5{,}984 & \textbf{5{,}984} & $0$ ($\vecC_7$ has $7 > 6$ vertices) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two independent checks confirm the enumeration:
+\begin{enumerate}
+  \item Because $\vecC_7$ has $7$ vertices, no $6$-vertex oriented graph can contain $\vecC_7$; hence $|\cM_6| = 5{,}984$ for $k = 7$ (identical to $k = 6$, and a $9.10\%$ reduction from the $6{,}583$ triangle-free oriented graphs of $k = 3$~\cite{HKN2017,Uyar2026}).
+  \item In Section~\ref{sec:verification}, our independent C++17 verifier enumerates $\cM_6$ ($k = 7$) via brute-force $6!$-permutation canonicalization with explicit all-pairs directed girth verification (zero color-refinement heuristics), confirming both the exact cardinality $5{,}984$ and a strict $5{,}984$-to-$5{,}984$ bijection with the $1$-WL canonical host list.
+\end{enumerate}
+
+\subsection{Flag-Algebra SDP Architecture}
+
+For $N = 6$ and $k = 7$, we include all $5$-vertex $1$-flags $\cFone$ in the out-regularity equality system and all isomorphism classes of types $\sigma$ on $t$ vertices for every pair $(t, m)$ with $t \ge 0$, $m > t$, and $2m - t \le 6$ (keeping maximal $m$ for each $t$). This yields $|\cFone| = 1{,}372$ out-regularity equations and $41$ PSD moment blocks ($\sum d_b = 2{,}084$, $\sum \binom{d_b+1}{2} = 61{,}791$). Table~\ref{tab:blocks-n6} details all $41$ PSD moment blocks at $N = 6, k = 7$.
+
+\begin{table}[ht]
+\centering
+\caption{Block-by-block breakdown of the $41$ PSD moment blocks in the $N = 6, k = 7$ system.}
+\label{tab:blocks-n6}
+\footnotesize
+\begin{tabular}{@{}ccrrrrl@{}}
+\toprule
+Type size $t$ & Flag size $m$ & $s = m - t$ & $\mathrm{denom}_b$ & Blocks & $\sum d_b$ & Individual block dimensions $d_b$ \\
+\midrule
+0 & 3 & 3 & 20 & 1 & 6 & $\{6\}$ \\
+1 & 3 & 2 & 180 & 1 & 14 & $\{14\}$ \\
+2 & 4 & 2 & 180 & 2 & 196 & $\{108, 88\}$ \\
+3 & 4 & 1 & 720 & 6 & 135 & $\{27, 24, 22, 22, 20, 20\}$ \\
+4 & 5 & 1 & 720 & 31 & 1{,}733 & $31$ types, $d_b \in [48, 81]$ \\
+\midrule
+\textbf{Total} & & & & \textbf{41} & \textbf{2{,}084} & $\sum_{b} \binom{d_b+1}{2} = 61{,}791$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{SDP Threshold Search and Exact Integer Gram Rounding}
+\label{sec:rounding}
+
+For a candidate threshold $\alpha = a/b$, we solve the dual feasibility SDP seeking $y \in \R^{|\cFone|}$ and symmetric $Q_b \succeq 0$ ($b \in \mathcal{B}$) maximizing the worst-case host margin
+\[
+  \max_{y,\, Q_b \succeq 0}\; \min_{H \in \cM_6}
+  \left( \sum_{F \in \cFone} y_F \frac{A_{F,H} - \alpha B_{F,H}}{30}
+       - \sum_{b \in \mathcal{B}} \frac{1}{\mathrm{denom}_b}\bigl\langle Q_b, D_b^{(H)} \bigr\rangle \right)
+\]
+subject to a bounded dual normalization, using CSDP~6.2.0~\cite{Borchers1999} on the sparse SDPA formulation.
+
+\subsection{Manifestly PSD Exact-Integer Gram Rounding}
+
+Floating-point SDP outputs carry no proof obligation; they act solely as an untrusted oracle to produce an exact integer witness. Given a numerical dual solution $(y, \{Q_b\}_{b \in \mathcal{B}})$ and the integer scale factor $K = 10^{13}$:
+\begin{enumerate}
+  \item For each block $b \in \mathcal{B}$, symmetrize $Q_b^{\mathrm{sym}} = \frac{1}{2}(Q_b + Q_b^\top)$ and compute its spectral decomposition $Q_b^{\mathrm{sym}} = \sum_{j=1}^{d_b} \lambda_j v_j v_j^\top$.
+  \item Retain only strictly positive eigenpairs ($\lambda_j > 10^{-16}$), form $L_b = \operatorname{diag}(\sqrt{\lambda_j})\,V_b^\top \in \R^{r_b \times d_b}$, and round entrywise to an integer matrix $W_b := \operatorname{round}(K L_b) \in \Z^{r_b \times d_b}$.
+  \item Round the linear dual multipliers to $y_{\mathrm{int}} := \operatorname{round}(K^2 y) \in \Z^{|\cFone|}$.
+\end{enumerate}
+Because every certified block matrix is defined algebraically as $Q_b^{\mathrm{int}} := W_b^\top W_b \in \Z^{d_b \times d_b}$, positive semidefiniteness holds unconditionally as an algebraic identity ($x^\top W_b^\top W_b x = \|W_b x\|_2^2 \ge 0$), eliminating any need for Cholesky pivoting or floating-point eigenvalue certification during verification.
+
+For our certificate at $\alpha = 19609/100000$ ($K = 10^{13}$), the common denominator is
+\[
+  L_{\mathrm{den}} \;=\; \operatorname{lcm}(30 \cdot 100{,}000,\, 20,\, 180,\, 720) \;=\; 9{,}000{,}000,
+  \qquad K^2 L_{\mathrm{den}} \;=\; 9 \times 10^{32}.
+\]
+The certificate stores $1{,}372$ integers in $y_{\mathrm{int}}$ ($\max |y_F| = 113{,}431{,}935{,}598{,}976{,}223{,}412{,}224 \approx 1.13 \times 10^{23}$) and $41$ full-rank integer factors $W_b$ totaling $2{,}084$ rows and $114{,}700$ nonzero entries ($\max |(W_b)_{ij}| = 873{,}040{,}362{,}325 \approx 8.73 \times 10^{11}$) in $1{,}412{,}707$ bytes ($\approx 1.41\,\mathrm{MB}$). Table~\ref{tab:certs} summarizes the dual-verified certificate produced in this work.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the $N = 6, k = 7$ exact-integer Gram-factored certificate verified in Python and C++17/GMP.}
+\label{tab:certs}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcrrrrl@{}}
+\toprule
+Certificate File & $N$ & $\alpha = a/b$ & $K$ & Size & Min Margin & FNV1a-64 Digest \\
+\midrule
+\sha{cert\_k7\_n6\_19609\_100000.json} & 6 & \textbf{19609/100000} & $10^{13}$ & $1.41\,\mathrm{MB}$ & $1.8824 \times 10^{-10}$ & \sha{0x27fc4666ce5000b4} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Independent Dual Zero-Float Verification and Receipts}
+\label{sec:verification}
+
+To ensure that the proof of Theorem~\ref{thm:main} rests on a minimal, independently audited trusted computing base with zero floating-point arithmetic, we executed two independent $(N, k)$-parameterized zero-float verifiers against \code{cert\us k7\us n6\us 19609\us 100000.json}:
+
+\begin{enumerate}
+  \item \textbf{Standalone AST-audited Python verifier (\code{verify\us zero\us float\us k7.py}):}
+  Invoked in isolated, site-free mode (\code{python3 -I -S}), using solely the Python standard library (\code{ast}, \code{collections}, \code{fractions}, \code{itertools}, \code{json}, \code{sys}). Before parsing the certificate, it parses its own source AST to reject any floating-point literal, any \code{float()} call, and any numeric library import (\code{numpy}, \code{scipy}, \code{math}, \code{clarabel}, \code{cvxpy}, \code{scs}, \code{sympy}). It then independently enumerates all $5{,}984$ hosts, builds the exact $(A, B)$ and $D_b^{(H)}$ integer tables from first principles, checks \code{type(v) is int} on every certificate entry, forms $Q_b^{\mathrm{int}} = W_b^\top W_b$ in arbitrary-precision Python integers, and verifies $\tilde{S}(H) > 0$ for every $H \in \cM_6$.
+
+  \item \textbf{Independent C++17/GMP UBSan/ASan dual-verifier (\code{verify\us dual\us cpp\us k7.cpp}):}
+  A self-contained C++17 implementation linked with GNU GMP (\code{mpz\us class}, \code{mpq\us class}) and compiled under strict warning and sanitizer flags (\code{-std=c++17}, \code{-O2}, \code{-Wall}, \code{-Wextra}, \code{-Werror}, \code{-fsanitize=address,undefined}, and \code{-fno-omit-frame-pointer}). It contains zero floating-point types or operations anywhere in its source and parses the certificate with a custom exact-integer JSON parser that rejects decimal points and scientific notation. It replaces $1$-WL host and flag canonicalization with \emph{brute-force $6!$-permutation host enumeration} (explicitly checking absence of self-loops and directed cycles of lengths $2, 3, 4, 5, 6, 7$ from every vertex of every host), proves a $5{,}984$-to-$5{,}984$ bijection with the certificate's host ordering, builds all out-regularity and $41$-block flag tables via \emph{brute-force $(m-t)!$-permutation flag canonicalization}, and evaluates every $\tilde{S}(H)$ in arbitrary-precision GMP arithmetic with zero ASan or UBSan diagnostics.
+\end{enumerate}
+
+\subsection{Exact Agreement and Mandatory Negative Mutation Tests}
+
+On \code{cert\us k7\us n6\us 19609\us 100000.json}, both independent verifiers agree byte-for-byte on every single one of the $5{,}984$ arbitrary-precision host slacks ($0$ disagreements; identical FNV1a-64 digest \sha{0x27fc4666ce5000b4}):
+\begin{align*}
+  \min_{H \in \cM_6} \tilde{S}(H) &\;=\; 169{,}413{,}930{,}196{,}359{,}189{,}037{,}776 \;>\; 0, \\
+  \max_{H \in \cM_6} \tilde{S}(H) &\;=\; 36{,}532{,}504{,}816{,}955{,}787{,}219{,}186{,}591{,}088, \\
+  \min_{H \in \cM_6} S(H) &\;=\; \frac{1{,}176{,}485{,}626{,}363{,}605{,}479{,}429}{6{,}250{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000{,}000} \;\approx\; 1.882377 \times 10^{-10}.
+\end{align*}
+By Theorem~\ref{thm:cert-principle}, this completes the unconditional proof of Theorem~\ref{thm:main}.
+
+To rule out vacuous pass paths, both verifiers implement a mandatory negative mutation flag (\code{--mutate}) that perturbs a single certificate entry by negating $y_{\mathrm{int}}[0]$ (flipping $-7{,}572{,}582{,}863{,}912{,}904{,}425{,}472$ to its opposite). Under \code{--mutate}, both verifiers independently report $5{,}978/5{,}984$ positive hosts ($6/5{,}984$ failing hosts) with exact minimum scaled slack
+\[
+  \min_{H \in \cM_6} \tilde{S}_{\mathrm{mut}}(H) \;=\; -26{,}727{,}863{,}328{,}659{,}704{,}467{,}796{,}240{,}320 \;<\; 0,
+\]
+identical mutated FNV1a-64 digest \sha{0x62fa8b8b792bcd1b}, and immediate failure with exit code~$1$.
+
+\subsection{Cryptographic Receipts and Replay Commands}
+
+Table~\ref{tab:sha} records the SHA-256 digests of the standalone verifiers, SDP builders, and exact-integer certificate.
+
+\begin{table}[ht]
+\centering
+\caption{SHA-256 cryptographic receipts for the verifiers, builders, and exact-integer certificate.}
+\label{tab:sha}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Artifact & SHA-256 Digest \\
+\midrule
+\sha{cert\_k7\_n6\_19609\_100000.json} & \sha{70430f7d9401cda1b886b3b73178e0a06dcce93be9a68c772f5f4d3361faa20b} \\
+\sha{verify\_zero\_float\_k7.py} & \sha{52d1facc90ace26654d4ea0f3a1753e8272cf0bf566efdc368f1dc807ecf1bb8} \\
+\sha{verify\_dual\_cpp\_k7.cpp} & \sha{f7b690a20664f4dfdc05c39444b289af92d371d5f5fe6246e2b361b596c5d88f} \\
+\sha{enumerate\_hosts.py} & \sha{158fb33b20af1e36592bd1e901a92a1b046ec79fa8bbaefd98727b186dbcf4c4} \\
+\sha{flag\_algebra\_ch.py} & \sha{1db630b897c729627f1fe18554da576c8885c767e15513b51f0461500a22d9fe} \\
+\sha{certify\_k7.py} & \sha{19b8850c5ffad49ba074d9aca86b8bd7013f376983cf8447ab56bcb8d7324142} \\
+\sha{run\_n6\_csdp\_k7.py} & \sha{c8e86a8c0c3799ad30f05a76da8bf7732b0a11d68fc4d20c3557605c18cfb1a5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Independent replay requires only standard tools:
+{\footnotesize
+\begin{verbatim}
+python3 -I -S verify_zero_float_k7.py cert_k7_n6_19609_100000.json
+python3 -I -S verify_zero_float_k7.py cert_k7_n6_19609_100000.json --mutate  # exits 1
+
+clang++ -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined \
+  -fno-omit-frame-pointer verify_dual_cpp_k7.cpp -lgmpxx -lgmp -o verify_dual_cpp_k7
+./verify_dual_cpp_k7 cert_k7_n6_19609_100000.json
+./verify_dual_cpp_k7 cert_k7_n6_19609_100000.json --mutate                   # exits 1
+\end{verbatim}
+}
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+Two natural directions follow from Theorem~\ref{thm:main}. First, pushing substantially below $0.19609$ toward $1/7 \approx 0.14286$ will benefit from order-$7$ flag algebras ($N = 7$), where forbidding $\vecC_7$ strictly reduces the host set $\cM_7$ and automorphism-group invariant block diagonalization keeps the SDP tractable. Second, as noted for $k = 4, 5, 6$ in~\cite{Garman2026k4,Garman2026k5,Garman2026k6}, the elementary finite blowup and i.i.d.\ sampling proof of Theorem~\ref{thm:cert-principle} coupled with the $1.41\,\mathrm{MB}$ pure-integer Gram witness transfers directly to a kernel-checked Lean~4 formalization without measure-theoretic flag-algebra machinery, following~\cite{Uyar2026}.
+
+\section*{Data and Code Availability}
+
+The exact-integer certificate (\code{cert\us k7\us n6\us 19609\us 100000.json}), standalone zero-float verifiers (\code{verify\us zero\us float\us k7.py} and \code{verify\us dual\us cpp\us k7.cpp}), and SDP builders (\code{enumerate\us hosts.py}, \code{flag\us algebra\us ch.py}, \code{certify\us k7.py}, \code{run\us n6\us csdp\us k7.py}) are archived under \code{2027-09-\allowbreak caccetta-\allowbreak haggkvist-\allowbreak k7/} in the public repository (commit \code{f2c4579ca23f26819b0a40da23ddbe83c0e952ff}), matching every SHA-256 digest in Table~\ref{tab:sha}:
+\begin{center}
+\small\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
+\end{center}
+
+{\small
+\begin{thebibliography}{10}\setlength{\itemsep}{2pt}
+
+\bibitem{Borchers1999}
+B.~Borchers,
+\emph{CSDP, a C library for semidefinite programming},
+Optimization Methods and Software \textbf{11} (1999), 613--623.
+
+\bibitem{CH1978}
+L.~Caccetta and R.~H\"aggkvist,
+\emph{On minimal digraphs with given girth},
+Proceedings of the Ninth Southeastern Conference on Combinatorics, Graph Theory, and Computing (Boca Raton, FL, 1978), Congressus Numerantium \textbf{XXI}, Utilitas Mathematica, Winnipeg, 1978, pp.~181--187.
+
+\bibitem{Garman2026k4}
+D.~Garman,
+\emph{An unconditional flag-algebra bound of $1047/4000$ for the Caccetta--H\"aggkvist conjecture at $k = 4$},
+BeaconLight Research preprint, December 2026, \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} (\code{2027-06-caccetta-\allowbreak haggkvist-k4/}).
+
+\bibitem{Garman2026k5}
+D.~Garman,
+\emph{An unconditional flag-algebra bound of $22107/100000$ for the Caccetta--H\"aggkvist conjecture at $k = 5$},
+BeaconLight Research preprint, December 2026, \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} (\code{2027-07-caccetta-\allowbreak haggkvist-k5/}).
+
+\bibitem{Garman2026k6}
+D.~Garman,
+\emph{An unconditional flag-algebra bound of $4909/25000$ for the Caccetta--H\"aggkvist conjecture at $k = 6$},
+BeaconLight Research preprint, December 2026, \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} (\code{2027-08-caccetta-\allowbreak haggkvist-k6/}).
+
+\bibitem{HKN2017}
+J.~Hladk\'y, D.~Kr\'a\v{l}, and S.~Norin,
+\emph{Counting flags in triangle-free digraphs},
+Combinatorica \textbf{37} (2017), no.~1, 49--76.
+
+\bibitem{ILY2020}
+D.~Ismailescu, J.~Lee, and A.~Yang,
+\emph{Outdegree conditions forcing short cycles in digraphs},
+arXiv:2008.09171 [math.CO], 2020.
+
+\bibitem{Razborov2007}
+A.~A.~Razborov,
+\emph{Flag algebras},
+Journal of Symbolic Logic \textbf{72} (2007), no.~4, 1239--1282.
+
+\bibitem{Razborov2013}
+A.~A.~Razborov,
+\emph{On the Caccetta--H\"aggkvist conjecture with forbidden subgraphs},
+Journal of Graph Theory \textbf{74} (2013), no.~2, 236--248.
+
+\bibitem{Shen1998}
+J.~Shen,
+\emph{Directed triangles in digraphs},
+Journal of Combinatorial Theory, Series B \textbf{74} (1998), no.~2, 405--407.
+
+\bibitem{Shen2002}
+J.~Shen,
+\emph{On the Caccetta--H\"aggkvist conjecture},
+Graphs and Combinatorics \textbf{18} (2002), no.~3, 645--654.
+
+\bibitem{Uyar2026}
+A.~Uyar,
+\emph{A Lean~4-verified all-orders bound of $1453/4292$ for the Caccetta--H\"aggkvist conjecture},
+2026, \url{https://aliuyar.dev}.
+
+\end{thebibliography}
+}
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial archival release proving the unconditional all-orders bound $\delta^+(G) \ge (19609/100000)n = 0.19609n$ for $k = 7$, with exact-integer certificate and dual Python/C++17+GMP zero-float verifiers pinned to commit \texttt{f2c4579ca23f26819b0a40da23ddbe83c0e952ff}.
+\end{itemize}
+}
+\end{document}
