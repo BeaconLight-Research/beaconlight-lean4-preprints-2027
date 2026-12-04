@@ -1,10 +1,12 @@
 # Partial Sums of Upper Laplacian Eigenvalues in Simplicial Complexes
 
-- **Author:** Drew Garman (BeaconLight Research)
+- **Author:** Drew Garman (BeaconLight Research, Phoenix, AZ · `dru@drewgarman.dev`)
+- **Date:** December 2026
+- **Canonical Preprint Archive:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-03-alan-lew-conjecture-1-5/`, commit `COMMIT_SHA_PIN_PENDING`)
 - **arXiv Category:** `math.CO`
 - **MSC2020:** `05C50`, `05E45`
 - **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)
-- **Lean 4.33.1 Module:** [`AlanLewConj15.lean`](AlanLewConj15.lean) (12 theorems; `Std`-only, zero Mathlib; `0 sorry`, `0 native_decide`, standard axioms only; SHA-256 `58d46dbf07b4ac76b86a78657df92e50b4de5a1751424d27e56e00923658e385`)
+- **Lean 4.33.1 Module:** [`AlanLewConj15.lean`](AlanLewConj15.lean) (pinned via [`lean-toolchain`](lean-toolchain) to `leanprover/lean4:v4.33.1`; 12 theorems; `Std`-only, zero Mathlib; `0 sorry`, `0 native_decide`, `#print axioms` audited on 12/12 theorems, standard axioms only; SHA-256 `7cf6aa2eb25eb10e7cf16f01cc8f3407ab01789fcaf575335b53a4710f16e549`)
 
 ## Main Theorem Statements
 
@@ -19,12 +21,12 @@
 
 - A. Lew (2025), *Sums of Laplacian eigenvalues and sums of degrees*, `arXiv:2508.04209` (Conjecture 1.5; Proposition 7.3 on extremal lifting; Proposition 7.4 on $k = 1$).
 - R. Abebe and J. Pfeffer (2012), *On the partial sum of the Laplacian eigenvalues of abstract simplicial complexes*; R. Abebe (2019), *A conjectural Brouwer inequality for higher-dimensional Laplacian spectra*, `arXiv:1907.07541`.
-- P. K. Kothari and S. Tudose (2026), *On Brouwer's Laplacian conjecture*, `arXiv:2606.12197` (graph case $r = 1$).
+- P. K. Kothari and S. Tudose (2026), *On Brouwer's Laplacian conjecture*, `arXiv:2606.12197` (complete resolution of the graph case $r = 1$ for all simple graphs and all $1 \le k \le n$).
 
 ## Scope (Unconditional vs. Conditional / External)
 
 - **Unconditional (proved in `main.tex`):** The integer face cutoff $m \le N(k)$ (Theorem 1), abstract signed-matrix sharpness at index $k = 5, m = 10$ and $m \ge 11$ violation (Theorem 2), Johnson-graph simplicial non-realizability of complete ridge-adjacency conference signings (Proposition 1), the bounded ridge-degree criterion (Corollary 1), and the vertex-count moment comparison for $k \ge R = \binom{v-1}{r}$.
-- **Lean 4.33.1 scope (`AlanLewConj15.lean`):** Formalizes the scalar arithmetic checks for Theorems 1–2, Corollary 1, the finite $10 \times 10$ conference matrix identities, and the conditional ledger-start ratio `cutoff_bound` ($K \le \texttt{certifiedStart}(r+1) \implies 7K \le 12(r+1)$). Spectral interpretations and Johnson-graph realizability are proved in `main.tex`.
+- **Lean 4.33.1 scope (`AlanLewConj15.lean`):** Formalizes the **$k = 5$ instance** of Theorem 1 (`ten_faces`, giving $N(5) = 10$ and $11 > N(5)$) and the $k = 5$ finite $10 \times 10$ conference-matrix and extension-barrier checks of Theorem 2 (`conference`, `trace_and_row`, `equality_five`, `extension_barrier`), the general $(r, \Delta, k, x, b)$ scalar arithmetic of Corollary 1 (`ridge_charge`, `ridge_square`, `theoremC`), and the conditional ledger-start ratio `cutoff_bound` ($K \le \texttt{certifiedStart}(r+1) \implies 7K \le 12(r+1)$). The general-$k$ analytical proof of Theorem 1, spectral interpretations, and Johnson-graph realizability (Proposition 1) are proved in `main.tex`.
 - **External companion archive (`BeaconLight-Research/alan-lew-conjecture-1-5`, rev. `375e313d94c7`):** Contains separate Lean reductions ($k=1,2$), finite computational sweeps, and pending audit items (such as $r=5$ count-cell sweeps and $12/7$ spectral coverage) whose inputs are external to this manuscript and not claimed as self-contained theorems here.
 - **Open:** Full resolution of Lew's Conjecture 1.5 for general simplicial complexes with $m > N(k)$ remains open.
 

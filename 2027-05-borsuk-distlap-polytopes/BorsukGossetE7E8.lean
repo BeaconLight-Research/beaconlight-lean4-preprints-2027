@@ -331,3 +331,42 @@ theorem borsuk_antipodal_2coloring :
 end GossetE8
 
 end BorsukGossetE7E8
+
+#print axioms BorsukGossetE7E8.choose_add_two_three
+#print axioms BorsukGossetE7E8.sum_take_replicate
+#print axioms BorsukGossetE7E8.sum_take_zero_singleton
+#print axioms BorsukGossetE7E8.huang_threshold_d3_exact
+#print axioms BorsukGossetE7E8.GossetE7.partialSum_eq_partialSumFast
+#print axioms BorsukGossetE7E8.GossetE7.bound_eq_boundFast
+#print axioms BorsukGossetE7E8.GossetE7.slack_eq_slackFast
+#print axioms BorsukGossetE7E8.GossetE7.shell_totals
+#print axioms BorsukGossetE7E8.GossetE7.multiplicity_sum
+#print axioms BorsukGossetE7E8.GossetE7.eigenvalue_sum_identity
+#print axioms BorsukGossetE7E8.GossetE7.frobenius_trace
+#print axioms BorsukGossetE7E8.GossetE7.all_ranks_strict_fast
+#print axioms BorsukGossetE7E8.GossetE7.all_ranks_strict
+#print axioms BorsukGossetE7E8.GossetE7.all_ranks_le
+#print axioms BorsukGossetE7E8.GossetE7.rank_twelve
+#print axioms BorsukGossetE7E8.GossetE7.min_slack_le_fast
+#print axioms BorsukGossetE7E8.GossetE7.min_slack_le
+#print axioms BorsukGossetE7E8.GossetE7.unique_minimum_fast
+#print axioms BorsukGossetE7E8.GossetE7.unique_minimum
+#print axioms BorsukGossetE7E8.GossetE7.huang_margin
+#print axioms BorsukGossetE7E8.GossetE7.borsuk_antipodal_2coloring
+#print axioms BorsukGossetE7E8.GossetE8.partialSum_eq_partialSumFast
+#print axioms BorsukGossetE7E8.GossetE8.bound_eq_boundFast
+#print axioms BorsukGossetE7E8.GossetE8.slack_eq_slackFast
+#print axioms BorsukGossetE7E8.GossetE8.shell_totals
+#print axioms BorsukGossetE7E8.GossetE8.multiplicity_sum
+#print axioms BorsukGossetE7E8.GossetE8.eigenvalue_sum_identity
+#print axioms BorsukGossetE7E8.GossetE8.frobenius_trace
+#print axioms BorsukGossetE7E8.GossetE8.all_ranks_strict_fast
+#print axioms BorsukGossetE7E8.GossetE8.all_ranks_strict
+#print axioms BorsukGossetE7E8.GossetE8.all_ranks_le
+#print axioms BorsukGossetE7E8.GossetE8.rank_twenty_eight
+#print axioms BorsukGossetE7E8.GossetE8.min_slack_le_fast
+#print axioms BorsukGossetE7E8.GossetE8.min_slack_le
+#print axioms BorsukGossetE7E8.GossetE8.unique_minimum_fast
+#print axioms BorsukGossetE7E8.GossetE8.unique_minimum
+#print axioms BorsukGossetE7E8.GossetE8.huang_margin
+#print axioms BorsukGossetE7E8.GossetE8.borsuk_antipodal_2coloring

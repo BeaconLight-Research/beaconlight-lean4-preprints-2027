@@ -34,3 +34,9 @@ theorem unique_minimum : ∀ i : Fin 24, i.val + 1 ≠ 8 → 244 < slack (i.val 
   decide
 
 end BorsukDistLap
+
+#print axioms BorsukDistLap.shell_totals
+#print axioms BorsukDistLap.spectral_totals
+#print axioms BorsukDistLap.all_ranks_strict
+#print axioms BorsukDistLap.rank_eight
+#print axioms BorsukDistLap.unique_minimum

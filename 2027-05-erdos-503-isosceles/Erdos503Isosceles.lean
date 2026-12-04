@@ -1,15 +1,18 @@
 /-
 Erdős Problem 503: Isosceles Sets in Euclidean Space
-Kernel-verified in Lean 4.33.1 with Mathlib (complete proofs, kernel-checked, standard axioms only).
+Kernel-verified in Lean 4.35.0 with Mathlib (complete proofs, kernel-checked, standard axioms only).
 
-Matches the exact definitions and theorem signatures of
-`FormalConjectures/ErdosProblems/503.lean` and `FormalConjecturesForMathlib/Geometry/2d.lean`:
-- `erdos_503.variants.lower_bound`:
-    `(n + 1).choose 2 ≤ sSup {(A.ncard) | (A : Set (ℝ^n)) (_hA : A.IsIsosceles)}`
-- Tighter general lower bound `(n + 1).choose 2 + 1` (simplex edge midpoints + centroid)
-- Exact `R8` lower bound `45 ≤ sSup ...` (Lisoněk's purely rational 45-point 2-distance set in `ℚ^9`,
+Self-contained formalization defining local copies of `Set.IsIsosceles` and `ℝ^n` (without importing
+`FormalConjecturesUtil`). Note: upstream `google-deepmind/formal-conjectures` removed `sSup` from
+`erdos_503.variants.lower_bound` on 2026-11-01 (PR #6951) in favor of an existential statement;
+this module proves both the existential witnesses (`simplex_midpoints_isosceles`,
+`simplex_midpoints_plus_centroid_isosceles`, `exists_isosceles_R6_28`, `exists_isosceles_R8_45`)
+and the pre-PR-#6951 `sSup` lower bounds (enabled unconditionally by `isosceles_ncard_le`, which
+proves `A.Finite ∧ A.ncard ≤ 2 * ((n + 1) ^ 2 + 1) ^ (n + 1)`, and `isosceles_bddAbove`):
+- General lower bounds: `C(n+1, 2)` and `C(n+1, 2) + 1` (simplex edge midpoints + centroid)
+- Exact `R8` lower bound `45` (Lisoněk's purely rational 45-point 2-distance set in `ℚ^9`,
     matching Blokhuis's tight `Nat.choose 10 2 = 45` upper bound)
-- Exact `R6` lower bound `28 ≤ sSup ...` (Schläfli `2_{21}` 27-point spherical 2-distance set + center,
+- Exact `R6` lower bound `28` (Schläfli `2_{21}` 27-point spherical 2-distance set + center,
     matching Blokhuis's tight `Nat.choose 8 2 = 28` upper bound)
 -/
 
@@ -228,11 +231,11 @@ lemma collinear_equidist_not_three_distinct {m : ℕ} {y₁ y₂ y₃ b : ℝ^m}
       exact Or.inr (Or.inr (sub_eq_zero.mp hc).symm)
 
 /-- A map from a set `A` into a finite type `β` whose fibers have size at most 2 implies
-`A.ncard ≤ 2 * Fintype.card β`. -/
+`A.Finite` and `A.ncard ≤ 2 * Fintype.card β`. -/
 lemma ncard_le_two_mul_of_fiber_le_two {α β : Type*} [Fintype β] {A : Set α} (φ : α → β)
     (hfib : ∀ y₁ ∈ A, ∀ y₂ ∈ A, ∀ y₃ ∈ A,
       φ y₁ = φ y₂ → φ y₁ = φ y₃ → y₁ = y₂ ∨ y₂ = y₃ ∨ y₁ = y₃) :
-    A.ncard ≤ 2 * Fintype.card β := by
+    A.Finite ∧ A.ncard ≤ 2 * Fintype.card β := by
   classical
   have hfin_fib : ∀ g : β, ({y ∈ A | φ y = g}).Finite ∧ ({y ∈ A | φ y = g}).ncard ≤ 2 := by
     intro g
@@ -280,6 +283,7 @@ lemma ncard_le_two_mul_of_fiber_le_two {α β : Type*} [Fintype β] {A : Set α}
     congr 1
     ext x
     simp [F]
+  refine ⟨hA_fin, ?_⟩
   rw [hF_card]
   have hF_le : F.card ≤ ∑ g : β, (F.filter fun y => φ y = g).card := by
     have : F = Finset.univ.biUnion (fun g : β => F.filter fun y => φ y = g) := by
@@ -297,10 +301,12 @@ lemma ncard_le_two_mul_of_fiber_le_two {α β : Type*} [Fintype β] {A : Set α}
       exact (hfin_fib g).2
     _ = 2 * Fintype.card β := by simp [mul_comm]
 
-/-- Every isosceles set in `ℝ^n` has cardinality bounded above by `2 * ((n + 1) ^ 2 + 1) ^ (n + 1)`.
-This elementary affine-basis + distance-pattern proof establishes `BddAbove` for `le_csSup`. -/
+/-- Every isosceles set in `ℝ^n` is finite and has cardinality bounded above by
+`2 * ((n + 1) ^ 2 + 1) ^ (n + 1)`.
+This elementary affine-basis + distance-pattern proof establishes both `A.Finite`
+and `BddAbove` for `le_csSup`. -/
 theorem isosceles_ncard_le (n : ℕ) (A : Set (ℝ^n)) (hA : Erdos503.Set.IsIsosceles A) :
-    A.ncard ≤ 2 * ((n + 1) ^ 2 + 1) ^ (n + 1) := by
+    A.Finite ∧ A.ncard ≤ 2 * ((n + 1) ^ 2 + 1) ^ (n + 1) := by
   classical
   obtain ⟨⟨a₀, ha₀⟩⟩ := hA.1
   let S : Set (ℝ^n) := (fun x => x - a₀) '' A
@@ -514,8 +520,10 @@ theorem isosceles_ncard_le (n : ℕ) (A : Set (ℝ^n)) (hA : Erdos503.Set.IsIsos
           have hd12 : dist y₁ b₁.1 = dist y₂ b₁.1 := hsome_eq y₁ y₂ b₁ (congrFun h12 b₁) hb₁_some
           have hd13 : dist y₁ b₁.1 = dist y₃ b₁.1 := hsome_eq y₁ y₃ b₁ (congrFun h13 b₁) hb₁_some
           exact collinear_equidist_not_three_distinct hc hd12 hd13
+  have hbound := ncard_le_two_mul_of_fiber_le_two φ hfib
+  refine ⟨hbound.1, ?_⟩
   calc A.ncard
-      ≤ 2 * Fintype.card (B₀ → Option D) := ncard_le_two_mul_of_fiber_le_two φ hfib
+      ≤ 2 * Fintype.card (B₀ → Option D) := hbound.2
     _ = 2 * (D.card + 1) ^ B₀.card := by
       simp [Fintype.card_option]
     _ ≤ 2 * ((n + 1) ^ 2 + 1) ^ (n + 1) := by
@@ -530,7 +538,7 @@ theorem isosceles_bddAbove (n : ℕ) :
     BddAbove {(A.ncard) | (A : Set (ℝ^n)) (_hA : Erdos503.Set.IsIsosceles A)} := by
   refine ⟨2 * ((n + 1) ^ 2 + 1) ^ (n + 1), ?_⟩
   rintro m ⟨A, hA, rfl⟩
-  exact isosceles_ncard_le n A hA
+  exact (isosceles_ncard_le n A hA).2
 
 /-! ## Part 1: General Dimension Lower Bounds — `C(n+1, 2)` and `C(n+1, 2) + 1` -/
 
@@ -727,12 +735,21 @@ theorem erdos_503.variants.lower_bound_plus_one (n : ℕ) :
   obtain ⟨A, hA, hcard⟩ := simplex_midpoints_plus_centroid_isosceles n
   exact le_csSup (isosceles_bddAbove n) ⟨A, hA, hcard⟩
 
-/-- Exact signature of `erdos_503.variants.lower_bound` from
-`FormalConjectures/ErdosProblems/503.lean`. -/
+/-- Pre-PR-#6951 `sSup` lower bound corresponding to `erdos_503.variants.lower_bound`;
+note that upstream `FormalConjectures/ErdosProblems/503.lean` replaced `sSup` with an existential
+witness in PR #6951 (2026-11-01), which is directly witnessed by
+`simplex_midpoints_plus_centroid_isosceles`. -/
 theorem erdos_503.variants.lower_bound (n : ℕ) :
     (n + 1).choose 2 ≤
       sSup {(A.ncard) | (A : Set (ℝ^n)) (_hA : Erdos503.Set.IsIsosceles A)} :=
   le_trans (Nat.le_succ _) (erdos_503.variants.lower_bound_plus_one n)
+
+/-- Post-PR-#6951 existential form matching current `FormalConjectures/ErdosProblems/503.lean`
+(modulo local `Set.IsIsosceles` and `ℝ^n` definitions). -/
+theorem erdos_503.variants.lower_bound_exists (n : ℕ) :
+    ∃ m ∈ {(A.ncard) | (A : Set (ℝ^n)) (_hA : Erdos503.Set.IsIsosceles A)}, (n + 1).choose 2 ≤ m := by
+  obtain ⟨A, hA, hcard⟩ := simplex_midpoints_plus_centroid_isosceles n
+  exact ⟨A.ncard, ⟨A, hA, rfl⟩, by omega⟩
 
 /-! ## Part 2: Exact `R8` (`iso(8) ≥ 45`) — Lisoněk's Purely Rational 45-Point Construction in `ℚ^9` -/
 

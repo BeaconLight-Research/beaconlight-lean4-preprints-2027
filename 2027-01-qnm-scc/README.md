@@ -1,6 +1,8 @@
 # Certified Quasinormal Mode Enclosures and Strong Cosmic Censorship in Charged and Rotating de Sitter Black Holes
 
-- **Author:** Drew Garman (BeaconLight Research)
+- **Author:** Drew Garman (BeaconLight Research, Phoenix, AZ · `dru@drewgarman.dev`)
+- **Date:** December 2026
+- **Canonical Preprint Archive:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-01-qnm-scc/`, commit `COMMIT_SHA_PIN_PENDING`)
 - **arXiv Categories:** `gr-qc` (primary), `math-ph` (cross-list)
 - **MSC2020:** `83C57` (primary), `34L15`, `68V20` (secondary)
 - **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)

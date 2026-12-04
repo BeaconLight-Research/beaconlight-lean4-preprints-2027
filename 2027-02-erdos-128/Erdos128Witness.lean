@@ -107,4 +107,30 @@ theorem universal_487_20000_thresholds :
     (487/11250 : Rat) > 2/47 ∧
     2 * (3197/20000 : Rat) > 8 * (487/20000) := by decide +kernel
 
+-- Headline Round 11 universal constant 241/10000 = 0.024100 (D = 3701/10000 = 0.370100).
+theorem universal_241_10000_comparison :
+    (1/50 : Rat) < 241/10000 ∧
+    (241/10000 : Rat) < 76/3125 ∧
+    (76/3125 : Rat) < 487/20000 ∧
+    (487/20000 : Rat) < 61/2500 ∧
+    (61/2500 : Rat) < 489/20000 ∧
+    (489/20000 : Rat) < 2449/100000 ∧
+    (2449/100000 : Rat) < 31/1250 ∧
+    (31/1250 : Rat) < 27/1024 := by decide +kernel
+
+theorem universal_241_10000_margins :
+    (241/10000 : Rat) - 1/50 = 41/10000 ∧
+    (487/20000 : Rat) - 241/10000 = 1/4000 ∧
+    (2449/100000 : Rat) - 241/10000 = 39/100000 ∧
+    (31/1250 : Rat) - 241/10000 = 7/10000 := by decide +kernel
+
+theorem universal_241_10000_thresholds :
+    completionEnvelopeBelowBend (3701/10000) = 4817203/200000000 ∧
+    completionEnvelopeBelowBend (3701/10000) < 241/10000 ∧
+    (241/10000 : Rat) - completionEnvelopeBelowBend (3701/10000) = 2797/200000000 ∧
+    4 * (241/10000 : Rat) * (2/3) * (2/3) = 241/5625 ∧
+    (241/5625 : Rat) > 2/47 ∧
+    (241/5625 : Rat) - 2/47 = 77/264375 ∧
+    2 * (3197/20000 : Rat) > 8 * (241/10000) := by decide +kernel
+
 end Erdos128Witness

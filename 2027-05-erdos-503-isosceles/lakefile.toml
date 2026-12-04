@@ -1,0 +1,17 @@
+name = "erdos_503_isosceles"
+version = "0.1.0"
+defaultTargets = ["Erdos503Isosceles"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Erdos503Isosceles"
+roots = ["Erdos503Isosceles"]

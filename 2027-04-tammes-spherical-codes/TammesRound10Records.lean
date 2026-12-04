@@ -8,9 +8,11 @@ Formal verification in Lean 4 of:
    (`N = 6k` unit vectors with maximum distinct inner product `t* = (4*sqrt(s) - 1)/(16*s - 1)`
    satisfying `(16*s - 1)*(t*)^2 + 2*t* - 1 = 0`).
 2. Exact verification over `Z[omega]` of the 2-block circulant `BH(12, 3)` (`k = 12, s = 12`)
-   and its strict improvements over published benchmarks on `S^24` (`d = 25, N in {69, 70, 71, 72}`).
+   and its strict improvements over the December 1, 2026 baseline benchmarks on `S^24`
+   (`d = 25, N in {69, 70, 71, 72}`; all 4 standing on `spherical-codes.org` as of December 4, 2026).
 3. Exact verification over `Z[omega]` of the Paley-3 matrix `CW(14, 13)` (`k = 14, s = 13`)
-   and its strict improvements over published benchmarks on `S^28` (`d = 29, N in {80, 81, 82, 83, 84}`).
+   and its strict improvements over the December 1, 2026 baseline benchmarks on `S^28`
+   (`d = 29, N in {80, 81, 82, 83, 84}`; all 5 standing on `spherical-codes.org` as of December 4, 2026).
 4. Exact verification of the rational-Gram antiprism codes on `S^10` (`N = 30, t* = 1/9`)
    and `S^18` (`N = 54, t* = 1/13`), and exact cubic root isolation and margin certificate
    for `5*t^3 + 13*t^2 - t - 1 = 0` on `S^4` (`N = 20`).
@@ -619,7 +621,7 @@ theorem tStar_12_bounds :
     norm_num
   constructor <;> linarith
 
-/-- `t*(12) < 0.067312` strictly beats all four published benchmarks for `d = 25, N in {69..72}`. -/
+/-- `t*(12) < 0.067312` strictly beats all four Dec 1, 2026 baseline benchmarks for `d = 25, N in {69..72}` (all 4 standing as of Dec 4, 2026). -/
 theorem record_d25_beats_benchmarks :
     tStar 12 < (67312 / 1000000 : ℝ) ∧
     (67312 / 1000000 : ℝ) < (68627665916 / 1000000000000 : ℝ) ∧
@@ -681,7 +683,7 @@ theorem tStar_13_bounds :
     norm_num
   constructor <;> linarith
 
-/-- `t*(13) < 0.064842` strictly beats all five published benchmarks for `d = 29, N in {80..84}`. -/
+/-- `t*(13) < 0.064842` strictly beats all five Dec 1, 2026 baseline benchmarks for `d = 29, N in {80..84}` (all 5 standing as of Dec 4, 2026). -/
 theorem record_d29_beats_benchmarks :
     tStar 13 < (64842 / 1000000 : ℝ) ∧
     (64842 / 1000000 : ℝ) < (65598673678 / 1000000000000 : ℝ) ∧

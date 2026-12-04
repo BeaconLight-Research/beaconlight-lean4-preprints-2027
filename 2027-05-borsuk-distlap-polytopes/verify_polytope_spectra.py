@@ -203,10 +203,41 @@ def verify_e6_schlafli():
             return len({u[1], u[2]} & {v[1], v[2]}) == 0
         raise AssertionError
 
-    # Contact graph (Schlafli srg(27,16,10,8)): adjacent iff skew (not meeting).
+    # Explicit integer coordinate realization of the 27 vertices of 2_21 in the
+    # 6D subspace H_6 = {u in R^8 : sum(u[:6]) = 0, u[6] + u[7] = 0}, squared norm 48.
+    coords = []
+    for lbl in lines:
+        if lbl[0] == "a":
+            v = [1] * 6 + [-3, 3]
+            v[lbl[1] - 1] = -5
+        elif lbl[0] == "b":
+            v = [1] * 6 + [3, -3]
+            v[lbl[1] - 1] = -5
+        else:
+            v = [-2] * 6 + [0, 0]
+            v[lbl[1] - 1] = v[lbl[2] - 1] = 4
+        assert sum(v[:6]) == 0 and v[6] + v[7] == 0 and sum(c * c for c in v) == 48
+        coords.append(tuple(v))
+    assert all(sum(v[k] for v in coords) == 0 for k in range(8))
+
+    # Contact graph (Schlafli srg(27,16,10,8)): dot = +12 iff skew (not meeting), dot = -24 iff meeting.
     n = 27
+    for i in range(n):
+        for j in range(i + 1, n):
+            dot = sum(coords[i][k] * coords[j][k] for k in range(8))
+            assert dot == (-24 if meet(lines[i], lines[j]) else 12)
     adj = [[j for j in range(n) if i != j and not meet(lines[i], lines[j])] for i in range(n)]
     assert {len(a) for a in adj} == {16} and sum(len(a) for a in adj) // 2 == 216
+    adj_sets = [set(a) for a in adj]
+    assert {len(adj_sets[i] & adj_sets[j]) for i in range(n) for j in range(i + 1, n) if j in adj_sets[i]} == {10}
+    assert {len(adj_sets[i] & adj_sets[j]) for i in range(n) for j in range(i + 1, n) if j not in adj_sets[i]} == {8}
+    # Verify 16-vertex link of any vertex is srg(16, 10, 6, 6) (5-demicube contact graph).
+    link = sorted(adj_sets[5])
+    assert len(link) == 16
+    link_adj = {u: adj_sets[u] & adj_sets[5] for u in link}
+    assert {len(s) for s in link_adj.values()} == {10}
+    assert {len(link_adj[u] & link_adj[v]) for u, v in combinations(link, 2) if v in link_adj[u]} == {6}
+    assert {len(link_adj[u] & link_adj[v]) for u, v in combinations(link, 2) if v not in link_adj[u]} == {6}
     rows, shells, T, W = all_pairs_shells(adj)
     assert dict(shells) == {0: 1, 1: 16, 2: 10} and (T, W) == (36, 486)
     factors = exact_charpoly_factors(rows, T)
@@ -296,7 +327,10 @@ def verify_e8_gosset():
     ]
     assert {len(a) for a in adj} == {56} and sum(len(a) for a in adj) // 2 == 6720
 
-    # Verify exact common-neighbor counts from vertex 0 for all inner products.
+    # Verify exact inner-product shell counts (1 + 56 + 126 + 56 + 1 = 240) and
+    # common-neighbor counts from vertex 0 for all inner products.
+    dot_counts = Counter(sum(verts[0][k] * verts[j][k] for k in range(8)) for j in range(n))
+    assert dict(dot_counts) == {8: 1, 4: 56, 0: 126, -4: 56, -8: 1}, f"Unexpected E8 shells: {dot_counts}"
     adj_sets = [set(a) for a in adj]
     cn_by_dot = {}
     for j in range(1, n):

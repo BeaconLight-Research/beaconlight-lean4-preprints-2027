@@ -57,15 +57,19 @@ theorem id191 : identity 191 = true := by decide +kernel
 
 end KleinE220
 
+#print axioms KleinE220.phi110
+#print axioms KleinE220.phi220
+#print axioms KleinE220.div110_220
+#print axioms KleinE220.xi55_len
+#print axioms KleinE220.xi55_sum
 #print axioms KleinE220.xi55_hodge
 #print axioms KleinE220.xi55lift_hodge
+#print axioms KleinE220.units_reduce
 #print axioms KleinE220.alpha0_hodge_31
 #print axioms KleinE220.alpha0_hodge_71
 #print axioms KleinE220.alpha0_hodge_91
 #print axioms KleinE220.alpha0_hodge_191
-#print axioms KleinE220.phi110
-#print axioms KleinE220.phi220
-#print axioms KleinE220.units_reduce
+#print axioms KleinE220.g_of_m
 #print axioms KleinE220.id31
 #print axioms KleinE220.id71
 #print axioms KleinE220.id91

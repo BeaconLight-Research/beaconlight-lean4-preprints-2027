@@ -1,0 +1,21 @@
+# Lean 4.33.1 Axiom Audit — Challenge/Basic.lean (17/17 theorem declarations)
+# Toolchain: leanprover/lean4:v4.33.1 (commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6)
+# Dependencies: core Lean 4.33.1 only (zero external packages)
+
+'KleinE220.phi110' does not depend on any axioms
+'KleinE220.phi220' does not depend on any axioms
+'KleinE220.div110_220' depends on axioms: [propext]
+'KleinE220.xi55_len' does not depend on any axioms
+'KleinE220.xi55_sum' does not depend on any axioms
+'KleinE220.xi55_hodge' does not depend on any axioms
+'KleinE220.xi55lift_hodge' does not depend on any axioms
+'KleinE220.units_reduce' does not depend on any axioms
+'KleinE220.alpha0_hodge_31' does not depend on any axioms
+'KleinE220.alpha0_hodge_71' does not depend on any axioms
+'KleinE220.alpha0_hodge_91' does not depend on any axioms
+'KleinE220.alpha0_hodge_191' does not depend on any axioms
+'KleinE220.g_of_m' does not depend on any axioms
+'KleinE220.id31' does not depend on any axioms
+'KleinE220.id71' does not depend on any axioms
+'KleinE220.id91' does not depend on any axioms
+'KleinE220.id191' does not depend on any axioms

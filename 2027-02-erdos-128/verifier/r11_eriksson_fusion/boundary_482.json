@@ -1,0 +1,847 @@
+{
+  "schema_version": "erdos128-r11-boundary-v1",
+  "certified": true,
+  "verified_zero_float": true,
+  "timestamp_utc": "2026-12-04T08:29:46Z",
+  "host": "lab",
+  "attribution": {
+    "upstream_author": "Lluis Eriksson",
+    "record_id": "ARR-2026-29E9M584AC9CT82C",
+    "repository": "https://github.com/lluiseriksson/erdos128-matching-intersection",
+    "license": "MIT",
+    "fused_components": [
+      "Theorem 3 (Generalized Asymmetric Diamond \u2014 SW2 general 2-seed sets)",
+      "Theorem 4 (Bipartite Asymmetric Diamond tightening \u2014 E2 bipartite 2-seed sets with box M_max)",
+      "Corollary 1 (Bipartite Simple Vise \u2014 2-seed x 1-vertex extensions)",
+      "2-seed Max-Cut optimality inequalities (rU + rD - 2(q+j) >= 0 x 1-vertex extensions)"
+    ],
+    "framework": "3-colored N=5 flag-algebra continuous branch-and-bound + exact zero-float rational Cholesky verification"
+  },
+  "parameters": {
+    "T": "241/10000",
+    "T_float": 0.0241,
+    "D": "3701/10000",
+    "D_float": 0.3701,
+    "I": "2/47",
+    "M": "3197/20000",
+    "start_depth": 4,
+    "max_depth": 14
+  },
+  "bcl_degree_cap": {
+    "F_D": "4817203/200000000",
+    "F_D_float": 0.024086015,
+    "T": "241/10000",
+    "margin": "2797/200000000",
+    "margin_float": 1.3985e-05,
+    "passed": true
+  },
+  "x_le_one_third": {
+    "formula": "4 * T * (2/3)^2 > I",
+    "lhs": "241/5625",
+    "lhs_float": 0.04284444444444444,
+    "rhs_I": "2/47",
+    "rhs_I_float": 0.0425531914893617,
+    "margin": "77/264375",
+    "margin_float": 0.0002912529550827423,
+    "passed": true
+  },
+  "elementary_lemmas": {
+    "local_identities": "PASS",
+    "graph_checks": "PASS"
+  },
+  "dense_branch": {
+    "condition": "m >= M = 1/4",
+    "slices_covered": 64,
+    "dense_slice_leaves": 159,
+    "dense_total_leaves_including_x_le_1_3": 160,
+    "survivors": 0,
+    "slice_rule_counts": {
+      "budget": 35,
+      "edge-cover": 7,
+      "edge-root": 10,
+      "moment": 6,
+      "pool-size": 24,
+      "profile": 41,
+      "regular": 22,
+      "root": 14
+    },
+    "total_rule_counts": {
+      "budget": 36,
+      "edge-cover": 7,
+      "edge-root": 10,
+      "moment": 6,
+      "pool-size": 24,
+      "profile": 41,
+      "regular": 22,
+      "root": 14
+    },
+    "wall_seconds": 0.0727,
+    "passed": true,
+    "per_slice": [
+      {
+        "slice_idx": 0,
+        "x_interval": [
+          "1/3",
+          "43/128"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 1,
+        "x_interval": [
+          "43/128",
+          "65/192"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 2,
+        "x_interval": [
+          "65/192",
+          "131/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 3,
+        "x_interval": [
+          "131/384",
+          "11/32"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 4,
+        "x_interval": [
+          "11/32",
+          "133/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 5,
+        "x_interval": [
+          "133/384",
+          "67/192"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 6,
+        "x_interval": [
+          "67/192",
+          "45/128"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 7,
+        "x_interval": [
+          "45/128",
+          "17/48"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 8,
+        "x_interval": [
+          "17/48",
+          "137/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 9,
+        "x_interval": [
+          "137/384",
+          "23/64"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 10,
+        "x_interval": [
+          "23/64",
+          "139/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 11,
+        "x_interval": [
+          "139/384",
+          "35/96"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 12,
+        "x_interval": [
+          "35/96",
+          "47/128"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 13,
+        "x_interval": [
+          "47/128",
+          "71/192"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 14,
+        "x_interval": [
+          "71/192",
+          "143/384"
+        ],
+        "leaves": 3,
+        "rules": {
+          "moment": 1,
+          "pool-size": 1,
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 15,
+        "x_interval": [
+          "143/384",
+          "3/8"
+        ],
+        "leaves": 3,
+        "rules": {
+          "moment": 1,
+          "pool-size": 1,
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 16,
+        "x_interval": [
+          "3/8",
+          "145/384"
+        ],
+        "leaves": 3,
+        "rules": {
+          "moment": 1,
+          "pool-size": 1,
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 17,
+        "x_interval": [
+          "145/384",
+          "73/192"
+        ],
+        "leaves": 3,
+        "rules": {
+          "moment": 1,
+          "pool-size": 1,
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 18,
+        "x_interval": [
+          "73/192",
+          "49/128"
+        ],
+        "leaves": 1,
+        "rules": {
+          "moment": 1
+        }
+      },
+      {
+        "slice_idx": 19,
+        "x_interval": [
+          "49/128",
+          "37/96"
+        ],
+        "leaves": 7,
+        "rules": {
+          "edge-root": 1,
+          "moment": 1,
+          "pool-size": 1,
+          "profile": 2,
+          "regular": 1,
+          "root": 1
+        }
+      },
+      {
+        "slice_idx": 20,
+        "x_interval": [
+          "37/96",
+          "149/384"
+        ],
+        "leaves": 6,
+        "rules": {
+          "pool-size": 1,
+          "profile": 3,
+          "regular": 2
+        }
+      },
+      {
+        "slice_idx": 21,
+        "x_interval": [
+          "149/384",
+          "25/64"
+        ],
+        "leaves": 8,
+        "rules": {
+          "edge-cover": 1,
+          "edge-root": 1,
+          "pool-size": 1,
+          "profile": 3,
+          "regular": 1,
+          "root": 1
+        }
+      },
+      {
+        "slice_idx": 22,
+        "x_interval": [
+          "25/64",
+          "151/384"
+        ],
+        "leaves": 8,
+        "rules": {
+          "edge-cover": 1,
+          "edge-root": 1,
+          "pool-size": 1,
+          "profile": 3,
+          "regular": 1,
+          "root": 1
+        }
+      },
+      {
+        "slice_idx": 23,
+        "x_interval": [
+          "151/384",
+          "19/48"
+        ],
+        "leaves": 8,
+        "rules": {
+          "edge-cover": 1,
+          "edge-root": 1,
+          "pool-size": 1,
+          "profile": 1,
+          "regular": 3,
+          "root": 1
+        }
+      },
+      {
+        "slice_idx": 24,
+        "x_interval": [
+          "19/48",
+          "51/128"
+        ],
+        "leaves": 8,
+        "rules": {
+          "edge-cover": 1,
+          "pool-size": 2,
+          "profile": 1,
+          "regular": 3,
+          "root": 1
+        }
+      },
+      {
+        "slice_idx": 25,
+        "x_interval": [
+          "51/128",
+          "77/192"
+        ],
+        "leaves": 11,
+        "rules": {
+          "edge-cover": 1,
+          "edge-root": 1,
+          "pool-size": 2,
+          "profile": 2,
+          "regular": 3,
+          "root": 2
+        }
+      },
+      {
+        "slice_idx": 26,
+        "x_interval": [
+          "77/192",
+          "155/384"
+        ],
+        "leaves": 8,
+        "rules": {
+          "edge-root": 1,
+          "pool-size": 2,
+          "profile": 2,
+          "regular": 1,
+          "root": 2
+        }
+      },
+      {
+        "slice_idx": 27,
+        "x_interval": [
+          "155/384",
+          "13/32"
+        ],
+        "leaves": 8,
+        "rules": {
+          "edge-root": 1,
+          "pool-size": 2,
+          "profile": 2,
+          "regular": 1,
+          "root": 2
+        }
+      },
+      {
+        "slice_idx": 28,
+        "x_interval": [
+          "13/32",
+          "157/384"
+        ],
+        "leaves": 9,
+        "rules": {
+          "edge-root": 2,
+          "pool-size": 2,
+          "profile": 2,
+          "regular": 2,
+          "root": 1
+        }
+      },
+      {
+        "slice_idx": 29,
+        "x_interval": [
+          "157/384",
+          "79/192"
+        ],
+        "leaves": 9,
+        "rules": {
+          "edge-root": 1,
+          "pool-size": 3,
+          "profile": 2,
+          "regular": 2,
+          "root": 1
+        }
+      },
+      {
+        "slice_idx": 30,
+        "x_interval": [
+          "79/192",
+          "53/128"
+        ],
+        "leaves": 9,
+        "rules": {
+          "edge-cover": 2,
+          "pool-size": 2,
+          "profile": 2,
+          "regular": 2,
+          "root": 1
+        }
+      },
+      {
+        "slice_idx": 31,
+        "x_interval": [
+          "53/128",
+          "5/12"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 32,
+        "x_interval": [
+          "5/12",
+          "161/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 33,
+        "x_interval": [
+          "161/384",
+          "27/64"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 34,
+        "x_interval": [
+          "27/64",
+          "163/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 35,
+        "x_interval": [
+          "163/384",
+          "41/96"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 36,
+        "x_interval": [
+          "41/96",
+          "55/128"
+        ],
+        "leaves": 1,
+        "rules": {
+          "profile": 1
+        }
+      },
+      {
+        "slice_idx": 37,
+        "x_interval": [
+          "55/128",
+          "83/192"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 38,
+        "x_interval": [
+          "83/192",
+          "167/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 39,
+        "x_interval": [
+          "167/384",
+          "7/16"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 40,
+        "x_interval": [
+          "7/16",
+          "169/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 41,
+        "x_interval": [
+          "169/384",
+          "85/192"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 42,
+        "x_interval": [
+          "85/192",
+          "57/128"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 43,
+        "x_interval": [
+          "57/128",
+          "43/96"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 44,
+        "x_interval": [
+          "43/96",
+          "173/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 45,
+        "x_interval": [
+          "173/384",
+          "29/64"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 46,
+        "x_interval": [
+          "29/64",
+          "175/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 47,
+        "x_interval": [
+          "175/384",
+          "11/24"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 48,
+        "x_interval": [
+          "11/24",
+          "59/128"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 49,
+        "x_interval": [
+          "59/128",
+          "89/192"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 50,
+        "x_interval": [
+          "89/192",
+          "179/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 51,
+        "x_interval": [
+          "179/384",
+          "15/32"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 52,
+        "x_interval": [
+          "15/32",
+          "181/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 53,
+        "x_interval": [
+          "181/384",
+          "91/192"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 54,
+        "x_interval": [
+          "91/192",
+          "61/128"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 55,
+        "x_interval": [
+          "61/128",
+          "23/48"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 56,
+        "x_interval": [
+          "23/48",
+          "185/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 57,
+        "x_interval": [
+          "185/384",
+          "31/64"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 58,
+        "x_interval": [
+          "31/64",
+          "187/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 59,
+        "x_interval": [
+          "187/384",
+          "47/96"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 60,
+        "x_interval": [
+          "47/96",
+          "63/128"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 61,
+        "x_interval": [
+          "63/128",
+          "95/192"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 62,
+        "x_interval": [
+          "95/192",
+          "191/384"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      },
+      {
+        "slice_idx": 63,
+        "x_interval": [
+          "191/384",
+          "1/2"
+        ],
+        "leaves": 1,
+        "rules": {
+          "budget": 1
+        }
+      }
+    ]
+  },
+  "total_wall_seconds": 0.073
+}

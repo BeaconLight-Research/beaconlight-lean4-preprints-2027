@@ -1,0 +1,7 @@
+name = "erdos19ag23"
+version = "1.0.0"
+defaultTargets = ["Erdos19AG23"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Erdos19AG23"

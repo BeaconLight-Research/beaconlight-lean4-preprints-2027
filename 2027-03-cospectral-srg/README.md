@@ -15,7 +15,7 @@
    $$\operatorname{MaxCut}(C) = E(C) = Z(C) = 32.$$
 3. **Fifteen-vertex optima and curvature separation (Proposition 3 & Theorem 4):** For the triangular graph $T(6)$ and the Kneser graph $KG(6,2)$,
    $$E(T(6)) = Z(T(6)) = \frac{75}{2}, \qquad E(KG(6,2)) < Z(KG(6,2)) = \frac{135}{4}.$$
-   The $T(6)$ ceiling is attained in Euclidean space via a $1$-factorization of $K_6$ into five perfect matchings, whereas $KG(6,2)$ has a strict curvature gap proved by Ptolemy's inequality, a $3$-colouring obstruction, and compactness.
+   The $T(6)$ ceiling is attained in Euclidean space via a $1$-factorization of $K_6$ into five perfect matchings, whereas $KG(6,2)$ has a strict curvature gap proved by Ptolemy's inequality, a $3$-coloring obstruction, and compactness.
 
 ## Prior Record
 

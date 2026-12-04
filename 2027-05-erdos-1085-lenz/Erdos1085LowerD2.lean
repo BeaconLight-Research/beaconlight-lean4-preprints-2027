@@ -7,7 +7,7 @@ This file provides a self-contained Lean 4 formalization of:
 1. The exact Gaussian-integer / scaled-lattice lower bound engine: for any finite set `S`
    of primes `p ≡ 1 (mod 4)` with `M = ∏ p ∈ S, p` and every `n ≥ 64 * M`,
    $$\frac{n}{8} \cdot 2^{|S|} \le f_2(n).$$
-2. An elementary Gauss circle estimate $|B(N) - \pi N| \le 17 \sqrt{N}$ via Lebesgue measure
+2. An elementary Gauss circle estimate $||B(N)| - \pi N| \le 32 \sqrt{N}$ via Lebesgue measure
    on `ℂ`, yielding Mertens' theorem for primes `p ≡ 1 (mod 4)` and a Chebyshev-type lower bound
    $\pi(x; 4, 1) \ge c_1 x / \log x$.
 3. The full theorem `erdos_1085.variants.lower_d2` (matching the exact signature and definitions

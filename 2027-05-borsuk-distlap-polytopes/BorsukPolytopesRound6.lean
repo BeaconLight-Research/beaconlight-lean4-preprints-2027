@@ -324,3 +324,32 @@ theorem rank_twenty_five_real_slack :
 end Cell600
 
 end BorsukPolytopesRound6
+
+#print axioms BorsukPolytopesRound6.choose_add_two_three
+#print axioms BorsukPolytopesRound6.Demicube5.shell_totals
+#print axioms BorsukPolytopesRound6.Demicube5.spectral_totals
+#print axioms BorsukPolytopesRound6.Demicube5.all_ranks_strict
+#print axioms BorsukPolytopesRound6.Demicube5.rank_five
+#print axioms BorsukPolytopesRound6.Demicube5.unique_minimum
+#print axioms BorsukPolytopesRound6.Demicube5.borsuk_4parts
+#print axioms BorsukPolytopesRound6.Demicube5.borsuk_6parts
+#print axioms BorsukPolytopesRound6.Schlafli221.shell_totals
+#print axioms BorsukPolytopesRound6.Schlafli221.spectral_totals
+#print axioms BorsukPolytopesRound6.Schlafli221.all_ranks_strict
+#print axioms BorsukPolytopesRound6.Schlafli221.ranks_seven_eight
+#print axioms BorsukPolytopesRound6.Schlafli221.min_slack_le
+#print axioms BorsukPolytopesRound6.Schlafli221.min_slack_ranks
+#print axioms BorsukPolytopesRound6.Schlafli221.borsuk_6parts
+#print axioms BorsukPolytopesRound6.Schlafli221.borsuk_7parts
+#print axioms BorsukPolytopesRound6.Cell600.bound_eq_boundFast
+#print axioms BorsukPolytopesRound6.Cell600.shell_totals
+#print axioms BorsukPolytopesRound6.Cell600.spectral_totals
+#print axioms BorsukPolytopesRound6.Cell600.quadratic_factor_roots
+#print axioms BorsukPolytopesRound6.Cell600.radical_sq_bounds
+#print axioms BorsukPolytopesRound6.Cell600.top_eigenvalue_lt_393
+#print axioms BorsukPolytopesRound6.Cell600.third_eigenvalue_lt_340
+#print axioms BorsukPolytopesRound6.Cell600.all_ranks_int_certificate
+#print axioms BorsukPolytopesRound6.Cell600.all_ranks_strict_real
+#print axioms BorsukPolytopesRound6.Cell600.rank_twenty_five
+#print axioms BorsukPolytopesRound6.Cell600.unique_minimum_slack_lower
+#print axioms BorsukPolytopesRound6.Cell600.rank_twenty_five_real_slack

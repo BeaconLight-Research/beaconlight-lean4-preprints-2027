@@ -102,3 +102,16 @@ theorem theoremC (r Δ k x b : Int)
   exact Int.le_trans hstep (ridge_square x b)
 
 end AlanLewConj15
+
+#print axioms AlanLewConj15.finite_ratios
+#print axioms AlanLewConj15.uniform_ratio
+#print axioms AlanLewConj15.cutoff_bound
+#print axioms AlanLewConj15.maximal_row
+#print axioms AlanLewConj15.ten_faces
+#print axioms AlanLewConj15.conference
+#print axioms AlanLewConj15.trace_and_row
+#print axioms AlanLewConj15.equality_five
+#print axioms AlanLewConj15.extension_barrier
+#print axioms AlanLewConj15.ridge_charge
+#print axioms AlanLewConj15.ridge_square
+#print axioms AlanLewConj15.theoremC

@@ -796,6 +796,8 @@ end Erdos1085
 
 #print axioms Erdos1085.erdos_1085.variants.lower_d4_lenz
 #print axioms Erdos1085.erdos_1085_lower_d4_lenz_explicit
+#print axioms Erdos1085.card_sqConfig
+#print axioms Erdos1085.unitDistNum_sqConfig_ge
 #print axioms Erdos1085.erdos_1085_d4_eight_div
 #print axioms Erdos1085.erdos_1085_d4_eight_div_real
 #print axioms Erdos1085.unitDistNum_16cell_exact

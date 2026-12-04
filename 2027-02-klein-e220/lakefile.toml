@@ -1,0 +1,7 @@
+name = "klein_e220"
+version = "0.1.0"
+defaultTargets = ["Challenge"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge.Basic"]

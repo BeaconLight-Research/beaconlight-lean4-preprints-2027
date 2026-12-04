@@ -1,13 +1,16 @@
 # Diameter Partitions Near Jung's Bound and Distance-Laplacian Spectra of Polytope Graphs
 
-- **Author:** Drew Garman (BeaconLight Research)
+- **Author:** Drew Garman (BeaconLight Research, Phoenix, AZ · `dru@drewgarman.dev`)
+- **Date:** December 2026
+- **Canonical Preprint Archive:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-borsuk-distlap-polytopes/`, commit `COMMIT_SHA_PIN_PENDING`)
 - **arXiv Categories:** `math.MG` (primary), `math.CO` (cross-list)
 - **MSC2020:** `52A37`, `05C50`, `52B11`
 - **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)
-- **Exact Python Verification Script:** [`verify_polytope_spectra.py`](verify_polytope_spectra.py) (verifies near-Jung certificates, explicit 4- and 6-colorings, vertex constructions over $\mathbb{Z}$ and $\mathbb{Z}[\phi]$, BFS shells, $E_8$ quotient $\mathrm{srg}(120,56,28,24)$, exact $\mathbb{Z}[x]$ characteristic polynomial factorizations, and all-rank Brouwer slacks)
-- **Lean 4.33.1 Modules:**
+- **Exact Python Verification Script:** [`verify_polytope_spectra.py`](verify_polytope_spectra.py) (verifies near-Jung certificates, explicit 4- and 6-colorings, explicit integer coordinates of $2_{21}$ in $H_6 \subset \mathbb{R}^8$ and $\mathrm{srg}(27,16,10,8)$ / link $\mathrm{srg}(16,10,6,6)$, vertex constructions over $\mathbb{Z}$ and $\mathbb{Z}[\phi]$, BFS shells, $E_8$ inner-product shells $1+56+126+56+1=240$ and quotient $\mathrm{srg}(120,56,28,24)$, exact $\mathbb{Z}[x]$ characteristic polynomial factorizations, and all-rank Brouwer slacks)
+- **Pinned Lean Toolchain & Manifest:** [`lean-toolchain`](lean-toolchain) (`leanprover/lean4:v4.33.1`) · [`lake-manifest.json`](lake-manifest.json) (Mathlib rev `0df444a360eaa60ab8c11dca51a86af692955474`)
+- **Lean 4.33.1 Modules** (`#print axioms` audited on 71/71 public declarations):
   - [`BorsukDistLap.lean`](BorsukDistLap.lean) (5 theorems; `0 sorry`, `0 native_decide`, standard axioms only)
-  - [`BorsukPolytopesRound6.lean`](BorsukPolytopesRound6.lean) (28 theorems/lemmas; `0 sorry`, `0 native_decide`, standard axioms only)
+  - [`BorsukPolytopesRound6.lean`](BorsukPolytopesRound6.lean) (26 theorems, 2 helper lemmas; 28 proven declarations; `0 sorry`, `0 native_decide`, standard axioms only)
   - [`BorsukGossetE7E8.lean`](BorsukGossetE7E8.lean) (29 theorems, 9 helper lemmas; 38 proven declarations; `0 sorry`, `0 native_decide`, standard axioms only)
 
 ## Main Theorem Statements

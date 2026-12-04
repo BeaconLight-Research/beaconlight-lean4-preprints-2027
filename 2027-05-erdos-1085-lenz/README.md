@@ -1,35 +1,36 @@
-# Erdős Problem 1085: Planar ($d = 2$) and Lenz ($d \ge 4$) Unit-Distance Lower Bounds in Lean 4.33.1
+# Erdős Problem 1085: Planar ($d = 2$) and Lenz ($d \ge 4$) Unit-Distance Lower Bounds in Lean 4
 
-- **Author:** Drew Garman (BeaconLight Research)
+- **Author:** Drew Garman (BeaconLight Research, Phoenix, AZ — `dru@drewgarman.dev`)
+- **Date:** December 2026
 - **arXiv Categories:** `math.CO`, `math.MG`
 - **MSC2020:** `52C10`, `05C35`, `11N05`, `68V20`
-- **Lean 4.33.1 Modules:**
-  - [`Erdos1085Lenz.lean`](Erdos1085Lenz.lean) (8 public declarations: 7 theorems, 1 lemma; 802 LOC; `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms)
-  - [`Erdos1085LowerD2.lean`](Erdos1085LowerD2.lean) (48 public declarations: 8 theorems, 40 helper lemmas; plus 22 private helper lemmas for 70 proven declarations total; 2,283 LOC; `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms)
+- **Repository:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-erdos-1085-lenz/`, commit `COMMIT_SHA_PIN_PENDING`)
+- **Lean 4.35.0 Modules:**
+  - [`Erdos1085Lenz.lean`](Erdos1085Lenz.lean) (8 public declarations: 7 theorems, 1 lemma; `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms)
+  - [`Erdos1085LowerD2.lean`](Erdos1085LowerD2.lean) (48 public declarations: 8 theorems, 40 helper lemmas; plus 22 private helper lemmas for 70 proven declarations total; `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms)
+- **Pinned Build Files:** [`lean-toolchain`](lean-toolchain) (`leanprover/lean4:v4.35.0`), [`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json) (Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`), [`LEAN_AXIOMS.txt`](LEAN_AXIOMS.txt)
 
 ## Main Theorem Statements
 
-Let $f_d(n)$ denote the maximum number of unordered pairs at Euclidean distance $1$ among $n$ points in $\mathbb{R}^d$, defined in exact agreement with `FormalConjectures/ErdosProblems/1085.lean` (`unitDistNum` and `f`).
+Let $f_d(n)$ denote the maximum number of unordered pairs at Euclidean distance $1$ among $n$ points in $\mathbb{R}^d$, defined locally in `Erdos1085Lenz.lean` and `Erdos1085LowerD2.lean` to match `unitDistNum` and `f` in `FormalConjectures/ErdosProblems/1085.lean` (without importing `FormalConjecturesUtil`).
 
 ### Planar Lower Bound ($d = 2$, `Erdos1085LowerD2.lean`)
 
 1. **Erdős (1946) Planar Lower Bound:**
    $$\exists c > 0,\ \forall^\infty n,\quad n^{1 + c / \log\log n} < f_2(n)$$
-   matching the exact signature and definitions of `Erdos1085.erdos_1085.variants.lower_d2` in `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/1085.lean`).
+   matching `Erdos1085.erdos_1085.variants.lower_d2`. (Note: Erdős's 1946 conjectured upper bound $f_2(n) \le n^{1 + O(1/\log\log n)}$, Problem #90, was disproved in May 2026 via algebraic number-theoretic constructions giving $f_2(n) \ge n^{1+c}$ for infinitely many $n$; see Sawin `arXiv:2605.20579` and Alon et al. `arXiv:2605.20695`.)
 
 2. **Self-Contained Gaussian-Integer and Analytic Number Theory Pipeline:**
    - **Finite-Prime-Product Scaled-Lattice Engine (`erdos_1085_finite_prime_product`, `scaled_lattice_lower_bound`, `representations_of_prod_primes_mod_four_eq_one`):** For any finite set $S$ of primes $p \equiv 1 \pmod 4$ with $M = \prod_{p \in S} p$ and every $n \ge 64 M$,
      $$\frac{n}{8} \cdot 2^{|S|} \le f_2(n).$$
-   - **Elementary Gauss Circle Estimate (`gaussBall_card_error`):** $|B(N) - \pi N| \le 17 \sqrt{N}$ via Lebesgue measure on $\mathbb{C}$.
-   - **Mertens and Chebyshev Estimates for Primes $p \equiv 1 \pmod 4$ (`sum_log_normNat_gaussBall`, `mertens_primesMod1`, `primesMod1_card_lower_bound`):** Elementary Mertens sum and Chebyshev-type lower bound $\pi(x; 4, 1) \ge c_1 x / \log x$, feeding directly into `erdos_1085.variants.lower_d2`.
+   - **Elementary Gauss Circle Estimate (`gaussBall_card_error`):** $\bigl||B(N)| - \pi N\bigr| \le 32 \sqrt{N}$ ($N \ge 1$) via Lebesgue measure on $\mathbb{C}$.
+   - **Mertens and Chebyshev Estimates for Primes $p \equiv 1 \pmod 4$ (`sum_log_normNat_gaussBall`, `mertens_primesMod1`, `primesMod1_card_lower_bound`):** Elementary Mertens sum (error $\le 500$) and Chebyshev-type lower bound $\pi(N; 4, 1) \ge c_1 N / \log N$, feeding directly into `erdos_1085.variants.lower_d2`.
 
 ### Higher-Dimensional Lenz Lower Bounds ($d \ge 4$, `Erdos1085Lenz.lean`)
 
 3. **General Lenz Lower Bound ($d \ge 4$):** For every integer $d \ge 4$ and $p = \lfloor d / 2 \rfloor$, distributing $n$ points as evenly as possible across $p$ mutually orthogonal circles of radius $1/\sqrt{2}$ yields the explicit Turán-sharp bound
    $$f_d(n) \ge \frac{p - 1}{2p} n^2 - \frac{p}{8}$$
-   for all $n \in \mathbb{N}$ (`erdos_1085_lower_d4_lenz_explicit`), and in particular the existential statement
-   $$\exists C \in \mathbb{R},\ \forall n \in \mathbb{N},\quad \frac{\lfloor d/2 \rfloor - 1}{2\lfloor d/2 \rfloor} n^2 - C \le f_d(n)$$
-   matching the exact signature of `Erdos1085.erdos_1085.variants.lower_d4_lenz` in `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/1085.lean`).
+   for all $n \in \mathbb{N}$ (`erdos_1085_lower_d4_lenz_explicit`), and in particular the existential statement `Erdos1085.erdos_1085.variants.lower_d4_lenz`.
 
 4. **Exact $8 \mid n$ Inscribed-Square Bound in $\mathbb{R}^4$:** Placing $m$ rotated inscribed unit squares on each of two orthogonal circles of radius $1/\sqrt{2}$ in $\mathbb{R}^4$ (`sqConfig m`, cardinality $8m$) gives
    $$f_4(n) \ge \frac{n^2}{4} + n \qquad (8 \mid n)$$
@@ -37,26 +38,18 @@ Let $f_d(n)$ denote the maximum number of unordered pairs at Euclidean distance 
 
 5. **Exact 16-Cell Count ($n = 8$ in $\mathbb{R}^4$):** At $m = 1$, the 8-vertex 16-cell (4-dimensional orthoplex) realizes the exact unit-distance count `unitDistNum (sqConfig 1) = 24` (`unitDistNum_16cell_exact`), giving $f_4(8) \ge 24$ (`erdos_1085_d4_16cell`).
 
-## Prior Context
+## Literature Status & Concurrent Formalizations
 
-- P. Erdős (1946), *On sets of distances of $n$ points*, Amer. Math. Monthly 53 (1946), 248–250; H. Lenz (1955), orthogonal-circle unit-distance construction in $\mathbb{R}^d$ ($d \ge 4$); P. Erdős (1960), *On sets of distances of $n$ points in Euclidean space*, Magyar Tud. Akad. Mat. Kutató Int. Közl. 5 (1960), 165–169; `google-deepmind/formal-conjectures` (`FormalConjectures/ErdosProblems/1085.lean`).
+- **$d = 2$:** Erdős (1946) lower bound; Spencer–Szemerédi–Trotter (1984) $O(n^{4/3})$ upper bound; May 2026 disproof of Erdős #90 (`arXiv:2605.20579`, `arXiv:2605.20695`).
+- **$d = 3$:** Erdős (1960) disproved $f_3(n) \ll n^{4/3}$ by proving $f_3(n) = \Omega(n^{4/3}\log\log n)$; best upper bound is Zahl (2019), $O(n^{295/197+\varepsilon})$.
+- **Even $d \ge 4$:** Completely settled by Erdős (1960, 1967), Brass (1997) (exact for $d = 4$, extended to $n \ge 5$ by van Wamelen 1999), and Swanepoel (2009) (exact for even $d \ge 6$, large $n$); see also van Kreveld (1992).
+- **Odd $d \ge 5$:** Erdős–Pach (1990) proved $\frac{p-1}{2p}n^2 + \Theta(n^{4/3})$.
+- **Concurrent Lean 4 formalizations (`google-deepmind/formal-conjectures`):** merged PR #8599 (`upper_d4_erdos`, `PALOMAR-2026-11-28-000059`), open PR #8347 (concurrent `lower_d4_lenz`), open PR #8123 (`lower_d2` drift note).
 
-## Scope (Unconditional vs. Open)
-
-- **Unconditional:** All 8 public declarations in `Erdos1085Lenz.lean` and all 48 public declarations (plus 22 private helper lemmas) in `Erdos1085LowerD2.lean` are completely unconditional and kernel-checked in Lean 4.33.1 with Mathlib.
-- **Open:** Upper bounds matching the conjectured planar growth $f_2(n) \le n^{1 + O(1/\log\log n)}$, the 3-dimensional bound $f_3(n) \ll n^{4/3}$, and sharp higher-order asymptotics for $f_d(n)$ remain open.
-
-## Lean 4.33.1 Verification and Axiom Receipt
-
-From any Lean 4.33.1 project with `Mathlib` configured:
+## Lean 4.35.0 Verification and Axiom Audit
 
 ```bash
-lake env lean Erdos1085Lenz.lean
-lake env lean Erdos1085LowerD2.lean
+lake build
 ```
 
-All exported theorems depend exclusively on a subset of the three standard Lean 4 kernel axioms (`propext`, `Classical.choice`, `Quot.sound`), with `0 sorry`, `0 admit`, `0 native_decide`, and `0` custom axioms. Key exported theorems:
-- `Erdos1085.erdos_1085.variants.lower_d2` (`Erdos1085LowerD2.lean`)
-- `Erdos1085.erdos_1085_finite_prime_product`, `Erdos1085.scaled_lattice_lower_bound`, `Erdos1085.gaussBall_card_error`, `Erdos1085.mertens_primesMod1`, `Erdos1085.primesMod1_card_lower_bound` (`Erdos1085LowerD2.lean`)
-- `Erdos1085.erdos_1085.variants.lower_d4_lenz`, `Erdos1085.erdos_1085_lower_d4_lenz_explicit` (`Erdos1085Lenz.lean`)
-- `Erdos1085.erdos_1085_d4_eight_div`, `Erdos1085.erdos_1085_d4_eight_div_real`, `Erdos1085.unitDistNum_16cell_exact`, `Erdos1085.erdos_1085_d4_16cell` (`Erdos1085Lenz.lean`)
+All 8/8 public declarations in `Erdos1085Lenz.lean` and all 48/48 public declarations in `Erdos1085LowerD2.lean` depend exclusively on subsets of `[propext, Classical.choice, Quot.sound]`, with `0 sorry`, `0 admit`, `0 native_decide`, and `0` custom axioms. See [`LEAN_AXIOMS.txt`](LEAN_AXIOMS.txt) for the complete 56-declaration `#print axioms` transcript.

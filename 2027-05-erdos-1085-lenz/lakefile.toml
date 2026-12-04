@@ -1,0 +1,21 @@
+name = "erdos_1085_lenz"
+version = "0.1.0"
+defaultTargets = ["Erdos1085Lenz", "Erdos1085LowerD2"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "Erdos1085Lenz"
+roots = ["Erdos1085Lenz"]
+
+[[lean_lib]]
+name = "Erdos1085LowerD2"
+roots = ["Erdos1085LowerD2"]

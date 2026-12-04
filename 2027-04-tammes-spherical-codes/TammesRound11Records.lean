@@ -3,7 +3,13 @@ import Mathlib
 /-!
 # Higher-Dimensional Simplex Generalized-Weighing Antiprisms and Orthogonal Direct-Sum Spherical Codes
 
-Formal verification in Lean 4 of 21 new strict spherical-code records across `S^25` through `S^31`:
+Formal verification in Lean 4 of 21 strict spherical-code improvements over the
+December 1, 2026 pre-Borisov snapshot of Henry Cohn's Table of Spherical Codes
+(`spherical-codes.org`) across `S^25` through `S^31` (live audit December 4, 2026:
+7 standing world records at `(26, 72..74)` and `(30, 83..86)`, combining with the
+9 standing base records in `TammesRound10Records.lean` for 16 standing records total;
+14 pre-Borisov historical improvements subsequently superseded by Vadim Borisov (2026)
+at `(27, 75..76)`, `(31, 78..80)`, `(31, 87..90)`, `(32, 80..82)`, `(32, 90)`, `(32, 92)`):
 1. The universal `m`-simplex generalized-weighing antiprism contact formula
    `t*(m, s) = (2*m*sqrt(s) - 1) / (4*m^2*s - 1) = 1 / (2*m*sqrt(s) + 1)`
    satisfying `(4*m^2*s - 1) * t^2 + 2*t - 1 = 0`, together with the rational-Gram
@@ -1339,7 +1345,7 @@ theorem paley14_s28_code :
     ∃ X : Fin 84 → Fin 29 → ℝ, IsSphericalCode 29 84 (tStarSimplex 2 13) X :=
   triAntiprism_code (by norm_num) paley14_isButson3Weighing
 
-/-! ## 5. Exact Rational Bounds and Certification of All 21 New Strict World Records -/
+/-! ## 5. Exact Rational Bounds and Certification of All 21 Pre-Borisov Benchmark Improvements (7 Standing, 14 Superseded by Borisov 2026) -/
 
 theorem tStar_2_12_bounds :
     (67311 / 1000000 : ℝ) < tStarSimplex 2 12 ∧ tStarSimplex 2 12 < (67312 / 1000000 : ℝ) := by
@@ -1359,11 +1365,12 @@ theorem tStar_2_13_bounds :
     rw [Real.sqrt_lt' (by norm_num)]; norm_num
   constructor <;> linarith
 
-/-- Helper: strict spherical-code record certificate `exists X on S^(d-1) of size N with max ip < bound`. -/
+/-- Helper: strict spherical-code benchmark certificate `exists X on S^(d-1) of size N with max ip < bound`. -/
 def BeatsBound (d N : ℕ) (bound : ℝ) : Prop :=
   ∃ (t : ℝ) (X : Fin N → Fin d → ℝ), IsSphericalCode d N t X ∧ t < bound
 
-/-- Group 1 (6 records): Paley `GW(10, 9; Z_4)` at `(31, 78..80)` and `(+) O_1` at `(32, 80..82)`. -/
+/-- Group 1 (6 pre-Borisov improvements over Dec 1, 2026 baseline; superseded by Borisov 2026 at
+`0.050065921897`): Paley `GW(10, 9; Z_4)` at `(31, 78..80)` and `(+) O_1` at `(32, 80..82)`. -/
 theorem records_paleyGW10_six :
     BeatsBound 31 78 (55148342461 / 1000000000000 : ℝ) ∧
     BeatsBound 31 79 (56809635566 / 1000000000000 : ℝ) ∧
@@ -1386,7 +1393,8 @@ theorem records_paleyGW10_six :
   · obtain ⟨Y, hY⟩ := sphericalCode_orthoplex_lift (r := 1) (N' := 82) ht hX (by omega)
     exact ⟨1 / 19, Y, hY, by norm_num⟩
 
-/-- Group 2 (3 records): `CW(15, 12) = F_3 (x) CW(5, 4)` at `(31, 89..90)` and `(+) O_1` at `(32, 92)`. -/
+/-- Group 2 (3 pre-Borisov improvements over Dec 1, 2026 baseline; superseded by Borisov 2026 at
+`0.066432777020`): `CW(15, 12) = F_3 (x) CW(5, 4)` at `(31, 89..90)` and `(+) O_1` at `(32, 92)`. -/
 theorem records_cw15_three :
     BeatsBound 31 89 (68505789160 / 1000000000000 : ℝ) ∧
     BeatsBound 31 90 (69720204889 / 1000000000000 : ℝ) ∧
@@ -1401,7 +1409,8 @@ theorem records_cw15_three :
   · obtain ⟨Y, hY⟩ := sphericalCode_orthoplex_lift (r := 1) (N' := 92) ht hX (by omega)
     exact ⟨tStarSimplex 2 12, Y, hY, by linarith⟩
 
-/-- Group 3 (5 records): `BH(12, 3) (+) O_1` at `(26, 72..74)` and `(+) O_2` at `(27, 75..76)`. -/
+/-- Group 3 (5 Dec 1, 2026 improvements: 3 standing at `(26, 72..74)` via `BH(12, 3) (+) O_1`;
+2 superseded by Borisov 2026 at `0.067310143292` at `(27, 75..76)` via `(+) O_2`). -/
 theorem records_bh12_lifts_five :
     BeatsBound 26 72 (68272873791 / 1000000000000 : ℝ) ∧
     BeatsBound 26 73 (70814987430 / 1000000000000 : ℝ) ∧
@@ -1423,8 +1432,8 @@ theorem records_bh12_lifts_five :
   · obtain ⟨Y, hY⟩ := sphericalCode_orthoplex_lift (r := 2) (N' := 76) ht hX (by omega)
     exact ⟨tStarSimplex 2 12, Y, hY, by linarith⟩
 
-/-- Group 4 (7 records): Paley-3 `CW(14, 13) (+) O_1` at `(30, 83..86)`,
-`(+) O_2` at `(31, 87..88)`, and `(+) O_3` at `(32, 90)`. -/
+/-- Group 4 (7 Dec 1, 2026 improvements: 4 standing at `(30, 83..86)` via `CW(14, 13) (+) O_1`;
+3 superseded by Borisov 2026 at `(31, 87..88)` [`0.064837350823`] and `(32, 90)` [`0.064747676842`]). -/
 theorem records_paley14_lifts_seven :
     BeatsBound 30 83 (64954325727 / 1000000000000 : ℝ) ∧
     BeatsBound 30 84 (65911111520 / 1000000000000 : ℝ) ∧
@@ -1452,7 +1461,8 @@ theorem records_paley14_lifts_seven :
   · obtain ⟨Y, hY⟩ := sphericalCode_orthoplex_lift (r := 3) (N' := 90) ht hX (by omega)
     exact ⟨tStarSimplex 2 13, Y, hY, by linarith⟩
 
-/-- Master certificate combining all 21 new strict spherical-code records. -/
+/-- Master certificate combining all 21 Dec 1, 2026 pre-Borisov benchmark improvements
+(7 standing world records as of Dec 4, 2026 + 14 subsequently superseded by Borisov 2026). -/
 theorem all_21_round11_records :
     (BeatsBound 26 72 (68272873791 / 1000000000000 : ℝ) ∧
      BeatsBound 26 73 (70814987430 / 1000000000000 : ℝ) ∧
