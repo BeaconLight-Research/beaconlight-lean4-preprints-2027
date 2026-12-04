@@ -4,7 +4,7 @@
 - **Date:** December 2026
 - **arXiv Categories:** `math.CO`, `math.MG`
 - **MSC2020:** `52C10`, `05C35`, `11N05`, `68V20`
-- **Repository:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-erdos-1085-lenz/`, commit `COMMIT_SHA_PIN_PENDING`)
+- **Repository:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-erdos-1085-lenz/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
 - **Lean 4.35.0 Modules:**
   - [`Erdos1085Lenz.lean`](Erdos1085Lenz.lean) (8 public declarations: 7 theorems, 1 lemma; `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms)
   - [`Erdos1085LowerD2.lean`](Erdos1085LowerD2.lean) (48 public declarations: 8 theorems, 40 helper lemmas; plus 22 private helper lemmas for 70 proven declarations total; `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms)

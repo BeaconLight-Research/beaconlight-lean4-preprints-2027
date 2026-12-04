@@ -1,0 +1,278 @@
+\ifx\XeTeXrevision\undefined
+  \pdfoutput=1
+\fi
+\documentclass[11pt]{article}
+
+\ifx\XeTeXrevision\undefined
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=4em
+\hbadness=4000
+
+\hypersetup{
+  pdfauthor={Drew Garman},
+  pdftitle={Erdos Problem 503: Isosceles Sets in Euclidean Space in Lean 4}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\iso}{\operatorname{iso}}
+\newcommand{\us}{\textunderscore\allowbreak}
+\newcommand{\lean}[1]{{\ttfamily\small #1}}
+
+\title{Erd\H{o}s Problem 503: Isosceles Sets in Euclidean Space\\
+in Lean~4}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026$^*$}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A nonempty subset $A \subseteq \R^n$ is \emph{isosceles} if every three distinct points of $A$ determine at least two equal pairwise Euclidean distances. Letting $\iso(n) := \sup \{ |A| : A \subseteq \R^n,\ A \text{ is isosceles} \}$, Erd\H{o}s Problem~503 asks for the exact maximum cardinality $\iso(n)$. We present a self-contained, unconditional Lean~4.35.0 formalization (\lean{Erdos503Isosceles.lean}, 59 public theorems and lemmas: 16 theorems and 43 helper lemmas, \texttt{0 sorry}, \texttt{0 admit}, \texttt{0 native\us decide}, standard kernel axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only, with pinned \lean{lake-manifest.json} and full \texttt{\#print axioms} audit). Four main results are formally certified: (1)~an elementary affine-basis and distance-pattern fiber proof that every isosceles set $A \subseteq \R^n$ is finite (\lean{A.Finite}) with $|A| \le 2\bigl((n+1)^2 + 1\bigr)^{n+1}$, proving \lean{BddAbove} for the supremum in $\N$; (2)~the general dimension lower bound $\binom{n+1}{2} + 1 \le \iso(n)$ for all $n \in \N$ via the edge midpoints of a regular $n$-simplex together with its centroid (yielding both the pre-PR~\#6951 \lean{sSup} bound and the current existential lower-bound statement of \lean{google-deepmind/\allowbreak formal-conjectures}); (3)~the sharp lower bound $28 \le \iso(6)$ realized by the 27 vertices of the Schl\"afli polytope $2_{21}$ plus its circumcenter in a 6-dimensional hyperplane of $\R^7$, matching Blokhuis's $\binom{8}{2} = 28$ upper bound; and (4)~the sharp lower bound $45 \le \iso(8)$ realized by Lison\v{e}k's purely rational 45-point 2-distance set in a hyperplane of $\R^9$, matching Blokhuis's $\binom{10}{2} = 45$ upper bound.
+\end{abstract}
+
+\noindent\textbf{arXiv Categories:} \texttt{math.MG} (primary), \texttt{math.CO} (cross-list).\\
+\textbf{MSC 2020:} 52C10 (primary), 52C17, 68V20 (secondary).\\
+\textbf{Keywords:} isosceles sets, two-distance sets, Erd\H{o}s Problem 503, Schl\"afli polytope, Lison\v{e}k construction, formal verification, Lean~4.
+
+\section{Introduction}
+\label{sec:intro}
+
+A nonempty subset $A \subseteq \R^n$ is called \emph{isosceles} if every triple of distinct points $p, q, r \in A$ forms an isosceles triangle (possibly degenerate), i.e., at least two of the distances $d(p,q)$, $d(q,r)$, $d(r,p)$ coincide. Erd\H{o}s Problem~503 (see also Kelly~\cite{Kelly1947} for $\R^2$, Croft~\cite{Croft1962} for $\R^3$, and Blokhuis~\cite{Blokhuis1984TwoDist,Blokhuis1984FewDist}) asks for the maximum size
+\[
+  \iso(n) := \sup \{ |A| : A \subseteq \R^n,\ A \text{ is isosceles} \}.
+\]
+Every 2-distance set in $\R^n$ is trivially isosceles by the pigeonhole principle, and adjoining the circumcenter of a spherical 2-distance set preserves the isosceles property. Blokhuis~\cite{Blokhuis1984TwoDist} proved the polynomial-method upper bound $\binom{n+2}{2}$ for 2-distance sets in $\R^n$, and in his monograph~\cite{Blokhuis1984FewDist} extended the same universal upper bound $\iso(n) \le \binom{n+2}{2}$ to all isosceles sets in $\R^n$ ($n \ge 1$). For general $n$, the edge midpoints of a regular $n$-simplex yield $\binom{n+1}{2}$ points forming a spherical 2-distance set, and adjoining the centroid raises this to $\binom{n+1}{2} + 1$. Remarkably, Blokhuis's upper bound is attained in dimensions $n = 6$ (via the 27 vertices of the Schl\"afli polytope $2_{21}$ plus its circumcenter, giving $28 = \binom{8}{2}$) and $n = 8$ (via Lison\v{e}k's 45-point 2-distance set~\cite{Lisonek1997}, giving $45 = \binom{10}{2}$).
+
+\paragraph{Relation to \lean{formal-conjectures}.}
+Our standalone module \lean{Erdos503Isosceles.lean} defines local copies of \lean{Set.IsIsosceles} and the notation $\R^n$ (rather than importing \lean{Formal\allowbreak Conjectures\allowbreak Util}) so that it builds directly against pinned Mathlib with no external benchmark-library dependency. In upstream \lean{google-deepmind/\allowbreak formal-conjectures}~\cite{FormalConjectures} (\lean{Formal\allowbreak Conjectures/\allowbreak ErdosProblems/\allowbreak 503.lean}), PR~\#6951 (merged 2026-11-01) removed \lean{sSup} from \lean{erdos\us 503.\allowbreak variants.\allowbreak lower\us bound} and replaced it with the existential statement
+\[
+  \exists m \in \{ A.\mathrm{ncard} : A \subseteq \R^n,\ A.\mathrm{IsIsosceles} \},\quad \binom{n+1}{2} \le m,
+\]
+because \lean{sSup} on $\N$ takes the junk value $0$ on unbounded sets, so a lower bound on \lean{sSup} implicitly requires a finiteness/boundedness proof (\lean{BddAbove}). Our formalization proves \emph{both} the post-PR~\#6951 existential form (\lean{erdos\us 503.variants.\allowbreak lower\us bound\us exists}, directly witnessed by \lean{simplex\us midpoints\us plus\us centroid\us isosceles}) and the stronger pre-PR~\#6951 \lean{sSup} bounds (\lean{lower\us bound}, \lean{lower\us bound\us plus\us one}, \lean{R6\us lower}, \lean{R8\us lower}), backed unconditionally by our elementary finiteness and boundedness theorem \lean{isosceles\us ncard\us le} and \lean{isosceles\us bddAbove}. Independently, upstream PR~\#8629 (merged 2026-12-01)~\cite{FormalConjecturesPR8629} linked Palomar-verified Lean~4 formalizations of Kelly's $\R^2$ theorem, Croft's $\R^3$ theorem, and Blokhuis's general $\binom{n+2}{2}$ polynomial-method upper bound (\lean{yooeonwoo/\allowbreak erdos-503-blokhuis-lean}). Our elementary affine-basis finiteness proof complements that polynomial-method formalization and certifies the general $\binom{n+1}{2}+1$ bound together with the sharp $n=6$ ($28$) and $n=8$ ($45$) constructions.
+
+\section{Main Results}
+\label{sec:results}
+
+\begin{theorem}[Uniform finiteness and boundedness; \lean{isosceles\us ncard\us le}, \lean{isosceles\us bddAbove}]
+\label{thm:bdd}
+For every $n \in \N$ and every isosceles set $A \subseteq \R^n$, $A$ is finite (\lean{A.Finite}) and
+\[
+  |A| \le 2\bigl((n + 1)^2 + 1\bigr)^{n + 1}.
+\]
+In particular, $\{ A.\mathrm{ncard} : A \subseteq \R^n,\ A \text{ is isosceles} \}$ is bounded above in $\N$ (\lean{BddAbove}).
+\end{theorem}
+
+\begin{theorem}[General lower bounds; \lean{erdos\us 503.variants.\allowbreak lower\us bound\us plus\us one}, \lean{erdos\us 503.variants.\allowbreak lower\us bound}, \lean{erdos\us 503.variants.\allowbreak lower\us bound\us exists}]
+\label{thm:general}
+For every $n \in \N$, there exists an isosceles set $A \subseteq \R^n$ of cardinality $\binom{n+1}{2} + 1$. Consequently,
+\[
+  \binom{n + 1}{2} \le \binom{n + 1}{2} + 1 \le \iso(n),
+\]
+and there exists $m \in \{ A.\mathrm{ncard} : A \subseteq \R^n,\ A \text{ is isosceles} \}$ with $\binom{n+1}{2} \le m$.
+\end{theorem}
+
+\begin{theorem}[Sharp lower bound in $\R^6$; \lean{exists\us isosceles\us R6\us 28}, \lean{erdos\us 503.variants.R6\us lower}]
+\label{thm:r6}
+There exists an isosceles set $A \subseteq \R^6$ of cardinality $28$, whence $28 \le \iso(6)$, matching Blokhuis's upper bound $\binom{8}{2} = 28$.
+\end{theorem}
+
+\begin{theorem}[Sharp lower bound in $\R^8$; \lean{exists\us isosceles\us R8\us 45}, \lean{erdos\us 503.variants.R8\us lower}]
+\label{thm:r8}
+There exists an isosceles set $A \subseteq \R^8$ of cardinality $45$, whence $45 \le \iso(8)$, matching Blokhuis's upper bound $\binom{10}{2} = 45$.
+\end{theorem}
+
+\section{Proof Architecture}
+\label{sec:proofs}
+
+\subsection{Hyperplane isometric transport and general lemmas}
+All three geometric constructions live naturally in an affine hyperplane $H_{w, c} := \{ x \in \R^{n+1} : \langle w, x \rangle = c \}$ ($w \neq 0$). In \lean{exists\us isometric\us embedding\us of\us orthogonal\us hyperplane}, we decompose $\R^{n+1} = \operatorname{span}\{w\} \oplus (\operatorname{span}\{w\})^\perp$, identify the $n$-dimensional orthogonal complement with $\R^n$ via an orthonormal basis, and compose with orthogonal projection onto $(\operatorname{span}\{w\})^\perp$. For any $x, y \in H_{w,c}$, the difference $x - y$ lies in $(\operatorname{span}\{w\})^\perp$, so the map preserves distances strictly on $H_{w,c}$ and transports any finite isosceles configuration in $H_{w,c}$ to an isosceles set of identical cardinality in $\R^n$ (\lean{exists\us isosceles\us of\us hyperplane\us finset}).
+
+Two elementary combinatorial lemmas drive all verifications:
+\begin{itemize}
+  \item \lean{triplewise\us isIsosceles\us of\us two\us dist\us sq}: if every pair of distinct points in $A$ has squared distance in $\{d_1, d_2\}$, then every triple of distinct points in $A$ is isosceles.
+  \item \lean{triplewise\us isIsosceles\us insert\us center}: if $A$ is triplewise isosceles and $c$ satisfies $\|x - c\|^2 = r$ for all $x \in A$, then $A \cup \{c\}$ is triplewise isosceles.
+\end{itemize}
+
+\subsection{Uniform finiteness and boundedness via affine bases and distance-pattern fibers}
+\label{sec:bdd-proof}
+We give the exact proof implemented in \lean{isosceles\us ncard\us le}, which works uniformly for all $n \in \N$ (including $n = 0$ and $n = 1$) without polynomial-method machinery.
+
+\paragraph{Step 1: Finite affine basis $B_0$ and distance dictionary $D$.}
+Since $A$ is nonempty, fix $a_0 \in A$ and set $S := \{x - a_0 : x \in A\}$. Using \lean{exists\us linearIndependent}, choose a maximal linearly independent subset $t \subseteq S$. Because $\operatorname{finrank}_\R(\R^n) = n$, $t$ is finite with $|t| \le n$ and $\operatorname{span}_\R(t) = \operatorname{span}_\R(S)$. Lifting each $v \in t$ to a chosen preimage $\operatorname{pre}(v) \in A$ with $\operatorname{pre}(v) - a_0 = v$, define the finite set
+\[
+  B_0 := \{a_0\} \cup \{ \operatorname{pre}(v) : v \in t \} \subseteq A, \qquad |B_0| \le |t| + 1 \le n + 1.
+\]
+Let $V := \operatorname{span}_\R \{ b - a_0 : b \in B_0 \}$; then $y - a_0 \in V$ for every $y \in A$ (\lean{hAV}). Define the finite set of pairwise distances within $B_0$,
+\[
+  D := \{ d(b, b') : b, b' \in B_0 \} \subset \R.
+\]
+Clearly $0 = d(a_0, a_0) \in D$ (\lean{h0D}) and $|D| \le |B_0|^2 \le (n + 1)^2$ (\lean{hD\us card}).
+
+\paragraph{Step 2: Distance-pattern map $\varphi : \R^n \to (B_0 \to \mathrm{Option}\; D)$.}
+Define $\varphi : \R^n \to (B_0 \to \mathrm{Option}\; D)$ by
+\[
+  \varphi(y)(b) :=
+  \begin{cases}
+    \mathrm{some}\bigl(d(y, b)\bigr) & \text{if } d(y, b) \in D, \\
+    \mathrm{none} & \text{if } d(y, b) \notin D.
+  \end{cases}
+\]
+Two properties follow immediately:
+\begin{enumerate}
+  \item \textbf{Equidistance on \texttt{none} coordinates (\lean{hnone\us equidist}):} For any $y \in A$ and $b, b' \in B_0$, if $\varphi(y)(b) = \mathrm{none}$ and $\varphi(y)(b') = \mathrm{none}$, then $d(y, b) = d(y, b')$. Indeed, if $b \neq b'$, then $y \neq b$ and $y \neq b'$ (since $0 \in D$ whereas $d(y, b), d(y, b') \notin D$) and $d(b, b') \in D$. Applying \lean{IsIsosceles} to the three distinct points $\{y, b, b'\} \subseteq A$ rules out $d(y, b) = d(b, b')$ and $d(y, b') = d(b, b')$, forcing $d(y, b) = d(y, b')$.
+  \item \textbf{Equal distance on \texttt{some} coordinates (\lean{hsome\us eq}):} For any $y_1, y_2 \in \R^n$ and $b \in B_0$, if $\varphi(y_1)(b) = \varphi(y_2)(b) \neq \mathrm{none}$, then $d(y_1, b) = d(y_2, b)$.
+\end{enumerate}
+
+\paragraph{Step 3: Every fiber of $\varphi$ on $A$ has size at most $2$ (\lean{hfib}).}
+Two elementary orthogonality identities from polarization of squared norms are used:
+\begin{itemize}
+  \item \lean{inner\us sub\us eq\us zero\us of\us dist\us eq}: $d(y_1, b) = d(y_2, b)$ and $d(y_1, b_0) = d(y_2, b_0)$ imply $\langle y_1 - y_2,\, b - b_0 \rangle = 0$.
+  \item \lean{inner\us sub\us eq\us zero\us of\us equidist}: $d(y_1, b) = d(y_1, b_0)$ and $d(y_2, b) = d(y_2, b_0)$ imply $\langle y_1 - y_2,\, b - b_0 \rangle = 0$.
+\end{itemize}
+Now let $y_1, y_2, y_3 \in A$ lie in the same fiber, $\varphi(y_1) = \varphi(y_2) = \varphi(y_3)$, and note that $y_i - y_j = (y_i - a_0) - (y_j - a_0) \in V$. We split into three exhaustive cases on the pattern $\varphi(y_1)$:
+\begin{itemize}
+  \item \textbf{Case 1 (All \texttt{none}, \lean{hall\us none}):} $\varphi(y_1)(b) = \mathrm{none}$ for all $b \in B_0$. By \lean{hnone\us equidist}, $d(y_1, b) = d(y_1, a_0)$ and $d(y_2, b) = d(y_2, a_0)$ for all $b \in B_0$. By \lean{inner\us sub\us eq\us zero\us of\us equidist}, $\langle y_1 - y_2,\, b - a_0 \rangle = 0$ for every generator $b - a_0$ of $V$, so $y_1 - y_2 \in V \cap V^\perp = \{0\}$ and $y_1 = y_2$.
+  \item \textbf{Case 2 (All \texttt{some}, \lean{hall\us some}):} $\varphi(y_1)(b) \neq \mathrm{none}$ for all $b \in B_0$. By \lean{hsome\us eq}, $d(y_1, b) = d(y_2, b)$ for all $b \in B_0$ (in particular at $b$ and at $a_0$). By \lean{inner\us sub\us eq\us zero\us of\us dist\us eq}, $\langle y_1 - y_2,\, b - a_0 \rangle = 0$ for all $b \in B_0$, so again $y_1 - y_2 \in V \cap V^\perp = \{0\}$ and $y_1 = y_2$.
+  \item \textbf{Case 3 (Mixed):} There exist $b_1 \in B_0$ with $\varphi(y_1)(b_1) \neq \mathrm{none}$ and $b_0 \in B_0$ with $\varphi(y_1)(b_0) = \mathrm{none}$. Define the subspace
+  \[
+    W := \operatorname{span}_\R\Bigl( \{ b - b_1 : b \in B_0,\ \varphi(y_1)(b) \neq \mathrm{none} \} \cup \{ b - b_0 : b \in B_0,\ \varphi(y_1)(b) = \mathrm{none} \} \Bigr)
+  \]
+  and set $u := b_0 - b_1$. For every $b \in B_0$, either $b - b_1 \in W$ (if $\varphi(y_1)(b) \neq \mathrm{none}$) or $b - b_1 = (b - b_0) + u \in W + \operatorname{span}_\R\{u\}$ (if $\varphi(y_1)(b) = \mathrm{none}$). Since $b - a_0 = (b - b_1) - (a_0 - b_1)$, we obtain $V \le W + \operatorname{span}_\R\{u\}$ (\lean{hV\us le}); thus $W$ has codimension at most $1$ in $V$ (in particular, when $n = 1$ and $\dim V = 1$, $W = \{0\}$ and $V = \operatorname{span}_\R\{u\}$).
+
+  Furthermore, for every $y \in A$ with $\varphi(y) = \varphi(y_1)$, we have $y - y_1 \in W^\perp$ (\lean{horth\us W}): on each generator $b - b_1$ with $\varphi(y_1)(b) \neq \mathrm{none}$, \lean{hsome\us eq} and \lean{inner\us sub\us eq\us zero\us of\us dist\us eq} give $\langle y - y_1,\, b - b_1 \rangle = 0$; on each generator $b - b_0$ with $\varphi(y_1)(b) = \mathrm{none}$, \lean{hnone\us equidist} and \lean{inner\us sub\us eq\us zero\us of\us equidist} give $\langle y - y_1,\, b - b_0 \rangle = 0$.
+
+  Since $y_2 - y_1, y_3 - y_1 \in V \le W + \operatorname{span}_\R\{u\}$, write $y_2 - y_1 = w_2 + t_2 u$ and $y_3 - y_1 = w_3 + t_3 u$ with $w_2, w_3 \in W$ and $t_2, t_3 \in \R$. If $t_2 = 0$, then $y_2 - y_1 = w_2 \in W \cap W^\perp = \{0\}$, so $y_1 = y_2$. If $t_2 \neq 0$, then
+  \[
+    t_3 (y_2 - y_1) - t_2 (y_3 - y_1) = t_3 w_2 - t_2 w_3 \in W \cap W^\perp = \{0\},
+  \]
+  so $y_3 - y_1 = (t_3 / t_2)(y_2 - y_1)$: the points $y_1, y_2, y_3$ are collinear. Because \lean{hsome\us eq} at $b_1$ yields $d(y_1, b_1) = d(y_2, b_1) = d(y_3, b_1)$, expanding $\|(y_1 - b_1) + c v\|^2 = \|y_1 - b_1\|^2$ for $v = y_2 - y_1 \neq 0$ forces $(c^2 - c)\|v\|^2 = 0$, i.e., $c \in \{0, 1\}$ (\lean{collinear\us equidist\us not\us three\us distinct}), whence $y_1 = y_2 \lor y_2 = y_3 \lor y_1 = y_3$.
+\end{itemize}
+
+\paragraph{Step 4: Finiteness and cardinality bound.}
+Because the codomain $B_0 \to \mathrm{Option}\; D$ is finite and every fiber $\{y \in A : \varphi(y) = g\}$ has cardinality at most $2$, $A$ is a finite union of finite sets (\lean{A.Finite}) and satisfies (\lean{ncard\us le\us two\us mul\us of\us fiber\us le\us two})
+\[
+  A.\mathrm{ncard} \le 2 \cdot |B_0 \to \mathrm{Option}\; D| = 2(|D| + 1)^{|B_0|} \le 2\bigl((n + 1)^2 + 1\bigr)^{n + 1},
+\]
+proving Theorem~\ref{thm:bdd}.
+
+\subsection{Regular simplex midpoints and centroid}
+For $n \ge 2$, identify the edge midpoints of a regular $n$-simplex with the $\binom{n+1}{2}$ indicator vectors $e_i + e_j \in \R^{n+1}$ ($0 \le i < j \le n$, \lean{pairVec}), all lying in the hyperplane $\sum_{k=0}^n x_k = 2$. Distinct pairs $s, t \in \binom{[n+1]}{2}$ intersect in $0$ or $1$ element, so $\|e_s - e_t\|^2 = 4 - 2|s \cap t| \in \{2, 4\}$ (\lean{pairVec\us dist\us sq}). The centroid $c := \bigl(\frac{2}{n+1}, \dots, \frac{2}{n+1}\bigr)$ also lies in the hyperplane $\sum x_k = 2$, is disjoint from all $e_s$ when $n \ge 2$, and has constant squared distance
+\[
+  \|e_s - c\|^2 = 2 - \frac{4}{n+1}
+\]
+to every edge midpoint (\lean{dist\us sq\us pairVec\us centroid}). Adjoining $c$ via \lean{triplewise\us isIsosceles\us insert\us center} gives $\binom{n+1}{2} + 1$ points in $\R^n$; the base cases $n = 0$ ($\{0\}$, size $1$) and $n = 1$ ($\{0, 1\}$, size $2$) complete Theorem~\ref{thm:general}.
+
+\subsection{Schl\"afli polytope \texorpdfstring{$2_{21}$}{2\_21} plus circumcenter in \texorpdfstring{$\R^6$}{R6}}
+To prove Theorem~\ref{thm:r6}, consider the 6-dimensional hyperplane $H := \{ x \in \R^7 : \sum_{k=0}^5 x_k = 2 \}$ orthogonal to $w = (1, 1, 1, 1, 1, 1, 0)$ (\lean{schlafliNormal}). Define 27 vertices (\lean{schlafli27}) in $H$:
+\begin{itemize}
+  \item \textbf{Type U (15 points, \lean{schlafliU}):} $u_{ij} = e_i + e_j$ ($0 \le i < j < 6$) with $x_6 = 0$.
+  \item \textbf{Type V (12 points, \lean{schlafliV}):} for $\sigma \in \{+1, -1\}$ and $m \in \{0, \dots, 5\}$, the vector with $x_m = -\frac{1}{2}$, $x_k = +\frac{1}{2}$ for $k \in \{0, \dots, 5\} \setminus \{m\}$, and $x_6 = \sigma \frac{\sqrt{2}}{2}$.
+\end{itemize}
+Direct coordinate expansion certifies that the two families are disjoint ($15 + 12 = 27$, \lean{schlafli27\us card}), every pair of distinct vertices has squared distance in $\{2, 4\}$ (\lean{schlafli27\us two\us dist\us sq}), and every vertex has squared distance exactly $4/3$ from the circumcenter $c_6 := (\frac{1}{3}, \frac{1}{3}, \frac{1}{3}, \frac{1}{3}, \frac{1}{3}, \frac{1}{3}, 0) \in H$ (\lean{schlafli27\us spherical}). Adjoining $c_6$ and embedding $H$ isometrically into $\R^6$ gives an isosceles set of cardinality $28$.
+
+\subsection{Lison\v{e}k's purely rational 45-point set in \texorpdfstring{$\R^8$}{R8}}
+To prove Theorem~\ref{thm:r8}, consider the 8-dimensional hyperplane $H' := \{ x \in \R^9 : \sum_{k=0}^8 x_k = 2 \}$ orthogonal to $\mathbf{1}_9$. Define 45 purely rational points (\lean{lisonek45}) in $H' \cap \Q^9$:
+\begin{itemize}
+  \item \textbf{Type A (36 points, \lean{pairVec}):} $e_i + e_j$ for $0 \le i < j < 9$.
+  \item \textbf{Type B (9 points, \lean{lisonekB}):} $b_m := -e_m + \frac{1}{3}\mathbf{1}_9$ for $m \in \{0, \dots, 8\}$ (entry $-2/3$ at $m$ and $+1/3$ elsewhere).
+\end{itemize}
+Clearly $\sum_k (b_m)_k = -\frac{2}{3} + 8\cdot\frac{1}{3} = 2$, and Type~A is disjoint from Type~B because $0, 1 \notin \{-2/3, 1/3\}$ (\lean{lisonek45\us disjoint}), giving $36 + 9 = 45$ points (\lean{lisonek45\us card}). Pairwise squared distances satisfy:
+\begin{itemize}
+  \item Type A--A: $\|e_s - e_t\|^2 \in \{2, 4\}$ (\lean{pairVec\us dist\us sq});
+  \item Type B--B: $\|b_{m_1} - b_{m_2}\|^2 = 1^2 + 1^2 = 2$ for $m_1 \neq m_2$ (\lean{lisonekB\us dist\us sq});
+  \item Type A--B: $\|e_s - b_m\|^2 = 2$ if $m \notin s$, and $4$ if $m \in s$ (\lean{lisonekAB\us dist\us sq}).
+\end{itemize}
+Hence \lean{lisonek45} is a 45-point 2-distance set with squared distances $\{2, 4\}$ in $H'$; isometric embedding into $\R^8$ yields $45 \le \iso(8)$.
+
+\section{Lean 4 Verification, Axiom Audit, and Data Availability}
+\label{sec:verification}
+
+The single standalone module \lean{Erdos503Isosceles.lean} compiles cleanly in Lean~4.35.0 (\lean{leanprover/\allowbreak lean4:v4.35.0}, commit \lean{eb6cafb7\allowbreak 290e8bd5\allowbreak f2937522\allowbreak d8d804f5\allowbreak 8f02bafc}) against pinned Mathlib (\lean{v4.35.0}, commit \lean{56a00585\allowbreak 5ea17e0b\allowbreak 0958f73e\allowbreak c801ae14\allowbreak 0b0a1679} in \lean{lake-manifest.json}). Running \texttt{\#print axioms} on all 59 public theorems and lemmas (16 theorems and 43 helper lemmas) confirms that every declaration depends exclusively on the three standard Lean~4 kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}, with \texttt{0 sorry}, \texttt{0 admit}, \texttt{0 native\us decide}, and \texttt{0} custom axioms. The complete 59-line axiom transcript is archived in \lean{LEAN\us AXIOMS.txt}. Table~\ref{tab:declarations} lists all 16 verified theorems.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of all 16 verified theorems in \texttt{Erdos503Isosceles.lean} (every theorem depends solely on \texttt{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:declarations}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
+\toprule
+Lean~4 theorem & Mathematical statement \\
+\midrule
+\texttt{isosceles\us ncard\us le} & $A.\mathrm{Finite} \wedge |A| \le 2((n+1)^2 + 1)^{n+1}$ for all isosceles $A \subseteq \R^n$ \\
+\texttt{isosceles\us bddAbove} & $\{ A.\mathrm{ncard} : A \subseteq \R^n,\ A \text{ isosceles} \}$ is \texttt{BddAbove} \\
+\texttt{simplex\us midpoints\us isosceles} & $\exists A \subseteq \R^n$ isosceles with $|A| = \binom{n+1}{2}$ ($n \ge 1$) \\
+\texttt{simplex\us midpoints\us plus\us centroid\us isosceles} & $\exists A \subseteq \R^n$ isosceles with $|A| = \binom{n+1}{2} + 1$ ($n \in \N$) \\
+\texttt{erdos\us 503.variants.lower\us bound\us plus\us one} & $\binom{n+1}{2} + 1 \le \iso(n)$ for all $n \in \N$ \\
+\texttt{erdos\us 503.variants.lower\us bound} & $\binom{n+1}{2} \le \iso(n)$ (pre-PR~\#6951 \texttt{sSup} form) \\
+\texttt{erdos\us 503.variants.lower\us bound\us exists} & $\exists m \in \{A.\mathrm{ncard} : A \text{ isosceles}\},\ \binom{n+1}{2} \le m$ (post-PR~\#6951 form) \\
+\texttt{schlafli27\us card}, \texttt{schlafli27\us two\us dist\us sq} & 27-point Schl\"afli $2_{21}$ set has squared distances $\{2, 4\}$ \\
+\texttt{schlafli27\us spherical} & All 27 vertices lie at squared distance $4/3$ from $c_6$ \\
+\texttt{exists\us isosceles\us R6\us 28}, \texttt{erdos\us 503.variants.R6\us lower} & $28 \le \iso(6)$ (sharp against Blokhuis $\binom{8}{2} = 28$) \\
+\texttt{lisonek45\us card}, \texttt{lisonek45\us two\us dist\us sq} & 45-point rational set in $\Q^9$ has squared distances $\{2, 4\}$ \\
+\texttt{exists\us isosceles\us R8\us 45}, \texttt{erdos\us 503.variants.R8\us lower} & $45 \le \iso(8)$ (sharp against Blokhuis $\binom{10}{2} = 45$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope, prior formalizations, and data availability.}
+{\sloppy
+All 59 public theorems and lemmas in \lean{Erdos503Isosceles.lean} are completely unconditional. Blokhuis's general $\binom{n+2}{2}$ polynomial-method upper bound (along with Kelly's $\R^2$ and Croft's $\R^3$ exact values) has already been formalized in Lean~4 and linked in \lean{google-deepmind/\allowbreak formal-conjectures} via merged PR~\#8629~\cite{FormalConjecturesPR8629}; determining the exact value of $\iso(n)$ in general dimensions $n \ge 9$ remains open. All artifacts (\lean{Erdos503Isosceles.lean}, \lean{lean-toolchain}, \lean{lakefile.toml}, pinned \lean{lake-manifest.json}, and \lean{LEAN\us AXIOMS.txt}) are archived at \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} under \lean{2027-05-erdos-503-isosceles/} (commit \texttt{\detokenize{83fc8af8d93df772aee0929e43ec7c97ebaadecf}}).\par}
+
+{\raggedright
+\begin{thebibliography}{9}
+\bibitem{Kelly1947}
+L.~M.~Kelly, \emph{Elementary problems and solutions: isosceles $n$-points}, Amer.\ Math.\ Monthly \textbf{54} (1947), 227--229.
+
+\bibitem{Croft1962}
+H.~T.~Croft, \emph{9-point and 7-point configurations in 3-space}, Proc.\ London Math.\ Soc.\ (3) \textbf{12} (1962), 400--424.
+
+\bibitem{Blokhuis1984TwoDist}
+A.~Blokhuis, \emph{A new upper bound for the cardinality of 2-distance sets in Euclidean space}, in Convexity and Graph Theory (Jerusalem, 1981), Annals of Discrete Mathematics \textbf{20} (North-Holland Math.\ Stud.\ \textbf{87}), North-Holland, Amsterdam, 1984, pp.~65--66.
+
+\bibitem{Blokhuis1984FewDist}
+A.~Blokhuis, \emph{Few-Distance Sets}, CWI Tract \textbf{7}, Centrum voor Wiskunde en Informatica, Amsterdam, 1984.
+
+\bibitem{Lisonek1997}
+P.~Lison\v{e}k, \emph{New maximal two-distance sets}, J.\ Combin.\ Theory Ser.\ A \textbf{77} (1997), 318--338.
+
+\bibitem{FormalConjectures}
+Google DeepMind, \emph{Formal Conjectures} (\lean{FormalConjectures/\allowbreak ErdosProblems/\allowbreak 503.lean}, including PR~\#6951, merged 2026-11-01), \url{https://github.com/google-deepmind/formal-conjectures}.
+
+\bibitem{FormalConjecturesPR8629}
+Google DeepMind \emph{Formal Conjectures}, PR~\#8629 (\emph{link formal proofs for R2, R3, and Blokhuis upper bound}, merged 2026-12-01, linking \lean{PALOMAR-2026-11-29-000014}, \lean{PALOMAR-2026-11-29-000015}, and \lean{PALOMAR-2026-11-29-000047} / \lean{yooeonwoo/\allowbreak erdos-503-blokhuis-lean}), \url{https://github.com/google-deepmind/formal-conjectures/pull/8629}.
+
+\bibitem{deMouraUllrich2021}
+L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ \textbf{12699}, Springer, 2021, pp.~625--635.
+\end{thebibliography}
+}
+
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v2.0 (December 2026$^*$):} Rewrote Sec.~3.2 line-for-line around the exact Lean~4 proof (\texttt{Erdos503Isosceles.lean}) valid for all $n \in \mathbb{N}$ including $n = 0, 1$, exposed \texttt{A.Finite} in \texttt{isosceles\_ncard\_le}, dropped the exact upstream signature-match claim (documenting upstream PR~\#6951 and local definitions), corrected the Blokhuis (1984) citation and credited merged upstream PR~\#8629, and added pinned \texttt{lake-manifest.json} with 59/59 \texttt{\#print axioms} transcripts at commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
+\end{itemize}
+}
+\end{document}

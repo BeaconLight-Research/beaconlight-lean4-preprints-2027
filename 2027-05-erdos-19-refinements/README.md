@@ -4,7 +4,7 @@
 - **Date:** December 2026
 - **arXiv Categories:** `math.CO` (primary), `math.LO` (cross-list)
 - **MSC 2020:** `05C15`, `05C65` (primary); `51E15`, `68V20` (secondary)
-- **Canonical Repository Path:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-erdos-19-refinements/`, commit `COMMIT_SHA_PIN_PENDING`)
+- **Canonical Repository Path:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-erdos-19-refinements/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
 - **Lean 4.35.0 Packages (zero external dependencies, pinned `lean-toolchain` + `lake-manifest.json`, `-DwarningAsError=true`):**
   - `lean-pg23/` (`Erdos19`, 12 modules / 14 Lake jobs, `17/17` public theorems `#print axioms`-audited, `0 sorry`, `0 admit`, `0 native_decide`, standard axioms only)
   - `lean-ag23/` (`Erdos19AG23`, 12 modules / 14 Lake jobs, `17/17` public theorems `#print axioms`-audited, `0 sorry`, `0 admit`, `0 native_decide`, standard axioms only; independently checked by Nanoda 0.4.19 — 3,255 declarations, zero errors)

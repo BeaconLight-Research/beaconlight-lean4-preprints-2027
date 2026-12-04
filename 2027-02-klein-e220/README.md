@@ -4,7 +4,7 @@
 - **Date:** December 2026
 - **arXiv Category:** `math.AG`
 - **MSC2020:** `14C30`, `14J70`, `68V20`
-- **Repository:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-02-klein-e220/`, commit `COMMIT_SHA_PIN_PENDING`)
+- **Repository:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-02-klein-e220/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
 - **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)
 - **Lean 4.33.1 Module:** [`Challenge/Basic.lean`](Challenge/Basic.lean) (17/17 theorems; core Lean 4.33.1 only, zero external packages, `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms)
 - **Pinned Build Files:** [`lean-toolchain`](lean-toolchain) (`leanprover/lean4:v4.33.1`), [`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json), [`LEAN_AXIOMS.txt`](LEAN_AXIOMS.txt)

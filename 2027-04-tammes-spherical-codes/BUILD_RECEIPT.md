@@ -18,7 +18,7 @@ Package only the six release files below (plus this receipt and `README.md`) for
 - **Date:** 2026-12-04
 - **Command:** `tectonic -X compile main.tex`
 - **Result:** exit status `0`, `0` errors, `0` warnings, `0` undefined references, `0` overfull/underfull hboxes, `17` US Letter pages (`612 x 792 pts`).
-- **Hygiene:** `main.tex` is pure 7-bit ASCII (`0` non-ASCII bytes). Both `main.tex` and extracted `main.pdf` text contain an explicit `Drew Garman / BeaconLight Research, Phoenix, AZ / dru@drewgarman.dev` author block, `December 2026` date, canonical `BeaconLight-Research` repository URL (`COMMIT_SHA_PIN_PENDING`), and no local workstation paths or internal host labels.
+- **Hygiene:** `main.tex` is pure 7-bit ASCII (`0` non-ASCII bytes). Both `main.tex` and extracted `main.pdf` text contain an explicit `Drew Garman / BeaconLight Research, Phoenix, AZ / dru@drewgarman.dev` author block, `December 2026` date, canonical `BeaconLight-Research` repository URL (`83fc8af8d93df772aee0929e43ec7c97ebaadecf`), and no local workstation paths or internal host labels.
 
 ## Lean 4 formal verification
 

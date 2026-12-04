@@ -2,7 +2,7 @@
 
 - **Author:** Drew Garman (BeaconLight Research, Phoenix, AZ · `dru@drewgarman.dev`)
 - **Date:** December 2026* (v2: December 4, 2026; v1: December 2, 2026)
-- **Repository:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-02-erdos-128/`, commit `COMMIT_SHA_PIN_PENDING`)
+- **Repository:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-02-erdos-128/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
 - **arXiv Category:** `math.CO`
 - **MSC2020:** `05C35` (primary), `05C30` (secondary)
 - **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)
@@ -64,4 +64,4 @@ Verified on `Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7
 ## Version History
 
 - **v1 (December 2, 2026):** Universal bound $\beta(G) \le 487/20000 = 0.024350$ (Round 9, $D = 1473/4000$, `65/65` dense leaves, `562` SDP leaves / `905` exact rational Cholesky certificates), standalone elementary `2449/100000`, dense-branch `76/3125`, exact `1/50` families, and hyperplane/odd-Gram obstructions.
-- **v2 (December 4, 2026*):** Upgraded universal bound to $\beta(G) \le 241/10000 = 0.024100$ (Round 11 Eriksson fusion, $D = 3701/10000$, `159/160` dense leaves, `64/64` general-branch slices verified across `2,296` elementary leaves, `1,252` SDP leaves, `1,334` elementary `q+j` sub-slice kills, and `2,422` exact rational Cholesky certificates with worst dual residual `< -5.92e-09`), crediting Lluis Eriksson (`ARR-2026-29E9M584AC9CT82C`, MIT); expanded `Erdos128Witness.lean` to `18` Lean 4.36.0 theorems with `100%` `#print axioms` audit and pinned `lean-toolchain` (`COMMIT_SHA_PIN_PENDING`).
+- **v2 (December 4, 2026*):** Upgraded universal bound to $\beta(G) \le 241/10000 = 0.024100$ (Round 11 Eriksson fusion, $D = 3701/10000$, `159/160` dense leaves, `64/64` general-branch slices verified across `2,296` elementary leaves, `1,252` SDP leaves, `1,334` elementary `q+j` sub-slice kills, and `2,422` exact rational Cholesky certificates with worst dual residual `< -5.92e-09`), crediting Lluis Eriksson (`ARR-2026-29E9M584AC9CT82C`, MIT); expanded `Erdos128Witness.lean` to `18` Lean 4.36.0 theorems with `100%` `#print axioms` audit and pinned `lean-toolchain` (`83fc8af8d93df772aee0929e43ec7c97ebaadecf`).

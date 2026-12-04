@@ -1,15 +1,19 @@
 \documentclass[11pt]{amsart}
 \usepackage{amssymb}
-\usepackage{url}
+\usepackage[hyphens]{url}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
 \newcommand{\tr}{\operatorname{tr}}
 \title[Partial sums of upper Laplacian eigenvalues]{Partial sums of upper Laplacian eigenvalues in simplicial complexes}
 \author{Drew Garman}
+\address{BeaconLight Research, Phoenix, AZ}
+\email{dru@drewgarman.dev}
 \subjclass[2020]{05C50, 05E45}
-\date{}
+\date{December 2026$^*$}
 \begin{document}
 \begin{abstract}
 Lew's Conjecture~1.5 bounds the sum of the $k$ largest eigenvalues of the
@@ -24,7 +28,11 @@ conference matrix and fails for every $m\ge11$; however, we prove via
 cliques in the Johnson graph that no simplicial boundary can realize a
 complete ridge-adjacency family with the conference signing. We also
 record the bounded ridge-degree corollary and a vertex-count moment
-comparison.
+comparison. A companion Lean~4.33.1 module (\texttt{AlanLewConj15.lean})
+formally verifies the $k=5$ face-cutoff and conference-matrix arithmetic
+checks, the general bounded ridge-degree scalar inequalities, and a
+conditional ledger-start ratio, while the general-$k$ analytical cutoff,
+spectral bounds, and Johnson-graph non-realizability are proved in the text.
 \end{abstract}
 \maketitle
 
@@ -38,8 +46,8 @@ conjectures that the $(r-1)$-dimensional upper Laplacian $BB^\top$ satisfies
  S_k(BB^\top)\le m+rk+\binom{k}{2}.
 \end{equation}
 The graph case $r=1$ is Brouwer's Laplacian eigenvalue conjecture, which
-was recently resolved for all sufficiently large indices by Kothari and
-Tudose \cite{KT}. Higher-dimensional Brouwer-type inequalities for
+was recently resolved in full (for every simple graph and all
+$1\le k\le n$) by Kothari and Tudose \cite{KT}. Higher-dimensional Brouwer-type inequalities for
 simplicial Laplacians were earlier proposed and studied by Abebe and
 Pfeffer \cite{AP} and Abebe \cite{Abebe}, who established an analogous
 conjecture for shifted complexes, simplicial trees, and small or large
@@ -130,7 +138,21 @@ eigenvalue exceeds $3+t$. Hence $S_5>12+3+t=m-5+10$.
 
 Theorem~\ref{sharp5} shows that the universal signed-matrix estimate
 \eqref{signed} cannot be improved beyond $N(5)=10$ once simplicial
-incidence compatibility is discarded. For actual simplicial boundaries,
+incidence compatibility is discarded.
+
+\begin{remark}[Scope of the Lean~4.33.1 formal checks for Theorems~\ref{small} and~\ref{sharp5}]
+\label{rem:lean-k5}
+The general-$k$ face cutoff of Theorem~\ref{small} is proved analytically
+above. The accompanying Lean~4.33.1 module \texttt{AlanLewConj15.lean}
+formally verifies the $k=5$ cutoff instance (\texttt{ten\_faces}:
+$N(5)=10$ and $11>N(5)$) together with the finite $10\times10$ symmetric
+conference-matrix identities and extension-barrier inequality of
+Theorem~\ref{sharp5} (\texttt{conference}, \texttt{trace\_and\_row},
+\texttt{equality\_five}, \texttt{extension\_barrier}); spectral eigenvalue
+deductions and general-$k$ real-radical estimates remain in the paper text.
+\end{remark}
+
+For actual simplicial boundaries,
 however, a complete ridge-adjacency graph forces a rigid signing.
 
 \begin{proposition}[Simplicial non-realizability]\label{johnson}
@@ -226,12 +248,34 @@ count-cell sweeps, and a ledger of reported start indices whose maximum
 ratio to $s=r+1$ is $24/14=12/7$ (with $103/64<12/7$ for $s\ge256$).
 Because the spectral coverage inputs and cell-exhaustion drivers for
 those sweeps are external to the present note, we do not claim a
-self-contained proof of $K(r)\le 12(r+1)/7$ here. The standalone
-Lean~4.33.1 module \texttt{AlanLewConj15.lean} (importing \texttt{Std}
-only; 12 theorems, zero custom axioms, distributed in the companion
-preprint repository) formally verifies the scalar arithmetic of
-Theorems~\ref{small}--\ref{sharp5}, Corollary~\ref{ridge}, and the
-conditional ledger inequality $K\le\texttt{certifiedStart}(r+1)\implies 7K\le12(r+1)$.
+self-contained proof of $K(r)\le 12(r+1)/7$ here.
+
+\medskip\noindent\textbf{Lean~4.33.1 verification and data availability.}
+{\raggedright
+The standalone Lean~4.33.1 module \texttt{AlanLewConj15.lean} (importing
+\texttt{Std} only, zero Mathlib dependencies, pinned via
+\texttt{lean-toolchain} to \texttt{leanprover/lean4:v4.33.1}; 12 public
+theorems, \texttt{0 sorry}, \texttt{0 native\_decide}, with
+\texttt{\#print axioms} audited on all 12 declarations confirming standard
+kernel axioms only) formally verifies:
+(i)~the $k=5$ face-cutoff check of Theorem~\ref{small} (\texttt{ten\_faces})
+and the $k=5$ conference-matrix and extension-barrier arithmetic of
+Theorem~\ref{sharp5} (\texttt{conference}, \texttt{trace\_and\_row},
+\texttt{equality\_five}, \texttt{extension\_barrier});
+(ii)~the general $(r,\Delta,k,x,b)$ scalar arithmetic of
+Corollary~\ref{ridge} (\texttt{ridge\_charge}, \texttt{ridge\_square},
+\texttt{theoremC}); and
+(iii)~the conditional ledger-start ratio (\texttt{finite\_ratios},
+\texttt{uniform\_ratio}, \texttt{cutoff\_bound}:
+$K\le\texttt{certifiedStart}(r+1)\implies 7K\le12(r+1)$, and
+\texttt{maximal\_row}).
+The general-$k$ analytical proof of Theorem~\ref{small}, spectral
+interpretations, and Johnson-graph simplicial non-realizability
+(Proposition~\ref{johnson}) are proved in the text above.
+The manuscript and Lean module are archived at
+\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
+at path \path{2027-03-alan-lew-conjecture-1-5/AlanLewConj15.lean}
+(commit \path{83fc8af8d93df772aee0929e43ec7c97ebaadecf})~\cite{archive}.\par}
 
 \begin{thebibliography}{9}
 \raggedright
@@ -240,14 +284,16 @@ higher-dimensional Laplacian spectra, arXiv:1907.07541 (2019).
 \bibitem{AP} R. Abebe and J. Pfeffer, On the partial sum of the
 Laplacian eigenvalues of abstract simplicial complexes, unpublished
 report, University of Minnesota REU (2012).
-\bibitem{archive} D. Garman, Sharp Partial Eigenvalue Sum Bounds for
-Higher-Dimensional Up-Laplacians: Complete Resolution for
-$r\in\{2,3,4,5\}$, Universal Low and High Ranks, and Sub-Half Linear
-Cutoffs (2026). GitHub, \texttt{idirectships/alan-lew-conjecture-1-5},
-revision \texttt{375e313d94c7}.
+\bibitem{archive} D. Garman, \emph{AlanLewConj15.lean} and preprint archive,
+\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027},
+path \path{2027-03-alan-lew-conjecture-1-5/AlanLewConj15.lean},
+commit \path{83fc8af8d93df772aee0929e43ec7c97ebaadecf}; companion external sweep archive,
+\url{https://github.com/BeaconLight-Research/alan-lew-conjecture-1-5},
+revision \texttt{375e313d94c7} (2026).
 \bibitem{pseudo} D. Garman, Sums of Laplacian eigenvalues on simplicial
 pseudomanifolds through dimension fifteen (2026). GitHub,
-\texttt{idirectships/solved-conjectures}, revision \texttt{9c718e503bd1},
+\url{https://github.com/BeaconLight-Research/solved-conjectures},
+revision \texttt{9c718e503bd1},
 \path{solves/lew-pseudomanifolds-through-fifteen/Proof.lean},
 line~2429.
 \bibitem{mom} D. Garman, Universal moment bounds and high-index resolution
@@ -263,4 +309,14 @@ conjecture, arXiv:2606.12197 (2026).
 \bibitem{Lew} A. Lew, Sums of Laplacian eigenvalues and sums of degrees,
 arXiv:2508.04209 (2025).
 \end{thebibliography}
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v2.0 (December 2026$^*$):} Corrected the Kothari--Tudose statement to reflect resolution of Brouwer's conjecture for all $1 \le k \le n$, explicitly bounded the scope of \texttt{AlanLewConj15.lean} to the $k = 5$ instance alongside general scalar arithmetic lemmas, verified 12/12 \texttt{\#print axioms} transcripts under Lean~4.33.1, and pinned canonical \texttt{BeaconLight-Research} paths to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
+\end{itemize}
+}
 \end{document}

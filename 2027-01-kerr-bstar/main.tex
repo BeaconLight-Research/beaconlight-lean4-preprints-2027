@@ -10,6 +10,7 @@
 \usepackage{booktabs,array}
 \usepackage{microtype}
 \usepackage{placeins}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[hidelinks]{hyperref}
 \emergencystretch=2em
 \hbadness=1500
@@ -31,8 +32,9 @@
 \title{A Lean~4-Certified Sharp Uniform Enclosure of the\\
 Spin-2 Kerr Teukolsky--Starobinsky Constant}
 \author{Drew Garman\\
-\small BeaconLight Research, Garman Unified Systems}
-\date{January 2027}
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026$^*$}
 
 \begin{document}
 \maketitle
@@ -777,8 +779,18 @@ the identical 601-byte verification receipt with SHA-256 digest
 No floating-point arithmetic, numerical eigenvalue solver, or fitted sample
 enters any comparison in the Lean proof or either external verifier. All 13
 Lean~4.33.1 modules, build scripts, and dual-language verifiers are openly
-archived on Zenodo~\cite{Garman2026Zenodo} and in the public repository
-\url{https://github.com/idirectships/general-relativity-black-hole-theorems}.
+archived on Zenodo~\cite{Garman2026Zenodo} and in the public companion
+repository:
+\begin{center}
+\url{https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems}
+\end{center}
+This manuscript and its build sources are archived in the public preprint
+repository:
+\begin{center}
+\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}\\
+Path: \texttt{2027-01-kerr-bstar/}\\
+Commit: \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}
+\end{center}
 
 \FloatBarrier
 
@@ -854,4 +866,14 @@ Journal of Mathematical Physics \textbf{30} (1989), 1301--1305.
 
 \end{thebibliography}
 
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v1.1 (December 2026$^*$):} Updated publication date to December 2026, standardized canonical \texttt{BeaconLight-Research} repository URLs and author affiliation, and pinned archival verification artifacts to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}. All mathematical proofs, constants, and verification certificates remain unchanged from v1.0.
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
+\end{itemize}
+}
 \end{document}

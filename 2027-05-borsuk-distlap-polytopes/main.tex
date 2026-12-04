@@ -1,6 +1,7 @@
 \documentclass[11pt,letterpaper]{article}
 \usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb,amsthm,booktabs,url}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hyphens]{url}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -8,14 +9,16 @@
 \DeclareMathOperator{\diam}{diam}
 \title{Diameter partitions near Jung's bound and\\
 distance-Laplacian spectra of polytope graphs}
-\author{Drew Garman}
-\date{}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026$^*$}
 \begin{document}
 \maketitle
 \begin{abstract}
-We recall the common contact-simplex covering proof and tabulate its
-three dimension-specific rational certificates showing that every
-bounded diameter-one subset of Euclidean space whose squared
+We recall a common contact-simplex covering proof from earlier work and
+tabulate its three dimension-specific rational certificates showing that
+every bounded diameter-one subset of Euclidean space whose squared
 circumradius $R^2$ satisfies the conditional lower bound
 $R^2\ge 123/320$, $51/125$, or $17/40$ in dimensions four, five, or
 six, respectively, can be covered by five, six, or seven closed balls of
@@ -28,19 +31,23 @@ of the $5$-demicube ($R^2=5/16$) and the Gosset polytope $2_{21}$
 six colors yield barycenter ball covers with normalized squared radii
 $1/5$ and $5/24$, both strictly below $1/4$; splitting one or two parts
 gives six- and seven-ball covers with ratios $3/16$ and $1/5$. On the
-contact-graph side, we compute exact distance-Laplacian spectra,
-all-rank Brouwer slacks, and complete minimizer sets for six polytope
-graphs, including the full $E_6\to E_7\to E_8$ Gosset exceptional
-sequence: the $24$-cell (unique least slack $244$ at rank $r=8$), the
-$5$-demicube (unique least slack $75$ at $r=5$), the Schl\"afli graph
-of $2_{21}$ ($E_6$; tied least slack $282$ at $r\in\{7,8\}$), the
-Gosset polytope $3_{21}$ ($E_7$; unique least slack $1624$ at $r=12$),
-the Gosset root polytope $4_{21}$ ($E_8$; unique least slack $42548$ at
-$r=28$), and the $600$-cell, whose exact $\mathbb{Z}[\sqrt{5}]$
-spectrum contains $366\pm 12\sqrt{5}$ and attains its unique least
-slack $14343-12\sqrt{5}$ at $r=25$. A recalled sixteen-vertex tree
-from~\cite{rank} provides a rank-eight contrast in the opposite
-direction.
+contact-graph side, while qualitative validity of the distance-Laplacian
+Brouwer inequality for five of our six polytope graphs already follows
+from Huang's sufficient order threshold (leaving the $24$-cell below
+that bound), we give self-contained coordinate and combinatorial
+derivations of the exact distance-Laplacian spectra, all-rank Brouwer
+slacks, and complete minimizer sets across all six polytope graphs,
+spanning the $E_6\to E_7\to E_8$ Gosset sequence: the $24$-cell (unique
+least slack $244$ at rank $r=8$), the $5$-demicube (unique least slack
+$75$ at $r=5$), the Schl\"afli graph of $2_{21}$ ($E_6$; tied least
+slack $282$ at $r\in\{7,8\}$), the Gosset polytope $3_{21}$ ($E_7$;
+unique least slack $1624$ at $r=12$), the Gosset root polytope $4_{21}$
+($E_8$; unique least slack $42548$ at $r=28$), and the $600$-cell, whose
+exact $\mathbb{Z}[\sqrt{5}]$ spectrum contains $366\pm 12\sqrt{5}$ and
+attains its unique least slack $14343-12\sqrt{5}$ at $r=25$. A recalled
+sixteen-vertex tree from~\cite{rank} provides a rank-eight contrast in
+the opposite direction. All computations are replayed by an exact
+Python/SymPy script and three Lean~4.33.1 arithmetic certificate modules.
 \end{abstract}
 
 \section{Diameters, distances, and scope}
@@ -357,13 +364,48 @@ five-bit mask (even popcount), the four color classes
 have sizes $(5,4,4,3)$ and every pair within a class has Hamming
 distance $2$ (inner product $+1/5$, never $-3/5$), certifying $\chi=4$.
 
-For $2_{21}$, the diameter graph is the complement of the Schl\"afli
-graph $\mathrm{srg}(27,16,10,8)$, whose complement has chromatic number
-$\chi=6$ (see~\cite{brouwer}; the maximum clique of the Schl\"afli graph
-has size $6$, and no $5$-coloring of its complement exists). In the
-standard double-six labeling of the $27$ lines on a cubic surface, two
-lines are non-adjacent in the diameter graph precisely when they are
-skew; six classes of pairwise skew lines with sizes $(6,5,5,5,3,3)$ are
+For $2_{21}$, we realize its $27$ vertices explicitly inside the
+$6$-dimensional linear subspace
+\[
+ H_6 := \Bigl\{u\in\mathbb{R}^8 : \sum_{k=1}^6 u_k = 0,\;\; u_7+u_8=0\Bigr\}\cong\mathbb{R}^6
+\]
+by the $27$ integer vectors of common squared norm $48$ indexed by the
+standard double-six labels $\{a_i,b_i,c_{ij}\}$ ($1\le i<j\le 6$):
+\begin{itemize}
+\item $\tilde{a}_i$ ($1\le i\le 6$) has $-5$ in coordinate $i$, $+1$ in
+  $\{1,\dots,6\}\setminus\{i\}$, and $(-3,+3)$ in coordinates $(7,8)$;
+\item $\tilde{b}_i$ ($1\le i\le 6$) has $-5$ in coordinate $i$, $+1$ in
+  $\{1,\dots,6\}\setminus\{i\}$, and $(+3,-3)$ in coordinates $(7,8)$;
+\item $\tilde{c}_{ij}$ ($1\le i<j\le 6$) has $+4$ in coordinates $i,j$,
+  $-2$ in $\{1,\dots,6\}\setminus\{i,j\}$, and $(0,0)$ in coordinates $(7,8)$.
+\end{itemize}
+(Equivalently, $\tilde{u}=\frac12(3w-v_0)$ for the $27$ contact neighbors
+$w$ of $v_0=(1^6,-3,-3)$ in $3_{21}$ below.) Each coordinate $k\in\{1,\dots,6\}$
+sums over the $27$ vertices to $2(-5+5)+5(4)+10(-2)=0$, and coordinates
+$7,8$ sum to $6(-3+3)+15(0)=0$, so the centroid is the origin. Direct
+coordinate products give $\|\tilde{u}\|^2=48$ for every vertex and exact
+off-diagonal inner products
+\begin{align*}
+ \tilde{a}_i^\top\tilde{a}_j &= \tilde{b}_i^\top\tilde{b}_j = 12 \quad (i\neq j), &
+ \tilde{a}_i^\top\tilde{b}_j &= \begin{cases}12,& i=j,\\ -24,& i\neq j,\end{cases}\\
+ \tilde{a}_i^\top\tilde{c}_{jk} &= \tilde{b}_i^\top\tilde{c}_{jk}
+   = \begin{cases}-24,& i\in\{j,k\},\\ 12,& i\notin\{j,k\},\end{cases} &
+ \tilde{c}_{ij}^\top\tilde{c}_{kl}
+   &= \begin{cases}12,& |\{i,j\}\cap\{k,l\}|=1,\\ -24,& \{i,j\}\cap\{k,l\}=\emptyset.\end{cases}
+\end{align*}
+Hence the only off-diagonal normalized inner products are
+$t^*=12/48=1/4$ (squared distance $72$, corresponding to skew pairs in
+the double-six incidence rule) and $t_{\min}=-24/48=-1/2$ (squared
+distance $144$, corresponding to meeting pairs), giving
+$R^2=\frac{1}{2(1+1/2)}=1/3$. Thus the diameter graph has $135$ edges
+and is the complement of the Schl\"afli contact graph
+$\mathrm{srg}(27,16,10,8)$ (whose strong-regularity parameters are
+proved directly from these inner products in
+Proposition~\ref{prop:sixpolytopes} below), whose complement has
+chromatic number $\chi=6$ (see~\cite{brouwer}; the maximum clique of
+the Schl\"afli graph has size $6$, and no $5$-coloring of its
+complement exists). Six classes of pairwise skew lines (all pairwise
+inner products $+12$) with sizes $(6,5,5,5,3,3)$ are
 \[
 \begin{gathered}
  \{a_1,a_2,a_3,c_{45},c_{46},c_{56}\},\quad
@@ -533,12 +575,62 @@ $r=n$, impose only the comparison with its neighbor in $\{1,\dots,n\}$.
 The $24$-cell row is Theorem~\ref{th:24cell}.
 
 \smallskip\noindent\textit{5-demicube and Schl\"afli $2_{21}$.}
+For the $5$-demicube, identify each even-sign vertex in $\{\pm 1\}^5$
+with the even-cardinality subset $S\subseteq\{1,\dots,5\}$ of its
+negative coordinates. Two distinct vertices have inner product $+1$
+(contact-adjacent) if and only if $|S\triangle T|=2$, and inner product
+$-3$ (non-adjacent) if and only if $|S\triangle T|=4$. By translation
+invariance in $\mathbb{F}_2^5$ (fixing $S=\emptyset$), every vertex has
+degree $\binom{5}{2}=10$ ($80$ edges, distance shells $(1,10,5)$, hence
+$T=20$, $W=160$): an adjacent vertex $T=\{1,2\}$ shares common
+neighbors $U$ with $|U|=2$ and $|U\cap\{1,2\}|=1$, giving
+$\lambda=2\cdot 3=6$, while a non-adjacent vertex $T=\{1,2,3,4\}$
+shares common neighbors $U\subset T$ with $|U|=2$, giving
+$\mu=\binom{4}{2}=6$. Thus the $5$-demicube contact graph is
+$\mathrm{srg}(16,10,6,6)$.
+
+For Schl\"afli $2_{21}$, the explicit inner-product table from the
+proof of Corollary~\ref{cor:finite} gives degree $16$ at every vertex:
+each $\tilde{a}_i$ (and identically $\tilde{b}_i$) has inner product
+$+12$ with the $5$ other $\tilde{a}_j$, with $\tilde{b}_i$, and with
+the $\binom{5}{2}=10$ vertices $\tilde{c}_{jk}$ ($i\notin\{j,k\}$),
+totaling $16$; each $\tilde{c}_{ij}$ has inner product $+12$ with the
+$4$ vertices $\tilde{a}_k$ ($k\notin\{i,j\}$), the $4$ vertices
+$\tilde{b}_k$ ($k\notin\{i,j\}$), and the $2\cdot 4=8$ vertices
+$\tilde{c}_{kl}$ meeting $\{i,j\}$ in one index, also totaling $16$
+($216$ edges, distance shells $(1,16,10)$, hence $T=36$, $W=486$).
+Moreover, the $16$-vertex contact neighborhood of $\tilde{a}_6$ maps
+bijectively onto the $5$-demicube vertices via
+$\tilde{b}_6\mapsto\emptyset$, $\tilde{c}_{ij}\mapsto\{i,j\}$, and
+$\tilde{a}_i\mapsto\{1,\dots,5\}\setminus\{i\}$ ($1\le i<j\le 5$),
+preserving contact adjacency ($\iff|S\triangle T|=2$), so the link of
+a vertex in $2_{21}$ is isomorphic to the $5$-demicube contact graph
+$\mathrm{srg}(16,10,6,6)$. Direct counting from the inner-product
+table across all four adjacent pair types verifies $\lambda=10$:
+$(\tilde{a}_1,\tilde{a}_2)$ shares $4$ other $\tilde{a}_k$ and
+$\binom{4}{2}=6$ vertices $\tilde{c}_{kl}$ ($k,l\ge 3$);
+$(\tilde{a}_1,\tilde{b}_1)$ shares the $\binom{5}{2}=10$ vertices
+$\tilde{c}_{kl}$ avoiding $1$;
+$(\tilde{a}_1,\tilde{c}_{23})$ shares $\tilde{a}_4,\tilde{a}_5,\tilde{a}_6$,
+$\tilde{b}_1$, and the $2\cdot 3=6$ vertices $\tilde{c}_{kl}$ meeting
+$\{2,3\}$ in one index and avoiding $1$;
+and $(\tilde{c}_{12},\tilde{c}_{13})$ shares $\tilde{a}_4,\tilde{a}_5,\tilde{a}_6$,
+$\tilde{b}_4,\tilde{b}_5,\tilde{b}_6$, $\tilde{c}_{23}$, and
+$\tilde{c}_{14},\tilde{c}_{15},\tilde{c}_{16}$.
+Across all three non-adjacent pair types, direct counting verifies
+$\mu=8$:
+$(\tilde{a}_1,\tilde{b}_2)$ shares $\tilde{a}_2$, $\tilde{b}_1$, and
+the $\binom{4}{2}=6$ vertices $\tilde{c}_{kl}$ avoiding $\{1,2\}$;
+$(\tilde{a}_1,\tilde{c}_{12})$ shares $\tilde{a}_3,\dots,\tilde{a}_6$
+and $\tilde{c}_{23},\dots,\tilde{c}_{26}$;
+and $(\tilde{c}_{12},\tilde{c}_{34})$ shares $\tilde{a}_5,\tilde{a}_6$,
+$\tilde{b}_5,\tilde{b}_6$, and the $4$ vertices $\tilde{c}_{ik}$
+($i\in\{1,2\},k\in\{3,4\}$).
+Hence the Schl\"afli contact graph of $2_{21}$ is
+$\mathrm{srg}(27,16,10,8)$.
+
 Both contact graphs have diameter $D_g=2$, so $D=2(J-I)-A$ and
-$\mathcal{L}=(T+2)I+A-2J$. Their uniform distance shells are $(1,10,5)$
-and $(1,16,10)$, giving $(T,W)=(20,160)$ and $(36,486)$, respectively.
-The $5$-demicube contact graph is strongly regular with parameters
-$\mathrm{srg}(16,10,6,6)$, and the Schl\"afli graph is
-$\mathrm{srg}(27,16,10,8)$. From the strongly regular identity
+$\mathcal{L}=(T+2)I+A-2J$. From the strongly regular identity
 $A^2+(\mu-\lambda)A+(\mu-k)I=\mu J$, the adjacency eigenvalues on
 $\mathbf{1}^\perp$ satisfy $x^2-4=0$ (for the $5$-demicube) and
 $x^2-2x-8=0$ (for Schl\"afli). Solving and determining multiplicities
@@ -582,34 +674,72 @@ $\binom{14}{2}-84=+7>0$, so the unique minimum is
 $\Delta_{12}=(2352+364)-(7\cdot 96+5\cdot 84)=2716-1092=1624$.
 
 Realize the $240$ vertices of $4_{21}$ ($E_8$ root polytope) in
-$\mathbb{R}^8$ as the $112$ permutations of $(\pm 2,\pm 2,0^6)$
-together with the $128$ vectors $(\pm 1)^8$ having an even number of
-minus signs (common squared norm $8$). The off-diagonal inner products
-are $4,0,-4,-8$ (normalized $1/2,0,-1/2,-1$), giving $56$-regular
-contact adjacency at $x^\top y=4$ ($6720$ edges) and antipodes at $-8$.
-Every pair at inner product $0$ ($126$ vertices) or $-4$ ($56$
-vertices) shares at least one common neighbor with $x$ ($12$ and $1$
-common neighbors, respectively, verified directly by
-\texttt{verify\_polytope\_spectra.py}), while antipodes share none. Thus the
-uniform distance shells are $(1,56,182,1)$, giving $D_g=3$,
+$\mathbb{R}^8$ as the $112$ Type~I vectors (permutations of
+$(\pm 2,\pm 2,0^6)$) together with the $128$ Type~II vectors
+($(\pm 1)^8$ with an even number of minus signs), all of common
+squared norm $8$. Reflection in the root $r=(1^8)$ maps
+$(2,2,0^6)\mapsto (1,1,-1,-1,-1,-1,-1,-1)$, and signed coordinate
+permutations with an even number of sign flips act transitively within
+each type; hence the Weyl group $W(E_8)$ preserves inner products and
+acts transitively on all $240$ roots (and on ordered pairs at each
+inner product). Fixing $x=(2,2,0^6)$, direct enumeration yields the
+exact inner-product shell decomposition $1+56+126+56+1=240$:
+\begin{itemize}
+\item $x^\top y = 8$ ($1$ root: $y=x$) and $x^\top y = -8$ ($1$ root:
+  $y=-x$);
+\item $x^\top y = 4$ ($56$ contact neighbors: $2\cdot 6\cdot 2=24$
+  Type~I roots with one $+2$ in $\{1,2\}$ and one $\pm 2$ in
+  $\{3,\dots,8\}$, plus $2^5=32$ Type~II roots starting with
+  $(+1,+1)$ and an even number of $-1$'s in $\{3,\dots,8\}$), giving
+  $56$-regular contact adjacency ($6720$ edges);
+\item $x^\top y = -4$ ($56$ roots: the negatives of the $56$ contact
+  neighbors);
+\item $x^\top y = 0$ ($126$ roots: $2$ Type~I roots $\pm(2,-2,0^6)$
+  plus $\binom{6}{2}\cdot 4=60$ Type~I roots supported in
+  $\{3,\dots,8\}$, together with $2\cdot 2^5=64$ Type~II roots having
+  opposite signs on $\{1,2\}$ and an odd number of $-1$'s in
+  $\{3,\dots,8\}$).
+\end{itemize}
+We likewise count common contact neighbors ($x^\top w=y^\top w=4$) for
+each off-diagonal inner product directly:
+(i)~for $x^\top y=4$, taking $y=(2,0,2,0^5)$ gives $10$ Type~I roots
+with $+2$ at coordinate~$1$ and $\pm 2$ in $\{4,\dots,8\}$, plus
+$(0,2,2,0^5)$, plus $2^4=16$ Type~II roots starting $(+1,+1,+1)$, for
+$27$ common neighbors;
+(ii)~for $x^\top y=0$, taking $y=(2,-2,0^6)$ forces $w_1=2,w_2=0$,
+leaving $6\cdot 2=12$ Type~I common neighbors (and identically
+$4+2^3=12$ for $y=(0,0,2,2,0^4)$);
+(iii)~for $x^\top y=-4$, $\|x+y\|^2=8$ shows $z=x+y$ is itself a root
+satisfying $x^\top z=y^\top z=4$, and any common neighbor $w$ satisfies
+$(x+y)^\top w=8=\|x+y\|\|w\|$, forcing $w=x+y$ uniquely ($1$ common
+neighbor);
+(iv)~for $y=-x$ ($x^\top y=-8$), $x^\top w=4$ gives $y^\top w=-4$, so
+$0$ common neighbors exist.
+(Every shell and common-neighbor count is also checked exhaustively
+across all $240$ roots in \texttt{verify\_polytope\_spectra.py}.) Thus
+the uniform distance shells are $(1,56,182,1)$, giving $D_g=3$,
 $T=56+364+3=423$, $W=240\cdot 423/2=50760$, $D=2J-2I-A+P$, and
-$\mathcal{L}=425I+A-P-2J$. Letting $G=\frac18 VV^\top=I-P+\frac12(A-AP)$,
-on the $120$-dimensional odd subspace ($Pf=-f$, $Jf=0$) we have
-$G=2I+A$ and $\mathcal{L}=424I+G$. Since $G$ has rank $8$ and trace
-$240$, symmetry gives eigenvalue $240/8=30$ (multiplicity $8$) and $0$
-(multiplicity $112$), yielding odd eigenvalues $454^{(8)}$ and
-$424^{(112)}$. On the $120$-dimensional even subspace ($Pf=f$), two
-antipodal pairs $\{x,-x\},\{y,-y\}$ are adjacent iff $|x^\top y|=4$,
-forming the strongly regular quotient $\mathrm{srg}(120,56,28,24)$
-(parameters independently checked in
-\texttt{verify\_polytope\_spectra.py}). Its
-eigenvalues on $\mathbf{1}^\perp$ satisfy $x^2-4x-32=(x-8)(x+4)=0$;
-solving for multiplicities via $\tr A_{\mathrm{even}}=0$ yields
-$56^{(1)},8^{(35)},(-4)^{(84)}$. Substituting into
-$\mathcal{L}=424I+A-2J$ gives even eigenvalues $0^{(1)}$, $432^{(35)}$,
-and $420^{(84)}$. Combining both subspaces produces
-$454^{(8)},432^{(35)},424^{(112)},420^{(84)},0$. The slack increments
-at $r=28,29$ are $\binom{29}{2}-432=406-432=-26<0$ and
+$\mathcal{L}=425I+A-P-2J$. Letting
+$G=\frac18 VV^\top=I-P+\frac12(A-AP)$, on the $120$-dimensional odd
+subspace ($Pf=-f$, $Jf=0$) we have $G=2I+A$ and $\mathcal{L}=424I+G$.
+Since $G$ has rank $8$ and trace $240$, symmetry gives eigenvalue
+$240/8=30$ (multiplicity $8$) and $0$ (multiplicity $112$), yielding
+odd eigenvalues $454^{(8)}$ and $424^{(112)}$. On the $120$-dimensional
+even subspace ($Pf=f$), two antipodal pairs $\{x,-x\},\{y,-y\}$ are
+adjacent iff $|x^\top y|=4$, giving degree $56$. Choosing
+representatives with $x^\top y=4$ for an adjacent quotient pair, a
+pair $\{w,-w\}$ is a common quotient neighbor iff its representative
+with $x^\top w=4$ satisfies $y^\top w\in\{4,-4\}$, giving
+$\lambda=27+1=28$ by (i) and (iii) (applied to $-y$). For a
+non-adjacent quotient pair ($x^\top y=0$), (ii) applied to $y$ and $-y$
+gives $\mu=12+12=24$. Hence the antipodal quotient is
+$\mathrm{srg}(120,56,28,24)$. Its eigenvalues on $\mathbf{1}^\perp$
+satisfy $x^2-4x-32=(x-8)(x+4)=0$; solving for multiplicities via
+$\tr A_{\mathrm{even}}=0$ yields $56^{(1)},8^{(35)},(-4)^{(84)}$.
+Substituting into $\mathcal{L}=424I+A-2J$ gives even eigenvalues
+$0^{(1)}$, $432^{(35)}$, and $420^{(84)}$. Combining both subspaces
+produces $454^{(8)},432^{(35)},424^{(112)},420^{(84)},0$. The slack
+increments at $r=28,29$ are $\binom{29}{2}-432=406-432=-26<0$ and
 $\binom{30}{2}-432=435-432=+3>0$, so the unique minimum is
 $\Delta_{28}=(50760+4060)-(8\cdot 454+20\cdot 432)=54820-12272=42548$.
 
@@ -741,7 +871,11 @@ theorems and $11$ helper lemmas; $71$ proven declarations total):
   antipodal $2$-coloring squared-distance ratios ($2/3<1$ and $3/4<1$).
 \end{itemize}
 All three modules compile with \texttt{-DwarningAsError=true}, zero
-\texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only.
+\texttt{sorry}, zero \texttt{native\_decide}, and \texttt{\#print axioms}
+audited on all $71/71$ public declarations confirming standard kernel
+axioms only (pinned via \texttt{lean-toolchain} to
+\texttt{leanprover/lean4:v4.33.1} and \texttt{lake-manifest.json} to
+Mathlib revision \texttt{0df444a360ea}).
 We emphasize their scope: these modules formally verify the finite
 arithmetic and real-radical inequalities from the given ordered spectra,
 shell counts, and covering ratios; graph construction from coordinates,
@@ -750,7 +884,20 @@ chromatic-number lower bounds, the tree witness, and the near-Jung
 covering theorem (whose rational certificate inequalities are formalized
 separately in~\cite{higher}) lie outside these three modules.
 
+\smallskip\noindent\textit{Data and code availability.}
+{\raggedright
+All verification artifacts accompanying this manuscript are archived at
+\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
+(commit \path{83fc8af8d93df772aee0929e43ec7c97ebaadecf}) under the exact paths:
+\path{2027-05-borsuk-distlap-polytopes/verify_polytope_spectra.py},
+\path{2027-05-borsuk-distlap-polytopes/BorsukDistLap.lean},
+\path{2027-05-borsuk-distlap-polytopes/BorsukPolytopesRound6.lean},
+\path{2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean},
+\path{2027-05-borsuk-distlap-polytopes/lean-toolchain}, and
+\path{2027-05-borsuk-distlap-polytopes/lake-manifest.json}.\par}
+
 \begin{thebibliography}{10}
+\raggedright
 \bibitem{aalipour} G. Aalipour, A. Abiad, Z. Berikkyzy,
 J. Cummings, J. De Silva, W. Gao, K. Heysse, L. Hogben, F. H. J. Kenter,
 J. C.-H. Lin and M. Tait, On the distance spectra of graphs,
@@ -768,14 +915,15 @@ number is five or six}, arXiv:2611.17375 (2026).
 four dimensions}, Zenodo (2026), doi:10.5281/zenodo.24679029.
 \bibitem{higher} D. Garman, \emph{Six- and seven-ball covers of
 large-circumradius unit-diameter sets in five and six dimensions},
-archived at \texttt{idirectships/solved-conjectures} (commit
-\texttt{7e60e7ce94f1}, \texttt{solves/borsuk-d5-d6-covering}),
+archived at \url{https://github.com/BeaconLight-Research/solved-conjectures}
+(commit \texttt{7e60e7ce94f1}, \path{solves/borsuk-d5-d6-covering}),
 November 2026.
 \bibitem{rank} D. Garman, \emph{A sharp rank threshold for the
 distance-Laplacian Brouwer inequality}, archived with
-\texttt{verify\_spectral.py} at \texttt{idirectships/solved-conjectures}
+\texttt{verify\_spectral.py} at
+\url{https://github.com/BeaconLight-Research/solved-conjectures}
 (commit \texttt{7e60e7ce94f1},
-\texttt{solves/distance-laplacian-brouwer}), November 2026.
+\path{solves/distance-laplacian-brouwer}), November 2026.
 \bibitem{huang} S. Huang, On a distance Laplacian analog of Brouwer's
 conjecture for several classes of graphs, \emph{AIMS Math.}
 \textbf{11} (2026), 33617--33633, doi:10.3934/math.20261314.
@@ -787,4 +935,14 @@ Brouwer type conjecture for the eigenvalues of distance Laplacian
 matrix of a graph, \emph{Comput. Appl. Math.} \textbf{44} (2025),
 Article 138, doi:10.1007/s40314-025-03095-0.
 \end{thebibliography}
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v2.0 (December 2026$^*$):} Added self-contained proofs of the explicit 27 integer vertices of $2_{21}$, the strong regularity of $\mathrm{srg}(16,10,6,6)$ and $\mathrm{srg}(27,16,10,8)$, and the $E_8$ inner-product shell decomposition ($1+56+126+56+1=240$), bundled \texttt{verify\_polytope\_spectra.py} and all three Lean~4.33.1 modules with 71/71 \texttt{\#print axioms} transcripts and pinned \texttt{lake-manifest.json}, and pinned all paths to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
+\end{itemize}
+}
 \end{document}

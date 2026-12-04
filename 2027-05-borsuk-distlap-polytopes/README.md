@@ -2,7 +2,7 @@
 
 - **Author:** Drew Garman (BeaconLight Research, Phoenix, AZ · `dru@drewgarman.dev`)
 - **Date:** December 2026
-- **Canonical Preprint Archive:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-borsuk-distlap-polytopes/`, commit `COMMIT_SHA_PIN_PENDING`)
+- **Canonical Preprint Archive:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-borsuk-distlap-polytopes/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
 - **arXiv Categories:** `math.MG` (primary), `math.CO` (cross-list)
 - **MSC2020:** `52A37`, `05C50`, `52B11`
 - **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)

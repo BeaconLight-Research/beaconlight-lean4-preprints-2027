@@ -1,0 +1,301 @@
+\ifx\XeTeXrevision\undefined
+  \pdfoutput=1
+\fi
+\documentclass[11pt]{article}
+
+\ifx\XeTeXrevision\undefined
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=4em
+\hbadness=4000
+
+\hypersetup{
+  pdfauthor={Drew Garman},
+  pdftitle={Erdos Problem 1085: Planar (d = 2) and Lenz (d >= 4) Unit-Distance Lower Bounds in Lean 4}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\us}{\textunderscore\allowbreak}
+\newcommand{\lean}[1]{{\ttfamily\small #1}}
+
+\title{Erd\H{o}s Problem 1085: Planar ($d = 2$) and Lenz ($d \ge 4$)\\
+Unit-Distance Lower Bounds in Lean~4}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026$^*$}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $f_d(n)$ denote the maximum number of unordered pairs of points at Euclidean distance~$1$ among $n$ points in $\R^d$. We present a self-contained, unconditional Lean~4.35.0 formalization (against pinned Mathlib, \texttt{0 sorry}, \texttt{0 admit}, \texttt{0 native\us decide}, standard kernel axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only, with complete \texttt{\#print axioms} audit and pinned \lean{lake-manifest.json}) of two classical lower-bound families for Erd\H{o}s Problem~1085 across both the planar case $d = 2$ and all higher dimensions $d \ge 4$. In dimension $d = 2$ (\lean{Erdos1085LowerD2.lean}), we formalize Erd\H{o}s's 1946 superlinear lower bound $\exists c > 0,\ \forall^\infty n,\ n^{1 + c/\log\log n} < f_2(n)$ from first principles by combining: (i)~a finite-prime-product scaled-lattice engine proving $f_2(n) \ge (n/8)\cdot 2^{|S|}$ for any finite set $S$ of primes $p \equiv 1 \pmod 4$ with $n \ge 64\prod_{p\in S} p$ via unique factorization in $\Z[i]$; (ii)~an elementary Gauss circle error bound $\bigl||B(N)| - \pi N\bigr| \le 32\sqrt{N}$ proved via Lebesgue measure on $\C$; and (iii)~Gaussian-valuation counting yielding Mertens' theorem $\bigl|\sum_{p \le N,\, p \equiv 1 \pmod 4} (\log p)/p - \frac{1}{2}\log N\bigr| \le 500$ and an explicit Chebyshev-type lower bound $\pi(N; 4, 1) \ge c_1 N/\log N$. (We also note the May 2026 disproof of Erd\H{o}s Problem~\#90, which supersedes Erd\H{o}s's 1946 conjectured upper bound in $\R^2$ by proving $f_2(n) \ge n^{1+c}$ for infinitely many $n$.) In dimensions $d \ge 4$ (\lean{Erdos1085Lenz.lean}), we formalize Lenz's orthogonal-circle construction with the explicit Tur\'an-sharp constant $f_d(n) \ge \frac{p-1}{2p}n^2 - \frac{p}{8}$ ($p = \lfloor d/2 \rfloor$) for all $n \in \N$, together with an inscribed-square refinement in $\R^4$ giving $f_4(n) \ge n^2/4 + n$ whenever $8 \mid n$ and the exact $n = 8$ 16-cell count $f_4(8) \ge 24$.
+\end{abstract}
+
+\noindent\textbf{arXiv Categories:} \texttt{math.CO} (primary), \texttt{math.MG} (cross-list).\\
+\textbf{MSC 2020:} 52C10 (primary), 05C35, 11N05, 68V20 (secondary).\\
+\textbf{Keywords:} unit-distance problem, Erd\H{o}s Problem 1085, Gaussian integers, Mertens' theorem, Lenz construction, 16-cell, formal verification, Lean~4.
+
+\section{Introduction}
+\label{sec:intro}
+
+In 1946, Erd\H{o}s~\cite{Erdos1946} posed the unit-distance problem (subsequently generalized to arbitrary dimension $d \ge 2$ as Erd\H{o}s Problem~1085): determine the maximum number $f_d(n)$ of unordered pairs of points at Euclidean distance~$1$ among $n$ points in $\R^d$. The known landscape varies sharply by dimension (see~\cite{BrassMoserPach2005}):
+\begin{itemize}
+  \item \textbf{Dimension $d = 2$ (Erd\H{o}s Problem~\#90):} Erd\H{o}s~\cite{Erdos1946} used a scaled integer lattice built from products of primes $p \equiv 1 \pmod 4$ to establish the lower bound
+  \begin{equation}\label{eq:erdos-d2}
+    f_2(n) > n^{1 + c / \log\log n}
+  \end{equation}
+  for a positive constant $c > 0$ and all sufficiently large $n$, and conjectured $f_2(n) \le n^{1 + O(1/\log\log n)}$. Spencer, Szemer\'edi, and Trotter~\cite{SST1984} proved the landmark upper bound $f_2(n) = O(n^{4/3})$. In May 2026, Erd\H{o}s's 1946 conjecture (Problem~\#90) was \emph{disproved}: algebraic number-theoretic constructions yield an absolute constant $c > 0$ such that $f_2(n) \ge n^{1+c}$ for infinitely many $n$ (Sawin~\cite{Sawin2026}, giving an explicit exponent, and Alon et al.~\cite{AlonEtAl2026}). Determining the true growth exponent of $f_2(n)$ between $1 + c$ and $4/3$ remains open.
+  \item \textbf{Dimension $d = 3$:} Erd\H{o}s~\cite{Erdos1960} \emph{disproved} the bound $f_3(n) \ll n^{4/3}$ by proving $f_3(n) = \Omega(n^{4/3}\log\log n)$ via the three-dimensional integer lattice. The open conjecture in $\R^3$ is whether $f_3(n) = O(n^{4/3}\log\log n)$, while the best known upper bound is Zahl~\cite{Zahl2019}, $f_3(n) = O(n^{295/197 + \varepsilon})$ (breaking the classical $3/2$ barrier).
+  \item \textbf{Even dimensions $d \ge 4$:} Lenz (1955; reported in~\cite{Erdos1960}) placed points on $p := \lfloor d/2 \rfloor$ mutually orthogonal circles of radius $1/\sqrt{2}$ in $\R^d$ to obtain $f_d(n) \ge \frac{p-1}{2p}n^2 - O(1)$. Erd\H{o}s~\cite{Erdos1960} proved the matching asymptotic upper bound $f_d(n) \le \bigl(\frac{p-1}{2p} + o(1)\bigr)n^2$ via the Erd\H{o}s--Stone theorem, and Erd\H{o}s~\cite{Erdos1967} determined $f_d(n)$ up to $O(1)$ for all even $d \ge 4$ (and exactly for sufficiently large multiples of $2d$ using inscribed unit squares). Following further 4-dimensional computational and combinatorial geometry analyses (see also van Kreveld~\cite{vanKreveld1992}), the even-dimensional problem was \emph{completely settled}: Brass~\cite{Brass1997} determined $f_4(n)$ exactly for all sufficiently large $n$ (extended to all $n \ge 5$ by van Wamelen~\cite{vanWamelen1999}), and Swanepoel~\cite{Swanepoel2009} determined $f_d(n)$ exactly for all even $d \ge 6$ and all sufficiently large $n$.
+  \item \textbf{Odd dimensions $d \ge 5$:} Erd\H{o}s and Pach~\cite{ErdosPach1990} proved that there exist constants $c_1(d), c_2(d) > 0$ such that
+  \[
+    \frac{p - 1}{2p} n^2 + c_1 n^{4/3} \le f_d(n) \le \frac{p - 1}{2p} n^2 + c_2 n^{4/3} \qquad (p = \lfloor d/2 \rfloor).
+  \]
+\end{itemize}
+
+\paragraph{Formalization context and concurrent work.}
+The benchmark repository \lean{google-deepmind/\allowbreak formal-conjectures}~\cite{FormalConjectures} encodes Erd\H{o}s Problem~1085 in \lean{FormalConjectures/\allowbreak ErdosProblems/\allowbreak 1085.lean} via
+\begin{align*}
+  \mathrm{unitDistNum}(s) &:= \#\bigl\{ p \in s.\mathrm{sym2} : \operatorname{dist}(p.\mathrm{out}.1, p.\mathrm{out}.2) = 1 \bigr\}, \\
+  f(d, n) &:= \bigsqcup_{s \subset \R^d,\ |s|=n} \mathrm{unitDistNum}(s).
+\end{align*}
+Our two standalone Lean~4.35.0 modules, \lean{Erdos1085LowerD2.lean} and \lean{Erdos1085Lenz.lean}, define local copies of \lean{unitDistNum} and \lean{f} matching these definitions (without importing \lean{FormalConjecturesUtil}) and prove the classical planar bound~\eqref{eq:erdos-d2} (\lean{erdos\us 1085.variants.lower\us d2}) and the $d \ge 4$ Lenz bound (\lean{erdos\us 1085.variants.lower\us d4\us lenz}) unconditionally. Notably, in standard Mathlib neither Dirichlet's theorem in quantitative Chebyshev form for $p \equiv 1 \pmod 4$ nor Mertens' estimate in arithmetic progressions is available out of the box, so \lean{Erdos1085LowerD2.lean} builds the full Gaussian-integer analytic pipeline from scratch. For completeness, we credit concurrent Lean~4 formalizations of Problem~1085 in \lean{google-deepmind/\allowbreak formal-conjectures}: merged PR~\#8599 (merged 2026-12-01, \lean{PALOMAR-2026-11-28-000059}, \lean{xccElephant/\allowbreak erdos-lean-proofs})~\cite{FormalConjectures1085} formalizes Erd\H{o}s's asymptotic upper bound \lean{erdos\us 1085.variants.upper\us d4\us erdos}, open PR~\#8347 proposes an independent proof of \lean{lower\us d4\us lenz}, and open PR~\#8123 documents the May 2026 drift on \lean{erdosproblems.com/1085} for \lean{lower\us d2}.
+
+\section{Main Results}
+\label{sec:results}
+
+\begin{theorem}[Planar Erd\H{o}s 1946 lower bound; \lean{erdos\us 1085.variants.lower\us d2}]
+\label{thm:lower-d2}
+There exists an explicit constant $c > 0$ such that for all sufficiently large $n \in \N$,
+\[
+  n^{1 + c / \log\log n} < f_2(n).
+\]
+\end{theorem}
+
+Theorem~\ref{thm:lower-d2} combines three modular intermediate results in \lean{Erdos1085LowerD2.lean}:
+
+\begin{proposition}[Finite-prime-product engine; \lean{erdos\us 1085\us finite\us prime\us product}]
+\label{prop:lattice}
+Let $S$ be any finite set of rational primes $p \equiv 1 \pmod 4$ and put $M := \prod_{p \in S} p$. Then for every $n \in \N$ with $n \ge 64 M$,
+\[
+  \frac{n}{8} \cdot 2^{|S|} \le f_2(n).
+\]
+\end{proposition}
+
+\begin{proposition}[Elementary Gauss circle estimate; \lean{gaussBall\us card\us error}]
+\label{prop:gauss-circle}
+Let $B(N) := \{ z \in \Z[i] : 0 < |z|^2 \le N \}$ denote the set of nonzero Gaussian integers of norm at most $N$. For every integer $N \ge 1$,
+\[
+  \bigl|\, |B(N)| - \pi N \,\bigr| \le 32 \sqrt{N}.
+\]
+\end{proposition}
+
+\begin{proposition}[Mertens and Chebyshev estimates for $p \equiv 1 \pmod 4$; \lean{mertens\us primesMod1}, \lean{primesMod1\us card\us lower\us bound}]
+\label{prop:mertens}
+For every integer $N \ge 1$,
+\[
+  \left|\, \sum_{\substack{p \le N \\ p \equiv 1 \pmod 4}} \frac{\log p}{p} - \frac{1}{2}\log N \,\right| \le 500.
+\]
+Consequently, setting $K := \lceil e^{3000} \rceil + 1$ and $c_1 := 500 / K > 0$, the prime counting function $\pi(N; 4, 1) := \#\{p \le N : p \text{ prime},\ p \equiv 1 \pmod 4\}$ satisfies
+\[
+  \pi(N; 4, 1) \ge c_1 \frac{N}{\log N} \qquad \text{for all } N \ge \max(K, 2).
+\]
+\end{proposition}
+
+In higher dimensions ($d \ge 4$), \lean{Erdos1085Lenz.lean} proves the explicit Tur\'an-sharp Lenz bound together with the inscribed-square $\R^4$ family (matching Erd\H{o}s~\cite{Erdos1967} and Brass~\cite{Brass1997} for $8 \mid n$) and the exact 16-cell count:
+
+\begin{theorem}[Explicit Lenz lower bound; \lean{erdos\us 1085\us lower\us d4\us lenz\us explicit}, \lean{erdos\us 1085.variants.\allowbreak lower\us d4\us lenz}]
+\label{thm:lenz}
+For every integer $d \ge 4$, let $p := \lfloor d/2 \rfloor$. Then for all $n \in \N$,
+\[
+  f_d(n) \ge \frac{p - 1}{2p} n^2 - \frac{p}{8}.
+\]
+In particular, $\exists C \in \R,\ \forall n \in \N,\ \frac{\lfloor d/2 \rfloor - 1}{2\lfloor d/2 \rfloor} n^2 - C \le f_d(n)$.
+\end{theorem}
+
+\begin{theorem}[Inscribed squares in $\R^4$ and 16-cell; \lean{erdos\us 1085\us d4\us eight\us div}, \lean{unitDistNum\us 16cell\us exact}]
+\label{thm:r4-squares}
+For every $n \in \N$ divisible by $8$,
+\[
+  f_4(n) \ge \frac{n^2}{4} + n.
+\]
+At $n = 8$, the configuration \lean{sqConfig 1} is the 8-vertex 16-cell (4-dimensional orthoplex) and realizes the exact unit-distance count $\mathrm{unitDistNum}(\text{\lean{sqConfig 1}}) = 24$, whence $f_4(8) \ge 24$.
+\end{theorem}
+
+\section{Proof Architecture for the Planar Bound (\texorpdfstring{$d = 2$}{d = 2})}
+\label{sec:d2-proof}
+
+\subsection{Gaussian-integer splitting and the scaled lattice}
+In \lean{Erdos1085LowerD2.lean}, each rational prime $p \equiv 1 \pmod 4$ is split in $\Z[i]$ via Fermat's two-square theorem as $p = \pi_p \overline{\pi_p}$ (\lean{splitPrime}), where $\pi_p$ and $\overline{\pi_p}$ are non-associate Gaussian primes (\lean{not\us dvd\us star\us of\us normNat\us prime\us mod\us four\us eq\us one}). Given any finite set $S$ of primes $p \equiv 1 \pmod 4$, every subset $T \subseteq S$ defines
+\[
+  g(T) := \Bigl(\prod_{p \in T} \pi_p\Bigr)\Bigl(\prod_{p \in S \setminus T} \overline{\pi_p}\Bigr) \in \Z[i]
+\]
+with norm $N(g(T)) = M := \prod_{p \in S} p$. By unique factorization in $\Z[i]$, the map $T \mapsto (\operatorname{Re} g(T), \operatorname{Im} g(T))$ is injective on $\mathcal{P}(S)$, yielding a set $V \subset \Z^2$ of cardinality $2^{|S|}$ such that $u^2 + v^2 = M$ for all $(u, v) \in V$ (\lean{representations\us of\us prod\us primes\us mod\us four\us eq\us one}).
+
+To turn $V$ into unit distances in $\R^2$ (\lean{scaled\us lattice\us lower\us bound}), set $L := \lfloor \sqrt{n} \rfloor$ and $R := \lfloor \sqrt{M} \rfloor$, and map $(a, b) \in \Z^2$ injectively to $\text{\lean{gridPt}}(M, a, b) := (a/\sqrt{M}, b/\sqrt{M}) \in \R^2$. Take the $L \times L$ integer grid $\{0, \dots, L-1\}^2$ together with $n - L^2$ padding points $(L + 1 + j, 0)$ to form an exact $n$-point set $s \subset \R^2$. Whenever $n \ge 64 M$, we have $8 R \le L$ and $L \ge 8$. Every interior point $(a, b) \in [R, L - 1 - R]^2$ has $(a + u, b + v) \in [0, L - 1]^2$ for all $(u, v) \in V$, producing $(L - 2R)^2 \cdot |V|$ directed unit-distance pairs. Since $L - 2R \ge \frac{3}{4}L$ and $L^2 \ge \frac{n}{2}$ (as $L \ge 8$ implies $n < (L+1)^2 \le 2 L^2$), dividing by $2$ for unordered pairs gives
+\[
+  \mathrm{unitDistNum}(s) \ge \frac{(L - 2R)^2 |V|}{2} \ge \frac{n}{8}|V| = \frac{n}{8}\cdot 2^{|S|}.
+\]
+
+\subsection{Self-contained Gauss circle, Mertens, and Chebyshev pipeline}
+To obtain enough primes $p \equiv 1 \pmod 4$ without appealing to external analytic number theory libraries, we derive Mertens' estimate directly inside $\Z[i]$:
+
+\begin{enumerate}
+  \item \textbf{Gauss circle bound via Lebesgue measure on $\C$.} Associate to each $z \in \Z[i]$ the half-open unit square $Q_z := [\operatorname{Re} z, \operatorname{Re} z + 1) \times [\operatorname{Im} z, \operatorname{Im} z + 1)$ of planar Lebesgue measure~$1$. For $z \in B(N)$ and $w \in Q_z$, we have $|w - z| \le 2$, so $\bigcup_{z \in B(N)} Q_z \subseteq \overline{B}(0, \sqrt{N} + 2)$, giving the upper bound $|B(N)| \le \pi(\sqrt{N}+2)^2 \le \pi N + 32\sqrt{N}$. A symmetric containment for the closed ball $\overline{B}(0, \sqrt{N} - 2)$ (when $N \ge 4$, and direct verification for $N \le 3$) gives the matching lower bound, proving Proposition~\ref{prop:gauss-circle} with constant $32$.
+
+  \item \textbf{Gaussian valuation identity (\lean{sum\us log\us normNat\us gaussBall}).} For $N \ge 2$, decomposing $\sum_{z \in B(N)} \log N(z)$ over the prime factorization of each $z \in B(N)$ in $\Z[i]$ (the ramified prime $\pi_2 = 1 + i$ of norm $2$, split prime pairs $\pi_p, \overline{\pi_p}$ for $p \equiv 1 \pmod 4$, and inert primes $q \equiv 3 \pmod 4$ of norm $q^2$) yields
+  \begin{align*}
+    \sum_{z \in B(N)} \log N(z)
+    &= \log 2 \sum_{k \ge 1} |B(\lfloor N / 2^k \rfloor)|
+      + 2 \sum_{\substack{p \le N \\ p \equiv 1 \pmod 4}} \log p \sum_{k \ge 1} |B(\lfloor N / p^k \rfloor)| \\
+    &\quad + 2 \sum_{\substack{q \le N \\ q \equiv 3 \pmod 4}} \log q \sum_{k \ge 1} |B(\lfloor N / q^{2k} \rfloor)|.
+  \end{align*}
+  Comparing this against the Abel-summation estimate $\sum_{z \in B(N)} \log N(z) = \pi N \log N + O(N)$ obtained from Proposition~\ref{prop:gauss-circle} and bounding the $p=2$, $k \ge 2$ higher-power, and inert-prime sums by explicit dyadic constants yields
+  \[
+    \left|\, 2\pi N \sum_{\substack{p \le N \\ p \equiv 1 \pmod 4}} \frac{\log p}{p} - \pi N \log N \,\right| \le 1000 \pi N,
+  \]
+  and dividing by $2\pi N$ gives Proposition~\ref{prop:mertens}.
+
+  \item \textbf{Chebyshev lower bound and asymptotic assembly.} Applying Proposition~\ref{prop:mertens} at $N$ and $\lfloor N/K \rfloor$ with $K = \lceil e^{3000} \rceil + 1$ forces
+  \[
+    500 \le \sum_{\substack{N/K < p \le N \\ p \equiv 1 \pmod 4}} \frac{\log p}{p} \le \pi(N; 4, 1) \cdot \frac{K \log N}{N},
+  \]
+  yielding $\pi(N; 4, 1) \ge (500/K) N/\log N$ for all $N \ge \max(K, 2)$. Finally, given large $n$, we choose $N := \lfloor \log(n/64)/\log 4 \rfloor$ and $S := \{p \le N : p \text{ prime},\ p \equiv 1 \pmod 4\}$. Since $\prod_{p \in S} p \le \operatorname{primorial}(N) \le 4^N \le n/64$, Proposition~\ref{prop:lattice} applies with $|S| = \pi(N; 4, 1) \ge \frac{c_1}{8}\frac{\log n}{\log\log n}$. Setting $c := c_1 \log 2 / 16 > 0$ gives $(n/8)\cdot 2^{|S|} > n^{1 + c/\log\log n}$ for all $n \ge n_0$, completing Theorem~\ref{thm:lower-d2}.
+\end{enumerate}
+
+\section{Proof Architecture for Higher Dimensions (\texorpdfstring{$d \ge 4$}{d >= 4})}
+\label{sec:d4-proof}
+
+\subsection{General Lenz bound for \texorpdfstring{$d \ge 4$}{d >= 4}}
+Let $d \ge 4$ and $p := \lfloor d/2 \rfloor \ge 2$. For each $i \in \{0, \dots, p-1\}$ and $\theta \in \R$, define \lean{lenzPoint} $x(i, \theta) \in \R^d$ with coordinates $\cos\theta / \sqrt{2}$ in slot $2i$, $\sin\theta / \sqrt{2}$ in slot $2i+1$, and $0$ elsewhere. For distinct circles $i \neq j$ and arbitrary angles $\theta, \varphi$, the supports are disjoint and
+\[
+  \|x(i, \theta) - x(j, \varphi)\|^2 = \frac{\cos^2\theta + \sin^2\theta}{2} + \frac{\cos^2\varphi + \sin^2\varphi}{2} = 1.
+\]
+Choosing angles $\theta_k := 1/(k+1) \in (0, \pi/2)$ ($k \in \N$) guarantees $\cos\theta_k > 0$, $\sin\theta_k > 0$, and injectivity of $(i, k) \mapsto x(i, \theta_k)$ via strict antitonicity of $\cos$ on $[0, \pi]$. Distributing $n$ points as evenly as possible across the $p$ circles (with $r := n \bmod p$ circles receiving $q+1$ points and $p - r$ circles receiving $q := \lfloor n/p \rfloor$ points) yields an exact edge-count identity
+\[
+  2 p E + r(p - r) = (p - 1) n^2.
+\]
+Because $4 r(p - r) \le p^2$ for all integers $r, p$, we immediately obtain $E \ge \frac{p-1}{2p}n^2 - \frac{p}{8}$ for every $n \in \N$, establishing Theorem~\ref{thm:lenz}.
+
+\subsection{Inscribed unit squares in \texorpdfstring{$\R^4$}{R4} and the 16-cell}
+In $\R^4$ ($p = 2$), a circle of radius $1/\sqrt{2}$ admits inscribed squares of side length~$1$, because two vertices separated by $\pi/2$ lie at squared distance $2(1/\sqrt{2})^2 = 1$. For any $m \in \N$, \lean{sqConfig m} places $m$ rotated unit squares on each of the two orthogonal circles $\{x_2 = x_3 = 0\}$ and $\{x_0 = x_1 = 0\}$ at base angles $\alpha_t := 1/(t+1) \in (0, \pi/2)$ ($0 \le t < m$), producing $8m$ distinct points. Every inter-circle pair has distance~$1$ ($16 m^2$ pairs), and each of the $2m$ inscribed squares contributes $4$ intra-circle unit edges ($8m$ pairs), giving
+\[
+  \mathrm{unitDistNum}(\text{\lean{sqConfig m}}) \ge 16 m^2 + 8m = \frac{(8m)^2}{4} + 8m.
+\]
+When $m = 1$ ($n = 8$), the $8$ points are the vertices of the 4-dimensional cross-polytope (16-cell), and checking that the $4$ square diagonals have squared distance $2 \neq 1$ yields the exact count $\mathrm{unitDistNum}(\text{\lean{sqConfig 1}}) = 16 + 8 = 24$ (\lean{unitDistNum\us 16cell\us exact}).
+
+\section{Lean 4 Verification, Axiom Audit, and Data Availability}
+\label{sec:verification}
+
+Both modules compile cleanly in Lean~4.35.0 (\lean{leanprover/\allowbreak lean4:v4.35.0}, commit \lean{eb6cafb7\allowbreak 290e8bd5\allowbreak f2937522\allowbreak d8d804f5\allowbreak 8f02bafc}) against pinned Mathlib (\lean{v4.35.0}, commit \lean{56a00585\allowbreak 5ea17e0b\allowbreak 0958f73e\allowbreak c801ae14\allowbreak 0b0a1679} in \lean{lake-manifest.json}). Running \texttt{\#print axioms} on all 8 public theorems/lemmas in \lean{Erdos1085Lenz.lean} and all 48 public theorems/lemmas in \lean{Erdos1085LowerD2.lean} confirms that every declaration depends solely on a subset of the three standard Lean~4 kernel axioms \texttt{[propext, Classical.choice, Quot.sound]} (with \lean{normNat\us pi2} depending on no axioms), with \texttt{0 sorry}, \texttt{0 admit}, \texttt{0 native\us decide}, and \texttt{0} custom axioms. The complete 56-declaration axiom transcript is archived in \lean{LEAN\us AXIOMS.txt}. Table~\ref{tab:declarations} summarizes the main exported theorems.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of key verified Lean~4.35.0 declarations for Erd\H{o}s Problem~1085 (all 8/8 public declarations in \texttt{Erdos1085Lenz.lean} and 48/48 in \texttt{Erdos1085LowerD2.lean} depend only on subsets of \texttt{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:declarations}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.23\textwidth}>{\raggedright\arraybackslash}p{0.37\textwidth}>{\raggedright\arraybackslash}p{0.34\textwidth}@{}}
+\toprule
+Module & Exported declaration & Result proved \\
+\midrule
+\texttt{Erdos1085LowerD2.lean} & \texttt{representations\us of\us prod\us primes\us mod\us four\us eq\us one} & $\ge 2^{|S|}$ sum-of-two-squares reps of $\prod_{p\in S} p$ \\
+\texttt{Erdos1085LowerD2.lean} & \texttt{scaled\us lattice\us lower\us bound} & $f_2(n) \ge (n/8)|V|$ for $n \ge 64M$ \\
+\texttt{Erdos1085LowerD2.lean} & \texttt{erdos\us 1085\us finite\us prime\us product} & $f_2(n) \ge (n/8)\cdot 2^{|S|}$ for $n \ge 64\prod_{p\in S} p$ \\
+\texttt{Erdos1085LowerD2.lean} & \texttt{gaussBall\us card\us error} & $||B(N)| - \pi N| \le 32\sqrt{N}$ ($N \ge 1$) \\
+\texttt{Erdos1085LowerD2.lean} & \texttt{mertens\us primesMod1} & $|\sum_{p \le N, p \equiv 1 (4)} \frac{\log p}{p} - \frac{1}{2}\log N| \le 500$ \\
+\texttt{Erdos1085LowerD2.lean} & \texttt{primesMod1\us card\us lower\us bound} & $\pi(N; 4, 1) \ge c_1 N/\log N$ ($N \ge N_0$) \\
+\texttt{Erdos1085LowerD2.lean} & \texttt{erdos\us 1085.variants.lower\us d2} & $\exists c > 0,\ \forall^\infty n,\ n^{1 + c/\log\log n} < f_2(n)$ \\
+\midrule
+\texttt{Erdos1085Lenz.lean} & \texttt{erdos\us 1085\us lower\us d4\us lenz\us explicit} & $f_d(n) \ge \frac{p-1}{2p}n^2 - \frac{p}{8}$ ($d \ge 4$, $p = \lfloor d/2 \rfloor$) \\
+\texttt{Erdos1085Lenz.lean} & \texttt{erdos\us 1085.variants.lower\us d4\us lenz} & $\exists C \in \R,\ \forall n,\ \frac{p-1}{2p}n^2 - C \le f_d(n)$ \\
+\texttt{Erdos1085Lenz.lean} & \texttt{erdos\us 1085\us d4\us eight\us div} & $f_4(n) \ge n^2/4 + n$ for $8 \mid n$ \\
+\texttt{Erdos1085Lenz.lean} & \texttt{unitDistNum\us 16cell\us exact} & $\mathrm{unitDistNum}(\texttt{sqConfig 1}) = 24$ \\
+\texttt{Erdos1085Lenz.lean} & \texttt{erdos\us 1085\us d4\us 16cell} & $24 \le f_4(8)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Scope, open problems, and data availability.}
+All 8 public declarations in \lean{Erdos1085Lenz.lean} and all 48 public declarations (plus 22 private helper lemmas) in \lean{Erdos1085LowerD2.lean} are completely unconditional. What remains open mathematically is determining the exact asymptotic growth rate of $f_2(n)$ (now known to lie between $n^{1+c}$~\cite{Sawin2026,AlonEtAl2026} and $O(n^{4/3})$~\cite{SST1984}), settling whether $f_3(n) = O(n^{4/3}\log\log n)$ (between Erd\H{o}s's~\cite{Erdos1960} $\Omega(n^{4/3}\log\log n)$ lower bound and Zahl's~\cite{Zahl2019} $O(n^{295/197+\varepsilon})$ upper bound), and sharpening the leading constant of the $n^{4/3}$ second-order term for odd $d \ge 5$~\cite{ErdosPach1990} (whereas even $d \ge 4$ was completely settled by Brass~\cite{Brass1997}, van Wamelen~\cite{vanWamelen1999}, and Swanepoel~\cite{Swanepoel2009}). All source files (\lean{Erdos1085Lenz.lean}, \lean{Erdos1085LowerD2.lean}, \lean{lean-toolchain}, \lean{lakefile.toml}, pinned \lean{lake-manifest.json}, and \lean{LEAN\us AXIOMS.txt}) are archived at \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} under \lean{2027-05-erdos-1085-lenz/} (commit \texttt{\detokenize{83fc8af8d93df772aee0929e43ec7c97ebaadecf}}).
+
+{\raggedright
+\begin{thebibliography}{99}
+\bibitem{Erdos1946}
+P.~Erd\H{o}s, \emph{On sets of distances of $n$ points}, Amer.\ Math.\ Monthly \textbf{53} (1946), 248--250.
+
+\bibitem{Erdos1960}
+P.~Erd\H{o}s, \emph{On sets of distances of $n$ points in Euclidean space}, Magyar Tud.\ Akad.\ Mat.\ Kutat\'o Int.\ K\"ozl.\ \textbf{5} (1960), 165--169.
+
+\bibitem{Erdos1967}
+P.~Erd\H{o}s, \emph{On some applications of graph theory to geometry}, Canad.\ J.\ Math.\ \textbf{19} (1967), 968--971.
+
+\bibitem{SST1984}
+J.~Spencer, E.~Szemer\'edi, and W.~T.~Trotter, Jr., \emph{Unit distances in the Euclidean plane}, in Graph Theory and Combinatorics (Cambridge, 1983), B.~Bollob\'as (ed.), Academic Press, London, 1984, pp.~293--303.
+
+\bibitem{ErdosPach1990}
+P.~Erd\H{o}s and J.~Pach, \emph{Variations on the theme of repeated distances}, Combinatorica \textbf{10} (1990), 261--269.
+
+\bibitem{vanKreveld1992}
+M.~J.~van Kreveld, \emph{New Results on Data Structures in Computational Geometry}, Ph.D.\ dissertation, Department of Computer Science, Utrecht University, Utrecht, 1992.
+
+\bibitem{Brass1997}
+P.~Brass, \emph{On the maximum number of unit distances among $n$ points in dimension four}, in Intuitive Geometry (Budapest, 1995), I.~B\'ar\'any and K.~B\"or\"oczky (eds.), Bolyai Soc.\ Math.\ Stud.\ \textbf{6}, J\'anos Bolyai Mathematical Society, Budapest, 1997, pp.~277--290.
+
+\bibitem{vanWamelen1999}
+P.~van Wamelen, \emph{The maximum number of unit distances among $n$ points in dimension four}, Beitr\"age Algebra Geom.\ \textbf{40} (1999), no.~2, 475--477.
+
+\bibitem{BrassMoserPach2005}
+P.~Brass, W.~Moser, and J.~Pach, \emph{Research Problems in Discrete Geometry}, Springer, New York, 2005.
+
+\bibitem{Swanepoel2009}
+K.~J.~Swanepoel, \emph{Unit distances and diameters in Euclidean spaces}, Discrete Comput.\ Geom.\ \textbf{41} (2009), no.~1, 1--27.
+
+\bibitem{Zahl2019}
+J.~Zahl, \emph{Breaking the $3/2$ barrier for unit distances in three dimensions}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2019} (2019), no.~20, 6235--6284.
+
+\bibitem{Sawin2026}
+W.~Sawin, \emph{An explicit lower bound for the unit distance problem}, arXiv:2605.20579 (May 2026).
+
+\bibitem{AlonEtAl2026}
+N.~Alon, T.~F.~Bloom, W.~T.~Gowers, D.~Litt, W.~Sawin, A.~Shankar, J.~Tsimerman, V.~Wang, and M.~Matchett Wood, \emph{Remarks on the disproof of the unit distance conjecture}, arXiv:2605.20695 (May 2026).
+
+\bibitem{FormalConjectures}
+Google DeepMind, \emph{Formal Conjectures} (\lean{FormalConjectures/\allowbreak ErdosProblems/\allowbreak 1085.lean}), \url{https://github.com/google-deepmind/formal-conjectures}.
+
+\bibitem{FormalConjectures1085}
+Google DeepMind \emph{Formal Conjectures}, Erd\H{o}s Problem~1085 formalization pull requests: merged PR~\#8599 (\lean{upper\us d4\us erdos}, \lean{PALOMAR-2026-11-28-000059}, \lean{xccElephant/\allowbreak erdos-lean-proofs}, merged 2026-12-01), open PR~\#8347 (concurrent \lean{lower\us d4\us lenz}), and open PR~\#8123 (\lean{lower\us d2} drift note), \url{https://github.com/google-deepmind/formal-conjectures/pull/8599}.
+
+\bibitem{deMouraUllrich2021}
+L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ \textbf{12699}, Springer, 2021, pp.~625--635.
+\end{thebibliography}
+}
+
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v2.0 (December 2026$^*$):} Corrected three literature statements (Erd\H{o}s 1960 disproof of $f_3 \ll n^{4/3}$, May 2026 disproof of Erd\H{o}s~\#90, and Brass 1997 / Swanepoel 2009 resolution of even $d \ge 4$), added missing classical references and concurrent Lean formalizations, aligned the $32\sqrt{N}$ constant across prose and Lean comments, added pinned \texttt{lake-manifest.json} and 56/56 \texttt{\#print axioms} transcripts, and pinned artifacts to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
+\end{itemize}
+}
+\end{document}

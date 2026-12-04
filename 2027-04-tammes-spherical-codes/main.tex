@@ -6,8 +6,10 @@
 \emergencystretch=2em
 \newtheorem{theorem}{Theorem}
 \title{Exact contact parameters and machine-verified certificates for spherical codes}
-\author{Drew Garman}
-\date{}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026$^*$}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -27,15 +29,23 @@ $BH(12,3)$, the Paley-3 matrix $CW(14,13)$, the quartic Paley matrix
 $GW(10,9;\mathbb Z_4)$ (yielding a $63$-regular rational-Gram code
 with $N=80$ and $t^*=1/19$ on $S^{30}$), and
 $F_3\otimes CW(5,4)$---together with $X\oplus O_r$ lifts yields
-thirty strict improvements over the published Table of Spherical
-Codes \cite{table} for $25\le d\le 32$ (margins up to $-0.007176$).
-Four standalone Lean~4 modules (108~public declarations, zero
+thirty strict improvements over the December~1, 2026 pre-Borisov
+snapshot of the Table of Spherical Codes \cite{table} for
+$25\le d\le 32$ (margins up to $-0.007176$). Against the live
+\texttt{spherical-codes.org} table as of December~4, 2026, sixteen of
+these thirty codes remain standing world records (the $BH(12,3)$ and
+$CW(14,13)$ codes and their $\oplus O_1$ lifts across
+$d\in\{25,26,29,30\}$, credited in \cite{table}), while the remaining
+fourteen ($d\in\{27,31,32\}$) have since been superseded by Vadim
+Borisov (2026) and are retained as formally verified pre-Borisov
+historical improvements and explicit algebraic witnesses. Four
+standalone Lean~4 modules (108~public declarations, zero
 \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only)
 verify the scalar identities, concrete matrix orthogonality checks,
 vector-level code and lift feasibility ($\le t^*$), root isolations,
-and all thirty strict benchmark inequalities; entrywise Gram
-rationality, exact contact attainment, spectra, and regularity are
-proved geometrically in the text. We also classify tight-frame
+and all thirty strict pre-Borisov benchmark inequalities; entrywise
+Gram rationality, exact contact attainment, spectra, and regularity
+are proved geometrically in the text. We also classify tight-frame
 collapse in the $m=1,2$ families and include exact certificates for
 sharp Delsarte bounds, low-dimensional witnesses, and the
 $E_8$-to-$600$-cell projector.
@@ -89,10 +99,15 @@ rational-Gram square-weight subsequence, and tight-frame collapse
 classification; (ii)~the explicit $2$-block circulant $BH(12,3)$
 realization and the spherical-code applications of $BH(12,3)$,
 $CW(14,13)$, $GW(10,9;\mathbb Z_4)$, and $CW(15,12)$ together with
-$X\oplus O_r$ lifts; and (iii)~thirty strict improvements over the
-published Table of Spherical Codes \cite{table} across ambient
-dimensions $d\in[25,32]$, backed by machine-verified Lean~4
-feasibility and benchmark-comparison certificates. We begin with the
+$X\oplus O_r$ lifts; and (iii)~thirty formally verified strict improvements over the
+December~1, 2026 pre-Borisov snapshot of the Table of Spherical Codes
+\cite{table} across ambient dimensions $d\in[25,32]$---consisting of
+sixteen standing world records on \texttt{spherical-codes.org} as of
+December~4, 2026 ($BH(12,3)$ and $CW(14,13)$ together with their
+$\oplus O_1$ lifts) and fourteen pre-Borisov historical improvements
+subsequently superseded by Vadim Borisov (2026)---backed by
+machine-verified Lean~4 feasibility and benchmark-comparison
+certificates. We begin with the
 sharp Delsarte linear programming bounds and four exact Gram
 witnesses on $S^3$ ($d=4$).
 
@@ -661,14 +676,15 @@ where $\delta\le4<57\le D$).
 \end{proof}
 
 Two additional explicit witnesses yield nine further direct and
-lifted records on $S^{30}$ and $S^{31}$ (six from
+lifted codes on $S^{30}$ and $S^{31}$ (six from
 $GW(10,9;\mathbb Z_4)$ and three from $CW(15,12)$), while applying
 $X\oplus O_r$ to $BH(12,3)$ and $CW(14,13)$ produces twelve additional
-lifted records (five and seven, respectively), combining with the nine
-base records on $S^{24}$ and $S^{28}$ for $9+9+12=30$ strict
-improvements in total:
+lifted codes (five and seven, respectively), combining with the nine
+base codes on $S^{24}$ and $S^{28}$ for $9+9+12=30$ strict
+improvements over the December~1, 2026 pre-Borisov baseline snapshot
+of \cite{table}:
 \begin{itemize}
-\item \emph{Flagship rational-Gram code on $S^{30}$ ($m=3$, $k=10$,
+\item \emph{Rational-Gram witness on $S^{30}$ ($m=3$, $k=10$,
 $s=9$, $d=31$, $N=80$, $t^*=1/19$).} Let
 $\mathbb F_9=\mathbb F_3[x]/(x^2+1)$ with primitive generator
 $g=1+x$ of $\mathbb F_9^*$ and quartic character
@@ -694,9 +710,12 @@ spherical code on $S^{30}$ ($N=80$, $2520$ contacts) with a purely
 rational $80\times80$ Gram matrix (entries in
 $\{1,\, 1/19,\, -1/19,\, -5/19,\, -7/19\}$) and exact contact
 parameter $t^*=1/19\approx0.052631578947$ ($19t^*-1=0$). Its
-deletions and $\oplus O_1$ lift yield six strict improvements at
+deletions and $\oplus O_1$ lift gave six pre-Borisov improvements at
 $(31,78\text{--}80)$ (margin $-0.005557$ at $N=80$) and
-$(32,80\text{--}82)$ (margin $-0.003848$ at $N=82$).
+$(32,80\text{--}82)$ (margin $-0.003848$ at $N=82$); all six were
+subsequently superseded by Borisov~(2026) at $0.050065921897$
+(minimal polynomial $359x^2+2x-1$ at $(31,80)$), while this code
+remains a compact closed-form rational-Gram witness.
 \item \emph{Kronecker witness $CW(15,12)=F_3\otimes CW(5,4)$ ($m=2$,
 $k=15$, $s=12$, $d=31$, $N=90$).} Taking the Kronecker product of
 the $3\times3$ Fourier matrix $F_3$ and the $5\times5$ Paley-3
@@ -704,60 +723,73 @@ matrix $CW(5,4)$ over $\mathbb F_4$ yields a $15\times15$ complex
 weighing matrix satisfying $W_{15}W_{15}^*=12I_{15}$. By
 Theorem~\ref{thm:butson3}, this produces a $66$-regular code on
 $S^{30}$ ($N=90$, $2970$ contacts) with
-$t^*=(8\sqrt3-1)/191\approx0.067311028589$, beating \cite{table} at
-$(31,89\text{--}90)$ (margin $-0.002409$) and via $\oplus O_1$ at
-$(32,92)$ (margin $-0.000651$).
+$t^*=(8\sqrt3-1)/191\approx0.067311028589$, giving three pre-Borisov
+improvements at $(31,89\text{--}90)$ (margin $-0.002409$) and via
+$\oplus O_1$ at $(32,92)$ (margin $-0.000651$); all three were
+subsequently superseded by Borisov~(2026) at $0.066432777020$.
 \item \emph{Orthogonal direct-sum lifts of $BH(12,3)$ and
 $CW(14,13)$.} Applying Theorem~\ref{thm:msimplex} yields five
-additional improvements from $BH(12,3)\oplus O_1,O_2$ at
-$(26,72\text{--}74)$ and $(27,75\text{--}76)$, and seven additional
-improvements from $CW(14,13)\oplus O_1,O_2,O_3$ at
-$(30,83\text{--}86)$, $(31,87\text{--}88)$, and $(32,90)$.
+additional pre-Borisov improvements from $BH(12,3)\oplus O_1,O_2$ at
+$(26,72\text{--}74)$ (three standing records) and $(27,75\text{--}76)$
+(two superseded by Borisov~(2026) at $0.067310143292$), together with
+seven pre-Borisov improvements from $CW(14,13)\oplus O_1,O_2,O_3$:
+four standing records at $(30,83\text{--}86)$, plus three cases at
+$(31,87\text{--}88)$ and $(32,90)$ superseded by Borisov~(2026) at
+$0.064837350823$ and $0.064747676842$.
 \end{itemize}
 
-\paragraph{Thirty strict new records over the Table of Spherical Codes.}
-Table~\ref{tab:records} lists all thirty strict improvements over
-the published best-known values in \cite{table} across ambient
-dimensions $25\le d\le 32$, uniting the nine base records of
+\paragraph{Standing records versus pre-Borisov historical improvements.}
+Table~\ref{tab:records} records all thirty strict improvements over
+the December~1, 2026 pre-Borisov snapshot of \cite{table} across
+ambient dimensions $25\le d\le 32$, uniting the nine base codes of
 \texttt{TammesRound10Records.lean} with the twenty-one additional
-records of \texttt{TammesRound11Records.lean}.
+codes of \texttt{TammesRound11Records.lean}, and reports their live
+status on \texttt{spherical-codes.org} as of December~4, 2026.
+Sixteen of the thirty codes---all nine base codes on $S^{24}$ and
+$S^{28}$ plus the seven $\oplus O_1$ lifted codes on $S^{25}$ and
+$S^{29}$---remain standing world records (with $(25,72)$, $(26,74)$,
+$(29,84)$, and $(30,86)$ credited explicitly in \cite{table},
+covering their twelve deletions). The remaining fourteen codes across
+$d\in\{27,31,32\}$ (all from \texttt{TammesRound11Records.lean}) were
+subsequently superseded by Vadim Borisov~(2026) and are preserved as
+formally verified pre-Borisov historical improvements.
 
 \begin{table}[ht]
 \centering\scriptsize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lllrrr@{}}
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{@{}llrrrl@{}}
 \toprule
-$(d,N)$ & Sphere & Construction & $t^*$ (rounded) & Published \cite{table} & $\Delta t$ \\
+$(d,N)$ & Construction & $t^*$ (rounded) & Dec~1 \cite{table} & $\Delta t$ & Status (Dec~4, 2026) \\
 \midrule
-$(25,69\text{--}72)$ & $S^{24}$ & $BH(12,3)$ (del $3,2,1,0$) & $0.067311028589$ & $0.068628\text{--}0.073124$ & $-0.001317\text{ to }-0.005813$ \\
-$(26,72)$ & $S^{25}$ & $BH(12,3)\oplus O_1$ (del $2$) & $0.067311028589$ & $0.068272873791$ & $-0.000962$ \\
-$(26,73)$ & $S^{25}$ & $BH(12,3)\oplus O_1$ (del $1$) & $0.067311028589$ & $0.070814987430$ & $-0.003504$ \\
-$(26,74)$ & $S^{25}$ & $BH(12,3)\oplus O_1$ & $0.067311028589$ & $0.072326656546$ & $-0.005016$ \\
-$(27,75)$ & $S^{26}$ & $BH(12,3)\oplus O_2$ (del $1$) & $0.067311028589$ & $0.067691814168$ & $-0.000381$ \\
-$(27,76)$ & $S^{26}$ & $BH(12,3)\oplus O_2$ & $0.067311028589$ & $0.069934817707$ & $-0.002624$ \\
+$(25,69\text{--}72)$ & $BH(12,3)$ (del $3$--$0$) & $0.067311028589$ & $0.068628\text{--}0.073124$ & $-0.001317\text{..}-0.005813$ & Standing (4; Garman) \\
+$(26,72)$ & $BH(12,3)\oplus O_1$ (del $2$) & $0.067311028589$ & $0.068272873791$ & $-0.000962$ & Standing (via $(26,74)$) \\
+$(26,73)$ & $BH(12,3)\oplus O_1$ (del $1$) & $0.067311028589$ & $0.070814987430$ & $-0.003504$ & Standing (via $(26,74)$) \\
+$(26,74)$ & $BH(12,3)\oplus O_1$ & $0.067311028589$ & $0.072326656546$ & $-0.005016$ & Standing (Garman) \\
+$(27,75)$ & $BH(12,3)\oplus O_2$ (del $1$) & $0.067311028589$ & $0.067691814168$ & $-0.000381$ & Sup., B26: $0.067310143292$ \\
+$(27,76)$ & $BH(12,3)\oplus O_2$ & $0.067311028589$ & $0.069934817707$ & $-0.002624$ & Sup., B26: $0.067310143292$ \\
 \addlinespace
-$(29,80\text{--}84)$ & $S^{28}$ & $CW(14,13)$ (del $4,3,2,1,0$) & $0.064841570540$ & $0.065599\text{--}0.072018$ & $-0.000757\text{ to }-0.007176$ \\
-$(30,83)$ & $S^{29}$ & $CW(14,13)\oplus O_1$ (del $3$) & $0.064841570540$ & $0.064954325727$ & $-0.000113$ \\
-$(30,84)$ & $S^{29}$ & $CW(14,13)\oplus O_1$ (del $2$) & $0.064841570540$ & $0.065911111520$ & $-0.001070$ \\
-$(30,85)$ & $S^{29}$ & $CW(14,13)\oplus O_1$ (del $1$) & $0.064841570540$ & $0.067986542056$ & $-0.003145$ \\
-$(30,86)$ & $S^{29}$ & $CW(14,13)\oplus O_1$ & $0.064841570540$ & $0.069402034981$ & $-0.004560$ \\
-$(31,87)$ & $S^{30}$ & $CW(14,13)\oplus O_2$ (del $1$) & $0.064841570540$ & $0.065512044582$ & $-0.000670$ \\
-$(31,88)$ & $S^{30}$ & $CW(14,13)\oplus O_2$ & $0.064841570540$ & $0.067033314172$ & $-0.002192$ \\
-$(32,90)$ & $S^{31}$ & $CW(14,13)\oplus O_3$ & $0.064841570540$ & $0.065102747727$ & $-0.000261$ \\
+$(29,80\text{--}84)$ & $CW(14,13)$ (del $4$--$0$) & $0.064841570540$ & $0.065599\text{--}0.072018$ & $-0.000757\text{..}-0.007176$ & Standing (5; Garman) \\
+$(30,83)$ & $CW(14,13)\oplus O_1$ (del $3$) & $0.064841570540$ & $0.064954325727$ & $-0.000113$ & Standing (via $(30,86)$) \\
+$(30,84)$ & $CW(14,13)\oplus O_1$ (del $2$) & $0.064841570540$ & $0.065911111520$ & $-0.001070$ & Standing (via $(30,86)$) \\
+$(30,85)$ & $CW(14,13)\oplus O_1$ (del $1$) & $0.064841570540$ & $0.067986542056$ & $-0.003145$ & Standing (via $(30,86)$) \\
+$(30,86)$ & $CW(14,13)\oplus O_1$ & $0.064841570540$ & $0.069402034981$ & $-0.004560$ & Standing (Garman) \\
+$(31,87)$ & $CW(14,13)\oplus O_2$ (del $1$) & $0.064841570540$ & $0.065512044582$ & $-0.000670$ & Sup., B26: $0.064837350823$ \\
+$(31,88)$ & $CW(14,13)\oplus O_2$ & $0.064841570540$ & $0.067033314172$ & $-0.002192$ & Sup., B26: $0.064837350823$ \\
+$(32,90)$ & $CW(14,13)\oplus O_3$ & $0.064841570540$ & $0.065102747727$ & $-0.000261$ & Sup., B26: $0.064747676842$ \\
 \addlinespace
-$(31,78)$ & $S^{30}$ & $GW(10,9;\mathbb Z_4)$ (del $2$) & $1/19\approx0.052631578947$ & $0.055148342461$ & $-0.002517$ \\
-$(31,79)$ & $S^{30}$ & $GW(10,9;\mathbb Z_4)$ (del $1$) & $1/19\approx0.052631578947$ & $0.056809635566$ & $-0.004178$ \\
-$(31,80)$ & $S^{30}$ & $GW(10,9;\mathbb Z_4)$ ($63$-reg.) & $1/19\approx0.052631578947$ & $0.058188224170$ & $-0.005557$ \\
-$(32,80)$ & $S^{31}$ & $GW(10,9;\mathbb Z_4)\oplus O_1$ (del $2$) & $1/19\approx0.052631578947$ & $0.053534514949$ & $-0.000903$ \\
-$(32,81)$ & $S^{31}$ & $GW(10,9;\mathbb Z_4)\oplus O_1$ (del $1$) & $1/19\approx0.052631578947$ & $0.055106618498$ & $-0.002475$ \\
-$(32,82)$ & $S^{31}$ & $GW(10,9;\mathbb Z_4)\oplus O_1$ & $1/19\approx0.052631578947$ & $0.056479375116$ & $-0.003848$ \\
+$(31,78)$ & $GW(10,9;\mathbb Z_4)$ (del $2$) & $0.052631578947$ & $0.055148342461$ & $-0.002517$ & Sup., B26: $0.050065921897$ \\
+$(31,79)$ & $GW(10,9;\mathbb Z_4)$ (del $1$) & $0.052631578947$ & $0.056809635566$ & $-0.004178$ & Sup., B26: $0.050065921897$ \\
+$(31,80)$ & $GW(10,9;\mathbb Z_4)$ ($63$-reg.) & $0.052631578947$ & $0.058188224170$ & $-0.005557$ & Sup., B26: $0.050065921897$ \\
+$(32,80)$ & $GW(10,9;\mathbb Z_4)\oplus O_1$ (del $2$) & $0.052631578947$ & $0.053534514949$ & $-0.000903$ & Sup., B26: $0.050065921897$ \\
+$(32,81)$ & $GW(10,9;\mathbb Z_4)\oplus O_1$ (del $1$) & $0.052631578947$ & $0.055106618498$ & $-0.002475$ & Sup., B26: $0.050065921897$ \\
+$(32,82)$ & $GW(10,9;\mathbb Z_4)\oplus O_1$ & $0.052631578947$ & $0.056479375116$ & $-0.003848$ & Sup., B26: $0.050065921897$ \\
 \addlinespace
-$(31,89)$ & $S^{30}$ & $F_3\otimes CW(5,4)$ (del $1$) & $0.067311028589$ & $0.068505789160$ & $-0.001195$ \\
-$(31,90)$ & $S^{30}$ & $F_3\otimes CW(5,4)$ ($66$-reg.) & $0.067311028589$ & $0.069720204889$ & $-0.002409$ \\
-$(32,92)$ & $S^{31}$ & $(F_3\otimes CW(5,4))\oplus O_1$ & $0.067311028589$ & $0.067962485364$ & $-0.000651$ \\
+$(31,89)$ & $F_3\otimes CW(5,4)$ (del $1$) & $0.067311028589$ & $0.068505789160$ & $-0.001195$ & Sup., B26: $0.066432777020$ \\
+$(31,90)$ & $F_3\otimes CW(5,4)$ ($66$-reg.) & $0.067311028589$ & $0.069720204889$ & $-0.002409$ & Sup., B26: $0.066432777020$ \\
+$(32,92)$ & $(F_3\otimes CW(5,4))\oplus O_1$ & $0.067311028589$ & $0.067962485364$ & $-0.000651$ & Sup., B26: $0.066432777020$ \\
 \bottomrule
 \end{tabular}
-\caption{Thirty strict improvements over the Table of Spherical Codes \cite{table} from Theorems~\ref{thm:butson3} and~\ref{thm:msimplex}. Exact expressions for the rounded $t^*$ column: $(8\sqrt3-1)/191$ for $BH(12,3)$ and $F_3\otimes CW(5,4)$, $(4\sqrt{13}-1)/207$ for $CW(14,13)$, and $1/19$ for $GW(10,9;\mathbb Z_4)$; by Theorem~\ref{thm:msimplex}, every listed base and deletion code attains $s(X)=t^*$. Vector-level feasibility ($\le t^*$) and strict benchmark inequalities are formally verified in \texttt{TammesRound10Records.lean} for the nine base rows $(25,69\text{--}72)$ and $(29,80\text{--}84)$ (published values: $(25,69)$ $0.068628$, $(25,70)$ $0.070498$, $(25,71)$ $0.071654$, $(25,72)$ $0.073124$; $(29,80)$ $0.065599$, $(29,81)$ $0.066870$, $(29,82)$ $0.068320$, $(29,83)$ $0.070355$, $(29,84)$ $0.072018$), and in \texttt{TammesRound11Records.lean} for the twenty-one rows across $d\in\{26,27,30,31,32\}$.}
+\caption{Thirty strict improvements over the December~1, 2026 pre-Borisov snapshot of the Table of Spherical Codes \cite{table} from Theorems~\ref{thm:butson3} and~\ref{thm:msimplex}, together with their live status on \texttt{spherical-codes.org} as of December~4, 2026: sixteen standing world records (credited to the author at $(25,72)$ and $(26,74)$ with rounded-up upper bound $0.067311028590$, and at $(29,84)$ and $(30,86)$ with $0.064841570541$, covering their twelve deletions) and fourteen pre-Borisov historical improvements subsequently superseded by Vadim Borisov~(2026) (abbreviated Sup., B26; values shown are Borisov's rigorous 12-digit upper bounds on \texttt{spherical-codes.org}; at $(31,80)$ the minimal polynomial is $359x^2+2x-1$). Exact expressions for $t^*$: $(8\sqrt3-1)/191$ for $BH(12,3)$ and $F_3\otimes CW(5,4)$, $(4\sqrt{13}-1)/207$ for $CW(14,13)$, and $1/19\approx0.052631578947$ for $GW(10,9;\mathbb Z_4)$; by Theorem~\ref{thm:msimplex}, every listed base and deletion code attains $s(X)=t^*$. Vector-level feasibility ($\le t^*$) and strict pre-Borisov benchmark inequalities are formally verified in \texttt{TammesRound10Records.lean} for the nine standing base rows $(25,69\text{--}72)$ and $(29,80\text{--}84)$ (Dec~1, 2026 values: $(25,69)$ $0.068628$, $(25,70)$ $0.070498$, $(25,71)$ $0.071654$, $(25,72)$ $0.073124$; $(29,80)$ $0.065599$, $(29,81)$ $0.066870$, $(29,82)$ $0.068320$, $(29,83)$ $0.070355$, $(29,84)$ $0.072018$), and in \texttt{TammesRound11Records.lean} for the twenty-one rows across $d\in\{26,27,30,31,32\}$ (seven standing, fourteen superseded by Borisov~2026).}
 \label{tab:records}
 \end{table}
 
@@ -772,8 +804,8 @@ formalized at the vector level over $\mathbb C^k\times\mathbb R$
 $\mathbb Z[\omega]$ orthogonality for $BH(12,3)$, $CW(14,13)$,
 $CW(5,4)$, and $BH(9,3)$, vector-level feasibility at the rational
 upper bounds $1/9$ on $S^{10}$ and $1/13$ on $S^{18}$, and strict
-benchmark inequalities for all nine base records on $S^{24}$ and
-$S^{28}$. In \texttt{TammesRound11Records.lean} (31~public theorems
+benchmark inequalities for all nine standing base records on $S^{24}$
+and $S^{28}$. In \texttt{TammesRound11Records.lean} (31~public theorems
 and 3~public lemmas, zero \texttt{sorry}, zero \texttt{native\_decide},
 standard axioms only), the scalar $m$-simplex identities
 (\texttt{tStarSimplex\_\allowbreak quadratic},
@@ -788,12 +820,14 @@ $CW(15,12)=F_3\otimes CW(5,4)$
 (\texttt{cw15\_\allowbreak isButson3Weighing}), vector-level
 feasibility of the $80$-point code on $S^{30}$ at threshold $1/19$
 (\texttt{paleyGW10\_\allowbreak s30\_code}), and all twenty-one
-additional strict benchmark inequalities
+additional strict pre-Borisov (December~1, 2026) benchmark inequalities
 (\texttt{records\_\allowbreak paleyGW10\_six},
 \texttt{records\_\allowbreak cw15\_three},
 \texttt{records\_\allowbreak bh12\_lifts\_five},
 \texttt{records\_\allowbreak paley14\_lifts\_seven}, and
-\texttt{all\_21\_\allowbreak round11\_records}) are verified inside
+\texttt{all\_21\_\allowbreak round11\_records}; comprising seven
+standing records and fourteen pre-Borisov historical improvements)
+are verified inside
 the Lean~4 kernel. Entrywise Gram rationality, exact attainment of
 $s(X)=t^*$, contact regularity, and Gram spectra are established by
 the geometric proofs of Theorems~\ref{thm:butson3}
@@ -963,14 +997,16 @@ lemmas: scalar $m$-simplex identities, orthogonal direct-sum lift
 feasibility, vector-level feasibility of the $m=3$ tetrahedron
 antiprism and $80$-point code at threshold $1/19$ on $S^{30}$,
 kernel-decided orthogonality of $GW(10,9;\mathbb Z_4)$ and
-$CW(15,12)=F_3\otimes CW(5,4)$, and twenty-one strict benchmark
-inequalities across $S^{25}$--$S^{31}$);
+$CW(15,12)=F_3\otimes CW(5,4)$, and twenty-one strict December~1, 2026
+pre-Borisov benchmark inequalities across $S^{25}$--$S^{31}$ (seven
+standing, fourteen superseded by Borisov~2026);
 \texttt{TammesRound10Records.lean} (27~public theorems, 22~public
 lemmas: vector-level feasibility $\le t^*$ for the complex
 $k$-triangle antiprism, $\mathbb Z[\omega]$ orthogonality checks of
 $BH(12,3)$, $CW(14,13)$, $CW(5,4)$, and $BH(9,3)$, rational-threshold
 feasibility at $1/9$ on $S^{10}$ and $1/13$ on $S^{18}$, nine strict
-benchmark inequalities on $S^{24}$ and $S^{28}$, and $S^4$ cubic root
+benchmark inequalities on $S^{24}$ and $S^{28}$---all nine
+standing---and $S^4$ cubic root
 isolation and margin); \texttt{TammesExactCerts.lean} (13~theorems:
 Delsarte LP sharpness arithmetic for $d=5,6$ and sextic real-root
 isolation on $S^3$); and \texttt{TammesOrthoplexFamily.lean}
@@ -996,10 +1032,12 @@ External comparison &
 published decimal file at $(8,28)$ in \cite{table} (see also the
 companion archive \cite{cohn-small}) strictly separates
 that code from the $S^7$ Hadamard-core antiprism; comparisons against
-the published rigorous upper bounds in \cite{table} (December~2026
-snapshot) strictly separate $(9,27)$ and $(9,28)$ from $S^8$ Hadamard
-deletions and establish all thirty strict improvements across
-$d\in[25,32]$.\tabularnewline \hline
+the published rigorous upper bounds in \cite{table} (December~1, 2026
+pre-Borisov snapshot) strictly separate $(9,27)$ and $(9,28)$ from
+$S^8$ Hadamard deletions and establish all thirty strict pre-Borisov
+improvements across $d\in[25,32]$, of which sixteen remain standing
+world records on \texttt{spherical-codes.org} as of December~4, 2026
+and fourteen have since been superseded by Vadim Borisov~(2026).\tabularnewline \hline
 \end{tabular}
 \end{center}
 
@@ -1022,8 +1060,12 @@ smaller than the Hadamard-core antiprism, just as the published
 bounds at $(9,27)$ and $(9,28)$ in \cite{table} strictly improve on
 the $S^8$ deletions of the $32$-point Hadamard code. Conversely, in
 higher dimensions ($25\le d\le 32$), the algebraic structure of
-Theorems~\ref{thm:butson3} and~\ref{thm:msimplex} reverses this gap
-and produces the thirty strict improvements in Table~\ref{tab:records}.
+Theorems~\ref{thm:butson3} and~\ref{thm:msimplex} yielded thirty
+strict improvements over the December~1, 2026 pre-Borisov baseline in
+Table~\ref{tab:records}, of which sixteen remain standing records as
+of December~4, 2026 while fourteen ($d\in\{27,31,32\}$) were
+subsequently tightened by Vadim Borisov~(2026) and serve as certified
+algebraic benchmarks.
 
 \paragraph{Data and code availability.}
 The manuscript sources and all four Lean~4 verification modules
@@ -1031,7 +1073,9 @@ The manuscript sources and all four Lean~4 verification modules
 \texttt{TammesRound10Records.lean}, and
 \texttt{TammesRound11Records.lean}) are publicly archived at:
 \begin{center}
-\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
+\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}\\
+Path: \texttt{2027-04-tammes-spherical-codes/}\\
+Commit: \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}
 \end{center}
 
 \paragraph{Competing interests.}
@@ -1077,13 +1121,28 @@ three and four-point bounds in discrete geometry and analytic number
 theory}, Ph.D. thesis, Delft University of Technology, 2025.
 \bibitem{table} H. Cohn, Table of spherical codes,
 \url{https://hdl.handle.net/1721.1/153543} (web interface
-\url{https://spherical-codes.org/}, December~2026 snapshot);
-rows for $(4,20)$, $(4,26)$, $(5,20)$, $(7,18)$, $(8,28)$, $(9,27)$,
-$(9,28)$, $(9,31)$, $(9,32)$, $(11,30)$, $(13,36)$, $(19,54)$,
-$(25,69\text{--}72)$, $(26,72\text{--}74)$, $(27,75\text{--}76)$,
-$(29,80\text{--}84)$, $(30,83\text{--}86)$, $(31,78\text{--}80)$,
-$(31,87\text{--}90)$, $(32,80\text{--}82)$, $(32,90)$, and $(32,92)$.
+\url{https://spherical-codes.org/}; pre-Borisov baseline snapshot
+verified December~1, 2026 and live standing/superseded status
+verified December~4, 2026, incorporating the author's standing entries
+at $(25,72)$, $(26,74)$, $(29,84)$, $(30,86)$ and Vadim Borisov's
+2026 entries at $(27,76)$, $(31,80)$, $(31,88)$, $(31,90)$, $(32,82)$,
+$(32,90)$, $(32,92)$); rows cited also include $(4,20)$, $(4,26)$,
+$(5,20)$, $(7,18)$, $(8,28)$, $(9,27)$, $(9,28)$, $(9,31)$, $(9,32)$,
+$(11,30)$, $(13,36)$, $(19,54)$, $(25,69\text{--}72)$,
+$(26,72\text{--}74)$, $(27,75\text{--}76)$, $(29,80\text{--}84)$,
+$(30,83\text{--}86)$, $(31,78\text{--}80)$, $(31,87\text{--}90)$,
+$(32,80\text{--}82)$, $(32,90)$, and $(32,92)$.
 \bibitem{cohn-small} H. Cohn, Small spherical and projective codes,
 archived data \url{https://hdl.handle.net/1721.1/142661}.
 \end{thebibliography}
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v2.0 (December 2026$^*$):} Reconciled all 30 certified constructions against the live \texttt{spherical-codes.org} table (verified December 4, 2026), pinning the pre-Borisov baseline snapshot to December 1, 2026 and explicitly separating the 16 standing world records from the 14 historical improvements subsequently superseded by Vadim Borisov (2026) across the Abstract, Table~1, Sec.~4, Sec.~7, and Lean docstrings (zero change to executable Lean proofs), pinned to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release against the December 1, 2026 \texttt{spherical-codes.org} baseline.
+\end{itemize}
+}
 \end{document}

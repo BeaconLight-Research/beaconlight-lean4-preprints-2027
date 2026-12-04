@@ -10,6 +10,7 @@
 \usepackage{booktabs,array}
 \usepackage{microtype}
 \usepackage{placeins}
+\PassOptionsToPackage{hyphens}{url}
 \usepackage[hidelinks]{hyperref}
 \emergencystretch=2em
 \hbadness=1500
@@ -27,8 +28,9 @@
 \title{Certified Quasinormal Mode Enclosures and Strong Cosmic Censorship\\
 in Charged and Rotating de Sitter Black Holes}
 \author{Drew Garman\\
-\small BeaconLight Research, Garman Unified Systems}
-\date{January 2027}
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026$^*$}
 
 \begin{document}
 \maketitle
@@ -175,8 +177,9 @@ Table~\ref{tab:trust}:
   \item \textbf{Layer 1 (Zero-float $2^{-120}$ dyadic ODE and spectral engine):}
     Standalone Python~3 standard-library verifiers executed in isolated mode
     (\texttt{python3 -I -S}, with an AST self-gate forbidding float/complex
-    literals, true division, negative exponents, and numeric libraries in
-    Studies~3--5). They perform directed outward-rounded integer-dyadic
+    literals, true division, and \texttt{float}/\texttt{complex}/\texttt{sqrt}
+    references in Study~3, and additionally forbidding negative exponents and
+    numeric library imports in Studies~4--5). They perform directed outward-rounded integer-dyadic
     interval arithmetic on a $2^{-120}$ grid to certify Frobenius and ordinary
     Taylor-chart shooting, Neumann-tail bounds, dual-number frequency
     derivatives, Cauchy-horizon Wronskians $\mathcal{J}$, Temple and
@@ -359,14 +362,20 @@ $\|v_n\| \le C 2^{-n}$ for all $n > N-k$), and \texttt{omitted\_tail}
 $\|\sum_{i \ge 0} v_{N+1+i}\| \le C 2^{-N}$). The matrix-inverse Neumann
 estimate $\|((n+e)I - B_0)^{-1}\| \le (n - \|e\| - \|B_0\|)^{-1}$ and the
 derivation of the norm recurrence from the physical ODE coefficients are
-paper-level steps. For ordinary charts written directly as
+paper-level steps. For ordinary charts written directly in Studies~3 and~4 as
 \[
-  \Bigl(1 + \sum_{j \ge 1} \tilde{d}_j t^j\Bigr) Y'(t)
-  = \Bigl(\sum_{j \ge 0} \tilde{B}_j t^j\Bigr) Y(t),
+  \Bigl(1 + \sum_{j=1}^{d_1} \tilde{d}_j t^j\Bigr) Y'(t)
+  = \Bigl(\sum_{j=0}^{d_2} \tilde{B}_j t^j\Bigr) Y(t),
 \]
-the same induction with $d_u = \sum_{j \ge 1} 2^j \|\tilde{d}_j\| < 1$ and
-$(N+1)(1 - d_u) \ge 2 \sum_{j \ge 0} 2^j \|\tilde{B}_j\|$ bounds the tail at
-$t = 1$ by $\max_{N - k < i \le N} \lceil \|v_i\| / 2^{N-i} \rceil$.
+the coefficient recurrence $m v_m = \sum_{j=0}^{d_2} \tilde{B}_j v_{m-1-j} - \sum_{j=1}^{d_1}(m-j)\tilde{d}_j v_{m-j}$
+has maximum lag $\max(d_1, d_2 + 1)$; taking seed-window width
+$k_u := \max(d_1 + 1, d_2 + 1) \ge \max(d_1, d_2 + 1)$ (so $N - k_u < i \le N$,
+matching \texttt{ku = max(len(bl), len(dt))} in the Studies~3--4 verifiers),
+the same induction with $d_u = \sum_{j=1}^{d_1} 2^j \|\tilde{d}_j\| < 1$ and
+$(N+1)(1 - d_u) \ge 2 \sum_{j=0}^{d_2} 2^j \|\tilde{B}_j\|$ bounds the omitted
+tail at $t = 1$ by $\max_{N - k_u < i \le N} \|v_i\| / 2^{N-i}$ (rounded upward
+on the $2^{-120}$ dyadic grid as
+$2^{-120}\max_{N - k_u < i \le N}\lceil 2^{120}\|v_i\| / 2^{N-i}\rceil$).
 \end{remark}
 
 \paragraph{Chart chaining and Wronskian invariance.}
@@ -424,13 +433,19 @@ distinct base diagonals and pivots:
     $d_{\mathrm{low}}(n) := |n - k|(n + k + 2M_0 + 1)$ for $n \neq k$.
   \item \emph{Radial base operator} ($\alpha = \epsilon = 0$, $v = v_{0c}$):
     with pivot $k = 0$, $\beta_0 = \beta_{\mathrm{rad}} = -2s$,
-    $\gamma_0 = -2 + 2i v_{0c}$, and $C_b = F_{s,\ell}(v_{0c})$, the diagonal is
-    $d_n^{\mathrm{rad}} = -n(n+1) + 2i v_{0c} n + F_{s,\ell}(v_{0c})$. Because
+    $\gamma_0 = -2 + 2i v_{0c}$, and $C_b = 0$, the diagonal is
+    $d_n^{\mathrm{rad}} = -n(n+1) + 2i v_{0c} n$. Because
     $\operatorname{Im}(v_{0c}) = -1/2$, we have
-    $\operatorname{Re}(-n(n+1) + 2i v_{0c} n) = -n^2$, yielding the uniform
-    lower bound $|d_n^{\mathrm{rad}}| \ge d_{\mathrm{low}}(n) := n^2 - f_0$
+    $\operatorname{Re}(d_n^{\mathrm{rad}}) = -n^2$, yielding the uniform
+    lower bound $|d_n^{\mathrm{rad}}| \ge n^2 \ge d_{\mathrm{low}}(n) := n^2 - f_0$
     for $n \ge 1$, where $f_0 := |F_{s,\ell}(v_{0c})| < 2^{-90}$ is the Nariai
-    root residual.
+    root residual retained as a conservative denominator margin in the verifier.
+    Setting $C_b = 0$ places the entire zeroth-order radial coefficient
+    $C_{\mathrm{rad}} = F_{s,\ell}(v) + c_{\mathrm{dev},1} + n_2/G$ into $L_p$,
+    matching the verifier's exact Hardy-norm bound
+    $d_c = \|c_{\mathrm{dev},1}\|_\rho + \|n_2\|_\rho/(1 - k_G) + |F_{s,\ell}(v)|$
+    (while $Q(F_{s,\ell}(v)\cdot 1) = 0$ removes the constant $F_{s,\ell}(v)$
+    from $\pi_0$).
 \end{itemize}
 
 Let $P$ project onto the pivot coordinate $x^k$ and $Q = I - P$. Setting
@@ -456,17 +471,27 @@ scalar Schur complement equation
 \end{equation}
 Crucially, because $L_b$ only lowers polynomial degree, its $O(1)$ entries on
 degrees $n < k$ cannot feed back into the pivot row $k$; only the high-degree
-tail $z_{>k}$ of $z = (I+R)^{-1} Q L x^k$ contributes through $L_b$, with
+tail $z_{>k}$ of $z := (I+R)^{-1} Q L x^k$ contributes through $L_b$, with
 coupling constant
 \begin{equation}
   b_\varphi := \max\!\left(\frac{|\beta_0|(k+1)}{\rho\, d_{\mathrm{low}}(k+1)},\;
   \frac{(k+2)(k+1)}{\rho^2\, d_{\mathrm{low}}(k+2)}\right).
 \end{equation}
-Writing $b_n := k(k-1)/\rho^2 + |\beta_0|k/\rho$ and
-$\pi_k := \|Q L_p x^k\|_\rho$ yields
-$\|z_{>k}\|_\rho \le \pi_k/(1-q) + q_p b_n/((1-q)(1-q_b))$ and
-$\|z\|_\rho \le (b_n + \pi_k)/(1-q)$, giving the sharp remainder bound
-$|s_{\mathrm{Schur}} - [L x^k]_k| \le \varepsilon_s := b_\varphi \|z_{>k}\|_\rho + q_p \|z\|_\rho$
+Because $\|x^k\|_\rho = \rho^k$, normalize the defect vector and perturbation
+source by $\rho^{-k}$: set $\tilde{z} := \rho^{-k} z$ (with high-degree
+projection $\tilde{z}_{>k} := \rho^{-k} z_{>k}$),
+$b_n := \rho^{-k}\|Q L_b x^k\|_\rho = k(k-1)/\rho^2 + |\beta_0|k/\rho$, and
+$\pi_k := \rho^{-k}\|Q L_p x^k\|_\rho$ (bounded in the verifier by
+$d_a k(k-1)/\rho^2 + d_b k/\rho + \pi_c$, where $\pi_c$ bounds
+$\|C_p - C_p(0)\|_\rho$). Splitting $(I+R)^{-1} Q L x^k = (I+R)^{-1} Q L_p x^k
++ (I+R_b)^{-1} Q L_b x^k - (I+R)^{-1} R_p (I+R_b)^{-1} Q L_b x^k$ eliminates
+the degree-$<k$ base term from $\tilde{z}_{>k}$ and yields
+$\|\tilde{z}_{>k}\|_\rho \le \pi_k/(1-q) + q_p b_n/((1-q)(1-q_b))$ and
+$\|\tilde{z}\|_\rho \le (b_n + \pi_k)/(1-q)$. Since
+$|[L_b T z]_k| \le b_\varphi \rho^{-k}\|z_{>k}\|_\rho = b_\varphi\|\tilde{z}_{>k}\|_\rho$
+and $|[L_p T z]_k| = \rho^{-k}\|P L_p T z\|_\rho \le q_p\rho^{-k}\|z\|_\rho = q_p\|\tilde{z}\|_\rho$,
+we obtain the sharp remainder bound
+$|s_{\mathrm{Schur}} - [L x^k]_k| \le \varepsilon_s := b_\varphi \|\tilde{z}_{>k}\|_\rho + q_p \|\tilde{z}\|_\rho$
 (whereas the naive bound $q\eta/(1-q)$ fails for $k \ge 1$).
 
 \begin{lemma}[Nested inner/outer Rouch\'e isolation]
@@ -1176,10 +1201,11 @@ does not parse command-line flags and runs only its default certificate
 altered series order, chart divisor, matching point, or parameter box, exiting~0;
 note that a same-code replay checks discretization stability rather than
 shared-equation bugs) and \texttt{--mutate} negative-control suites (exiting~1
-when every corrupted control is rejected: 12/12 mutants in Study~3, 26/26 in
-Study~4, and 16/16 in Study~5, including AST float/division probes, swapped
-bracket signs, reversed hierarchies, wrong pivots, conformal $s=0$, and the
-printed STU Eq.~(3.1) sign typo).
+when every corrupted control is rejected: 9/9 negative controls in Study~2,
+12/12 in Study~3, 26/26 in Study~4, and 16/16 in Study~5, including AST
+float/division probes in Studies~3--5 plus negative-exponent and numeric-import
+probes in Studies~4--5, swapped bracket signs, reversed hierarchies, wrong
+pivots, conformal $s=0$, and the printed STU Eq.~(3.1) sign typo).
 
 All five Lean~4.33.1 modules compile with \texttt{-DwarningAsError=true},
 \texttt{0 sorry}, and \texttt{0 native\_decide}, depending solely on standard
@@ -1234,6 +1260,16 @@ $s = 0$, leaving equal-$(\ell, m)$ degeneracies among $s \in \{0, \pm 1\}$,
 finite-box $\pm s$ isospectrality, and $m = \pm 1$ damping ordering unresolved
 inside the certified disks.
 
+\paragraph{Data and code availability.}
+{\raggedright
+This manuscript is archived at
+\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
+under path \path{2027-01-qnm-scc/} (commit \nolinkurl{83fc8af8d93df772aee0929e43ec7c97ebaadecf}).
+All five zero-float dyadic Python verifiers and Lean~4.33.1 modules listed in
+Table~\ref{tab:verify-matrix} are archived at
+\url{https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems}~\cite{GarmanRepo},
+with individual Zenodo snapshots~\cite{GarmanRNdS,GarmanKNdS,GarmanRNdSSpin,GarmanKdSSpin}.\par}
+
 \FloatBarrier
 {\raggedright
 \begin{thebibliography}{25}
@@ -1252,7 +1288,8 @@ EMS Monographs in Mathematics, European Mathematical Society (2009).
 \bibitem{DafermosLuk}
 M.~Dafermos and J.~Luk,
 The interior of dynamical vacuum black holes I: The $C^0$-stability of the Kerr Cauchy horizon,
-\emph{Ann.\ of Math.} \textbf{202} (2025), 401--632,
+\emph{Ann.\ of Math.\ (2)} \textbf{202} (2025), no.~2, 309--630,
+\url{https://doi.org/10.4007/annals.2025.202.2.1},
 \href{https://arxiv.org/abs/1710.01722}{arXiv:1710.01722}.
 
 \bibitem{DSR}
@@ -1376,9 +1413,19 @@ Zenodo (2026), \url{https://doi.org/10.5281/zenodo.24695236}.
 \bibitem{GarmanRepo}
 D.~Garman,
 Certified General Relativity: Exact-arithmetic verifiers, Lean~4.33.1 formalizations, and RNdS 36-mode coupled $\Phi_\pm$ archive (\texttt{fusions/15-rnds-electromagnetic-gravitational-scc/}),
-GitHub repository (2026), \url{https://github.com/idirectships/general-relativity-black-hole-theorems}.
+GitHub repository (2026), \url{https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems}.
 
 \end{thebibliography}
 }
 
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v2.0 (December 2026$^*$):} Reconciled six prose-to-code correspondences directly against the verified scripts: explicit $\rho^{-k}$ normalization in the Schur bound (Sec.~2.3), radial base constant $C_b = 0$ with $f_0$ denominator margin, exact seed-window width $k_u$ in the ordinary-chart remark (Sec.~2.2), Study~3 versus Studies~4--5 AST-gate scope distinction, exact published Dafermos--Luk citation (\emph{Ann.\ of Math.} 202, 2025), canonical \texttt{BeaconLight-Research} URLs, and commit pin \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}. All 5/5 standalone verifiers re-confirmed passing.
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
+\end{itemize}
+}
 \end{document}

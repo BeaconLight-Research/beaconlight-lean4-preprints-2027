@@ -1,10 +1,14 @@
 \documentclass[11pt]{article}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage[hyphens]{url}
+\emergencystretch=2em
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \title{A six-point upper bound for the Zhou relaxation on cospectral strongly regular graphs}
-\author{Drew Garman}
-\date{}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026$^*$}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -18,14 +22,14 @@ value $E(C)=Z(C)=32$, and determine both the Zhou optima and the effect
 of $\mathrm{CAT}(0)$ curvature on two fifteen-vertex graphs:
 $E(T(6))=Z(T(6))=75/2$ via a one-factorization of $K_6$, whereas
 $E(KG(6,2))<Z(KG(6,2))=135/4$ by Ptolemy's inequality and a
-three-colouring obstruction.
+three-coloring obstruction.
 \end{abstract}
 \section{Metric relaxations}
 Let $P$ be a pseudometric, represented by a symmetric matrix with entries in $[0,1]$, zero diagonal and $P_{ij}\le P_{ik}+P_{kj}$. Write $L_G(P)$ for its sum over unordered edges. The Zhou feasible set $\mathcal Z(G)$ also imposes
 \[
 4\sum_{i<j}u_i u_j P_{ij}\le(\textstyle\sum_i u_i)^2\qquad(u\ge0),
 \]
-equivalently copositivity of $J-2P$, where $J$ is all ones. The subset $\mathcal F(G)$ requires $P$ to be realized by distances between labelled points of a $\mathrm{CAT}(0)$ space. Put $Z(G)=\sup_{\mathcal Z(G)}L_G$ and $E(G)=\sup_{\mathcal F(G)}L_G$. Their application to graph tensor rank uses the spectral wire metric results of Zhou \cite[Lemma 5.1]{zhou} (see also \cite[Theorem 2.2]{anand}) and Anand \cite[Theorem 2.3]{anand}, which attributes the $\mathrm{CAT}(0)$ curvature embedding to \cite{openai2026}. Our equalities and strict inequalities concern the metric relaxations themselves.
+equivalently copositivity of $J-2P$, where $J$ is all ones. The subset $\mathcal F(G)$ requires $P$ to be realized by distances between labeled points of a $\mathrm{CAT}(0)$ space. Put $Z(G)=\sup_{\mathcal Z(G)}L_G$ and $E(G)=\sup_{\mathcal F(G)}L_G$. Their application to graph tensor rank uses the spectral wire metric results of Zhou \cite[Lemma 5.1]{zhou} (see also \cite[Theorem 2.2]{anand}) and Anand \cite[Theorem 2.3]{anand}, which attributes the $\mathrm{CAT}(0)$ curvature embedding to \cite{openai2026}. Our equalities and strict inequalities concern the metric relaxations themselves.
 
 A cut gives a line metric on $\{0,1\}\subset\mathbb R$. Its support inequality is $4st\le(s+t)^2$ for the two color-class masses. Thus $\operatorname{MaxCut}(G)\le E(G)\le Z(G)$. Since $\mathcal Z(G)$ is convex, averaging over automorphisms preserves feasibility and the objective.
 \section{Two graphs on the four-by-four torus}
@@ -53,14 +57,21 @@ checkable analytic upper certificate for $Z(S)\le576/17$.
 For the matching lower bound take $a=12/17$ and $b=c=6/17$. The triangle inequalities follow from $a=2c$. The matrix $17(J-2P)=5J+12(I-A)$ is copositive by the exact support calculation below. This gives the required edge sum.
 \end{proof}
 \paragraph{Exact support calculation.}
-Write $M=5J+12(I-A)$. If its minimum on the probability simplex were negative, choose a minimizer of smallest support $U$. Stationarity gives $M_U x=\mu \mathbf1$ with $x>0$ and $\mu<0$. Every kernel vector of $M_U$ is then orthogonal to $\mathbf1$, by symmetry. A nonzero kernel direction would reach the boundary at constant objective, contradicting minimality. Hence $M_U$ is nonsingular and $M_U^{-1}\mathbf1<0$ componentwise. The following Python calculation in SymPy excludes this case in exact arithmetic. The listing uses Python 3.9.6 and SymPy 1.14.0. It prints the number of support orbits, nonsingular systems solved, and labelled subsets covered, in that order. The triples are $(4155,2695,65535)$ for $S$, $(155,22,32767)$ for $KG(6,2)$ and $(155,96,32767)$ for $T(6)$.
+Write $M=5J+12(I-A)$. If its minimum on the probability simplex were negative, choose a minimizer of smallest support $U$. Stationarity gives $M_U x=\mu \mathbf1$ with $x>0$ and $\mu<0$. Every kernel vector of $M_U$ is then orthogonal to $\mathbf1$, by symmetry. A nonzero kernel direction would reach the boundary at constant objective, contradicting minimality. Hence $M_U$ is nonsingular and $M_U^{-1}\mathbf1<0$ componentwise. The following Python calculation in SymPy excludes this case in exact arithmetic, verifying at runtime that $A$ is symmetric with zero diagonal, that \texttt{actions} contains the identity and consists solely of graph automorphisms preserving $A$ (justifying orbit reduction), and that the exact counts match the expected triples. The listing uses Python 3.9.6 and SymPy 1.14.0. It prints the number of support orbits, nonsingular systems solved, and labeled subsets covered, in that order. The triples are $(4155,2695,65535)$ for $S$, $(155,22,32767)$ for $KG(6,2)$ and $(155,96,32767)$ for $T(6)$.
 {\small
 \begin{verbatim}
 from itertools import combinations, permutations
 from sympy import Matrix, ones, eye
 
-def check(A, j, t, actions, expected):
+def check(A, j, t, actions, exp):
     n = A.rows
+    if A != A.T or any(A[i, i] != 0 for i in range(n)):
+        raise ValueError("invalid adjacency matrix")
+    if list(range(n)) not in actions:
+        raise ValueError("identity missing from actions")
+    for p in actions:
+        if sorted(p) != list(range(n)) or A.extract(p, p) != A:
+            raise ValueError("invalid automorphism")
     M = j*ones(n) + t*(eye(n)-A)
     seen = set()
     orbits = solved = 0
@@ -76,8 +87,8 @@ def check(A, j, t, actions, expected):
                 solved += 1
                 if max(B.inv(method='DM')*ones(k, 1)) < 0:
                     raise ValueError(U)
-    if (orbits, len(seen)) != (expected, 2**n-1):
-        raise ValueError("incomplete orbit cover")
+    if (orbits, solved, len(seen)) != (*exp, 2**n-1):
+        raise ValueError("unexpected orbit or system count")
     print(orbits, solved, len(seen))
 
 V = range(16)
@@ -85,15 +96,15 @@ def shift(i, a):
     return 4*((i//4+a//4)%4)+(i+a)%4
 D = (1, 3, 4, 12, 5, 15)
 A = Matrix(16, 16, lambda i,j: int(j in [shift(i,d) for d in D]))
-check(A, 5, 12, [[shift(i,a) for i in V] for a in V], 4155)
+check(A, 5, 12, [[shift(i,a) for i in V] for a in V], (4155, 2695))
 
 pairs = list(combinations(range(6), 2))
 actions = [[pairs.index(tuple(sorted((p[i], p[j]))))
             for i,j in pairs] for p in permutations(range(6))]
-for size, j, t in [(0, 1, 3), (1, 3, 5)]:
+for size, j, t, exp in [(0, 1, 3, (155, 22)), (1, 3, 5, (155, 96))]:
     def adjacent(i, k):
         return int(len(set(pairs[i]) & set(pairs[k])) == size)
-    check(Matrix(15, 15, adjacent), j, t, actions, 155)
+    check(Matrix(15, 15, adjacent), j, t, actions, exp)
 \end{verbatim}
 }
 \paragraph{Effect of curvature.}
@@ -154,19 +165,36 @@ Fix a perfect matching $A,B,C$ of $K_6$. An edge $X$ of $K_6$ crossing between $
 \]
 where the right-hand inequality holds because $1-a(1-b)-b(1-a)=(1-a)(1-b)+ab\ge 0$. Equality forces $\{a,b\}=\{0,1\}$, so $X$ and $Y$ coincide metrically (at distance $0$) with $A$ and $B$. Repeating for the other two pairs assigns every vertex of $KG(6,2)$ to a unique label in $\{A,B,C\}$ at distance $0$, with adjacent vertices assigned distinct labels because edges have length $t>0$.
 
-Such a proper three-colouring of $KG(6,2)$ is impossible: a colour class is a pairwise intersecting family of edges of $K_6$, so it is contained in a star (at most five edges) or a triangle (three edges). Covering all fifteen edges with three such classes requires three stars of size five, which necessarily overlap on the edges joining their centres. Finally, the triangle inequalities, Ptolemy inequalities, and Zhou copositivity constraints define a compact subset of $[0,1]^{105}$ containing $\mathcal F(KG(6,2))$. Excluding attainment on this compact set therefore yields the strict inequality $E(KG(6,2))<135/4=Z(KG(6,2))$.
+Such a proper three-coloring of $KG(6,2)$ is impossible: a color class is a pairwise intersecting family of edges of $K_6$, so it is contained in a star (at most five edges) or a triangle (three edges). Covering all fifteen edges with three such classes requires three stars of size five, which necessarily overlap on the edges joining their centers. Finally, the triangle inequalities, Ptolemy inequalities, and Zhou copositivity constraints define a compact subset of $[0,1]^{105}$ containing $\mathcal F(KG(6,2))$. Excluding attainment on this compact set therefore yields the strict inequality $E(KG(6,2))<135/4=Z(KG(6,2))$.
 \end{proof}
+
+\paragraph{Data and code availability.}
+The manuscript sources and the core Lean~4.33.1 module \texttt{CospectralSRG.lean} (six theorems, no Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only) are publicly archived at:
+\begin{center}\footnotesize
+\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}\\
+Path: \texttt{2027-03-cospectral-srg/}\\
+Commit: \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}
+\end{center}
 
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{anand} E. Anand, \emph{The Asymptotic Rank of the Five-Cycle Tensor}, arXiv:2611.36285v1 (2026).
 \bibitem{fls} T. Foertsch, A. Lytchak, and V. Schroeder, \emph{Nonpositive curvature and the Ptolemy inequality}, Int. Math. Res. Not. IMRN (2007), no.~22, Art.\ ID rnm100.
 \bibitem{srg} D. Garman, SRG and circulant certificate archive,
-\texttt{idirectships/solved-conjectures}, release
-\texttt{cat0-srg-circulant-tensor-rank-v1.0.0},
+\url{https://github.com/idirectships/solved-conjectures/releases/tag/cat0-srg-circulant-tensor-rank-v1.0.0},
 subdirectory \texttt{solves/cat0-srg-circulant-tensor-rank}
 (\texttt{paper.tex}, Table~1 and Section~2).
 \bibitem{openai2026} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, November 24, 2026 (commit \texttt{3344da5}; cited as [18] in \cite{anand}).
 \bibitem{zhou} H. Zhou, \emph{Asymptotic Rank of Weighted Graph Tensors via Completely Positive Bounds}, arXiv:2610.34273v3 (2026).
 \end{thebibliography}
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v1.1 (December 2026$^*$):} Added live-tested SymPy runtime assertions verifying graph symmetry, automorphism preservation, and exact orbit counts, expanded Ref.~[3] with its full canonical URL, standardized US English spelling, verified 6/6 Lean~4 \texttt{\#print axioms} transcripts, and pinned artifacts to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}. All mathematical results remain unchanged from v1.0.
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
+\end{itemize}
+}
 \end{document}

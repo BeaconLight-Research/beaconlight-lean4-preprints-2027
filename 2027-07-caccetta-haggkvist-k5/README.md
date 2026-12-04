@@ -4,7 +4,7 @@
 - **Date:** December 2026
 - **arXiv Category:** `math.CO` (primary)
 - **MSC 2020:** `05C20`, `05C35` (primary); `05C38`, `90C22` (secondary)
-- **Canonical Repository Path:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-07-caccetta-haggkvist-k5/`, commit `COMMIT_SHA_PIN_PENDING`)
+- **Canonical Repository Path:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-07-caccetta-haggkvist-k5/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
 
 ## Main Result
 

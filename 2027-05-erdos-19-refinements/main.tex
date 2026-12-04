@@ -1,0 +1,413 @@
+\ifx\XeTeXrevision\undefined
+  \pdfoutput=1
+\fi
+\documentclass[11pt]{article}
+
+\ifx\XeTeXrevision\undefined
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+\hbadness=2500
+
+\hypersetup{
+  pdfauthor={Drew Garman},
+  pdftitle={Exact Chromatic Indices of Binary Line Refinements of PG(2,3) and AG(2,3) in Lean 4}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PGL}{\mathrm{PGL}}
+\newcommand{\AGL}{\mathrm{AGL}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\us}{\textunderscore\allowbreak}
+\newcommand{\lean}[1]{{\ttfamily\small #1}}
+
+\title{Exact Chromatic Indices of Binary Line Refinements of\\
+$\PG(2,3)$ and $\AG(2,3)$ in Lean~4}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the exact chromatic index for every binary intact/all-pairs line refinement of both the projective plane $\PG(2,3)$ ($2^{13} = 8{,}192$ labeled linear hypergraphs on $13$ points) and the affine plane $\AG(2,3)$ ($2^{12} = 4{,}096$ labeled linear hypergraphs on $9$ points), and we certify both complete classifications unconditionally in zero-dependency Lean~4.35.0 (\texttt{0 sorry}, \texttt{0 admit}, \texttt{0 native\us decide}, standard kernel axioms only). For $\PG(2,3)$, if $t$ lines are replaced by their six pairs and $\Delta$ denotes the maximum point degree, we prove (\lean{Erdos19.exact\us chromatic\us index}) that $\chi'(m) = \max\{13 - t,\ \Delta,\ \lceil(13 + 2t)/3\rceil\}$ with no exceptions across all $30$ orbits of $\PGL(3,3)$ ($234$, $3{,}991$, $91$, $3{,}861$, and $15$ labeled masks of chromatic index $9, 10, 11, 12, 13$); the minimum index $9$ occurs precisely when $t = 4$ and no three split lines are concurrent. For $\AG(2,3)$, if $s$ lines are replaced by their three pairs and $r_p$ counts split lines through point $p$, we prove (\lean{Erdos19AG23.exact\us chromatic\us index}) that $\chi'(m) = \max\{4 + \max_p r_p,\ \lceil(12 + 2s)/4\rceil\} + \varepsilon(m)$, where $\varepsilon(m) = 1$ on exactly four orbits of $\AGL(2,3)$ ($204$ labeled masks: one split line, two parallel split lines, four split lines with five points of degree~$6$, and seven split lines leaving a point untouched) and $\varepsilon(m) = 0$ on the remaining $47$ orbits ($1$, $4$, $390$, $2{,}079$, $1{,}609$, and $13$ labeled masks of chromatic index $4, 5, 6, 7, 8, 9$). The four affine exceptions are certified in Lean by explicit integer edge-weight lower bounds with total-weight-to-matching-capacity ratios $16/3$, $16/3$, $19/3$, and $36/5$, and all six public declarations of the $\AG(2,3)$ package are additionally typechecked by the independent external kernel Nanoda~0.4.19 ($3{,}255$ declarations, zero errors).
+\end{abstract}
+
+\noindent\textbf{arXiv Categories:} \texttt{math.CO} (primary), \texttt{math.LO} (cross-list).\\
+\textbf{MSC 2020:} 05C15, 05C65 (primary); 51E15, 68V20 (secondary).\\
+\textbf{Keywords:} chromatic index, linear hypergraph, Erd\H{o}s--Faber--Lov\'asz conjecture, finite projective plane, finite affine plane, integer weight certificate, formal verification, Lean~4.
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+A hypergraph $H = (V, E)$ is \emph{linear} if any two distinct edges share at most one vertex. Its \emph{chromatic index} $\chi'(H)$ is the minimum number of matchings (collections of pairwise vertex-disjoint edges) required to partition $E$. The Erd\H{o}s--Faber--Lov\'asz conjecture (Erd\H{o}s Problem~19), verified for $n \le 10$ by Hindman~\cite{Hindman1981}, extended to $n \le 12$ by Romero and S\'anchez-Arroyo~\cite{RomeroSanchezArroyo2007}, and resolved for all sufficiently large $n$ by Kang, Kelly, K\"uhn, Methuku, and Osthus~\cite{Kang2023}, asserts that every linear hypergraph on $n$ vertices satisfies $\chi'(H) \le n$.
+
+Finite planes of order~$3$ sit at opposite structural poles of this upper bound. In the projective plane $\PG(2,3)$ on $13$ points, every two of the $13$ lines intersect, so the intact plane already requires $13$ colors; replacing every line by all $\binom{4}{2} = 6$ of its pairs produces the complete graph $K_{13}$, which again requires $13$ colors. In the affine plane $\AG(2,3)$ on $9$ points, the $12$ lines partition into $4$ parallel classes of $3$ disjoint lines, so the intact plane requires only $4$ colors, whereas replacing every line by all $\binom{3}{2} = 3$ of its pairs produces $K_9$, which requires $9$ colors.
+
+Between these intact and complete-graph endpoints lies a natural binary family of linear hypergraphs: for each line $L_i$ of the ambient plane, either retain $L_i$ intact as a single edge or replace $L_i$ by all unordered pairs of its points. Every pair of points continues to lie in a unique edge, so every resulting hypergraph $H_m$ is linear. In this paper we establish exact closed-form chromatic index formulas across all $2^{13} + 2^{12} = 12{,}288$ labeled refinements of $\PG(2,3)$ and $\AG(2,3)$, together with complete zero-dependency Lean~4.35.0 formalizations.
+
+\begin{theorem}[Exact chromatic index for $\PG(2,3)$; \lean{Erdos19.exact\us chromatic\us index}]
+\label{thm:pg23}
+For each of the $2^{13} = 8{,}192$ labeled intact/all-pairs refinements $H_m$ of $\PG(2,3)$, let $t$ count the split lines and let $\Delta = \max_x d_m(x)$ denote the maximum point degree. Then
+\begin{equation}\label{eq:pg23}
+  \chi'(m) = \max\!\left\{13 - t,\ \Delta,\ \left\lceil\frac{13 + 2t}{3}\right\rceil\right\}.
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Exact chromatic index for $\AG(2,3)$; \lean{Erdos19AG23.exact\us chromatic\us index}]
+\label{thm:ag23}
+For each of the $2^{12} = 4{,}096$ labeled intact/all-pairs refinements $H_m$ of $\AG(2,3)$, let $s$ count the split lines and let $r_p$ count the split lines passing through point $p$. Then
+\begin{equation}\label{eq:ag23}
+  \chi'(m) = \max\!\left\{4 + \max_p r_p,\ \left\lceil\frac{12 + 2s}{4}\right\rceil\right\} + \varepsilon(m),
+\end{equation}
+where $\varepsilon(m) = 1$ in the following four $\AGL(2,3)$-orbits ($204$ labeled masks in total) and $\varepsilon(m) = 0$ on the remaining $47$ orbits ($3{,}892$ labeled masks):
+\begin{enumerate}
+  \item $s = 1$ (one split line; $12$ masks, $\chi' = 6$);
+  \item $s = 2$ with $\max_p r_p = 1$ (two parallel split lines; $12$ masks, $\chi' = 6$);
+  \item $s = 4$ with exactly five points satisfying $r_p = 2$ ($108$ masks, $\chi' = 7$);
+  \item $s = 7$ with $\min_p r_p = 0$ (seven split lines leaving one point untouched; $72$ masks, $\chi' = 8$).
+\end{enumerate}
+\end{theorem}
+
+The contrast between Theorems~\ref{thm:pg23} and~\ref{thm:ag23} is instructive. In $\PG(2,3)$, the three elementary lower bounds---pairwise intersecting intact lines, maximum point degree, and even-edge incidence parity---are sharp on all $30$ orbits of $\PGL(3,3)$. Deleting one line and its four points to pass from $\PG(2,3)$ to $\AG(2,3)$ destroys pairwise intersection among intact lines and exposes four genuine fractional-packing obstructions, where every proper coloring must exceed both the degree bound and the uniform matching-cardinality bound by~$1$. Table~\ref{tab:comparison} summarizes the two families side by side.
+
+\begin{table}[ht]
+\centering
+\caption{Side-by-side summary of the binary line refinement classifications for $\PG(2,3)$ and $\AG(2,3)$.}
+\label{tab:comparison}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Property & $\PG(2,3)$ & $\AG(2,3)$ \\
+\midrule
+Points / Lines / Line size & $13$ / $13$ / $4$ & $9$ / $12$ / $3$ \\
+Edges at split count ($t$ or $s$) & $13 + 5t$ & $12 + 2s$ \\
+Point degree $d_m(p)$ & $4 + 2r_p$ & $4 + r_p$ \\
+Labeled refinements & $2^{13} = 8{,}192$ & $2^{12} = 4{,}096$ \\
+Automorphism group (order) & $\PGL(3,3)$ ($5{,}616$) & $\AGL(2,3)$ ($432$) \\
+Symmetry orbits & $30$ & $51$ \\
+Exceptional orbits ($\varepsilon = 1$) & $0$ ($0$ masks) & $4$ ($204$ masks) \\
+Range of $\chi'(m)$ & $\{9, 10, 11, 12, 13\}$ & $\{4, 5, 6, 7, 8, 9\}$ \\
+Lean~4.35.0 package (modules / jobs) & \texttt{Erdos19} ($12$ / $14$) & \texttt{Erdos19AG23} ($12$ / $14$) \\
+External kernel check & Standalone \texttt{Spec.lean} & Nanoda~0.4.19 ($3{,}255$ decls) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Binary Line Refinements of \texorpdfstring{$\PG(2,3)$}{PG(2,3)}}
+\label{sec:pg23}
+
+Label the $13$ points of $\PG(2,3)$ by $\Z/13\Z$. The cyclic difference set $\{0,1,3,9\}$ generates the $13$ parent lines
+\[
+  L_i = i + \{0, 1, 3, 9\}, \qquad i \in \Z/13\Z.
+\]
+The $12$ ordered differences between distinct elements of $\{0,1,3,9\}$ exhaust $(\Z/13\Z)\setminus\{0\}$, so every pair of distinct points lies on a unique parent line and every two distinct parent lines meet in a unique point. The Lean theorem \lean{Erdos19.pg23\us coordinates} certifies an explicit bijection identifying this cyclic incidence structure with orthogonal normalized point and line vectors over $\F_3^3$.
+
+For a subset $m \subseteq \Z/13\Z$ encoded by a mask \lean{m : Fin 8192} (bit~$i$ set if and only if $i \in m$), the refined hypergraph $H_m$ keeps $L_i$ as a single $4$-edge when $i \notin m$ and replaces $L_i$ by its six $2$-edges when $i \in m$. Letting $t = |m|$, the hypergraph $H_m$ has $13 + 5t$ edges, remains linear (\lean{Erdos19.refinements\us linear}), and has point degrees $d_m(x) = 4 + 2r_m(x)$, where $r_m(x)$ counts split lines through $x$.
+
+\begin{lemma}[Lower bounds for $\PG(2,3)$]
+\label{lem:pg23-lower}
+Every proper edge coloring of $H_m$ uses at least $\max\{13 - t,\ \Delta,\ \lceil(13 + 2t)/3\rceil\}$ colors.
+\end{lemma}
+
+\begin{proof}
+The $13 - t$ intact lines meet pairwise in $\PG(2,3)$, and the $\Delta$ edges incident to a point of maximum degree also meet pairwise; both families therefore require distinct colors. For the third bound, count incidences $(x, e)$ with $x \in e$. Each intact line contributes $4$ incidences and each split line contributes $6 \cdot 2 = 12$ incidences, yielding $4(13 - t) + 12t = 52 + 8t$ total incidences. Every edge has even cardinality ($2$ or $4$), so any matching covers an even number of the $13$ vertices, hence at most $12$ vertices. Consequently, any $k$-edge-coloring satisfies $12k \ge 52 + 8t$, i.e., $k \ge \lceil(13 + 2t)/3\rceil$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pg23}]
+By Lemma~\ref{lem:pg23-lower}, it suffices to exhibit a proper coloring meeting~\eqref{eq:pg23} for every $m \in \{0, \dots, 8191\}$. Consider the permutations on $\Z/13\Z$ given by the shift $x \mapsto x + 1$ and the involution $(2\ 5)(4\ 8)(6\ 10)(7\ 12)$. Both map parent lines to parent lines, generate the full collineation group $\PGL(3,3)$ of order $5{,}616$, and induce automorphisms of the refinement family preserving $t$ and the multiset of point degrees (\lean{Erdos19.formula\us invariant}).
+
+The action of $\PGL(3,3)$ partitions the $8{,}192$ masks into $30$ orbits. For each of the $30$ orbit representatives, \lean{Erdos19/Representatives.lean} stores an explicit partition of the active edges into color classes and verifies by finite computation that: (i)~flattening the classes is a permutation of \lean{edges m}; (ii)~no vertex repeats within any class; and (iii)~the number of classes is at most \lean{indexFormula m}. Together with Lemma~\ref{lem:pg23-lower} (\lean{Erdos19/Bounds.lean}), this proves optimality at all $30$ representatives.
+
+To cover all $8{,}192$ masks, \lean{Erdos19/OrbitData.lean} assigns each mask a nonnegative integer depth together with a predecessor mask and a generator taking the predecessor to the mask. Depth-$0$ masks are the $30$ certified representatives, and \lean{Erdos19/Orbit.lean} checks every positive-depth link over \lean{Fin 8192} using balanced binary interval recursion. Well-founded induction on depth transports the representative coloring forward via \lean{Relabel.transport} and pulls any candidate smaller coloring backward via the inverse generator, proving \lean{Erdos19.exact\us chromatic\us index}.
+\end{proof}
+
+\begin{corollary}[Distribution and extremal endpoints of $\PG(2,3)$]
+\label{cor:pg23-endpoints}
+Across all $8{,}192$ labeled refinements of $\PG(2,3)$, the chromatic index distribution by split count $t$ is given by Table~\ref{tab:pg23-dist}. In particular:
+\begin{enumerate}
+  \item $\chi'(m) = 9$ if and only if $t = 4$ and no three split lines are concurrent ($234$ masks);
+  \item $\chi'(m) = 13$ if and only if $t \in \{0, 12, 13\}$ ($15$ masks).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If $t \le 3$, then $13 - t \ge 10$. Any five lines in $\PG(2,3)$ contain three concurrent lines: otherwise each of the five lines would meet the remaining four at its four distinct points, forcing every point in their union to lie on exactly two of the five lines, so a sixth line would meet the five in an even number of incidences rather than five. Thus $t \ge 5$ implies $\max_x r_m(x) \ge 3$ and hence $\Delta \ge 10$.
+
+At $t = 4$, we have $13 - t = 9$ and $\lceil(13 + 8)/3\rceil = 7$. Thus $\chi'(m) = 9$ if and only if $\Delta \le 8$, i.e., no three split lines are concurrent. Among the $\binom{13}{4} = 715$ four-line sets, $13$ consist of all four lines through one point, and $13\binom{4}{3} \cdot 9 = 468$ have a unique concurrent triple (choose the concurrency point, three of its four lines, and one of the nine lines avoiding it), leaving $715 - 13 - 468 = 234$ masks of index~$9$.
+
+Finally, $\Delta = 4 + 2\max_x r_m(x) \le 12$ always holds. The intact-line bound reaches $13$ only at $t = 0$ ($1$ mask), and $\lceil(13 + 2t)/3\rceil = 13$ holds if and only if $t \in \{12, 13\}$ ($13 + 1$ masks), giving $15$ masks in total.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Labeled distribution of chromatic indices across all $2^{13} = 8{,}192$ refinements of $\PG(2,3)$ by split count $t$. Each row sums to $\binom{13}{t}$.}
+\label{tab:pg23-dist}
+\footnotesize
+\begin{tabular}{@{}r*{5}{r}r@{}}
+\toprule
+$t$ & $\chi' = 9$ & $\chi' = 10$ & $\chi' = 11$ & $\chi' = 12$ & $\chi' = 13$ & $\binom{13}{t}$ \\
+\midrule
+0  &   0 &     0 &  0 &     0 &  1 &     1 \\
+1  &   0 &     0 &  0 &    13 &  0 &    13 \\
+2  &   0 &     0 & 78 &     0 &  0 &    78 \\
+3  &   0 &   286 &  0 &     0 &  0 &   286 \\
+4  & 234 &   468 &  0 &    13 &  0 &   715 \\
+5  &   0 & 1,170 &  0 &   117 &  0 & 1,287 \\
+6  &   0 & 1,248 &  0 &   468 &  0 & 1,716 \\
+7  &   0 &   702 &  0 & 1,014 &  0 & 1,716 \\
+8  &   0 &   117 &  0 & 1,170 &  0 & 1,287 \\
+9  &   0 &     0 & 13 &   702 &  0 &   715 \\
+10 &   0 &     0 &  0 &   286 &  0 &   286 \\
+11 &   0 &     0 &  0 &    78 &  0 &    78 \\
+12 &   0 &     0 &  0 &     0 & 13 &    13 \\
+13 &   0 &     0 &  0 &     0 &  1 &     1 \\
+\midrule
+Total & 234 & 3,991 & 91 & 3,861 & 15 & 8,192 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Binary Line Refinements of \texorpdfstring{$\AG(2,3)$}{AG(2,3)} and Fractional Weight Obstructions}
+\label{sec:ag23}
+
+Identify the $9$ points of $\AG(2,3) = \F_3^2$ with $\{0, \dots, 8\}$ via $p = x + 3y$ ($x, y \in \F_3$). Index the $12$ affine lines by $i = 3d + b \in \{0, \dots, 11\}$, where $d \in \{0,1,2\}$ specifies the line $y = dx + b$ and $d = 3$ specifies the vertical line $x = b$. The four values of $d$ partition the $12$ lines into four parallel classes of three disjoint lines each (\lean{Erdos19AG23.ag23\us coordinates}, \lean{Erdos19AG23.ag23\us structure}).
+
+For a mask \lean{m : Fin 4096} with $s$ set bits, the refinement $H_m$ retains line $i$ as a $3$-edge when bit~$i$ is~$0$ and replaces line $i$ by its three unordered pairs when bit~$i$ is~$1$ (\lean{Erdos19AG23.block\us specification}, \lean{Erdos19AG23.mem\us edges\us iff}). Each split replaces one $3$-edge by three $2$-edges, so $H_m$ is linear (\lean{Erdos19AG23.refinements\us linear}) with $12 + 2s$ active edges, and each point $p$ acquires degree
+\[
+  d_m(p) = 4 + r_p,
+\]
+where $r_p$ is the number of split lines incident to $p$.
+
+\begin{lemma}[Elementary lower bounds for $\AG(2,3)$]
+\label{lem:ag23-elementary}
+Every proper edge coloring of $H_m$ uses at least $\max\{4 + \max_p r_p,\ \lceil(12 + 2s)/4\rceil\}$ colors.
+\end{lemma}
+
+\begin{proof}
+Edges incident to a point $p$ are pairwise intersecting, giving $\chi'(m) \ge 4 + \max_p r_p$ (\lean{Erdos19AG23.degree\us bound}). Every active edge uses at least $2$ of the $9$ vertices, so every matching contains at most $\lfloor 9/2 \rfloor = 4$ edges (\lean{Erdos19AG23.class\us length}). Hence any $k$-edge-coloring satisfies $4k \ge 12 + 2s$ (\lean{Erdos19AG23.packing\us bound}).
+\end{proof}
+
+Unlike $\PG(2,3)$, the elementary bounds of Lemma~\ref{lem:ag23-elementary} are tight on $47$ of the $51$ orbits of $\AGL(2,3)$ but fall short by $1$ on four orbits. To certify these four strict gaps cleanly inside the Lean kernel without relying on unverified linear-programming solvers, we use integer edge-weight certificates.
+
+\begin{proposition}[Weighted matching lower bounds; \lean{Erdos19AG23.roots\us lower}]
+\label{prop:ag23-weights}
+Let $w : E(H_m) \to \N$ be any nonnegative integer edge weight such that $\sum_{e \in M} w(e) \le b$ for every matching $M \subseteq E(H_m)$. Then every $k$-edge-coloring of $H_m$ satisfies
+\[
+  \sum_{e \in E(H_m)} w(e) \le b k, \qquad \text{and hence} \qquad \chi'(m) \ge \left\lceil \frac{1}{b}\sum_{e \in E(H_m)} w(e) \right\rceil.
+\]
+For the four exceptional representatives $m \in \{1, 3, 78, 750\}$ in Table~\ref{tab:ag23-exceptions}, there exist $\{0,1,2\}$-valued weight functions $w$ achieving total-weight-to-capacity ratios $16/3$, $16/3$, $19/3$, and $36/5$, respectively, forcing $\chi'(1) \ge 6$, $\chi'(3) \ge 6$, $\chi'(78) \ge 7$, and $\chi'(750) \ge 8$.
+\end{proposition}
+
+\begin{proof}
+Summing $\sum_{e \in M_j} w(e) \le b$ over the color classes $M_1, \dots, M_k$ of a proper coloring yields $\sum_{e \in E(H_m)} w(e) \le bk$ (\lean{Erdos19AG23.partition\us bound}).
+
+For the first two exceptions ($m = 1$, splitting $L_0$, and $m = 3$, splitting parallel lines $L_0, L_1$), the weight certificate has an immediate geometric proof. Assign weight $2$ to the three split pairs of $L_0$, weight $1$ to all nine intact lines of slopes $d \in \{1,2,3\}$ together with one intact line parallel to $L_0$ ($L_1$ for $m = 1$, $L_2$ for $m = 3$), and weight $0$ to the remaining line of $L_0$'s parallel class. The total weight is $3\cdot 2 + 10\cdot 1 = 16$. Consider any matching $M$:
+\begin{itemize}
+  \item If $M$ contains a weight-$2$ pair $e \subset L_0$, then $e$ occupies $2$ points of $L_0$, so $M$ can contain no other pair of $L_0$; moreover, every intact line of slope $d \in \{1,2,3\}$ meets $L_0$ in one point, so any weight-$1$ edge in $M$ must either pass through the single uncovered point of $L_0$ or equal the unique weight-$1$ intact line parallel to $L_0$. Two such weight-$1$ edges would leave at most $9 - 2 - 3 - 3 = 1$ point and cannot both be disjoint (an intact line through the third point of $L_0$ intersects every line parallel to $L_0$ in one point). Hence $M$ contains at most one weight-$1$ edge, giving $w(M) \le 2 + 1 = 3$.
+  \item If $M$ contains no weight-$2$ pair, every positive-weight edge in $M$ is an intact $3$-edge, and at most $9/3 = 3$ pairwise disjoint $3$-edges fit on $9$ points, again giving $w(M) \le 3$.
+\end{itemize}
+Thus $3k \ge 16$, forcing $k \ge 6$.
+
+For $m = 78$ (splitting $L_1, L_2$ of slope $0$, $L_3$ of slope $1$, and $L_6$ of slope $2$; $20$ active edges), assign weight $1$ to all $19$ active edges except the intact line $L_0$ (which receives weight $0$) and weight $2$ to no edge; total weight is $19$, and no matching achieves weight $4$ (capacity $b = 3$), forcing $k \ge \lceil 19/3 \rceil = 7$.
+
+For $m = 750$ (splitting $L_1, L_2, L_3, L_5, L_6, L_7, L_9$, leaving the point $(2,0)$ untouched; $26$ active edges), assign weight $1$ to $16$ active edges and weight $2$ to the remaining $10$ active edges; total weight is $16 + 2\cdot 10 = 36$, and every matching has weight at most $b = 5$, forcing $k \ge \lceil 36/5 \rceil = 8$.
+
+In Lean (\lean{Erdos19AG23/Lower.lean}), the capacity bound $w(M) \le b$ for all four certificates is verified unconditionally by the recursive checker \lean{checkCap}, which explores every ordered matching of positive-weight edges up to the provable maximum size~$4$ (\lean{cap\us sound}, \lean{weighted\us bound}).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{The four exceptional $\AGL(2,3)$-orbits ($\varepsilon(m) = 1$) in $\AG(2,3)$ and their Lean-verified integer edge-weight certificates.}
+\label{tab:ag23-exceptions}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}rrrrrr@{}}
+\toprule
+Split-line condition & Mask & Orbit & Elem. & $(|w^{-1}(1)|, |w^{-1}(2)|)$ & $W/b$ & $\chi'$ \\
+\midrule
+One split line ($s = 1$) & $1$ & $12$ & $5$ & $(10, 3)$ & $16/3$ & $6$ \\
+Two parallel split lines ($s = 2$) & $3$ & $12$ & $5$ & $(10, 3)$ & $16/3$ & $6$ \\
+Four split lines, five points with $r_p = 2$ & $78$ & $108$ & $6$ & $(19, 0)$ & $19/3$ & $7$ \\
+Seven split lines avoiding one point & $750$ & $72$ & $7$ & $(16, 10)$ & $36/5$ & $8$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Why $\AG(2,3)$ exhibits exceptions while $\PG(2,3)$ does not]
+\label{rem:contrast}
+In $\PG(2,3)$, every edge has even size ($2$ or $4$), so the uniform incidence-parity bound $12k \ge 52 + 8t$ simultaneously accounts for both $2$-edges and $4$-edges via vertex coverage, and the $13 - t$ intact-line clique bound dominates small $t$. In $\AG(2,3)$, intact edges have odd size~$3$ while split edges have even size~$2$: a matching of maximum cardinality $4$ on $9$ points must use at least three $2$-edges (either four $2$-edges covering $8$ points, or three $2$-edges and one $3$-edge covering $9$ points). When too few $2$-edges exist in compatible directions (masks $1, 3, 78$) or when split lines concentrate asymmetrically away from an untouched vertex (mask $750$), matchings cannot simultaneously pack $4$ edges and cover the high-contention directions, producing the four fractional-packing gaps of Table~\ref{tab:ag23-exceptions}.
+\end{remark}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ag23}]
+The full affine group $\AGL(2,3)$ has order $|\mathrm{GL}(2,3)| \cdot 3^2 = 48 \cdot 9 = 432$ and partitions the $4{,}096$ labeled masks into $51$ orbits. In \lean{Erdos19AG23/Upper.lean}, Lean verifies an explicit matching partition attaining \lean{indexFormula m} at every one of the $51$ orbit representatives. In \lean{Erdos19AG23/Lower.lean}, \lean{roots\us lower} certifies the matching lower bound at all $51$ representatives using Lemma~\ref{lem:ag23-elementary} on $47$ orbits and Proposition~\ref{prop:ag23-weights} on the four exceptions $\{1, 3, 78, 750\}$. Because \lean{indexFormula m} depends only on $s$ and the multiset of point degrees, it is invariant under affine relabelings (\lean{Erdos19AG23/Invariance.lean}). Finally, \lean{Erdos19AG23/Orbit.lean} verifies a predecessor forest covering all $4{,}096$ masks of \lean{Fin 4096} via balanced interval recursion, and induction on depth transports optimal colorings forward and proposed smaller colorings backward to prove \lean{Erdos19AG23.exact\us chromatic\us index}.
+\end{proof}
+
+\begin{corollary}[Distribution and extremal endpoints of $\AG(2,3)$]
+\label{cor:ag23-endpoints}
+Across all $4{,}096$ labeled refinements of $\AG(2,3)$, the chromatic index distribution by split count $s$ is given by Table~\ref{tab:ag23-dist}. In particular:
+\begin{enumerate}
+  \item $\chi'(m) = 4$ if and only if $s = 0$ ($1$ mask: the intact affine plane);
+  \item $\chi'(m) = 5$ if and only if $s = 3$ and the split lines form a complete parallel class ($4$ masks, orbit of mask~$7$);
+  \item $\chi'(m) = 9$ if and only if $s \in \{11, 12\}$ ($13$ masks: the complete graph $K_9$ and the $12$ single-intact-line refinements).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+At $s = 0$, the four parallel classes give $\chi'(0) = 4$. For $s = 1$ or $s = 2$, either two split lines intersect (forcing $\Delta = 4 + \max_p r_p \ge 6$) or the split lines are contained in one parallel class (masks in the orbits of $1$ and $3$, where Proposition~\ref{prop:ag23-weights} forces $\chi' = 6$). For $s \ge 3$, achieving $\chi'(m) \le 5$ requires $\Delta \le 5$, i.e., $\max_p r_p \le 1$, so the split lines must be pairwise disjoint; because every parallel class has size $3$, this occurs precisely when $s = 3$ and the split lines form one complete parallel class ($4$ masks), where $\Delta = 5$, $\lceil(12 + 6)/4\rceil = 5$, and $\varepsilon(m) = 0$.
+
+At the upper endpoint, $\Delta = 4 + \max_p r_p \le 8$ for every mask, and none of the four exceptions exceed $8$. Hence $\chi'(m) = 9$ occurs if and only if $\lceil(12 + 2s)/4\rceil = 9$, i.e., $12 + 2s \ge 33$, which holds precisely for $s \in \{11, 12\}$ ($12 + 1 = 13$ masks).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Labeled distribution of chromatic indices across all $2^{12} = 4{,}096$ refinements of $\AG(2,3)$ by split count $s$. Each row sums to $\binom{12}{s}$.}
+\label{tab:ag23-dist}
+\footnotesize
+\begin{tabular}{@{}r*{6}{r}r@{}}
+\toprule
+$s$ & $\chi' = 4$ & $\chi' = 5$ & $\chi' = 6$ & $\chi' = 7$ & $\chi' = 8$ & $\chi' = 9$ & $\binom{12}{s}$ \\
+\midrule
+0  & 1 & 0 &   0 &   0 &   0 &  0 &   1 \\
+1  & 0 & 0 &  12 &   0 &   0 &  0 &  12 \\
+2  & 0 & 0 &  66 &   0 &   0 &  0 &  66 \\
+3  & 0 & 4 & 180 &  36 &   0 &  0 & 220 \\
+4  & 0 & 0 &  90 & 396 &   9 &  0 & 495 \\
+5  & 0 & 0 &  36 & 684 &  72 &  0 & 792 \\
+6  & 0 & 0 &   6 & 666 & 252 &  0 & 924 \\
+7  & 0 & 0 &   0 & 252 & 540 &  0 & 792 \\
+8  & 0 & 0 &   0 &  45 & 450 &  0 & 495 \\
+9  & 0 & 0 &   0 &   0 & 220 &  0 & 220 \\
+10 & 0 & 0 &   0 &   0 &  66 &  0 &  66 \\
+11 & 0 & 0 &   0 &   0 &   0 & 12 &  12 \\
+12 & 0 & 0 &   0 &   0 &   0 &  1 &   1 \\
+\midrule
+Total & 1 & 4 & 390 & 2,079 & 1,609 & 13 & 4,096 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean 4.35.0 Verification and Independent Cross-Checks}
+\label{sec:verification}
+
+Both formalizations are completely self-contained Lean~4.35.0 packages (\lean{leanprover/lean4:v4.35.0} pinned in \lean{lean-toolchain}, Lake~5.0.0, zero external packages in \lean{lake-manifest.json}, and \lean{-DwarningAsError=true} enabled in \lean{lakefile.toml}). Each package compiles cleanly across $12$ Lean modules ($14$ Lake build jobs) with zero occurrences of \texttt{sorry}, \texttt{admit}, \texttt{native\us decide}, or user-declared \texttt{axiom}. We executed \lean{\#print axioms} across $100\%$ of all $34$ public theorems exported across both packages ($17$ in \lean{Erdos19} and $17$ in \lean{Erdos19AG23}): in each package, the three constructive helper theorems (\lean{clique\us bound}, \lean{Relabel.transport}, \lean{interval\us sound}) depend strictly on \texttt{[propext, Quot.sound]}, and the remaining $14$ public theorems depend strictly on \texttt{[propext, Classical.choice, Quot.sound]}. Table~\ref{tab:lean-audit} catalogs all $12$ headline theorems and $22$ supporting public theorems audited by \lean{\#print axioms} in \lean{Erdos19.lean} and \lean{Erdos19AG23.lean}.
+
+\begin{table}[ht]
+\centering
+\caption{Complete \texttt{\#print axioms} audit across all $34$ public theorems ($17$ in \texttt{Erdos19}, $17$ in \texttt{Erdos19AG23}) of the zero-dependency Lean~4.35.0 packages. Every theorem depends solely on subsets of \texttt{[propext, Classical.choice, Quot.sound]}.}
+\label{tab:lean-audit}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.39\textwidth}>{\raggedright\arraybackslash}p{0.57\textwidth}@{}}
+\toprule
+Lean~4.35.0 declaration & Certified mathematical content \\
+\midrule
+\texttt{Erdos19.pg23\us coordinates} & Equivalence of cyclic $\Z/13\Z$ lines and $\F_3^3$ orthogonality \\
+\texttt{Erdos19.block\us specification} & Intact $4$-edge vs.\ all-$6$-pairs line refinement specification \\
+\texttt{Erdos19.mem\us edges\us iff} & Membership equivalence between \texttt{edges m} and \texttt{active m} \\
+\texttt{Erdos19.pg23\us structure} & Projective plane axioms ($4$-point lines, unique join/meet) \\
+\texttt{Erdos19.refinements\us linear} & Linearity of $H_m$ for all $8{,}192$ masks $m : \mathrm{Fin}\ 8192$ \\
+\texttt{Erdos19.exact\us chromatic\us index} & Theorem~\ref{thm:pg23}: exact $\chi'(m)$ for all $8{,}192$ $\PG(2,3)$ masks \\
+\emph{11 supporting public theorems} & \texttt{clique\us bound}, \texttt{packing\us bound}, \texttt{intact\us bound}, \texttt{degree\us bound}, \texttt{Relabel.transport}, \texttt{inverseLine}, \texttt{moveMask\us bits}, \texttt{formula\us invariant}, \texttt{roots\us exact}, \texttt{interval\us sound}, \texttt{links\us valid} \\
+\midrule
+\texttt{Erdos19AG23.ag23\us coordinates} & Bijection with $\F_3^2$ and slope/intercept line equations \\
+\texttt{Erdos19AG23.block\us specification} & Intact $3$-edge vs.\ all-$3$-pairs line refinement specification \\
+\texttt{Erdos19AG23.mem\us edges\us iff} & Membership equivalence between \texttt{edges m} and \texttt{active m} \\
+\texttt{Erdos19AG23.ag23\us structure} & Affine plane axioms ($3$-point lines, $4$ parallel classes) \\
+\texttt{Erdos19AG23.refinements\us linear} & Linearity of $H_m$ for all $4{,}096$ masks $m : \mathrm{Fin}\ 4096$ \\
+\texttt{Erdos19AG23.exact\us chromatic\us index} & Theorem~\ref{thm:ag23}: exact $\chi'(m)$ for all $4{,}096$ $\AG(2,3)$ masks \\
+\emph{11 supporting public theorems} & \texttt{clique\us bound}, \texttt{packing\us bound}, \texttt{degree\us bound}, \texttt{roots\us lower}, \texttt{roots\us upper}, \texttt{Relabel.transport}, \texttt{inverseLine}, \texttt{moveMask\us bits}, \texttt{formula\us invariant}, \texttt{interval\us sound}, \texttt{links\us valid} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Independent cross-verification.}
+In addition to the Lean~4.35.0 kernel builds, three independent checks confirm semantic fidelity and soundness:
+\begin{enumerate}
+  \item \textbf{Standalone specification check ($\PG(2,3)$):} A $37$-line standalone file \lean{Spec.lean} states the coloring problem using only Lean's standard library (containing type abbreviations and computable definitions, with no theorems of its own); compiling \lean{theorem erdos19\us spec\us match : Erdos19Spec.Statement := Erdos19.exact\us chromatic\us index} with \texttt{-DwarningAsError=true} confirms that the proved theorem inhabits the exact standalone specification using only \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item \textbf{Independent external typechecker ($\AG(2,3)$):} Exporting all six headline public theorems of \lean{Erdos19AG23} via \lean{leanexport} and checking them with the independent Rust kernel Nanoda~0.4.19 (with permitted axioms restricted strictly to \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) returns \texttt{Checked 3255 declarations with no errors}.
+  \item \textbf{Independent algorithmic replays:} The standalone scripts \lean{verify\us plane\us indices.py} and \lean{plane\us refinements.cpp} independently verify all $30$ orbits and $8{,}192$ labeled refinements of $\PG(2,3)$, and \lean{verify\us ag23.py} independently constructs all $432$ affine automorphisms, partitions the $4{,}096$ masks into $51$ orbits, solves each representative by exact backtracking, and confirms both the closed-form formula~\eqref{eq:ag23} and Table~\ref{tab:ag23-dist}.
+\end{enumerate}
+
+\paragraph{Reproducibility and archives.}
+All formalizations, specifications, and independent replay scripts are archived publicly under \lean{2027-05-\allowbreak erdos-19-\allowbreak refinements/} (pinned commit below) at:
+\begin{center}
+\small\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}\\[2pt]
+{\footnotesize Commit: \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}}
+\end{center}
+The bundle contains both complete zero-dependency Lean~4.35.0 packages (\lean{lean-pg23/} and \lean{lean-ag23/}, each pinning \lean{lean-toolchain}, \lean{lakefile.toml}, and \lean{lake-manifest.json}), the standalone specification \lean{Spec.lean}, and the independent replay scripts (\lean{verify\us plane\us indices.py}, \lean{plane\us split\us indices.txt}, \lean{plane-templates.txt}, \lean{plane\us refinements.cpp}, \lean{color13.hpp}, and \lean{verify\us ag23.py}). Upstream commits are also archived in~\cite{GarmanPG23Lean,GarmanAG23Lean}. From either \lean{lean-pg23/} or \lean{lean-ag23/} with Lean~4.35.0 installed, running \lean{lake clean \&\& lake build} reproduces the full kernel build with warnings treated as errors and prints \lean{\#print axioms} for all $17$ public theorems of that package.
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{Hindman1981}
+N.~Hindman,
+\emph{On a conjecture of Erd\H{o}s, Faber, and Lov\'asz about $n$-colorings},
+Canad.\ J.\ Math.\ \textbf{33} (1981), no.~3, 563--570.
+\href{https://doi.org/10.4153/CJM-1981-046-9}{doi:10.4153/CJM-1981-046-9}.
+
+\bibitem{Kang2023}
+D.~Y.~Kang, T.~Kelly, D.~K\"uhn, A.~Methuku, and D.~Osthus,
+\emph{A proof of the Erd\H{o}s--Faber--Lov\'asz conjecture},
+Ann.\ of Math.\ (2) \textbf{198} (2023), no.~2, 537--618.
+\href{https://doi.org/10.4007/annals.2023.198.2.2}{doi:10.4007/annals.2023.198.2.2}.
+
+\bibitem{RomeroSanchezArroyo2007}
+D.~Romero and A.~S\'anchez-Arroyo,
+\emph{Advances on the Erd\H{o}s--Faber--Lov\'asz conjecture},
+in Combinatorics, Complexity, and Chance: A Tribute to Dominic Welsh, Oxford Lecture Ser.\ Math.\ Appl.\ \textbf{34}, Oxford Univ.\ Press, 2007, pp.~285--298.
+\href{https://doi.org/10.1093/acprof:oso/9780198571278.003.0017}{doi:10.1093/acprof:oso/9780198571278.003.0017}.
+
+\bibitem{deMouraUllrich2021}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in Automated Deduction -- CADE 28, Lecture Notes in Comput.\ Sci.\ \textbf{12699}, Springer, 2021, pp.~625--635.
+
+\bibitem{GarmanComputation2026}
+D.~Garman,
+\emph{Edge-coloring linear hypergraphs on thirteen points: large lines and refinements of the projective plane},
+BeaconLight Research preprint, 2026.
+\href{https://github.com/idirectships/solved-conjectures/blob/a9a1b9d516d490eb7c1a196bd45d69a34b970553/solves/erdos-19-n13/paper.tex}{Manuscript source}.
+
+\bibitem{GarmanPG23Lean}
+D.~Garman,
+\emph{Zero-dependency Lean 4.35.0 formalization of exact chromatic indices for all $8{,}192$ binary refinements of $\PG(2,3)$},
+\texttt{idirectships/solved-conjectures}, 2026.
+\href{https://github.com/idirectships/solved-conjectures/pull/23}{GitHub pull request \#23}.
+
+\bibitem{GarmanAG23Lean}
+D.~Garman,
+\emph{Zero-dependency Lean 4.35.0 formalization of exact chromatic indices for all $4{,}096$ binary refinements of $\AG(2,3)$},
+\texttt{idirectships/solved-conjectures}, 2026.
+\href{https://github.com/idirectships/solved-conjectures/pull/24}{GitHub pull request \#24}.
+\end{thebibliography}
+}
+
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial archival release with bundled zero-dependency Lean~4.35.0 packages (\texttt{lean-pg23}, \texttt{lean-ag23}), complete 34/34 \texttt{\#print axioms} transcripts, independent Python/C++ replay scripts, and pinned commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\end{itemize}
+}
+\end{document}

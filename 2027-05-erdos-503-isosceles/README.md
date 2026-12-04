@@ -4,7 +4,7 @@
 - **Date:** December 2026
 - **arXiv Categories:** `math.MG`, `math.CO`
 - **MSC2020:** `52C10`, `52C17`, `68V20`
-- **Repository:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-erdos-503-isosceles/`, commit `COMMIT_SHA_PIN_PENDING`)
+- **Repository:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-erdos-503-isosceles/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
 - **Lean 4.35.0 Module:** [`Erdos503Isosceles.lean`](Erdos503Isosceles.lean) (59 public theorems & lemmas: 16 theorems, 43 helper lemmas; `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms)
 - **Pinned Build Files:** [`lean-toolchain`](lean-toolchain) (`leanprover/lean4:v4.35.0`), [`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json) (Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`), [`LEAN_AXIOMS.txt`](LEAN_AXIOMS.txt)
 

@@ -1,0 +1,487 @@
+\ifx\XeTeXrevision\undefined
+  \pdfoutput=1
+\fi
+\documentclass[11pt]{article}
+
+\ifx\XeTeXrevision\undefined
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+\hbadness=2500
+
+\hypersetup{
+  pdfauthor={Drew Garman},
+  pdftitle={Twenty-Six Exact Algebraic Improvements to Sloane's Table of Real Grassmannian Line Packings}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PG}{\mathrm{PG}}
+\newcommand{\GQ}{\mathrm{GQ}}
+\newcommand{\srg}{\mathrm{srg}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\us}{\textunderscore\allowbreak}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+
+\title{Twenty-Six Exact Algebraic Improvements to Sloane's Table of\\
+Real Grassmannian Line Packings}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present twenty-six strict, zero-float certified algebraic improvements over N.~J.~A.~Sloane's live Table of Best Grassmannian Packings (\texttt{grassTab.html}, $1{,}089$ unique $(d, N)$ real line-packing entries across $d \in [3, 4096]$, page date January~20, 1997, live-verified December~4, 2026), measured by squared chordal distance $D = \sin^2\theta = 1 - \mu^2$, where $\mu = \max_{i \neq j} |\langle v_i, v_j \rangle|$ is the worst-case coherence of $N$ unit lines in $\R^d$. First, in ambient dimensions $d \in \{15, 16\}$ and line counts $N \in [28, 40]$, four symbolically certified exact Gram matrices---the Paley conference equiangular tight frame $\mathrm{PaleyETF}(15, 30)$ over $\F_{29}$, its orthogonal direct sum $\mathrm{Ortho}(1,1) \oplus \mathrm{PaleyETF}(15, 30)$ in $\R^{16}$, the cyclic $6 \times 6$ Latin square graph frame $L_3(6)$ at $(15, 36)$, and the exact rational $J$-equalization of the symplectic generalized quadrangle $W(3) = \GQ(3,3)$ at $(16, 40)$---strictly improve fifteen table entries by $+0.000616$ to $+0.007422$ in $D$; in particular, $(15, 36)$ attains $\mu = 1/5$ and $D = 24/25 = 0.96$, saturating the Welch bound and proving global optimality. Second, across all eleven even dimensions $d \in \{12, 14, \dots, 32\}$ at $N = 2^{d-2}$, a Graham--Sloane constant-weight signed line packing of weight $w < d/2$ strictly improves every even-parity hemicube entry of Conway, Hardin, and Sloane (1996) by $+0.052296$ to $+0.111111$ in $D$, with $d = 12$ ($w = 5$) being the sharp minimal even dimension at which strict domination begins. Every Gram spectrum, positive-semidefiniteness certificate, pairwise coherence bound, integer support-overlap matrix, and binomial cardinality bound is verified without floating-point arithmetic in SymPy and exact integer arithmetic. We explicitly credit the classical algebraic structures underlying the constructions, document fifty exact table matches across $d \in [4, 32]$, and prove the rational-inner-product obstruction limiting real mutually unbiased bases in $\R^8$ to at most two bases.
+\end{abstract}
+
+\noindent\textbf{arXiv Categories:} \texttt{math.MG} (primary), \texttt{math.CO} (cross-list).\\
+\textbf{MSC 2020:} 52C17, 05B20 (primary); 05E30, 15A18, 42C15 (secondary).\\
+\textbf{Keywords:} Grassmannian line packing, real projective code, equiangular tight frame, strongly regular graph, generalized quadrangle, constant-weight code, Welch bound, exact symbolic certification.
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+A \emph{real Grassmannian line packing} (or \emph{real projective code}) of size $N$ in $\R^d$ is a set of $N$ one-dimensional subspaces spanned by unit vectors $v_1, \dots, v_N \in S^{d-1} \subset \R^d$. Following Conway, Hardin, and Sloane~\cite{CHS1996}, the separation between two lines $\R v_i$ and $\R v_j$ forming principal angle $\theta_{ij} = \arccos |\langle v_i, v_j \rangle| \in [0, \pi/2]$ is measured by the squared chordal distance $\sin^2 \theta_{ij} = 1 - \langle v_i, v_j \rangle^2$. Writing the worst-case \emph{coherence} as
+\[
+  \mu := \max_{1 \le i < j \le N} |\langle v_i, v_j \rangle|,
+\]
+the packing achieves minimal squared chordal distance
+\begin{equation}\label{eq:chordal}
+  D := \sin^2 \theta_{\min} = 1 - \mu^2.
+\end{equation}
+The fundamental lower bound on coherence (equivalently, upper bound on $D$) for $N > d$ lines in $\R^d$ is the Welch--Rankin bound~\cite{Welch1974}:
+\begin{equation}\label{eq:welch}
+  \mu \ge \mu_{\mathrm{Welch}}(d, N) := \sqrt{\frac{N - d}{d(N - 1)}},
+  \qquad
+  D \le 1 - \frac{N - d}{d(N - 1)}.
+\end{equation}
+Equality in~\eqref{eq:welch} holds if and only if $\{v_i\}_{i=1}^N$ forms a real \emph{equiangular tight frame} (ETF)---that is, $|\langle v_i, v_j \rangle| = \mu_{\mathrm{Welch}}$ for all $i \neq j$ and $\sum_{i=1}^N v_i v_i^\top = \frac{N}{d} I_d$.
+
+Via the Gram matrix $G = (\langle v_i, v_j \rangle)_{1 \le i, j \le N}$, the existence of $N$ unit lines in $\R^d$ with coherence at most $\mu$ is equivalent to the existence of a real symmetric $N \times N$ matrix $G$ satisfying
+\begin{equation}\label{eq:gram-char}
+  G = G^\top, \qquad
+  G_{ii} = 1 \ \text{for all } i, \qquad
+  G \succeq 0, \qquad
+  \operatorname{rank}(G) \le d, \qquad
+  G_{ij}^2 \le \mu^2 \ \text{for all } i \neq j.
+\end{equation}
+In particular, any principal submatrix of order $N' < N$ obtained by deleting $N - N'$ lines from a certified $(d, N)$ Gram matrix automatically certifies a packing of $N'$ lines in $\R^d$ with coherence at most $\mu$ (and squared chordal distance at least $D = 1 - \mu^2$).
+
+N.~J.~A.~Sloane's online \emph{Table of Best Grassmannian Packings} (\texttt{grassTab.html}~\cite{SloaneGrassTab}, page date January~20, 1997; live-verified December~4, 2026) catalogs $1{,}089$ unique $(d, N)$ real $n = 1$ line-packing records across ambient dimensions $d \in [3, 4096]$, combining computer searches by Hardin and Sloane with algebraic constructions from~\cite{CHS1996}. (By contrast, Jasper, King, and Mixon's \emph{Game of Sloanes}~\cite{JKM2019}, live-checked on December~4, 2026 at \url{https://github.com/gnikylime/GameofSloanes}, tabulates packings in complex projective space $\C\mathrm{P}^{d-1}$ for $2 \le d \le 7$ plus sporadic complex packings, with zero overlap with the real packings in $d \in [12, 32]$ studied here.) In this paper we systematically sweep exact algebraic real line-packing families across $d \in [4, 32]$ against Sloane's live table and certify twenty-six strict improvements without floating-point arithmetic.
+
+\begin{theorem}[Group~A: Fifteen exact improvements in $d \in \{15, 16\}$]
+\label{thm:group-a}
+There exist four exact algebraic Gram matrices satisfying~\eqref{eq:gram-char}---namely $\mathrm{PaleyETF}(15, 30)$, $\mathrm{Ortho}(1,1) \oplus \mathrm{PaleyETF}(15, 30)$, $L_3(6)\text{-}\mathrm{ETF}(15, 36)$, and $\GQ(3,3)\text{-}\mathrm{Eq}(16, 40)$---whose parent configurations and principal submatrices strictly improve fifteen published entries of Sloane's \texttt{grassTab.html} in dimensions $d \in \{15, 16\}$ and line counts $N \in [28, 40]$:
+\begin{enumerate}
+  \item $(15, 28)$ and $(15, 29)$ achieve exact $\mu = 1/\sqrt{29}$ and $D = 28/29 \approx 0.965517241$ (margins $+0.001666$ and $+0.003224$);
+  \item $(16, 31)$ achieves exact $\mu = 1/\sqrt{29}$ and $D = 28/29 \approx 0.965517241$ (margin $+0.000848$);
+  \item $(15, 31)$ through $(15, 36)$ achieve exact $\mu = 1/5$ and $D = 24/25 = 0.96$ (margins $+0.000832$ to $+0.007422$), with $(15, 36)$ saturating the Welch bound~\eqref{eq:welch} and hence provably globally optimal;
+  \item $(16, 35)$ through $(16, 40)$ achieve exact $\mu = 1/5$ and $D = 24/25 = 0.96$ (margins $+0.000616$ to $+0.006090$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Group~B: Eleven exact improvements over the hemicube in even {$12 \le d \le 32$}]
+\label{thm:group-b}
+For every integer $d \ge 4$ and weight $w \in \{2, \dots, d - 1\}$, combining a Graham--Sloane coordinate-sum residue class of constant-weight supports in $\binom{[d]}{w}$ with all $2^{w-1}$ projective sign patterns yields
+\[
+  N_{\mathrm{avail}}(d, w) \ge 2^{w-1} \left\lceil \frac{1}{d}\binom{d}{w} \right\rceil
+\]
+real unit lines in $\R^d$ with exact coherence $\mu = (w - 2)/w$ and squared chordal distance $D = 4(w - 1)/w^2$. Consequently, at every even dimension $d \in \{12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32\}$ and $N = 2^{d-2}$, choosing the minimal admissible weight $w < d/2$ (Table~\ref{tab:group-b}) strictly improves the published \texttt{[CHS96] Hemicube} entry $D_{\mathrm{hemi}}(d) = 8(d - 2)/d^2$ in Sloane's \texttt{grassTab.html} by $+0.052296$ to $+0.111111$ in $D$. Moreover, $d = 12$ ($w = 5$) is the minimal even dimension at which this construction strictly beats the hemicube.
+\end{theorem}
+
+\begin{remark}[Literature provenance and explicit attribution]
+\label{rem:provenance}
+We separate prior mathematical discovery from our certification and benchmark contribution explicitly. The classical Paley conference ETF of size $30$ in $\R^{15}$~\cite{CHS1996,FickusMixon2015}, the $(15, 36)$ real ETF at $\mu = 1/5$ arising from the $6 \times 6$ Latin square graph $L_3(6)$~\cite{LemmensSeidel1973,Seidel1973,FickusMixon2015}, and the $(16, 40)$ equiangular line set at $\mu = 1/5$ arising from the symplectic generalized quadrangle $W(3) = \GQ(3,3)$~\cite{LemmensSeidel1973,Seidel1973} are established objects in equiangular-line theory; likewise, the coordinate-sum partition of constant-weight binary codes is due to Graham and Sloane~\cite{GrahamSloane1980}. Despite their classical status, Sloane's live table \texttt{grassTab.html} (last updated January~20, 1997) still lists strictly worse computer-search packings (\texttt{/usr/rhh/grass/best.*}) for all fifteen cells of Theorem~\ref{thm:group-a} and strictly worse \texttt{[CHS96] Hemicube} entries for all eleven cells of Theorem~\ref{thm:group-b}. Our contribution is (i)~the unified zero-float symbolic and exact-integer certification of all twenty-six strict improvements against the live table, (ii)~the signed constant-weight Grassmannian lifting and exact domination threshold $w < d/2$ ($d \ge 12$) over the even-parity hemicube, and (iii)~a reproducible sweep across eight algebraic families documenting fifty exact table matches and the $\R^8$ real-MUB obstruction.
+\end{remark}
+
+Table~\ref{tab:overview} summarizes the two improvement groups side by side.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the twenty-six zero-float certified improvements over Sloane's \texttt{grassTab.html}.}
+\label{tab:overview}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Property & Group~A (Equiangular \& Direct-Sum) & Group~B (Graham--Sloane Signed) \\
+\midrule
+Ambient dimensions $d$ & $\{15, 16\}$ & Even $d \in \{12, 14, \dots, 32\}$ \\
+Line counts $N$ & $N \in [28, 40]$ & $N = 2^{d-2}$ ($1{,}024$ to $2^{30}$) \\
+Certified strict beats & $15$ cells & $11$ cells \\
+Exact coherence $\mu$ & $1/\sqrt{29}$ or $1/5$ & $(w - 2)/w$ with $w \in \{5, \dots, 11\}$ \\
+Exact distance $D = 1 - \mu^2$ & $28/29$ or $24/25$ & $4(w - 1)/w^2$ \\
+Margin $\Delta D$ over \texttt{grassTab.html} & $+0.000616$ to $+0.007422$ & $+0.052296$ to $+0.111111$ \\
+Welch-optimal cells certified & $(15, 36)$ ($\mu = 1/5$, $D = 24/25$) & N/A (super-Welch $N = 2^{d-2}$) \\
+Verification method & SymPy minimal poly + exact pairs & Exhaustive integer + exact binomial \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Group~A: Exact Algebraic Gram Certificates in \texorpdfstring{$d \in \{15, 16\}$}{d in {15, 16}}}
+\label{sec:group-a}
+
+We construct four explicit parent Gram matrices and prove their exact spectra, ranks, positive semidefiniteness, and off-diagonal coherence bounds directly from minimal-polynomial and trace identities. Throughout, $I_N$ denotes the $N \times N$ identity matrix, $J_N$ the $N \times N$ all-ones matrix, and $\mathbf{1} \in \R^N$ the all-ones column vector.
+
+\begin{proposition}[Paley conference ETF at $(15, 30)$ and orthogonal direct sum at $(16, 31)$]
+\label{prop:paley}
+Let $q = 29 \equiv 1 \pmod 4$, and let $C_{30} \in \{0, \pm 1\}^{30 \times 30}$ be the bordered symmetric Paley conference matrix indexed by $\{\infty\} \cup \F_{29}$, with zero diagonal, $(C_{30})_{\infty, a} = (C_{30})_{a, \infty} = 1$ for $a \in \F_{29}$, and $(C_{30})_{a, b} = \chi(a - b)$ for distinct $a, b \in \F_{29}$, where $\chi$ is the quadratic residue character on $\F_{29}^\times$. Then:
+\begin{enumerate}
+  \item $G_{\mathrm{Paley}} := I_{30} + \frac{1}{\sqrt{29}} C_{30}$ satisfies $G_{\mathrm{Paley}}(G_{\mathrm{Paley}} - 2 I_{30}) = 0$ and $\tr(G_{\mathrm{Paley}}) = 30$, hence $\spec(G_{\mathrm{Paley}}) = \{2^{15}, 0^{15}\}$, $\operatorname{rank}(G_{\mathrm{Paley}}) = 15$, $G_{\mathrm{Paley}} \succeq 0$, and $G_{ij}^2 = 1/29$ for all $\binom{30}{2} = 435$ unordered pairs.
+  \item $G_{\mathrm{DS}} := \diag(1, G_{\mathrm{Paley}})$ satisfies $G_{\mathrm{DS}}(G_{\mathrm{DS}} - I_{31})(G_{\mathrm{DS}} - 2 I_{31}) = 0$ and $\tr(G_{\mathrm{DS}}) = 31$, hence $\spec(G_{\mathrm{DS}}) = \{2^{15}, 1^1, 0^{15}\}$, $\operatorname{rank}(G_{\mathrm{DS}}) = 16$, $G_{\mathrm{DS}} \succeq 0$, and $G_{ij}^2 \in \{0, 1/29\}$ for all $\binom{31}{2} = 465$ unordered pairs.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $q = 29 \equiv 1 \pmod 4$, we have $-1 \in (\F_{29}^\times)^2$, so $\chi(a - b) = \chi(b - a)$ and $C_{30}$ is symmetric. By standard Jacobsthal character-sum orthogonality over $\F_{29}$, $C_{30}^2 = 29 I_{30}$ and $\tr(C_{30}) = 0$. Therefore every eigenvalue of $C_{30}$ belongs to $\{\pm \sqrt{29}\}$, and zero trace forces equal multiplicities $15$ and $15$. Setting $G_{\mathrm{Paley}} = I_{30} + \frac{1}{\sqrt{29}} C_{30}$ shifts the spectrum to $\{2^{15}, 0^{15}\}$, so $G_{\mathrm{Paley}}(G_{\mathrm{Paley}} - 2 I_{30}) = 0$, $G_{\mathrm{Paley}} \succeq 0$, and $\operatorname{rank}(G_{\mathrm{Paley}}) = 15$. Every diagonal entry equals $1$ and every off-diagonal entry equals $\pm 1/\sqrt{29}$, giving $\mu = 1/\sqrt{29}$ and $D = 1 - 1/29 = 28/29$.
+
+Adjoining one orthogonal unit line produces the block-diagonal Gram matrix $G_{\mathrm{DS}} = \diag(1, G_{\mathrm{Paley}})$ of order $31$, whose spectrum is $\{2^{15}, 1^1, 0^{15}\}$, exact rank is $16$, and off-diagonal entries lie in $\{0, \pm 1/\sqrt{29}\}$, preserving $\mu = 1/\sqrt{29}$ and $D = 28/29$.
+\end{proof}
+
+While $(15, 30)$ itself matches Sloane's \texttt{[CHS96] Had} entry $D = 28/29 \approx 0.9655172414$, deleting one or two lines from $G_{\mathrm{Paley}}$ strictly improves Sloane's computer-search entries at $(15, 29)$ and $(15, 28)$, and $G_{\mathrm{DS}}$ strictly improves $(16, 31)$.
+
+\begin{proposition}[Cyclic $6 \times 6$ Latin square graph ETF at $(15, 36)$]
+\label{prop:l36}
+Let $A_{36}$ be the adjacency matrix of the cyclic $6 \times 6$ Latin square graph $L_3(6)$ on vertex set $\Z_6 \times \Z_6$, in which distinct vertices $(i_1, j_1)$ and $(i_2, j_2)$ are adjacent if and only if $i_1 = i_2$, $j_1 = j_2$, or $i_1 + j_1 \equiv i_2 + j_2 \pmod 6$. Then the rational matrix
+\[
+  G_{L_3(6)} := \frac{6}{5} I_{36} + \frac{2}{5} A_{36} - \frac{1}{5} J_{36}
+\]
+satisfies $G_{L_3(6)}\!\left(G_{L_3(6)} - \frac{12}{5} I_{36}\right) = 0$ and $\tr(G_{L_3(6)}) = 36$. Consequently:
+\begin{enumerate}
+  \item $\spec(G_{L_3(6)}) = \{(12/5)^{15}, 0^{21}\}$, so $G_{L_3(6)} \succeq 0$ with exact rank $15$;
+  \item $(G_{L_3(6)})_{ii} = 1$ for all $i$, and $(G_{L_3(6)})_{ij} \in \{\pm 1/5\}$ for all $\binom{36}{2} = 630$ pairs $i < j$, giving $\mu = 1/5$ and $D = 24/25 = 0.96$;
+  \item the resulting $(15, 36)$ line packing saturates the Welch bound~\eqref{eq:welch} and is therefore globally optimal in $G(1, \R^{15})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Each vertex of $L_3(6)$ shares its row with $5$ vertices, its column with $5$ vertices, and its modular diagonal $i + j \bmod 6$ with $5$ vertices, and these three neighborhoods are pairwise disjoint; thus $L_3(6)$ is $15$-regular. Two adjacent vertices share $4$ neighbors in their common line plus $2$ intersection points of the remaining two lines through each vertex, giving $\lambda = 6$; two non-adjacent vertices have $3 \times 2 = 6$ common neighbors, giving $\mu_{\mathrm{srg}} = 6$. Hence $L_3(6)$ is a strongly regular graph $\srg(36, 15, 6, 6)$, so its adjacency matrix satisfies
+\[
+  A_{36}^2 = 15 I_{36} + 6 A_{36} + 6(J_{36} - I_{36} - A_{36}) = 9 I_{36} + 6 J_{36},
+  \qquad A_{36} J_{36} = 15 J_{36}.
+\]
+The eigenvalues of $A_{36}$ are therefore $15$ (multiplicity $1$ on $\R\mathbf{1}$), $+3$, and $-3$. Substituting $G := G_{L_3(6)} = \frac{6}{5} I_{36} + \frac{2}{5} A_{36} - \frac{1}{5} J_{36}$ gives
+\[
+  G \mathbf{1} = \left(\frac{6}{5} + \frac{30}{5} - \frac{36}{5}\right)\mathbf{1} = 0,
+\]
+while on $\mathbf{1}^\perp$ an eigenvalue $\eta \in \{+3, -3\}$ of $A_{36}$ maps to $\frac{6 + 2\eta}{5} \in \{12/5, 0\}$. Thus $G(G - \frac{12}{5} I_{36}) = 0$. Since the diagonal entries of $A_{36}$ vanish, every diagonal entry of $G$ is $\frac{6}{5} - \frac{1}{5} = 1$, so $\tr(G) = 36$. The multiplicity of $12/5$ is therefore $36 / (12/5) = 15$, proving $\spec(G) = \{(12/5)^{15}, 0^{21}\}$, $G \succeq 0$, and $\operatorname{rank}(G) = 15$. Off the diagonal, $(G)_{ij} = \frac{2}{5} A_{ij} - \frac{1}{5} \in \{\pm 1/5\}$, so $\mu = 1/5$ and $D = 24/25$. Finally, at $(d, N) = (15, 36)$, the Welch bound~\eqref{eq:welch} equals $\sqrt{(36 - 15)/(15 \cdot 35)} = \sqrt{21/525} = 1/5$, certifying global optimality.
+\end{proof}
+
+\begin{proposition}[Symplectic generalized quadrangle $\GQ(3,3)$ equalized packing at $(16, 40)$]
+\label{prop:gq33}
+Let $A_{40}$ be the adjacency matrix of the collinearity graph of the symplectic generalized quadrangle $W(3) = \GQ(3,3)$ on the $40$ projective points of $\PG(3, \F_3)$, where distinct points $[x], [y]$ are adjacent if and only if they are orthogonal under the nondegenerate alternating form $\omega(x, y) = x_0 y_1 - x_1 y_0 + x_2 y_3 - x_3 y_2 \pmod 3$. Then the rational $J$-equalized matrix
+\[
+  G_{\GQ} := \frac{4}{5} I_{40} - \frac{2}{5} A_{40} + \frac{1}{5} J_{40}
+\]
+satisfies $G_{\GQ} \mathbf{1} = 4 \mathbf{1}$, and its orthogonal projection $G' := G_{\GQ} - \frac{1}{10} J_{40}$ satisfies $G' \mathbf{1} = 0$, $G'(G' - \frac{12}{5} I_{40}) = 0$, and $\tr(G') = 36$. Consequently:
+\begin{enumerate}
+  \item $\spec(G_{\GQ}) = \{4^1, (12/5)^{15}, 0^{24}\}$, so $G_{\GQ} \succeq 0$ with exact rank $16$;
+  \item $(G_{\GQ})_{ii} = 1$ for all $i$, and $(G_{\GQ})_{ij} \in \{\pm 1/5\}$ for all $\binom{40}{2} = 780$ pairs $i < j$, giving $\mu = 1/5$ and $D = 24/25 = 0.96$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+In $\PG(3, \F_3)$ there are $(3^4 - 1)/(3 - 1) = 40$ projective points. For any point $[x]$, the orthogonal hyperplane $x^\perp$ under $\omega$ contains $(3^3 - 1)/2 = 13$ points including $[x]$, so $[x]$ has $12$ neighbors. Two adjacent points lie on a unique isotropic line (contributing $2$ common neighbors), while two non-adjacent points have $x^\perp \cap y^\perp$ of dimension $2$ containing $(3^2 - 1)/2 = 4$ common neighbors. Thus $W(3) = \GQ(3,3)$ is $\srg(40, 12, 2, 4)$, satisfying
+\[
+  A_{40}^2 = 12 I_{40} + 2 A_{40} + 4(J_{40} - I_{40} - A_{40}) = 8 I_{40} - 2 A_{40} + 4 J_{40},
+  \qquad A_{40} J_{40} = 12 J_{40}.
+\]
+Hence the eigenvalues of $A_{40}$ are $12$ (multiplicity $1$ on $\R\mathbf{1}$), $+2$, and $-4$ (the roots of $\eta^2 + 2\eta - 8 = 0$). Acting with $G_{\GQ} = \frac{4}{5} I_{40} - \frac{2}{5} A_{40} + \frac{1}{5} J_{40}$ yields
+\[
+  G_{\GQ} \mathbf{1} = \left(\frac{4}{5} - \frac{24}{5} + \frac{40}{5}\right)\mathbf{1} = 4 \mathbf{1}.
+\]
+Subtracting the rank-$1$ projector onto $\R\mathbf{1}$ gives $G' = G_{\GQ} - \frac{4}{40} J_{40} = G_{\GQ} - \frac{1}{10} J_{40}$, which annihilates $\mathbf{1}$. On $\mathbf{1}^\perp$, eigenvalues $+2$ and $-4$ of $A_{40}$ map under $\frac{4 - 2\eta}{5}$ to $0$ and $12/5$, respectively, so $G'(G' - \frac{12}{5} I_{40}) = 0$. Since every diagonal entry of $G_{\GQ}$ is $\frac{4}{5} + \frac{1}{5} = 1$, we have $\tr(G_{\GQ}) = 40$ and $\tr(G') = 40 - 4 = 36$, forcing multiplicity $36 / (12/5) = 15$ for eigenvalue $12/5$. Therefore $\spec(G_{\GQ}) = \{4^1, (12/5)^{15}, 0^{24}\}$, establishing $G_{\GQ} \succeq 0$ and exact rank $16$. Off the diagonal, $(G_{\GQ})_{ij} = \frac{1}{5} - \frac{2}{5} A_{ij} \in \{\pm 1/5\}$, giving $\mu = 1/5$ and $D = 24/25$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:group-a}]
+Propositions~\ref{prop:paley}, \ref{prop:l36}, and~\ref{prop:gq33} certify all four parent Gram matrices. Taking principal submatrices of orders $28, 29$ from $G_{\mathrm{Paley}}$, order $31$ from $G_{\mathrm{DS}}$, orders $31, \dots, 36$ from $G_{L_3(6)}$, and orders $35, \dots, 40$ from $G_{\GQ}$ yields exact real line packings for all fifteen $(d, N)$ cells listed in Table~\ref{tab:group-a}. Comparing $D_{\mathrm{new}} \in \{28/29, 24/25\}$ directly against the live entries of Sloane's \texttt{grassTab.html}~\cite{SloaneGrassTab} verifies all fifteen strict improvements.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Group~A: Fifteen zero-float certified strict improvements over Sloane's \texttt{grassTab.html} in dimensions $d \in \{15, 16\}$. The asterisk marks the Welch-optimal cell $(15, 36)$.}
+\label{tab:group-a}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}rccccrrl@{}}
+\toprule
+$(d, N)$ & Exact $\mu$ & Exact $D$ & $D_{\mathrm{new}}$ & $D_{\mathrm{Sloane}}$ & $\Delta D$ & $\mu_{\mathrm{Welch}}$ & Certified construction \\
+\midrule
+$(15, 28)$ & $1/\sqrt{29}$ & $28/29$ & $0.965517241$ & $0.963851441$ & $+0.001666$ & $0.179161$ & $\mathrm{PaleyETF}(15,30)$ [sub 28] \\
+$(15, 29)$ & $1/\sqrt{29}$ & $28/29$ & $0.965517241$ & $0.962293245$ & $+0.003224$ & $0.182574$ & $\mathrm{PaleyETF}(15,30)$ [sub 29] \\
+$(15, 31)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.959167599$ & $+0.000832$ & $0.188562$ & $L_3(6)\text{-}\mathrm{ETF}(15,36)$ [sub 31] \\
+$(15, 32)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.957769919$ & $+0.002230$ & $0.191204$ & $L_3(6)\text{-}\mathrm{ETF}(15,36)$ [sub 32] \\
+$(15, 33)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.956365892$ & $+0.003634$ & $0.193649$ & $L_3(6)\text{-}\mathrm{ETF}(15,36)$ [sub 33] \\
+$(15, 34)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.954986543$ & $+0.005013$ & $0.195918$ & $L_3(6)\text{-}\mathrm{ETF}(15,36)$ [sub 34] \\
+$(15, 35)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.953756577$ & $+0.006243$ & $0.198030$ & $L_3(6)\text{-}\mathrm{ETF}(15,36)$ [sub 35] \\
+$(15, 36)^*$ & $1/5$ & $24/25$ & $0.960000000$ & $0.952578255$ & $+0.007422$ & $0.200000$ & $L_3(6)\text{-}\mathrm{ETF}(15,36)$ \textbf{(OPT)} \\
+$(16, 31)$ & $1/\sqrt{29}$ & $28/29$ & $0.965517241$ & $0.964669666$ & $+0.000848$ & $0.176777$ & $\mathrm{Ortho}(1,1) \oplus \mathrm{Paley}(15,30)$ \\
+$(16, 35)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.959383900$ & $+0.000616$ & $0.186886$ & $\GQ(3,3)\text{-}\mathrm{Eq}(16,40)$ [sub 35] \\
+$(16, 36)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.958228269$ & $+0.001772$ & $0.188982$ & $\GQ(3,3)\text{-}\mathrm{Eq}(16,40)$ [sub 36] \\
+$(16, 37)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.957116962$ & $+0.002883$ & $0.190941$ & $\GQ(3,3)\text{-}\mathrm{Eq}(16,40)$ [sub 37] \\
+$(16, 38)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.955997341$ & $+0.004003$ & $0.192775$ & $\GQ(3,3)\text{-}\mathrm{Eq}(16,40)$ [sub 38] \\
+$(16, 39)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.954958182$ & $+0.005042$ & $0.194497$ & $\GQ(3,3)\text{-}\mathrm{Eq}(16,40)$ [sub 39] \\
+$(16, 40)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.953909871$ & $+0.006090$ & $0.196116$ & $\GQ(3,3)\text{-}\mathrm{Eq}(16,40)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Group~B: Graham--Sloane Constant-Weight Signed Packings vs.\ the Hemicube}
+\label{sec:group-b}
+
+For every even dimension $d \ge 4$, the \emph{even-parity hemicube} (half-cube) of Conway, Hardin, and Sloane~\cite{CHS1996} consists of the $2^{d-2}$ lines spanned by $\frac{1}{\sqrt{d}} x$ where $x \in \{\pm 1\}^d$ has an even number of $-1$ entries (since $d$ is even, $x$ and $-x$ share the same parity, pairing the $2^{d-1}$ even-parity vertices into $2^{d-2}$ antipodal lines). Distinct lines differ in $2k \in \{2, 4, \dots, d - 2\}$ coordinates, giving worst-case inner product $\mu_{\mathrm{hemi}}(d) = (d - 4)/d$ and squared chordal distance
+\begin{equation}\label{eq:hemicube}
+  D_{\mathrm{hemi}}(d) = 1 - \left(\frac{d - 4}{d}\right)^2 = \frac{8(d - 2)}{d^2}.
+\end{equation}
+In Sloane's \texttt{grassTab.html}, this construction stands as the live published entry at $(d, 2^{d-2})$ for every even $d \in \{12, 14, \dots, 32\}$. We show that sparse signed constant-weight packings strictly dominate~\eqref{eq:hemicube} across all eleven entries.
+
+\begin{proposition}[Graham--Sloane constant-weight signed line packing]
+\label{prop:gs-cw}
+Let $d \ge 4$ and $w \in \{2, \dots, d - 1\}$. Partition the family $\binom{[d]}{w}$ of $w$-element subsets of $\{0, 1, \dots, d - 1\}$ into $d$ residue classes
+\[
+  \mathcal{S}_r := \left\{ S \in \binom{[d]}{w} : \sum_{i \in S} i \equiv r \pmod d \right\},
+  \qquad r \in \{0, 1, \dots, d - 1\}.
+\]
+Choose $r^*$ maximizing $|\mathcal{S}_r|$, and for each support $S \in \mathcal{S}_{r^*}$ form the $2^{w-1}$ unit vectors
+\[
+  v_{S, \epsilon} := \frac{1}{\sqrt{w}} \sum_{i \in S} \epsilon_i e_i,
+  \qquad \epsilon \in \{\pm 1\}^S, \quad \epsilon_{\min(S)} = +1.
+\]
+Then the collection $\mathcal{L}(d, w) := \{\R v_{S, \epsilon} : S \in \mathcal{S}_{r^*},\ \epsilon_{\min(S)} = +1\}$ consists of
+\[
+  N_{\mathrm{avail}}(d, w) = 2^{w-1} |\mathcal{S}_{r^*}| \ge 2^{w-1} \left\lceil \frac{1}{d}\binom{d}{w} \right\rceil
+\]
+distinct real lines in $\R^d$ with exact worst-case coherence $\mu = \frac{w - 2}{w}$ and squared chordal distance $D = \frac{4(w - 1)}{w^2}$.
+\end{proposition}
+
+\begin{proof}
+By the pigeonhole principle, $|\mathcal{S}_{r^*}| \ge \lceil \binom{d}{w} / d \rceil$~\cite{GrahamSloane1980}. Every vector $v_{S, \epsilon}$ has squared Euclidean norm $\sum_{i \in S} (\pm 1)^2 / w = 1$. Fixing $\epsilon_{\min(S)} = +1$ selects one representative from each antipodal pair $\pm v_{S, \epsilon}$, yielding $2^{w-1} |\mathcal{S}_{r^*}|$ distinct lines. Consider two distinct lines $\R u$ and $\R v$ in $\mathcal{L}(d, w)$:
+\begin{itemize}
+  \item \emph{Same support ($S_1 = S_2 = S$):} Because both vectors satisfy $\epsilon_{\min(S)} = +1$ yet are distinct, their sign vectors disagree on $k$ coordinates for some $k \in \{1, \dots, w - 1\}$. Hence
+  \[
+    |\langle u, v \rangle| = \frac{|(w - k) - k|}{w} = \frac{|w - 2k|}{w} \le \frac{w - 2}{w},
+  \]
+  with equality attained at $k = 1$ (and $k = w - 1$).
+  \item \emph{Distinct supports ($S_1 \neq S_2 \in \mathcal{S}_{r^*}$):} We claim $|S_1 \cap S_2| \le w - 2$. Otherwise $|S_1 \cap S_2| = w - 1$, so $S_1 = T \cup \{a\}$ and $S_2 = T \cup \{b\}$ with $0 \le a \neq b < d$; since $\sum_{i \in S_1} i \equiv \sum_{i \in S_2} i \pmod d$, subtracting $\sum_{i \in T} i$ yields $a \equiv b \pmod d$, contradicting $0 \le a \neq b < d$. Therefore $u$ and $v$ share at most $w - 2$ nonzero coordinates, so
+  \[
+    |\langle u, v \rangle| \le \frac{|S_1 \cap S_2|}{w} \le \frac{w - 2}{w}.
+  \]
+\end{itemize}
+Thus $\mu = (w - 2)/w$ and $D = 1 - \mu^2 = 1 - (w - 2)^2 / w^2 = 4(w - 1)/w^2$.
+\end{proof}
+
+\begin{corollary}[Sharp hemicube domination threshold]
+\label{cor:hemicube-threshold}
+For even $d \ge 4$, the packing $\mathcal{L}(d, w)$ strictly dominates the even-parity hemicube at $N = 2^{d-2}$ whenever $w < d/2$ and $N_{\mathrm{avail}}(d, w) \ge 2^{d-2}$. The minimal even dimension at which strict domination holds is $d = 12$ ($w = 5$).
+\end{corollary}
+
+\begin{proof}
+Comparing $\mu = 1 - 2/w$ with $\mu_{\mathrm{hemi}}(d) = 1 - 4/d$ gives
+\[
+  \frac{w - 2}{w} < \frac{d - 4}{d} \iff \frac{2}{w} > \frac{4}{d} \iff w < \frac{d}{2}.
+\]
+For $d = 4$, no integer $w \ge 2$ satisfies $w < d/2$. For $d = 6$, the sole admissible weight $w = 2$ has $|\mathcal{S}_{r^*}| = 3$ (class sizes $2, 3, 2, 3, 2, 3$), giving $N_{\mathrm{avail}}(6, 2) = 2 \cdot 3 = 6 < 16 = 2^4$. For $d = 8$, the admissible weights $w \in \{2, 3\}$ yield $|\mathcal{S}_{r^*}| = 4$ and $7$, giving $N_{\mathrm{avail}}(8, 2) = 8$ and $N_{\mathrm{avail}}(8, 3) = 28$, both strictly below $2^6 = 64$. For $d = 10$, the admissible weights $w \in \{2, 3, 4\}$ yield $|\mathcal{S}_{r^*}| = 5$, $12$, and $22$ (at $w = 4$, $\gcd(10, 4) = 2$, and the five even residue classes mod~$10$ have size $22$ while the five odd classes have size $20$), giving $N_{\mathrm{avail}}(10, 2) = 10$, $N_{\mathrm{avail}}(10, 3) = 48$, and $N_{\mathrm{avail}}(10, 4) = 8 \cdot 22 = 176 < 256 = 2^8$ (while $w = 5$ only ties $\mu_{\mathrm{hemi}}(10) = 3/5$). At $d = 12$, weights $w \in \{2, 3, 4\}$ give $N_{\mathrm{avail}} = 12, 76, 344 < 1{,}024$, whereas $w = 5 < 6$ satisfies $\gcd(12, 5) = 1$ so every residue class has size $\binom{12}{5}/12 = 792/12 = 66$, giving $N_{\mathrm{avail}}(12, 5) = 16 \cdot 66 = 1{,}056 \ge 1{,}024 = 2^{10}$ with $D = 16/25 = 0.64 > 5/9 = D_{\mathrm{hemi}}(12)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:group-b}]
+Proposition~\ref{prop:gs-cw} and Corollary~\ref{cor:hemicube-threshold} establish the construction and the sharp threshold $d = 12$. For each even $d \in \{12, 14, \dots, 32\}$, Table~\ref{tab:group-b} exhibits the minimal weight $w < d/2$ satisfying $2^{w-1}\lceil \binom{d}{w}/d \rceil \ge 2^{d-2}$, together with its exact squared chordal distance $D_{\mathrm{new}} = 4(w-1)/w^2$ and margin over $D_{\mathrm{hemi}}(d) = 8(d-2)/d^2$. Selecting any $2^{d-2}$ lines from $\mathcal{L}(d, w)$ certifies all eleven strict improvements.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Group~B: Eleven zero-float certified strict improvements over the published \texttt{[CHS96] Hemicube} entries in Sloane's \texttt{grassTab.html} for even $d \in [12, 32]$ at $N = 2^{d-2}$.}
+\label{tab:group-b}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}rrcccrrrl@{}}
+\toprule
+$(d, N)$ & $w$ & $\mu_{\mathrm{new}}$ & $D_{\mathrm{new}}$ & Dec.\ $D_{\mathrm{new}}$ & $D_{\mathrm{Sloane}}$ & $\Delta D$ & $N_{\mathrm{avail}}$ & Verification \\
+\midrule
+$(12, 1{,}024)$ & $5$ & $3/5$ & $16/25$ & $0.640000000$ & $0.555555556$ & $+0.084444$ & $1{,}056$ & Int: $523{,}776$ pairs \\
+$(14, 4{,}096)$ & $6$ & $2/3$ & $5/9$ & $0.555555556$ & $0.489795918$ & $+0.065760$ & $6{,}944$ & Int: $8{,}386{,}560$ pairs \\
+$(16, 16{,}384)$ & $7$ & $5/7$ & $24/49$ & $0.489795918$ & $0.437500000$ & $+0.052296$ & $45{,}760$ & Int: $\binom{715}{2}$ supports \\
+$(18, 65{,}536)$ & $7$ & $5/7$ & $24/49$ & $0.489795918$ & $0.395061728$ & $+0.094734$ & $\ge 113{,}152$ & Binom.\ + Prop.~\ref{prop:gs-cw} \\
+$(20, 262{,}144)$ & $8$ & $3/4$ & $7/16$ & $0.437500000$ & $0.360000000$ & $+0.077500$ & $\ge 806{,}272$ & Binom.\ + Prop.~\ref{prop:gs-cw} \\
+$(22, 1{,}048{,}576)$ & $8$ & $3/4$ & $7/16$ & $0.437500000$ & $0.330578512$ & $+0.106921$ & $\ge 1{,}860{,}480$ & Binom.\ + Prop.~\ref{prop:gs-cw} \\
+$(24, 4{,}194{,}304)$ & $9$ & $7/9$ & $32/81$ & $0.395061728$ & $0.305555556$ & $+0.089506$ & $\ge 13{,}946{,}880$ & Binom.\ + Prop.~\ref{prop:gs-cw} \\
+$(26, 16{,}777{,}216)$ & $9$ & $7/9$ & $32/81$ & $0.395061728$ & $0.284023669$ & $+0.111038$ & $\ge 30{,}764{,}800$ & Binom.\ + Prop.~\ref{prop:gs-cw} \\
+$(28, 67{,}108{,}864)$ & $10$ & $4/5$ & $9/25$ & $0.360000000$ & $0.265306122$ & $+0.094694$ & $\ge 239{,}965{,}696$ & Binom.\ + Prop.~\ref{prop:gs-cw} \\
+$(30, 268{,}435{,}456)$ & $10$ & $4/5$ & $9/25$ & $0.360000000$ & $0.248888889$ & $+0.111111$ & $\ge 512{,}768{,}512$ & Binom.\ + Prop.~\ref{prop:gs-cw} \\
+$(32, 1{,}073{,}741{,}824)$ & $11$ & $9/11$ & $40/121$ & $0.330578512$ & $0.234375000$ & $+0.096204$ & $\ge 4{,}128{,}783{,}360$ & Binom.\ + Prop.~\ref{prop:gs-cw} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Sweep Coverage, Exact Matches, and Algebraic Obstructions}
+\label{sec:obstructions}
+
+To map both improvements and boundaries across $d \in [4, 32]$, we systematically swept eight algebraic line-packing families against all corresponding entries in \texttt{grassTab.html}:
+\begin{enumerate}
+  \item Paley conference ETFs for prime powers $q \in \{5, 9, 13, 17, 25, 29, 37, 41, 49, 53, 61\}$, together with principal sub-packings and Naimark complements;
+  \item Steiner ETFs at $(6, 16)$, $(7, 28)$, and $(28, 64)$ and their Naimark complements;
+  \item strongly regular graph eigenspaces and rational $J$-equalizations across triangular $T(n)$, lattice $L_2(n)$, Latin square $L_k(n)$, Paley $P(q)$, generalized quadrangles $\GQ(2,2)$, $\GQ(3,3)$, $\GQ(4,2)$, and $\GQ(4,4)$, affine polar graphs $VO_6^\pm(2)$, Clebsch, Schl\"afli, Hoffman--Singleton, Gewirtz, $M_{22}$, Brouwer--Haemers, Higman--Sims, and Johnson $J(n, 3)$;
+  \item real mutually unbiased bases (MUBs) in $d = 4$ ($3$ bases) and $d = 16$ ($9$ bases) and their Naimark complements;
+  \item cyclic real harmonic frames over $\Z_N$ for $N \in [5, 65]$ ($1{,}363$ $(d, N)$ cells) and Naimark complements;
+  \item classical root systems $A_d, D_d, E_6, E_7, E_8$ and Naimark complements;
+  \item block-orthogonal direct sums $L_1 \oplus L_2$ across all base packings;
+  \item Graham--Sloane constant-weight signed packings across all $d \in [4, 32]$ and $w \in [2, d - 1]$.
+\end{enumerate}
+
+Across $d \in [4, 32]$, the sweep produced exactly fifty matches to Sloane's published table values---including $(4, 5)$, $(4, 6)$, $(5, 10)$, $(6, 16)$, $(7, 14)$, $(7, 28)$, $(8, 36)$ via $T(9)$, $(9, 18)$, $(13, 26)$, $(15, 30)$, $(16, 144)$, $(19, 38)$, $(21, 42)$, $(25, 50)$, $(27, 54)$, and $(31, 62)$---and zero strict beats in dimensions $d \in \{4, 5, 6, 7, 8, 9, 10, 11, 13\}$. Three structural obstructions explain the null regions and guard against false positives during automated sweeps.
+
+\begin{proposition}[Obstruction to three real MUBs in $\R^8$~\cite{BSTW2005}]
+\label{prop:mub8}
+There exist at most two real mutually unbiased orthonormal bases in $\R^8$.
+\end{proposition}
+
+\begin{proof}
+Suppose $B_0, B_1, B_2$ are three pairwise unbiased orthonormal bases of $\R^8$, meaning $|\langle u, v \rangle| = 1/\sqrt{8}$ whenever $u \in B_a$ and $v \in B_b$ with $a \neq b$. Applying an orthogonal transformation, we may assume $B_0$ is the standard basis $I_8$. Then every vector $u \in B_1$ and $v \in B_2$ has all entries in $\{\pm 1/\sqrt{8}\}$, so $\tilde{u} := \sqrt{8}\, u \in \{\pm 1\}^8$ and $\tilde{v} := \sqrt{8}\, v \in \{\pm 1\}^8$ are integer vectors. Consequently,
+\[
+  \langle u, v \rangle = \frac{1}{8} \langle \tilde{u}, \tilde{v} \rangle \in \frac{1}{8}\Z \subset \Q.
+\]
+Yet unbiasedness between $B_1$ and $B_2$ requires $|\langle u, v \rangle| = 1/\sqrt{8} = \sqrt{2}/4 \notin \Q$, a contradiction.
+\end{proof}
+
+\begin{remark}[Significance of Proposition~\ref{prop:mub8} and remaining null regions]
+\label{rem:obstructions}
+Although Calderbank, Cameron, Kantor, and Seidel~\cite{CCKS1997} construct $d/2 + 1$ real MUBs whenever $d = 4^k$ (yielding $3$ bases in $\R^4$ and $9$ bases in $\R^{16}$, the latter matching Sloane's $(16, 144)$ entry), Proposition~\ref{prop:mub8} rules out any naive interpolation to $d = 8 = 2^3$ (which would otherwise falsely suggest beats on $(8, 34)$--$(8, 40)$). Two further effects account for the remaining null cells:
+\begin{enumerate}
+  \item \emph{Complex-to-real doubling ($\C^d \hookrightarrow \R^{2d}$):} Mapping a complex ETF of $N$ lines in $\C^d$ to the $2N$ real lines $\{v_j, i v_j\} \subset \R^{2d}$ preserves coherence $\mu_{\C} = \sqrt{(N - d)/(d(N - 1))}$, whereas the real Welch bound for $(2d, 2N)$ is $\sqrt{(2N - 2d)/(2d(2N - 1))}$---worse by a factor approaching $\sqrt{2}$ in the regime $N \lesssim d^2$.
+  \item \emph{Low-dimensional tightness ($d \in [4, 7]$):} Hardin and Sloane's extensive numerical optimization in $d \le 7$~\cite{CHS1996} leaves zero improvements among all eight swept algebraic families.
+\end{enumerate}
+\end{remark}
+
+\section{Zero-Float Verification, Reproducibility, and Declarations}
+\label{sec:verification}
+
+Every claim in Theorems~\ref{thm:group-a} and~\ref{thm:group-b} and Corollary~\ref{cor:hemicube-threshold} is verified independently by the standalone script \code{certify\us grassmannian.py} (SymPy~1.14.0 and exact 64-bit integer / Python arbitrary-precision arithmetic, zero floating-point operations in any assertion; full execution completes in under $5$ seconds, $0.68\,\mathrm{s}$ on Apple Silicon). Table~\ref{tab:cert-audit} summarizes the verified algebraic invariants.
+
+\begin{table}[ht]
+\centering
+\caption{Zero-float symbolic and exact-integer verification invariants executed by \code{certify\us grassmannian.py}.}
+\label{tab:cert-audit}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Certificate family & $(d, N)$ & Checked & Verified zero-float invariant \\
+\midrule
+$\mathrm{PaleyETF}(15, 30)$ & $(15, 30)$ & $435$ & $C_{30}^2 = 29 I_{30}$, $G(G - 2I) = 0$, $\tr(G) = 30$, $G_{ij}^2 = 1/29$ \\
+$\mathrm{DirectSum}(16, 31)$ & $(16, 31)$ & $465$ & $G(G - I)(G - 2I) = 0$, $\tr(G) = 31$, $G_{ij}^2 \in \{0, 1/29\}$ \\
+$L_3(6)\text{-}\mathrm{ETF}(15, 36)$ & $(15, 36)$ & $630$ & $G(G - \frac{12}{5}I) = 0$, $\tr(G) = 36$, $G_{ij} = \pm 1/5$ \\
+$\GQ(3,3)\text{-}\mathrm{Eq}(16, 40)$ & $(16, 40)$ & $780$ & $G\mathbf{1} = 4\mathbf{1}$, $G'(G' - \frac{12}{5}I) = 0$, $\tr(G') = 36$, $G_{ij} = \pm 1/5$ \\
+$\mathrm{GS\text{-}CW}(12, 1024)$ & $(12, 1024)$ & $523{,}776$ & Int Gram $X X^\top$: diag $5$, $\max_{i \neq j} |G_{ij}| \le 3$ \\
+$\mathrm{GS\text{-}CW}(14, 4096)$ & $(14, 4096)$ & $8{,}386{,}560$ & Int Gram $X X^\top$: diag $6$, $\max_{i \neq j} |G_{ij}| \le 4$ \\
+$\mathrm{GS\text{-}CW}(16, 16384)$ & $(16, 16384)$ & $255{,}255$ & Int overlap $B B^\top$ on $715$ supports: $\max_{a \neq b} O_{ab} \le 5$ \\
+$\mathrm{GS\text{-}CW}(d, 2^{d-2})$ & $d \in \{18..32\}$ & $8$ cells & Exact $2^{w-1}\lceil \binom{d}{w}/d \rceil \ge 2^{d-2}$ \& rational $D_{\mathrm{new}} > D_{\mathrm{hemi}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Data and Code Availability.}
+The standalone zero-float verifier (\code{certify\us grassmannian.py}), its certificate output (\code{certified\us beats.json}), and this manuscript are archived publicly under the exact path \code{2027-05-\allowbreak grassmannian-\allowbreak 26-\allowbreak beats/} (commit \code{83fc8af8d93df772aee0929e43ec7c97ebaadecf}) at:
+\begin{center}
+\small\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
+\end{center}
+Running \code{python3 certify\us grassmannian.py} reproduces all twenty-six certified bounds, verifies the sharp $d = 12$ hemicube threshold, and regenerates \code{certified\us beats.json}. Cryptographic SHA-256 receipts:
+\begin{itemize}
+  \item \code{certify\us grassmannian.py}: {\ttfamily\footnotesize e38ca784bd28c560b3eef142dcc6fb88673def9131add81a10ba940a42377e15}
+  \item \code{certified\us beats.json}: {\ttfamily\footnotesize 203befe6e3a0ad37121905262c08b8a27fd7206873e92c04e79cb561eff24859}
+\end{itemize}
+
+\paragraph{Competing Interests.}
+The author declares no competing financial or personal interests.
+
+{\small
+\begin{thebibliography}{10}
+\setlength{\itemsep}{2pt}
+\bibitem{BSTW2005}
+P.~O.~Boykin, M.~Sitharam, M.~Tarifi, and P.~Wocjan,
+\emph{Real mutually unbiased bases},
+arXiv:quant-ph/0502024 (2005).
+
+\bibitem{CCKS1997}
+A.~R.~Calderbank, P.~J.~Cameron, W.~M.~Kantor, and J.~J.~Seidel,
+\emph{$\Z_4$-Kerdock codes, orthogonal spreads, and extremal Euclidean line-sets},
+Proc.\ London Math.\ Soc.\ (3) \textbf{75} (1997), no.~2, 436--480.
+\href{https://doi.org/10.1112/S0024611597000403}{doi:10.1112/S0024611597000403}.
+
+\bibitem{CHS1996}
+J.~H.~Conway, R.~H.~Hardin, and N.~J.~A.~Sloane,
+\emph{Packing lines, planes, etc.: packings in Grassmannian spaces},
+Experiment.\ Math.\ \textbf{5} (1996), no.~2, 139--159.
+\href{https://doi.org/10.1080/10586458.1996.10504585}{doi:10.1080/10586458.1996.10504585}.
+
+\bibitem{FickusMixon2015}
+M.~Fickus and D.~G.~Mixon,
+\emph{Tables of the existence of equiangular tight frames},
+arXiv:1504.00253 (2015).
+
+\bibitem{GrahamSloane1980}
+R.~L.~Graham and N.~J.~A.~Sloane,
+\emph{Lower bounds for constant weight codes},
+IEEE Trans.\ Inform.\ Theory \textbf{26} (1980), no.~1, 37--43.
+\href{https://doi.org/10.1109/TIT.1980.1056141}{doi:10.1109/TIT.1980.1056141}.
+
+\bibitem{JKM2019}
+J.~Jasper, E.~J.~King, and D.~G.~Mixon,
+\emph{Game of Sloanes: Best known packings in complex projective space},
+in Wavelets and Sparsity XVIII, Proc.\ SPIE \textbf{11138} (2019), 111381E.
+\href{https://doi.org/10.1117/12.2529150}{doi:10.1117/12.2529150}.
+
+\bibitem{LemmensSeidel1973}
+P.~W.~H.~Lemmens and J.~J.~Seidel,
+\emph{Equiangular lines},
+J.\ Algebra \textbf{24} (1973), no.~3, 494--512.
+\href{https://doi.org/10.1016/0021-8693(73)90123-3}{doi:10.1016/0021-8693(73)90123-3}.
+
+\bibitem{Seidel1973}
+J.~J.~Seidel,
+\emph{A survey of two-graphs},
+in Colloquio Internazionale sulle Teorie Combinatorie (Roma, 1973), Tomo~I, Accad.\ Naz.\ Lincei, 1976, pp.~481--511.
+
+\bibitem{SloaneGrassTab}
+N.~J.~A.~Sloane,
+\emph{Table of Best Grassmannian Packings},
+online table (\texttt{grassTab.html}), page date January~20, 1997; live-verified December~4, 2026.
+\url{https://neilsloane.com/grass/grassTab.html}.
+
+\bibitem{Welch1974}
+L.~R.~Welch,
+\emph{Lower bounds on the maximum cross correlation of signals},
+IEEE Trans.\ Inform.\ Theory \textbf{20} (1974), no.~3, 397--399.
+\href{https://doi.org/10.1109/TIT.1974.1055219}{doi:10.1109/TIT.1974.1055219}.
+\end{thebibliography}
+}
+
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial archival release with all 26 real Grassmannian packings verified against live \texttt{grassTab.html} (December 4, 2026), exact residue-class proof of the sharp $d = 12$ threshold, standalone zero-float SymPy verifier, and pinned commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\end{itemize}
+}
+\end{document}

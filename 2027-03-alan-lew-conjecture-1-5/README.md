@@ -2,7 +2,7 @@
 
 - **Author:** Drew Garman (BeaconLight Research, Phoenix, AZ · `dru@drewgarman.dev`)
 - **Date:** December 2026
-- **Canonical Preprint Archive:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-03-alan-lew-conjecture-1-5/`, commit `COMMIT_SHA_PIN_PENDING`)
+- **Canonical Preprint Archive:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-03-alan-lew-conjecture-1-5/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
 - **arXiv Category:** `math.CO`
 - **MSC2020:** `05C50`, `05E45`
 - **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)

@@ -4,7 +4,7 @@
 - **Date:** December 2026
 - **arXiv Categories:** `math.MG` (primary), `math.CO` (cross-list)
 - **MSC 2020:** `52C17`, `05B20` (primary); `05E30`, `15A18`, `42C15` (secondary)
-- **Canonical Repository Path:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-grassmannian-26-beats/`, commit `COMMIT_SHA_PIN_PENDING`)
+- **Canonical Repository Path:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-grassmannian-26-beats/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
 - **Live Benchmark Snapshot:** `https://neilsloane.com/grass/grassTab.html` (`1,089` unique `(d, N)` real line-packing cells, live-verified December 4, 2026; `gnikylime/GameofSloanes` checked December 4, 2026 — complex projective space only, zero overlap)
 - **Verification:** Zero-float symbolic (SymPy 1.14.0) + exact integer verifier (`certify_grassmannian.py`)
 
