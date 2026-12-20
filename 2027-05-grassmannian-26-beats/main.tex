@@ -18,7 +18,7 @@
 
 \hypersetup{
   pdfauthor={Drew Garman},
-  pdftitle={Twenty-Six Exact Algebraic Improvements to Sloane's Table of Real Grassmannian Line Packings}
+  pdftitle={Twenty-Six Exact Algebraic Improvements to Sloane's 1997 Table of Real Grassmannian Line Packings}
 }
 
 \newtheorem{theorem}{Theorem}[section]
@@ -42,7 +42,7 @@
 \newcommand{\us}{\textunderscore\allowbreak}
 \newcommand{\code}[1]{{\ttfamily\small #1}}
 
-\title{Twenty-Six Exact Algebraic Improvements to Sloane's Table of\\
+\title{Twenty-Six Exact Algebraic Improvements to Sloane's 1997 Table of\\
 Real Grassmannian Line Packings}
 \author{Drew Garman\\
 \small BeaconLight Research, Phoenix, AZ\\
@@ -53,7 +53,7 @@ Real Grassmannian Line Packings}
 \maketitle
 
 \begin{abstract}
-We present twenty-six zero-float certified algebraic real Grassmannian line packings that strictly improve N.~J.~A.~Sloane's historical 1997 Table of Best Grassmannian Packings (\texttt{grassTab.html}, page date January~20, 1997), and calibrate every entry against Henry Cohn's active official successor table (\url{https://cohn.mit.edu/grassmannian/}, live-verified December~2026), measured by squared chordal distance $D = \sin^2\theta = 1 - \mu^2$, where $\mu = \max_{i \neq j} |\langle v_i, v_j \rangle|$ is the worst-case coherence of $N$ unit lines in $\R^d$. First, in ambient dimensions $d \in \{15, 16\}$ and line counts $N \in [28, 40]$ (Group~A), four symbolically certified exact Gram matrices---$\mathrm{PaleyETF}(15, 30)$ over $\F_{29}$, its orthogonal direct sum $\mathrm{Ortho}(1,1) \oplus \mathrm{PaleyETF}(15, 30)$ in $\R^{16}$, the cyclic $6 \times 6$ Latin square graph frame $L_3(6)$ at $(15, 36)$, and the exact rational $J$-equalization of $W(3) = \GQ(3,3)$ at $(16, 40)$---strictly improve fifteen entries of Sloane's frozen 1997 table. Calibrated against Cohn's live successor table: one Group~A entry---$(16, 31)$ via $\mathrm{Ortho}(1,1) \oplus \mathrm{PaleyETF}(15, 30)$ attaining $D = 28/29 \approx 0.9655172414$---strictly beats Cohn (2025)'s live record $0.9646700713$ ($+0.00084717$); thirteen entries match Cohn's live table (crediting Paley 1933, Bussemaker--Seidel 1970 with $(15,36)$ already marked Welch-optimal, and Tremain 2008); and $(16, 35)$ ($D = 24/25 = 0.96$) is already strictly beaten in Cohn's live table by B.~Meadows (2026, $0.9600000007$). Second, across all eleven even dimensions $d \in \{12, 14, \dots, 32\}$ at $N = 2^{d-2}$ (Group~B), a Graham--Sloane constant-weight signed line packing of weight $w < d/2$ strictly improves every even-parity hemicube entry of Conway, Hardin, and Sloane (1996) by $+0.052296$ to $+0.111111$ in $D$, with $d = 12$ ($w = 5$) being the sharp minimal even dimension at which strict domination begins. Every Gram spectrum, positive-semidefiniteness certificate, pairwise coherence bound, integer support-overlap matrix, and binomial cardinality bound is verified without floating-point arithmetic in SymPy and exact integer arithmetic.
+We present twenty-six zero-float certified algebraic real Grassmannian line packings that strictly improve N.~J.~A.~Sloane's historical 1997 Table of Best Grassmannian Packings (\texttt{grassTab.html}, page date January~20, 1997), and calibrate every entry against Henry Cohn's active official successor table (\url{https://cohn.mit.edu/grassmannian/}, live-verified December~2026), measured by squared chordal distance $D = \sin^2\theta = 1 - \mu^2$, where $\mu = \max_{i \neq j} |\langle v_i, v_j \rangle|$ is the worst-case coherence of $N$ unit lines in $\R^d$. First, in ambient dimensions $d \in \{15, 16\}$ and line counts $N \in [28, 40]$ (Group~A), four symbolically certified exact Gram matrices---$\mathrm{PaleyETF}(15, 30)$ over $\F_{29}$, its orthogonal direct sum $\mathrm{Ortho}(1,1) \oplus \mathrm{PaleyETF}(15, 30)$ in $\R^{16}$, the cyclic $6 \times 6$ Latin square graph frame $L_3(6)$ at $(15, 36)$, and the exact rational $J$-equalization of $W(3) = \GQ(3,3)$ at $(16, 40)$---strictly improve fifteen entries of Sloane's frozen 1997 table. Calibrated against Cohn's live successor table: one Group~A entry---$(16, 31)$ via $\mathrm{Ortho}(1,1) \oplus \mathrm{PaleyETF}(15, 30)$ attaining $D = 28/29 \approx 0.9655172414$---strictly beats Cohn (2025)'s live record $0.9646700713$ ($+0.00084717$); thirteen entries match Cohn's live table (crediting Paley 1933, Bussemaker--Seidel 1970 with $(15,36)$ already marked Welch-optimal, and Tremain 2008); and $(16, 35)$ ($D = 24/25 = 0.96$) is already strictly beaten in Cohn's live table by B.~Meadows (2026, $0.9600000007$). Second, across all eleven even dimensions $d \in \{12, 14, \dots, 32\}$ at $N = 2^{d-2}$ (Group~B, strictly beyond Cohn's tabulated $N$ range, which stops at $N \le 50$ for $d = 15, 16$), a Graham--Sloane constant-weight signed line packing of weight $w < d/2$ strictly improves every even-parity \texttt{[CHS96] Hemicube} entry of Conway, Hardin, and Sloane (1996) in Sloane's 1997 table by $+0.052296$ to $+0.111111$ in $D$, with $d = 12$ ($w = 5$) being the sharp minimal even dimension at which strict domination begins. Every Gram spectrum, positive-semidefiniteness certificate, pairwise coherence bound, integer support-overlap matrix, and binomial cardinality bound is verified without floating-point arithmetic in SymPy and exact integer arithmetic.
 \end{abstract}
 
 \noindent\textbf{arXiv Categories:} \texttt{math.MG} (primary), \texttt{math.CO} (cross-list).\\
@@ -94,16 +94,17 @@ N.~J.~A.~Sloane's historical \emph{Table of Best Grassmannian Packings} (\texttt
   \item \textbf{Strict new live-table improvement (1 Group~A entry):} $(16, 31)$ via $\mathrm{Ortho}(1,1) \oplus \mathrm{PaleyETF}(15, 30)$ attains $D = 28/29 \approx 0.9655172414$, strictly beating Cohn (2025)'s live entry $0.9646700713$ by $+0.00084717$.
   \item \textbf{Exact matches already present in Cohn's live table (13 Group~A entries):} $(15, 28)$--$(15, 29)$ at $28/29$ (Paley 1933); $(15, 31)$--$(15, 36)$ at $24/25$ (Bussemaker--Seidel 1970, with $(15, 36)$ already marked optimal); and $(16, 36)$--$(16, 40)$ at $24/25$ (J.~C.~Tremain 2008). These are retained here as zero-float symbolic verifications of the classical constructions against the 1997 baseline.
   \item \textbf{Already beaten in Cohn's live table (1 Group~A entry):} $(16, 35)$ at $24/25 = 0.9600000000$ is strictly superseded in Cohn's live table by B.~Meadows (2026, $0.9600000007$).
+  \item \textbf{Beyond Cohn's tabulated $N$ range (11 Group~B entries):} for even $d \in \{12, 14, \dots, 32\}$ at $N = 2^{d-2}$ (strictly beyond Cohn's tabulated $N$ range, which stops at $N \le 50$ for $d = 15, 16$), signed Graham--Sloane constant-weight packings strictly improve the \texttt{[CHS96] Hemicube} entries of Sloane's 1997 table by $+0.052296$ to $+0.111111$ in $D$.
 \end{itemize}
 
-\begin{theorem}[Group~A: Fifteen exact improvements in $d \in \{15, 16\}$]
+\begin{theorem}[Group~A: Fifteen exact improvements over Sloane's 1997 table in $d \in \{15, 16\}$]
 \label{thm:group-a}
-There exist four exact algebraic Gram matrices satisfying~\eqref{eq:gram-char}---namely $\mathrm{PaleyETF}(15, 30)$, $\mathrm{Ortho}(1,1) \oplus \mathrm{PaleyETF}(15, 30)$, $L_3(6)\text{-}\mathrm{ETF}(15, 36)$, and $\GQ(3,3)\text{-}\mathrm{Eq}(16, 40)$---whose parent configurations and principal submatrices strictly improve fifteen published entries of Sloane's \texttt{grassTab.html} in dimensions $d \in \{15, 16\}$ and line counts $N \in [28, 40]$:
+There exist four exact algebraic Gram matrices satisfying~\eqref{eq:gram-char}---namely $\mathrm{PaleyETF}(15, 30)$, $\mathrm{Ortho}(1,1) \oplus \mathrm{PaleyETF}(15, 30)$, $L_3(6)\text{-}\mathrm{ETF}(15, 36)$, and $\GQ(3,3)\text{-}\mathrm{Eq}(16, 40)$---whose parent configurations and principal submatrices strictly improve fifteen published entries of Sloane's historical 1997 \texttt{grassTab.html} in dimensions $d \in \{15, 16\}$ and line counts $N \in [28, 40]$:
 \begin{enumerate}
-  \item $(15, 28)$ and $(15, 29)$ achieve exact $\mu = 1/\sqrt{29}$ and $D = 28/29 \approx 0.965517241$ (margins $+0.001666$ and $+0.003224$);
-  \item $(16, 31)$ achieves exact $\mu = 1/\sqrt{29}$ and $D = 28/29 \approx 0.965517241$ (margin $+0.000848$);
-  \item $(15, 31)$ through $(15, 36)$ achieve exact $\mu = 1/5$ and $D = 24/25 = 0.96$ (margins $+0.000832$ to $+0.007422$), with $(15, 36)$ saturating the Welch bound~\eqref{eq:welch} and hence provably globally optimal;
-  \item $(16, 35)$ through $(16, 40)$ achieve exact $\mu = 1/5$ and $D = 24/25 = 0.96$ (margins $+0.000616$ to $+0.006090$).
+  \item $(15, 28)$ and $(15, 29)$ achieve exact $\mu = 1/\sqrt{29}$ and $D = 28/29 \approx 0.9655172414$ (margins $+0.001666$ and $+0.003224$ over Sloane 1997; matched in Cohn's live table);
+  \item $(16, 31)$ achieves exact $\mu = 1/\sqrt{29}$ and $D = 28/29 \approx 0.9655172414$ (margin $+0.000848$ over Sloane 1997, and a strict new live-table record beating Henry Cohn 2025's $0.9646700713$ by $+0.00084717$);
+  \item $(15, 31)$ through $(15, 36)$ achieve exact $\mu = 1/5$ and $D = 24/25 = 0.96$ (margins $+0.000832$ to $+0.007422$ over Sloane 1997; matched in Cohn's live table), with $(15, 36)$ saturating the Welch bound~\eqref{eq:welch} and hence provably globally optimal;
+  \item $(16, 35)$ through $(16, 40)$ achieve exact $\mu = 1/5$ and $D = 24/25 = 0.96$ (margins $+0.000616$ to $+0.006090$ over Sloane 1997), with $(16, 36)$--$(16, 40)$ matching Cohn's live table and $(16, 35)$ superseded in Cohn's live table by B.~Meadows (2026, $0.9600000007$).
 \end{enumerate}
 \end{theorem}
 
@@ -113,19 +114,19 @@ For every integer $d \ge 4$ and weight $w \in \{2, \dots, d - 1\}$, combining a 
 \[
   N_{\mathrm{avail}}(d, w) \ge 2^{w-1} \left\lceil \frac{1}{d}\binom{d}{w} \right\rceil
 \]
-real unit lines in $\R^d$ with exact coherence $\mu = (w - 2)/w$ and squared chordal distance $D = 4(w - 1)/w^2$. Consequently, at every even dimension $d \in \{12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32\}$ and $N = 2^{d-2}$, choosing the minimal admissible weight $w < d/2$ (Table~\ref{tab:group-b}) strictly improves the published \texttt{[CHS96] Hemicube} entry $D_{\mathrm{hemi}}(d) = 8(d - 2)/d^2$ in Sloane's \texttt{grassTab.html} by $+0.052296$ to $+0.111111$ in $D$. Moreover, $d = 12$ ($w = 5$) is the minimal even dimension at which this construction strictly beats the hemicube.
+real unit lines in $\R^d$ with exact coherence $\mu = (w - 2)/w$ and squared chordal distance $D = 4(w - 1)/w^2$. Consequently, at every even dimension $d \in \{12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32\}$ and $N = 2^{d-2}$ (strictly beyond Henry Cohn's tabulated $N$ range, which stops at $N \le 50$ for $d = 15, 16$), choosing the minimal admissible weight $w < d/2$ (Table~\ref{tab:group-b}) strictly improves the published \texttt{[CHS96] Hemicube} entry $D_{\mathrm{hemi}}(d) = 8(d - 2)/d^2$ in Sloane's historical 1997 \texttt{grassTab.html} by $+0.052296$ to $+0.111111$ in $D$. Moreover, $d = 12$ ($w = 5$) is the minimal even dimension at which this construction strictly beats the hemicube.
 \end{theorem}
 
-\begin{remark}[Literature provenance and explicit attribution]
+\begin{remark}[Literature provenance, historical 1997 baseline, and live-table calibration]
 \label{rem:provenance}
-We separate prior mathematical discovery from our certification and benchmark contribution explicitly. The classical Paley conference ETF of size $30$ in $\R^{15}$~\cite{CHS1996,FickusMixon2015}, the $(15, 36)$ real ETF at $\mu = 1/5$ arising from the $6 \times 6$ Latin square graph $L_3(6)$~\cite{LemmensSeidel1973,Seidel1973,FickusMixon2015}, and the $(16, 40)$ equiangular line set at $\mu = 1/5$ arising from the symplectic generalized quadrangle $W(3) = \GQ(3,3)$~\cite{LemmensSeidel1973,Seidel1973} are established objects in equiangular-line theory; likewise, the coordinate-sum partition of constant-weight binary codes is due to Graham and Sloane~\cite{GrahamSloane1980}. Despite their classical status, Sloane's live table \texttt{grassTab.html} (last updated January~20, 1997) still lists strictly worse computer-search packings (\texttt{/usr/rhh/grass/best.*}) for all fifteen cells of Theorem~\ref{thm:group-a} and strictly worse \texttt{[CHS96] Hemicube} entries for all eleven cells of Theorem~\ref{thm:group-b}. Our contribution is (i)~the unified zero-float symbolic and exact-integer certification of all twenty-six strict improvements against the live table, (ii)~the signed constant-weight Grassmannian lifting and exact domination threshold $w < d/2$ ($d \ge 12$) over the even-parity hemicube, and (iii)~a reproducible sweep across eight algebraic families documenting fifty exact table matches and the $\R^8$ real-MUB obstruction.
+We separate prior mathematical discovery, historical-table benchmarking, and live-table records explicitly. The classical Paley conference ETF of size $30$ in $\R^{15}$~\cite{CHS1996,FickusMixon2015}, the $(15, 36)$ real ETF at $\mu = 1/5$ arising from the $6 \times 6$ Latin square graph $L_3(6)$~\cite{LemmensSeidel1973,Seidel1973,FickusMixon2015}, and the $(16, 40)$ equiangular line set at $\mu = 1/5$ arising from the symplectic generalized quadrangle $W(3) = \GQ(3,3)$~\cite{LemmensSeidel1973,Seidel1973} are established objects in equiangular-line theory; likewise, the coordinate-sum partition of constant-weight binary codes is due to Graham and Sloane~\cite{GrahamSloane1980}. In Sloane's historical 1997 table \texttt{grassTab.html} (frozen page date January~20, 1997), strictly worse computer-search packings (\texttt{/usr/rhh/grass/best.*}) are listed for all fifteen cells of Theorem~\ref{thm:group-a}, and strictly worse \texttt{[CHS96] Hemicube} entries are listed for all eleven cells of Theorem~\ref{thm:group-b}. Calibrated against Henry Cohn's active live successor table (\url{https://cohn.mit.edu/grassmannian/}, verified live December~2026): (a)~$(16, 31)$ attains a strict new live-table record ($D = 28/29 \approx 0.9655172414$, beating Cohn 2025's $0.9646700713$ by $+0.00084717$); (b)~thirteen Group~A cells---$(15, 28)$--$(15, 29)$, $(15, 31)$--$(15, 36)$, and $(16, 36)$--$(16, 40)$---are zero-float symbolic certifications of classical entries already matched in Cohn's live table; (c)~$(16, 35)$ is explicitly credited as superseded in Cohn's live table by B.~Meadows (2026, $0.9600000007$); and (d)~all eleven Group~B cells ($d \in \{12, 14, \dots, 32\}$, $N = 2^{d-2}$) lie strictly beyond Cohn's tabulated $N$ range (which stops at $N \le 50$ for $d = 15, 16$) and strictly beat \texttt{[CHS96] Hemicube} by $+0.052296$ to $+0.111111$ in $D$. Our contribution is therefore (i)~the strict new live-table record at $(16, 31)$ together with unified zero-float symbolic and exact-integer certifications of all twenty-six strict improvements over Sloane's historical 1997 table, (ii)~the signed constant-weight Grassmannian lifting and exact domination threshold $w < d/2$ ($d \ge 12$) over the even-parity hemicube, and (iii)~a reproducible sweep across eight algebraic families documenting fifty exact 1997-table matches and the $\R^8$ real-MUB obstruction.
 \end{remark}
 
 Table~\ref{tab:overview} summarizes the two improvement groups side by side.
 
 \begin{table}[ht]
 \centering
-\caption{Summary of the twenty-six zero-float certified improvements over Sloane's \texttt{grassTab.html}.}
+\caption{Summary of the twenty-six zero-float certified improvements over Sloane's historical 1997 \texttt{grassTab.html}, calibrated against Henry Cohn's live table (\url{https://cohn.mit.edu/grassmannian/}, verified December~2026).}
 \label{tab:overview}
 \footnotesize
 \begin{tabular}{@{}lcc@{}}
@@ -134,10 +135,11 @@ Property & Group~A (Equiangular \& Direct-Sum) & Group~B (Graham--Sloane Signed)
 \midrule
 Ambient dimensions $d$ & $\{15, 16\}$ & Even $d \in \{12, 14, \dots, 32\}$ \\
 Line counts $N$ & $N \in [28, 40]$ & $N = 2^{d-2}$ ($1{,}024$ to $2^{30}$) \\
-Certified strict beats & $15$ cells & $11$ cells \\
+Beats over Sloane 1997 & $15$ cells & $11$ cells \\
+Cohn live status (Dec 2026) & $1$ new $(16,31)$; $13$ matched; $1$ sup.\ $(16,35)$ & $11$ beyond Cohn's $N$ range \\
 Exact coherence $\mu$ & $1/\sqrt{29}$ or $1/5$ & $(w - 2)/w$ with $w \in \{5, \dots, 11\}$ \\
 Exact distance $D = 1 - \mu^2$ & $28/29$ or $24/25$ & $4(w - 1)/w^2$ \\
-Margin $\Delta D$ over \texttt{grassTab.html} & $+0.000616$ to $+0.007422$ & $+0.052296$ to $+0.111111$ \\
+Margin $\Delta D$ over Sloane 1997 & $+0.000616$ to $+0.007422$ & $+0.052296$ to $+0.111111$ \\
 Welch-optimal cells certified & $(15, 36)$ ($\mu = 1/5$, $D = 24/25$) & N/A (super-Welch $N = 2^{d-2}$) \\
 Verification method & SymPy minimal poly + exact pairs & Exhaustive integer + exact binomial \\
 \bottomrule
@@ -220,12 +222,12 @@ Subtracting the rank-$1$ projector onto $\R\mathbf{1}$ gives $G' = G_{\GQ} - \fr
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:group-a}]
-Propositions~\ref{prop:paley}, \ref{prop:l36}, and~\ref{prop:gq33} certify all four parent Gram matrices. Taking principal submatrices of orders $28, 29$ from $G_{\mathrm{Paley}}$, order $31$ from $G_{\mathrm{DS}}$, orders $31, \dots, 36$ from $G_{L_3(6)}$, and orders $35, \dots, 40$ from $G_{\GQ}$ yields exact real line packings for all fifteen $(d, N)$ cells listed in Table~\ref{tab:group-a}. Comparing $D_{\mathrm{new}} \in \{28/29, 24/25\}$ directly against the live entries of Sloane's \texttt{grassTab.html}~\cite{SloaneGrassTab} verifies all fifteen strict improvements.
+Propositions~\ref{prop:paley}, \ref{prop:l36}, and~\ref{prop:gq33} certify all four parent Gram matrices. Taking principal submatrices of orders $28, 29$ from $G_{\mathrm{Paley}}$, order $31$ from $G_{\mathrm{DS}}$, orders $31, \dots, 36$ from $G_{L_3(6)}$, and orders $35, \dots, 40$ from $G_{\GQ}$ yields exact real line packings for all fifteen $(d, N)$ cells listed in Table~\ref{tab:group-a}. Comparing $D_{\mathrm{new}} \in \{28/29, 24/25\}$ directly against the historical 1997 entries of Sloane's \texttt{grassTab.html}~\cite{SloaneGrassTab} verifies all fifteen strict improvements, and comparing $(16, 31)$ against Henry Cohn's live table~\cite{CohnGrassTab} ($0.9646700713$, Cohn 2025) verifies the strict new live-table record ($+0.00084717$).
 \end{proof}
 
 \begin{table}[ht]
 \centering
-\caption{Group~A: Fifteen zero-float certified strict improvements over Sloane's \texttt{grassTab.html} in dimensions $d \in \{15, 16\}$. The asterisk marks the Welch-optimal cell $(15, 36)$.}
+\caption{Group~A: Fifteen zero-float certified strict improvements over Sloane's historical 1997 \texttt{grassTab.html} in dimensions $d \in \{15, 16\}$, calibrated against Henry Cohn's live table (December~2026). The asterisk marks the Welch-optimal cell $(15, 36)$; $\dagger$ marks the strict new live-table record $(16, 31)$ beating Cohn (2025)'s $0.9646700713$ by $+0.00084717$; $\ddagger$ marks $(16, 35)$, superseded in Cohn's live table by B.~Meadows (2026, $0.9600000007$). All remaining thirteen cells match Cohn's live table.}
 \label{tab:group-a}
 \footnotesize
 \setlength{\tabcolsep}{3.6pt}
@@ -241,8 +243,8 @@ $(15, 33)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.956365892$ & $+0.003634$ & $0.
 $(15, 34)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.954986543$ & $+0.005013$ & $0.195918$ & $L_3(6)\text{-}\mathrm{ETF}(15,36)$ [sub 34] \\
 $(15, 35)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.953756577$ & $+0.006243$ & $0.198030$ & $L_3(6)\text{-}\mathrm{ETF}(15,36)$ [sub 35] \\
 $(15, 36)^*$ & $1/5$ & $24/25$ & $0.960000000$ & $0.952578255$ & $+0.007422$ & $0.200000$ & $L_3(6)\text{-}\mathrm{ETF}(15,36)$ \textbf{(OPT)} \\
-$(16, 31)$ & $1/\sqrt{29}$ & $28/29$ & $0.965517241$ & $0.964669666$ & $+0.000848$ & $0.176777$ & $\mathrm{Ortho}(1,1) \oplus \mathrm{Paley}(15,30)$ \\
-$(16, 35)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.959383900$ & $+0.000616$ & $0.186886$ & $\GQ(3,3)\text{-}\mathrm{Eq}(16,40)$ [sub 35] \\
+$(16, 31)^\dagger$ & $1/\sqrt{29}$ & $28/29$ & $0.965517241$ & $0.964669666$ & $+0.000848$ & $0.176777$ & $\mathrm{Ortho}(1,1) \oplus \mathrm{Paley}(15,30)$ \\
+$(16, 35)^\ddagger$ & $1/5$ & $24/25$ & $0.960000000$ & $0.959383900$ & $+0.000616$ & $0.186886$ & $\GQ(3,3)\text{-}\mathrm{Eq}(16,40)$ [sub 35] \\
 $(16, 36)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.958228269$ & $+0.001772$ & $0.188982$ & $\GQ(3,3)\text{-}\mathrm{Eq}(16,40)$ [sub 36] \\
 $(16, 37)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.957116962$ & $+0.002883$ & $0.190941$ & $\GQ(3,3)\text{-}\mathrm{Eq}(16,40)$ [sub 37] \\
 $(16, 38)$ & $1/5$ & $24/25$ & $0.960000000$ & $0.955997341$ & $+0.004003$ & $0.192775$ & $\GQ(3,3)\text{-}\mathrm{Eq}(16,40)$ [sub 38] \\
@@ -259,7 +261,7 @@ For every even dimension $d \ge 4$, the \emph{even-parity hemicube} (half-cube) 
 \begin{equation}\label{eq:hemicube}
   D_{\mathrm{hemi}}(d) = 1 - \left(\frac{d - 4}{d}\right)^2 = \frac{8(d - 2)}{d^2}.
 \end{equation}
-In Sloane's \texttt{grassTab.html}, this construction stands as the live published entry at $(d, 2^{d-2})$ for every even $d \in \{12, 14, \dots, 32\}$. We show that sparse signed constant-weight packings strictly dominate~\eqref{eq:hemicube} across all eleven entries.
+In Sloane's historical 1997 \texttt{grassTab.html}, this construction stands as the published entry at $(d, 2^{d-2})$ for every even $d \in \{12, 14, \dots, 32\}$ (all eleven cells lie strictly beyond Henry Cohn's tabulated $N$ range, which stops at $N \le 50$ for $d = 15, 16$). We show that sparse signed constant-weight packings strictly dominate~\eqref{eq:hemicube} across all eleven entries.
 
 \begin{proposition}[Graham--Sloane constant-weight signed line packing]
 \label{prop:gs-cw}
@@ -315,7 +317,7 @@ Proposition~\ref{prop:gs-cw} and Corollary~\ref{cor:hemicube-threshold} establis
 
 \begin{table}[ht]
 \centering
-\caption{Group~B: Eleven zero-float certified strict improvements over the published \texttt{[CHS96] Hemicube} entries in Sloane's \texttt{grassTab.html} for even $d \in [12, 32]$ at $N = 2^{d-2}$.}
+\caption{Group~B: Eleven zero-float certified strict improvements over the published \texttt{[CHS96] Hemicube} entries in Sloane's historical 1997 \texttt{grassTab.html} for even $d \in [12, 32]$ at $N = 2^{d-2}$ (all eleven cells lie strictly beyond Henry Cohn's tabulated $N$ range).}
 \label{tab:group-b}
 \footnotesize
 \setlength{\tabcolsep}{2.4pt}
@@ -469,7 +471,7 @@ in Colloquio Internazionale sulle Teorie Combinatorie (Roma, 1973), Tomo~I, Acca
 \bibitem{SloaneGrassTab}
 N.~J.~A.~Sloane,
 \emph{Table of Best Grassmannian Packings},
-online table (\texttt{grassTab.html}), page date January~20, 1997; live-verified December~4, 2026.
+historical online table (\texttt{grassTab.html}), page date January~20, 1997; archived snapshot verified December~4, 2026.
 \url{https://neilsloane.com/grass/grassTab.html}.
 
 \bibitem{Welch1974}
@@ -491,8 +493,9 @@ H.~Cohn,
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v2.1 (December 2026):} Eliminated all residual references calling Sloane's historical 1997 \texttt{grassTab.html} a ``live table'' (in Remark~\ref{rem:provenance}, Proof of Theorem~\ref{thm:group-a}, Section~\ref{sec:group-b}, and bibliography) and harmonized the calibration against Henry Cohn's live successor table (\url{https://cohn.mit.edu/grassmannian/}, verified December~2026) across Title, Abstract, Theorems~\ref{thm:group-a}--\ref{thm:group-b}, Remark~\ref{rem:provenance}, and Tables~\ref{tab:overview}--\ref{tab:group-b}, including explicit notation of the 11 Group~B cells lying beyond Cohn's tabulated $N$ range.
 \item[$\bullet$] \textbf{v2.0 (December 2026):} Calibrated every Group~A entry explicitly against Henry Cohn's active official successor table (\url{https://cohn.mit.edu/grassmannian/}), distinguishing the strict live-table improvement at $(16, 31)$ ($28/29$ vs.\ Cohn 2025's $0.9646700713$), the 13 entries already matched in Cohn's table (Paley 1933, Bussemaker--Seidel 1970, Tremain 2008), and $(16, 35)$ superseded by B.~Meadows (2026), while retaining all 26 zero-float symbolic certifications against Sloane's frozen 1997 \texttt{grassTab.html}.
-\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial archival release with all 26 real Grassmannian packings verified against live \texttt{grassTab.html} (December 4, 2026), exact residue-class proof of the sharp $d = 12$ threshold, standalone zero-float SymPy verifier, and pinned commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial archival release with all 26 real Grassmannian packings verified against Sloane's historical 1997 \texttt{grassTab.html} (snapshot verified December 4, 2026), exact residue-class proof of the sharp $d = 12$ threshold, standalone zero-float SymPy verifier, and pinned commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
 \end{itemize}
 }
 \par\noindent{\footnotesize\emph{Archive naming note:} The \texttt{2027-} prefix in companion repository paths is an archive series identifier rather than a publication date.}\par

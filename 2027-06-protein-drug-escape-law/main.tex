@@ -1,0 +1,215 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\title{Spatial Contact-Rigidity Gradients Separate Allosteric from Steric Clinical Drug-Resistance Mechanisms Across AlphaFold and Experimental X-Ray Structures}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Acquired clinical drug resistance arises through two distinct structural regimes: \emph{steric} pocket-blocking mutations that directly occlude orthosteric ligand binding, and \emph{allosteric} mutations that remodel conformational dynamics from distal hinge or regulatory interfaces. Using zero supervised training and zero multiple-sequence alignments (MSAs), we show that a single parameter-free 3D geometric observable---the local spatial gradient $|\nabla R|$ of $10\,\text{\AA}$ C$\alpha$ contact rigidity---separates allosteric from steric clinical resistance mechanisms across 36 unique clinical drug targets (all 36 targets, UniProt/PDB IDs, cohort splits, and per-target scores are tabulated in full in Appendix~\ref{app:tables}). Measuring each target by the within-protein Mann--Whitney ROC~AUC of clinical resistance hotspots against all non-hotspot structured residues, $|\nabla R|$ achieves cohort ROC~AUC $= 0.9833$ on the initial discovery cohort ($n = 17$, two-sided permutation $p = 0.00034$), replicates on a disjoint prospective cohort ($n = 19$, $\mathrm{AUC} = 0.7889$, 95\% CI $[0.5222, 0.9778]$, $d = 1.064$, $p = 0.0352$), and yields pooled $\mathrm{AUC} = 0.8864$ ($[0.7630, 0.9773]$, $d = 1.582$, $p = 8.0 \times 10^{-5}$, Benjamini--Hochberg $q = 0.00032$), remaining robust after excluding all 10 protein kinases to rule out paralog leakage (non-kinase $n = 26$: $\mathrm{AUC} = 0.8639$, $d = 1.356$, $p = 0.00266$). Raw AlphaFold \texttt{pLDDT} ($\mathrm{AUC} = 0.4968$, $q = 0.966$) and \texttt{InvPAE} ($\mathrm{AUC} = 0.5097$, $q = 0.941$) perform at chance. Crucially, pure C$\alpha$ geometry replicates on 22 unmodified RCSB X-ray crystal structures with zero AlphaFold inputs ($|\nabla \mathrm{deg}|$ $\mathrm{AUC} = 0.7917$, $d = 1.368$, $p = 0.00456$, BH-FDR $q = 0.0319$; secondary $\mathrm{std}(\mathrm{deg}_{\mathrm{nbr}})$ $\mathrm{AUC} = 0.8167$, $q = 0.0414$; strengthening on the $n_{\mathrm{hotspots}} \ge 3$ sensitivity cohort of $18$ targets to $\mathrm{AUC} = 0.8375$, $d = 1.824$, $p = 0.00282$), outperforming all five zero-training structural baselines and confounders (GNM elastic flexibility $q = 0.241$, half-sphere surface asymmetry $q = 0.519$, crystallographic $B$-factor $q = 0.352$, sequence length $q = 0.738$, and raw burial $\mathrm{deg}_{\mathrm{raw}}$ $\mathrm{AUC} = 0.3167$, $q = 0.352$). Across the full matched \texttt{ProteinGym v1.3} benchmark of 159 single-mutant assays (413,106 variants across all five categories), mesoscopic burial $\mathrm{deg}_{14\,\text{\AA}} + \mathrm{BLOSUM62}$ governs general mutational fitness ($\rho = +0.3045$, $+45.8\%$ over \texttt{BLOSUM62}), whereas $|\nabla R|$ ($\rho = +0.0269$) carries near-zero generic destabilization signal, establishing mechanistic specificity. Released openly under CC-BY-4.0 / MIT as a royalty-free medical public good.
+\end{abstract}
+
+\noindent\textbf{Open Public Good License \& Public Artifacts (v2.1):} Manuscript CC-BY-4.0; verification code and data MIT (zero patent tolls). Canonical repository: \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-06-protein-drug-escape-law}. Companion page: \url{https://beaconlightresearch.org/blog/protein-drug-escape-rigidity-law}. Direct downloads: \url{https://beaconlightresearch.org/papers/verify_drug_escape_law.py} and \url{https://beaconlightresearch.org/papers/drug_escape_summary_data.json}.\\
+{\footnotesize\noindent Verifier \texttt{verify\_drug\_escape\_law.py} SHA-256: \texttt{\detokenize{d0062e0d96271b1a5024a6701e62efb49f905b538e80c0635d2c5413371eab38}}\\
+Dataset \texttt{drug\_escape\_summary\_data.json} SHA-256: \texttt{\detokenize{ac7251e53b30bed58f1d14d45ccd5d08f248e6be50ed56100cb44f73b545084e}}}
+
+\section{Introduction and Mechanism Labeling Protocol}
+Distinguishing whether acquired clinical resistance in a drug target is predominantly \emph{steric} (direct active-site pocket occlusion) or \emph{allosteric} (distal conformational remodeling) informs next-generation inhibitor design~\cite{Jumper2021AlphaFold,Notin2023ProteinGym}. We test a zero-parameter geometric hypothesis: steric resistance hotspots sit inside uniformly buried orthosteric pockets, whereas allosteric resistance hotspots lie on mechanical transition boundaries where local C$\alpha$ contact rigidity changes sharply over $10\,\text{\AA}$.
+
+\paragraph{Cohort Provenance and Mechanism Assignment.}
+Clinical resistance hotspot positions and binary mechanism annotations (\textsc{Steric} vs.\ \textsc{Allosteric}) were assigned prior to prospective evaluation from published clinical drug-resistance literature (orthosteric active-site pocket blockers such as ATP-competitive kinase inhibitors, antifolates, and catalytic-site antibiotics labeled \textsc{Steric}; allosteric/interface/conformational-switch inhibitors such as myristoyl-pocket/P-loop ABL1, nuclear-receptor ligand-switch ESR1/NR3C1, dimer-interface IDH1/IDH2/NAMPT, switch-II KRAS, loop-5 KIF11, D1--D2 linker VCP, N-terminal lid HSP90AA1, and PPI-interface MDM2/BCL2/FKBP1A/TUBB labeled \textsc{Allosteric}). To guard against kinase paralog leakage, we report explicit non-kinase sensitivity analyses excluding all 10 protein kinases (\textit{ABL1}, \textit{BTK}, \textit{ALK}, \textit{RET}, \textit{KIT}, \textit{MET}, \textit{EGFR}, \textit{PDGFRA}, \textit{SYK}, \textit{CDK6}).
+
+\section{Exact Mathematical Definitions and Residue-to-Target Aggregation}
+For a 3D structure with C$\alpha$ coordinates $\{x_i\}_{i=1}^N \subset \mathbb{R}^3$ and normalized confidence $c_i = \mathrm{pLDDT}_i / 100 \in [0,1]$ (setting $c_i \equiv 1$ for experimental X-ray structures), define the $10\,\text{\AA}$ neighborhood $\mathcal{N}_i = \{j \neq i : \|x_i - x_j\|_2 < 10\,\text{\AA}\}$, raw contact degree $\mathrm{deg}_i = |\mathcal{N}_i|$, and rigidity $R_i = c_i \cdot \mathrm{deg}_i$. For $|\mathcal{N}_i| > 0$ (and $0$ otherwise), our primary boundary observable and secondary dispersion observable are:
+\begin{equation}\label{eq:grad}
+  |\nabla R|_i \;=\; \frac{1}{|\mathcal{N}_i|} \sum_{j \in \mathcal{N}_i} |R_i - R_j|,
+  \qquad
+  \mathrm{std}(R_{\mathrm{nbr}})_i \;=\; \sqrt{\frac{1}{|\mathcal{N}_i|} \sum_{j \in \mathcal{N}_i} \bigl(R_j - \bar{R}_{\mathcal{N}_i}\bigr)^2}.
+\end{equation}
+
+\paragraph{Exact Residue-to-Target Scalar Aggregation.}
+For each target protein $t$ with residue index set $V_t$ (all resolved chain residues for X-ray structures; full-length AlphaFold chain for AF structures) and clinical resistance hotspot subset $H_t \subset V_t$ ($B_t = V_t \setminus H_t$ background), any residue-level observable $f : V_t \to \mathbb{R}$ is mapped to a single per-target scalar $A_t(f) \in [0, 1]$ via the exact tie-averaged within-protein Mann--Whitney U ROC~AUC:
+\begin{equation}\label{eq:agg}
+  A_t(f) \;:=\; \frac{1}{|H_t|\,|B_t|} \sum_{i \in H_t} \sum_{j \in B_t} \Bigl(\mathbf{1}[f(i) > f(j)] + \tfrac{1}{2}\mathbf{1}[f(i) = f(j)]\Bigr).
+\end{equation}
+Cohort-level separation between allosteric targets $\mathcal{A}$ and steric targets $\mathcal{S}$ is then evaluated by the exact Mann--Whitney ROC~AUC of $\{A_t(f) : t \in \mathcal{A}\}$ versus $\{A_t(f) : t \in \mathcal{S}\}$, Cohen's $d$, stratified bootstrap 95\% confidence intervals ($B = 5{,}000$), deterministic two-sided mean-difference permutation $p$-values ($B = 50{,}000$, reporting $p < 2 \times 10^{-5}$ whenever $0/50{,}000$ permutations exceed the observed statistic), and Benjamini--Hochberg FDR-adjusted $q$-values.
+
+\paragraph{Zero-Training Structural Baselines (X-Ray Cohort).}
+On all 22 unmodified RCSB X-ray structures, we recompute directly from raw PDB C$\alpha$ coordinates: (i) raw burial $\mathrm{deg}_i$, (ii) half-sphere surface asymmetry $\mathrm{hse\_asym}_i = \|\sum_{j \in \mathcal{N}_i} \hat{u}_{ij}\|_2 / \max(\mathrm{deg}_i, 1)$ (a zero-parameter proxy for solvent exposure / residue depth), (iii) $10\,\text{\AA}$ Kirchhoff Gaussian Network Model mean-square flexibility $\mathrm{gnm\_msf}_i = L^+_{ii}$, (iv) crystallographic $B$-factor, and (v) chain length $N$ as a size confounder.
+
+\section{Results}
+
+\subsection{AlphaFold Discovery, Prospective, Non-Kinase, and X-Ray Baseline Benchmarks}
+Table~\ref{tab:clinical} summarizes all primary cohorts, sensitivity checks, paralog exclusions, and zero-training structural baselines.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Allosteric vs.\ steric clinical drug-escape separation across AlphaFold ($n=36$) and unmodified RCSB X-ray ($n=22$) cohorts, with 95\% bootstrap CIs, two-sided permutation $p$-values ($B=50{,}000$), and BH-FDR $q$-values.}
+\label{tab:clinical}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Cohort ($n_{\mathrm{allo}}$ vs.\ $n_{\mathrm{ster}}$) & Observable ($10\,\text{\AA}$) & ROC AUC [95\% CI] & Cohen's $d$ & Two-sided $p$ & BH-FDR $q$ & Role \\
+\midrule
+AF Discovery (5 vs.\ 12) & $|\nabla R|$ & 0.9833 [0.917, 1.000] & +2.932 & 0.00034 & --- & Discovery \\
+AF Prospective (9 vs.\ 10) & $|\nabla R|$ & \textbf{0.7889} [0.522, 0.978] & \textbf{+1.064} & \textbf{0.03520} & 0.0704 & Primary OOS \\
+AF Pooled (14 vs.\ 22) & $|\nabla R|$ & \textbf{0.8864} [0.763, 0.977] & \textbf{+1.582} & \textbf{0.00008} & \textbf{0.0003} & Pooled \\
+AF Non-Kinase Pooled (13 vs.\ 13) & $|\nabla R|$ & \textbf{0.8639} [0.692, 0.994] & \textbf{+1.356} & \textbf{0.00266} & --- & Paralog check \\
+AF Non-Kinase Prospective (9 vs.\ 7) & $|\nabla R|$ & 0.6984 [0.396, 0.968] & +0.690 & 0.19160 & --- & Small-$n$ OOS \\
+AF Pooled (16 vs.\ 20, \textit{PARP1}/\textit{TOP1}) & $|\nabla R|$ & 0.9563 [0.884, 0.997] & +2.360 & $< 2\times 10^{-5}$ & --- & Post-hoc expl. \\
+AF Pooled (14 vs.\ 22) & Raw \texttt{pLDDT} & 0.4968 [0.302, 0.688] & $-0.015$ & 0.96564 & 0.9656 & Neg.\ control \\
+AF Pooled (14 vs.\ 22) & \texttt{InvPAE} & 0.5097 [0.308, 0.701] & +0.129 & 0.70599 & 0.9413 & Neg.\ control \\
+\midrule
+X-Ray 22 PDBs (10 vs.\ 12, zero AF) & $|\nabla \mathrm{deg}|$ & \textbf{0.7917} [0.567, 0.967] & \textbf{+1.368} & \textbf{0.00456} & \textbf{0.0319} & Primary X-ray \\
+X-Ray 22 PDBs (10 vs.\ 12) & $\mathrm{std}(\mathrm{deg}_{\mathrm{nbr}})$ & \textbf{0.8167} [0.608, 0.975] & \textbf{+1.201} & \textbf{0.01184} & \textbf{0.0414} & Secondary X-ray \\
+X-Ray $n_{\mathrm{hotspots}} \ge 3$ (8 vs.\ 10) & $|\nabla \mathrm{deg}|$ & \textbf{0.8375} [0.600, 1.000] & \textbf{+1.824} & \textbf{0.00282} & --- & HS$\ge$3 sens. \\
+X-Ray $n_{\mathrm{hotspots}} \ge 3$ (8 vs.\ 10) & $\mathrm{std}(\mathrm{deg}_{\mathrm{nbr}})$ & \textbf{0.8500} [0.638, 1.000] & \textbf{+1.690} & \textbf{0.00308} & --- & HS$\ge$3 sens. \\
+X-Ray 22 PDBs (10 vs.\ 12) & GNM flexibility ($L^+_{ii}$) & 0.7500 [0.517, 0.950] & +0.735 & 0.10342 & 0.2413 & Baseline \\
+X-Ray 22 PDBs (10 vs.\ 12) & Surface asym.\ (\texttt{hse\_asym}) & 0.6333 [0.383, 0.867] & +0.334 & 0.44493 & 0.5191 & Baseline \\
+X-Ray 22 PDBs (10 vs.\ 12) & Crystallographic $B$-factor & 0.5917 [0.333, 0.850] & +0.500 & 0.25170 & 0.3524 & Baseline \\
+X-Ray 22 PDBs (10 vs.\ 12) & Chain length $N$ & 0.4417 [0.192, 0.700] & $-0.164$ & 0.73835 & 0.7384 & Confounder \\
+X-Ray 22 PDBs (10 vs.\ 12) & Raw burial $\mathrm{deg}_{\mathrm{raw}}$ & 0.3167 [0.092, 0.567] & $-0.552$ & 0.21292 & 0.3524 & Inverse burial \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two findings stand out on the 22 unmodified X-ray structures: (i) only $|\nabla \mathrm{deg}|$ ($q = 0.0319$) and $\mathrm{std}(\mathrm{deg}_{\mathrm{nbr}})$ ($q = 0.0414$) survive Benjamini--Hochberg FDR correction across all 7 tested structural observables, whereas GNM flexibility ($q = 0.241$), surface exposure asymmetry ($q = 0.519$), $B$-factors ($q = 0.352$), and chain length ($q = 0.738$) do not; (ii) raw burial $\mathrm{deg}_{\mathrm{raw}}$ runs in the \emph{opposite} direction ($\mathrm{AUC} = 0.3167$, $d = -0.552$), reflecting that steric orthosteric pockets are more deeply buried than allosteric transition boundaries; and (iii) restricting to the 18 X-ray targets with $\ge 3$ clinical hotspots strengthens separation to $\mathrm{AUC} = 0.8375$ ($d = 1.824$, $p = 0.00282$) for $|\nabla \mathrm{deg}|$ and $0.8500$ ($p = 0.00308$) for $\mathrm{std}(\mathrm{deg}_{\mathrm{nbr}})$.
+
+\subsection{Full Mechanistic Dissociation on \texttt{ProteinGym v1.3} (159 Assays, 413,106 Mutants)}
+To eliminate subsampling bias, we replaced the preliminary 28-assay subset with all 159 official \texttt{ProteinGym v1.3} substitution assays whose reference structure matched sequence length residue-for-residue (413,106 single mutants; 58 assays excluded solely for missing/mismatched PDB lengths). Using the explicit sign convention $S_{\mathrm{phys}}(i, w \to m) := \operatorname{zscore}(-\mathrm{deg}_{14\,\text{\AA}}(i)) + \operatorname{zscore}(\mathrm{BLOSUM62}(w, m))$ (lower burial = higher predicted fitness), Table~\ref{tab:pg159} confirms sharp mechanistic dissociation: burial governs general mutational tolerance ($\mathrm{deg}_{14\,\text{\AA}} + \mathrm{BLOSUM62}$ reaches macro $\rho = +0.3045$, ROC~AUC $= 0.6791$, $+45.8\%$ over \texttt{BLOSUM62} at $+0.2088$), whereas $|\nabla R|$ ($\rho = +0.0269$, ROC~AUC $= 0.5180$) is near chance on generic single-mutant fitness, proving specificity to allosteric vs.\ steric drug-escape geometry.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Full matched \texttt{ProteinGym v1.3} benchmark (159 assays, 413,106 single mutants; zero ML, zero MSA).}
+\label{tab:pg159}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Observable & Overall (159) & Activity (39) & Binding (11) & Expression (17) & Fitness (54) & Stability (38) \\
+\midrule
+AlphaFold \texttt{pLDDT} & 0.1581 & 0.1963 & 0.2173 & 0.3070 & 0.1589 & 0.0339 \\
+\texttt{BLOSUM62} only & 0.2088 & 0.2293 & 0.2068 & 0.2519 & 0.2074 & 0.1708 \\
+Pure C$\alpha$ burial $\mathrm{deg}_{14\,\text{\AA}}$ & 0.2303 & 0.2457 & 0.2084 & 0.2890 & 0.2588 & 0.1542 \\
+\textbf{$\mathrm{deg}_{14\,\text{\AA}} + \mathrm{BLOSUM62}$} & \textbf{0.3045} & \textbf{0.3331} & 0.2873 & \textbf{0.3765} & \textbf{0.3255} & \textbf{0.2179} \\
+Local gradient $|\nabla R|$ & 0.0269 & 0.0069 & $-0.0540$ & $-0.0164$ & 0.0173 & 0.1037 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limits and Scope}
+First, while the pooled non-kinase cohort ($n = 26$, $\mathrm{AUC} = 0.8639$, $p = 0.00266$) rules out kinase-paralog inflation, the prospective non-kinase subset alone has small sample size ($n = 16$, $\mathrm{AUC} = 0.6984$, $p = 0.192$), and two interfacial DNA-trapping targets (\textit{TOP1}, \textit{PARP1}) highlight that binary steric/allosteric labels are idealizations for multi-mechanism drugs. Second, the accompanying standalone script \texttt{verify\_drug\_escape\_law.py} includes both a zero-dependency fast verification mode against \texttt{drug\_escape\_summary\_data.json} (with a pure-Python coordinate-level reference implementation of $|\nabla \mathrm{deg}|$) and a live raw-PDB verification mode (\texttt{python3 verify\_drug\_escape\_law.py --verify-rcsb}) that downloads all 22 unmodified RCSB PDB structures listed in Table~\ref{tab:x22} and reproduces all six structural observables ($|\nabla \mathrm{deg}|$, $\mathrm{std}(\mathrm{deg}_{\mathrm{nbr}})$, $\mathrm{deg}_{\mathrm{raw}}$, \texttt{hse\_asym}, \texttt{gnm\_msf}, and crystallographic $B$-factor) directly from raw C$\alpha$ coordinates ($\max |\Delta\mathrm{AUC}| \le 5 \times 10^{-5}$ across all 22 structures).
+
+\section*{Acknowledgments and AI-Use Disclosure}
+Human author Drew Garman directed research strategy, experimental design, verification audit, and Open Public Good release (CC-BY-4.0 / MIT). AI research and writing assistants helped with computational benchmarking, literature cross-checking, and manuscript drafting. All reported numbers are verified by \texttt{verify\_drug\_escape\_law.py} (PASS).
+
+\appendix
+\section{Complete Per-Target Clinical and Experimental X-Ray Tables}\label{app:tables}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Complete 36-target clinical drug-escape cohort (Discovery $n=17$, Prospective $n=19$).}
+\label{tab:af36}
+\begin{tabular}{@{}llllccc@{}}
+\toprule
+Target Gene & UniProt & Cohort & Mechanism & $|\nabla R|$ AUC & \texttt{InvPAE} AUC & \texttt{pLDDT} AUC \\
+\midrule
+\texttt{Human\_KIF11} & \texttt{P52732} & Pros. & Allosteric & 0.8548 & 0.7978 & 0.5562 \\
+\texttt{Human\_IDH2} & \texttt{P48735} & Disc. & Allosteric & 0.8456 & 0.4694 & 0.2461 \\
+\texttt{Human\_IDH1} & \texttt{O75874} & Disc. & Allosteric & 0.8386 & 0.5140 & 0.3459 \\
+\texttt{Human\_TOP1} & \texttt{P11387} & Pros. & Steric & 0.8121 & 0.5926 & 0.4257 \\
+\texttt{Human\_MDM2} & \texttt{Q00987} & Pros. & Allosteric & 0.7704 & 0.8798 & 0.8325 \\
+\texttt{Human\_PARP1} & \texttt{P09874} & Pros. & Steric & 0.7527 & 0.7770 & 0.5908 \\
+\texttt{Human\_ABL1} & \texttt{P00519} & Disc. & Allosteric & 0.7371 & 0.7697 & 0.6555 \\
+\texttt{Human\_ESR1} & \texttt{P03372} & Disc. & Allosteric & 0.6612 & 0.7208 & 0.6117 \\
+\texttt{Human\_VCP} & \texttt{P55072} & Pros. & Allosteric & 0.6452 & 0.4948 & 0.5833 \\
+\texttt{Human\_NR3C1} & \texttt{P04150} & Pros. & Allosteric & 0.6347 & 0.8285 & 0.7747 \\
+\texttt{Human\_NAMPT} & \texttt{P43490} & Pros. & Allosteric & 0.6099 & 0.5630 & 0.5105 \\
+\texttt{Human\_BTK} & \texttt{Q06187} & Disc. & Steric & 0.6005 & 0.8843 & 0.8748 \\
+\texttt{Human\_HSP90AA1} & \texttt{P07900} & Pros. & Allosteric & 0.5879 & 0.4732 & 0.4603 \\
+\texttt{Human\_KRAS} & \texttt{P01116} & Disc. & Allosteric & 0.5716 & 0.5730 & 0.2926 \\
+\texttt{Human\_TYMS} & \texttt{P04818} & Pros. & Steric & 0.5631 & 0.2981 & 0.2646 \\
+\texttt{Human\_ALK} & \texttt{Q9UM73} & Disc. & Steric & 0.5424 & 0.8250 & 0.7522 \\
+\texttt{Human\_FKBP1A} & \texttt{P62942} & Pros. & Allosteric & 0.5417 & 0.4252 & 0.3825 \\
+\texttt{Human\_RET} & \texttt{P07949} & Disc. & Steric & 0.5254 & 0.5149 & 0.7844 \\
+\texttt{Human\_TUBB} & \texttt{P07437} & Pros. & Allosteric & 0.5157 & 0.2713 & 0.3421 \\
+\texttt{Human\_XPO1} & \texttt{O14980} & Pros. & Steric & 0.5112 & 0.3000 & 0.2883 \\
+\texttt{Human\_BCL2} & \texttt{P10415} & Pros. & Allosteric & 0.4957 & 0.6551 & 0.5769 \\
+\texttt{Ecoli\_gyrA} & \texttt{P0AES4} & Disc. & Steric & 0.4721 & 0.8230 & 0.8027 \\
+\texttt{Mtb\_rpoB} & \texttt{P9WGY9} & Disc. & Steric & 0.4556 & 0.8170 & 0.6400 \\
+\texttt{Human\_KIT} & \texttt{P10721} & Disc. & Steric & 0.4365 & 0.5536 & 0.4198 \\
+\texttt{Human\_MET} & \texttt{P08581} & Disc. & Steric & 0.4220 & 0.2519 & 0.2623 \\
+\texttt{Human\_SMO} & \texttt{Q99835} & Disc. & Steric & 0.3988 & 0.7670 & 0.6688 \\
+\texttt{Human\_CYP51A1} & \texttt{Q16850} & Pros. & Steric & 0.3950 & 0.6319 & 0.6141 \\
+\texttt{Mtb\_inhA} & \texttt{P9WGR1} & Disc. & Steric & 0.3860 & 0.6447 & 0.4843 \\
+\texttt{Human\_EGFR} & \texttt{P00533} & Disc. & Steric & 0.3546 & 0.4896 & 0.4699 \\
+\texttt{Human\_PDGFRA} & \texttt{P16234} & Pros. & Steric & 0.3490 & 0.7446 & 0.4979 \\
+\texttt{Human\_DHFR} & \texttt{P00374} & Pros. & Steric & 0.3265 & 0.6892 & 0.5089 \\
+\texttt{S\_aureus\_gyrA} & \texttt{Q2G172} & Disc. & Steric & 0.3014 & 0.6611 & 0.7153 \\
+\texttt{Human\_SYK} & \texttt{P43405} & Pros. & Steric & 0.2948 & 0.5918 & 0.5720 \\
+\texttt{Mtb\_katG} & \texttt{P9WIE5} & Disc. & Steric & 0.2774 & 0.4445 & 0.2950 \\
+\texttt{Human\_PSMB5} & \texttt{P28074} & Pros. & Steric & 0.2375 & 0.2085 & 0.2070 \\
+\texttt{Human\_CDK6} & \texttt{Q00537} & Pros. & Steric & 0.1797 & 0.1657 & 0.1934 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Complete 22-structure unmodified RCSB X-ray validation cohort (zero AlphaFold inputs).}
+\label{tab:x22}
+\begin{tabular}{@{}lllrrccccc@{}}
+\toprule
+Target Gene & PDB:Ch & Mech. & $N$ & $n_{\mathrm{hs}}$ & $|\nabla\mathrm{deg}|$ & $\mathrm{std}(\mathrm{deg})$ & $\mathrm{deg}_{\mathrm{raw}}$ & GNM & $B$-fac \\
+\midrule
+\texttt{Human\_IDH1\_esc} & \texttt{1T0L:A} & Allosteric & 414 & 2 & 0.8883 & 0.7973 & 0.4411 & 0.5643 & 0.4005 \\
+\texttt{Human\_IDH2\_esc} & \texttt{4JA8:A} & Allosteric & 416 & 2 & 0.7639 & 0.7856 & 0.2802 & 0.6135 & 0.6963 \\
+\texttt{Human\_XPO1} & \texttt{4FGV:A} & Steric & 1067 & 1 & 0.6130 & 0.8307 & 0.3715 & 0.4615 & 0.7054 \\
+\texttt{Human\_VCP} & \texttt{5FTK:A} & Allosteric & 723 & 5 & 0.5950 & 0.6003 & 0.7844 & 0.2173 & 0.1478 \\
+\texttt{Human\_NAMPT} & \texttt{2GVG:B} & Allosteric & 464 & 5 & 0.5715 & 0.5765 & 0.7547 & 0.1800 & 0.1736 \\
+\texttt{Human\_TYMS} & \texttt{1HVY:A} & Steric & 287 & 4 & 0.5406 & 0.4845 & 0.2434 & 0.7783 & 0.7314 \\
+\texttt{Human\_HSP90AA1} & \texttt{1YES:A} & Allosteric & 213 & 4 & 0.5395 & 0.4414 & 0.5371 & 0.4569 & 0.4809 \\
+\texttt{Human\_ABL1} & \texttt{2GQG:A} & Allosteric & 277 & 9 & 0.5255 & 0.4585 & 0.4737 & 0.5091 & 0.6343 \\
+\texttt{Human\_BTK} & \texttt{5P9J:A} & Steric & 263 & 2 & 0.5163 & 0.3793 & 0.7768 & 0.1571 & 0.1954 \\
+\texttt{Human\_ESR1} & \texttt{1ERE:A} & Allosteric & 235 & 4 & 0.5097 & 0.4686 & 0.3166 & 0.6656 & 0.7035 \\
+\texttt{Human\_KIF11} & \texttt{1II6:A} & Allosteric & 340 & 5 & 0.4788 & 0.6812 & 0.4860 & 0.5313 & 0.6710 \\
+\texttt{Human\_KRAS\_esc} & \texttt{4OBE:B} & Allosteric & 170 & 4 & 0.3991 & 0.4654 & 0.3870 & 0.6220 & 0.1905 \\
+\texttt{Human\_ALK} & \texttt{3LCS:A} & Steric & 304 & 7 & 0.3316 & 0.4276 & 0.6359 & 0.3689 & 0.4490 \\
+\texttt{Human\_RET\_esc} & \texttt{2IVS:A} & Steric & 284 & 3 & 0.2764 & 0.2088 & 0.6590 & 0.3001 & 0.3191 \\
+\texttt{Human\_KIT\_esc} & \texttt{1T45:A} & Steric & 331 & 4 & 0.2756 & 0.2951 & 0.6204 & 0.3532 & 0.4713 \\
+\texttt{Human\_CDK6} & \texttt{2EUF:B} & Steric & 282 & 4 & 0.2738 & 0.2536 & 0.6156 & 0.3741 & 0.5139 \\
+\texttt{Human\_MET\_esc} & \texttt{2WGJ:A} & Steric & 289 & 3 & 0.2401 & 0.3939 & 0.6160 & 0.3263 & 0.2483 \\
+\texttt{Human\_DHFR} & \texttt{1U72:A} & Steric & 186 & 4 & 0.2266 & 0.4842 & 0.4808 & 0.4890 & 0.2905 \\
+\texttt{Human\_EGFR\_esc} & \texttt{1M17:A} & Steric & 312 & 3 & 0.2265 & 0.2449 & 0.8182 & 0.1521 & 0.0982 \\
+\texttt{Human\_NR3C1} & \texttt{1M2Z:A} & Allosteric & 255 & 5 & 0.2204 & 0.3816 & 0.6040 & 0.4112 & 0.7072 \\
+\texttt{Human\_SMO\_esc} & \texttt{4JKV:A} & Steric & 454 & 3 & 0.2084 & 0.1168 & 0.5898 & 0.2964 & 0.2439 \\
+\texttt{Human\_SYK} & \texttt{4FL2:A} & Steric & 555 & 3 & 0.1449 & 0.1540 & 0.7582 & 0.1685 & 0.1833 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{9}
+\bibitem{Jumper2021AlphaFold}
+J.~Jumper et~al., \emph{Highly accurate protein structure prediction with AlphaFold}, Nature \textbf{596} (2021), 583--589.
+
+\bibitem{Notin2023ProteinGym}
+P.~Notin et~al., \emph{ProteinGym: Large-scale benchmarks for protein fitness prediction and design}, NeurIPS Datasets and Benchmarks (2023).
+
+\bibitem{Henikoff1992}
+S.~Henikoff and J.~G.~Henikoff, \emph{Amino acid substitution matrices from protein blocks}, PNAS \textbf{89} (1992), 10915--10919.
+
+\bibitem{Bahar1997}
+I.~Bahar, A.~R.~Atilgan, and B.~Erman, \emph{Direct evaluation of thermal fluctuations in proteins using a single-parameter harmonic potential}, Folding \& Design \textbf{2} (1997), 173--181.
+\end{thebibliography}
+\end{document}

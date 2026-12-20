@@ -1,0 +1,1190 @@
+{
+  "license": "MIT (Open Public Good)",
+  "public_url": "https://beaconlightresearch.org/lightbeam-11/",
+  "clinical_36_targets": [
+    {
+      "cohort": "prospective",
+      "gene": "Human_KIF11",
+      "uniprot": "P52732",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.8548,
+      "auc_inv_pae": 0.7978,
+      "auc_plddt": 0.5562
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_IDH2",
+      "uniprot": "P48735",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.8456,
+      "auc_inv_pae": 0.4694,
+      "auc_plddt": 0.2461
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_IDH1",
+      "uniprot": "O75874",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.8386,
+      "auc_inv_pae": 0.514,
+      "auc_plddt": 0.3459
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_TOP1",
+      "uniprot": "P11387",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.8121,
+      "auc_inv_pae": 0.5926,
+      "auc_plddt": 0.4257
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_MDM2",
+      "uniprot": "Q00987",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.7704,
+      "auc_inv_pae": 0.8798,
+      "auc_plddt": 0.8325
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_PARP1",
+      "uniprot": "P09874",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.7527,
+      "auc_inv_pae": 0.777,
+      "auc_plddt": 0.5908
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_ABL1",
+      "uniprot": "P00519",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.7371,
+      "auc_inv_pae": 0.7697,
+      "auc_plddt": 0.6555
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_ESR1",
+      "uniprot": "P03372",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.6612,
+      "auc_inv_pae": 0.7208,
+      "auc_plddt": 0.6117
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_VCP",
+      "uniprot": "P55072",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.6452,
+      "auc_inv_pae": 0.4948,
+      "auc_plddt": 0.5833
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_NR3C1",
+      "uniprot": "P04150",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.6347,
+      "auc_inv_pae": 0.8285,
+      "auc_plddt": 0.7747
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_NAMPT",
+      "uniprot": "P43490",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.6099,
+      "auc_inv_pae": 0.563,
+      "auc_plddt": 0.5105
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_BTK",
+      "uniprot": "Q06187",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.6005,
+      "auc_inv_pae": 0.8843,
+      "auc_plddt": 0.8748
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_HSP90AA1",
+      "uniprot": "P07900",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.5879,
+      "auc_inv_pae": 0.4732,
+      "auc_plddt": 0.4603
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_KRAS",
+      "uniprot": "P01116",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.5716,
+      "auc_inv_pae": 0.573,
+      "auc_plddt": 0.2926
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_TYMS",
+      "uniprot": "P04818",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.5631,
+      "auc_inv_pae": 0.2981,
+      "auc_plddt": 0.2646
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_ALK",
+      "uniprot": "Q9UM73",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.5424,
+      "auc_inv_pae": 0.825,
+      "auc_plddt": 0.7522
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_FKBP1A",
+      "uniprot": "P62942",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.5417,
+      "auc_inv_pae": 0.4252,
+      "auc_plddt": 0.3825
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_RET",
+      "uniprot": "P07949",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.5254,
+      "auc_inv_pae": 0.5149,
+      "auc_plddt": 0.7844
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_TUBB",
+      "uniprot": "P07437",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.5157,
+      "auc_inv_pae": 0.2713,
+      "auc_plddt": 0.3421
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_XPO1",
+      "uniprot": "O14980",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.5112,
+      "auc_inv_pae": 0.3,
+      "auc_plddt": 0.2883
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_BCL2",
+      "uniprot": "P10415",
+      "mechanism": "ALLOSTERIC",
+      "auc_grad_r": 0.4957,
+      "auc_inv_pae": 0.6551,
+      "auc_plddt": 0.5769
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Ecoli_gyrA",
+      "uniprot": "P0AES4",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.4721,
+      "auc_inv_pae": 0.823,
+      "auc_plddt": 0.8027
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Mtb_rpoB",
+      "uniprot": "P9WGY9",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.4556,
+      "auc_inv_pae": 0.817,
+      "auc_plddt": 0.64
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_KIT",
+      "uniprot": "P10721",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.4365,
+      "auc_inv_pae": 0.5536,
+      "auc_plddt": 0.4198
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_MET",
+      "uniprot": "P08581",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.422,
+      "auc_inv_pae": 0.2519,
+      "auc_plddt": 0.2623
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_SMO",
+      "uniprot": "Q99835",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.3988,
+      "auc_inv_pae": 0.767,
+      "auc_plddt": 0.6688
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_CYP51A1",
+      "uniprot": "Q16850",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.395,
+      "auc_inv_pae": 0.6319,
+      "auc_plddt": 0.6141
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Mtb_inhA",
+      "uniprot": "P9WGR1",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.386,
+      "auc_inv_pae": 0.6447,
+      "auc_plddt": 0.4843
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Human_EGFR",
+      "uniprot": "P00533",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.3546,
+      "auc_inv_pae": 0.4896,
+      "auc_plddt": 0.4699
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_PDGFRA",
+      "uniprot": "P16234",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.349,
+      "auc_inv_pae": 0.7446,
+      "auc_plddt": 0.4979
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_DHFR",
+      "uniprot": "P00374",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.3265,
+      "auc_inv_pae": 0.6892,
+      "auc_plddt": 0.5089
+    },
+    {
+      "cohort": "discovery",
+      "gene": "S_aureus_gyrA",
+      "uniprot": "Q2G172",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.3014,
+      "auc_inv_pae": 0.6611,
+      "auc_plddt": 0.7153
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_SYK",
+      "uniprot": "P43405",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.2948,
+      "auc_inv_pae": 0.5918,
+      "auc_plddt": 0.572
+    },
+    {
+      "cohort": "discovery",
+      "gene": "Mtb_katG",
+      "uniprot": "P9WIE5",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.2774,
+      "auc_inv_pae": 0.4445,
+      "auc_plddt": 0.295
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_PSMB5",
+      "uniprot": "P28074",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.2375,
+      "auc_inv_pae": 0.2085,
+      "auc_plddt": 0.207
+    },
+    {
+      "cohort": "prospective",
+      "gene": "Human_CDK6",
+      "uniprot": "Q00537",
+      "mechanism": "STERIC",
+      "auc_grad_r": 0.1797,
+      "auc_inv_pae": 0.1657,
+      "auc_plddt": 0.1934
+    }
+  ],
+  "xray_22_structures": [
+    {
+      "gene": "Human_ABL1",
+      "pdb_id": "2GQG",
+      "chain": "A",
+      "mechanism": "ALLOSTERIC",
+      "n_res": 277,
+      "n_hotspots": 9,
+      "hotspots_matched": [
+        250,
+        252,
+        253,
+        255,
+        315,
+        351,
+        355,
+        359,
+        396
+      ],
+      "auc_grad_deg": 0.5255,
+      "auc_std_deg": 0.4585,
+      "auc_deg_raw": 0.4737,
+      "auc_hse_asym": 0.4979,
+      "auc_gnm_msf": 0.5091,
+      "auc_b_factor": 0.6343
+    },
+    {
+      "gene": "Human_ESR1",
+      "pdb_id": "1ERE",
+      "chain": "A",
+      "mechanism": "ALLOSTERIC",
+      "n_res": 235,
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        380,
+        536,
+        537,
+        538
+      ],
+      "auc_grad_deg": 0.5097,
+      "auc_std_deg": 0.4686,
+      "auc_deg_raw": 0.3166,
+      "auc_hse_asym": 0.6883,
+      "auc_gnm_msf": 0.6656,
+      "auc_b_factor": 0.7035
+    },
+    {
+      "gene": "Human_IDH1_esc",
+      "pdb_id": "1T0L",
+      "chain": "A",
+      "mechanism": "ALLOSTERIC",
+      "n_res": 414,
+      "n_hotspots": 2,
+      "hotspots_matched": [
+        280,
+        316
+      ],
+      "auc_grad_deg": 0.8883,
+      "auc_std_deg": 0.7973,
+      "auc_deg_raw": 0.4411,
+      "auc_hse_asym": 0.4733,
+      "auc_gnm_msf": 0.5643,
+      "auc_b_factor": 0.4005
+    },
+    {
+      "gene": "Human_IDH2_esc",
+      "pdb_id": "4JA8",
+      "chain": "A",
+      "mechanism": "ALLOSTERIC",
+      "n_res": 416,
+      "n_hotspots": 2,
+      "hotspots_matched": [
+        316,
+        319
+      ],
+      "auc_grad_deg": 0.7639,
+      "auc_std_deg": 0.7856,
+      "auc_deg_raw": 0.2802,
+      "auc_hse_asym": 0.5266,
+      "auc_gnm_msf": 0.6135,
+      "auc_b_factor": 0.6963
+    },
+    {
+      "gene": "Human_KRAS_esc",
+      "pdb_id": "4OBE",
+      "chain": "B",
+      "mechanism": "ALLOSTERIC",
+      "n_res": 170,
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        68,
+        95,
+        96,
+        99
+      ],
+      "auc_grad_deg": 0.3991,
+      "auc_std_deg": 0.4654,
+      "auc_deg_raw": 0.387,
+      "auc_hse_asym": 0.3569,
+      "auc_gnm_msf": 0.622,
+      "auc_b_factor": 0.1905
+    },
+    {
+      "gene": "Human_KIF11",
+      "pdb_id": "1II6",
+      "chain": "A",
+      "mechanism": "ALLOSTERIC",
+      "n_res": 340,
+      "n_hotspots": 5,
+      "hotspots_matched": [
+        119,
+        130,
+        133,
+        211,
+        214
+      ],
+      "auc_grad_deg": 0.4788,
+      "auc_std_deg": 0.6812,
+      "auc_deg_raw": 0.486,
+      "auc_hse_asym": 0.4466,
+      "auc_gnm_msf": 0.5313,
+      "auc_b_factor": 0.671
+    },
+    {
+      "gene": "Human_VCP",
+      "pdb_id": "5FTK",
+      "chain": "A",
+      "mechanism": "ALLOSTERIC",
+      "n_res": 723,
+      "n_hotspots": 5,
+      "hotspots_matched": [
+        522,
+        526,
+        530,
+        616,
+        617
+      ],
+      "auc_grad_deg": 0.595,
+      "auc_std_deg": 0.6003,
+      "auc_deg_raw": 0.7844,
+      "auc_hse_asym": 0.2421,
+      "auc_gnm_msf": 0.2173,
+      "auc_b_factor": 0.1478
+    },
+    {
+      "gene": "Human_HSP90AA1",
+      "pdb_id": "1YES",
+      "chain": "A",
+      "mechanism": "ALLOSTERIC",
+      "n_res": 213,
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        55,
+        86,
+        107,
+        108
+      ],
+      "auc_grad_deg": 0.5395,
+      "auc_std_deg": 0.4414,
+      "auc_deg_raw": 0.5371,
+      "auc_hse_asym": 0.5502,
+      "auc_gnm_msf": 0.4569,
+      "auc_b_factor": 0.4809
+    },
+    {
+      "gene": "Human_NAMPT",
+      "pdb_id": "2GVG",
+      "chain": "B",
+      "mechanism": "ALLOSTERIC",
+      "n_res": 464,
+      "n_hotspots": 5,
+      "hotspots_matched": [
+        191,
+        217,
+        219,
+        311,
+        384
+      ],
+      "auc_grad_deg": 0.5715,
+      "auc_std_deg": 0.5765,
+      "auc_deg_raw": 0.7547,
+      "auc_hse_asym": 0.3656,
+      "auc_gnm_msf": 0.18,
+      "auc_b_factor": 0.1736
+    },
+    {
+      "gene": "Human_NR3C1",
+      "pdb_id": "1M2Z",
+      "chain": "A",
+      "mechanism": "ALLOSTERIC",
+      "n_res": 255,
+      "n_hotspots": 5,
+      "hotspots_matched": [
+        559,
+        641,
+        729,
+        737,
+        747
+      ],
+      "auc_grad_deg": 0.2204,
+      "auc_std_deg": 0.3816,
+      "auc_deg_raw": 0.604,
+      "auc_hse_asym": 0.2736,
+      "auc_gnm_msf": 0.4112,
+      "auc_b_factor": 0.7072
+    },
+    {
+      "gene": "Human_EGFR_esc",
+      "pdb_id": "1M17",
+      "chain": "A",
+      "mechanism": "STERIC",
+      "n_res": 312,
+      "n_hotspots": 3,
+      "hotspots_matched": [
+        790,
+        792,
+        797
+      ],
+      "auc_grad_deg": 0.2265,
+      "auc_std_deg": 0.2449,
+      "auc_deg_raw": 0.8182,
+      "auc_hse_asym": 0.1704,
+      "auc_gnm_msf": 0.1521,
+      "auc_b_factor": 0.0982
+    },
+    {
+      "gene": "Human_BTK",
+      "pdb_id": "5P9J",
+      "chain": "A",
+      "mechanism": "STERIC",
+      "n_res": 263,
+      "n_hotspots": 2,
+      "hotspots_matched": [
+        481,
+        528
+      ],
+      "auc_grad_deg": 0.5163,
+      "auc_std_deg": 0.3793,
+      "auc_deg_raw": 0.7768,
+      "auc_hse_asym": 0.3716,
+      "auc_gnm_msf": 0.1571,
+      "auc_b_factor": 0.1954
+    },
+    {
+      "gene": "Human_ALK",
+      "pdb_id": "3LCS",
+      "chain": "A",
+      "mechanism": "STERIC",
+      "n_res": 304,
+      "n_hotspots": 7,
+      "hotspots_matched": [
+        1151,
+        1152,
+        1156,
+        1171,
+        1196,
+        1202,
+        1269
+      ],
+      "auc_grad_deg": 0.3316,
+      "auc_std_deg": 0.4276,
+      "auc_deg_raw": 0.6359,
+      "auc_hse_asym": 0.343,
+      "auc_gnm_msf": 0.3689,
+      "auc_b_factor": 0.449
+    },
+    {
+      "gene": "Human_KIT_esc",
+      "pdb_id": "1T45",
+      "chain": "A",
+      "mechanism": "STERIC",
+      "n_res": 331,
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        654,
+        670,
+        816,
+        822
+      ],
+      "auc_grad_deg": 0.2756,
+      "auc_std_deg": 0.2951,
+      "auc_deg_raw": 0.6204,
+      "auc_hse_asym": 0.3777,
+      "auc_gnm_msf": 0.3532,
+      "auc_b_factor": 0.4713
+    },
+    {
+      "gene": "Human_MET_esc",
+      "pdb_id": "2WGJ",
+      "chain": "A",
+      "mechanism": "STERIC",
+      "n_res": 289,
+      "n_hotspots": 3,
+      "hotspots_matched": [
+        1228,
+        1230,
+        1248
+      ],
+      "auc_grad_deg": 0.2401,
+      "auc_std_deg": 0.3939,
+      "auc_deg_raw": 0.616,
+      "auc_hse_asym": 0.3054,
+      "auc_gnm_msf": 0.3263,
+      "auc_b_factor": 0.2483
+    },
+    {
+      "gene": "Human_RET_esc",
+      "pdb_id": "2IVS",
+      "chain": "A",
+      "mechanism": "STERIC",
+      "n_res": 284,
+      "n_hotspots": 3,
+      "hotspots_matched": [
+        804,
+        806,
+        810
+      ],
+      "auc_grad_deg": 0.2764,
+      "auc_std_deg": 0.2088,
+      "auc_deg_raw": 0.659,
+      "auc_hse_asym": 0.3428,
+      "auc_gnm_msf": 0.3001,
+      "auc_b_factor": 0.3191
+    },
+    {
+      "gene": "Human_SMO_esc",
+      "pdb_id": "4JKV",
+      "chain": "A",
+      "mechanism": "STERIC",
+      "n_res": 454,
+      "n_hotspots": 3,
+      "hotspots_matched": [
+        473,
+        477,
+        518
+      ],
+      "auc_grad_deg": 0.2084,
+      "auc_std_deg": 0.1168,
+      "auc_deg_raw": 0.5898,
+      "auc_hse_asym": 0.2092,
+      "auc_gnm_msf": 0.2964,
+      "auc_b_factor": 0.2439
+    },
+    {
+      "gene": "Human_DHFR",
+      "pdb_id": "1U72",
+      "chain": "A",
+      "mechanism": "STERIC",
+      "n_res": 186,
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        22,
+        31,
+        34,
+        35
+      ],
+      "auc_grad_deg": 0.2266,
+      "auc_std_deg": 0.4842,
+      "auc_deg_raw": 0.4808,
+      "auc_hse_asym": 0.3269,
+      "auc_gnm_msf": 0.489,
+      "auc_b_factor": 0.2905
+    },
+    {
+      "gene": "Human_TYMS",
+      "pdb_id": "1HVY",
+      "chain": "A",
+      "mechanism": "STERIC",
+      "n_res": 287,
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        33,
+        49,
+        50,
+        52
+      ],
+      "auc_grad_deg": 0.5406,
+      "auc_std_deg": 0.4845,
+      "auc_deg_raw": 0.2434,
+      "auc_hse_asym": 0.689,
+      "auc_gnm_msf": 0.7783,
+      "auc_b_factor": 0.7314
+    },
+    {
+      "gene": "Human_CDK6",
+      "pdb_id": "2EUF",
+      "chain": "B",
+      "mechanism": "STERIC",
+      "n_res": 282,
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        21,
+        98,
+        100,
+        163
+      ],
+      "auc_grad_deg": 0.2738,
+      "auc_std_deg": 0.2536,
+      "auc_deg_raw": 0.6156,
+      "auc_hse_asym": 0.4955,
+      "auc_gnm_msf": 0.3741,
+      "auc_b_factor": 0.5139
+    },
+    {
+      "gene": "Human_SYK",
+      "pdb_id": "4FL2",
+      "chain": "A",
+      "mechanism": "STERIC",
+      "n_res": 555,
+      "n_hotspots": 3,
+      "hotspots_matched": [
+        448,
+        451,
+        512
+      ],
+      "auc_grad_deg": 0.1449,
+      "auc_std_deg": 0.154,
+      "auc_deg_raw": 0.7582,
+      "auc_hse_asym": 0.288,
+      "auc_gnm_msf": 0.1685,
+      "auc_b_factor": 0.1833
+    },
+    {
+      "gene": "Human_XPO1",
+      "pdb_id": "4FGV",
+      "chain": "A",
+      "mechanism": "STERIC",
+      "n_res": 1067,
+      "n_hotspots": 1,
+      "hotspots_matched": [
+        528
+      ],
+      "auc_grad_deg": 0.613,
+      "auc_std_deg": 0.8307,
+      "auc_deg_raw": 0.3715,
+      "auc_hse_asym": 0.7505,
+      "auc_gnm_msf": 0.4615,
+      "auc_b_factor": 0.7054
+    }
+  ],
+  "xray_22_summary": {
+    "auc_grad_deg": {
+      "n_allo": 10,
+      "n_ster": 12,
+      "auc": 0.7917,
+      "ci95": [
+        0.5667,
+        0.9667
+      ],
+      "cohen_d": 1.368,
+      "ge_count_50k": 227,
+      "p_two_sided": 0.00456,
+      "p_is_floor": false,
+      "bh_fdr_q": 0.03192
+    },
+    "auc_std_deg": {
+      "n_allo": 10,
+      "n_ster": 12,
+      "auc": 0.8167,
+      "ci95": [
+        0.6083,
+        0.975
+      ],
+      "cohen_d": 1.201,
+      "ge_count_50k": 591,
+      "p_two_sided": 0.01184,
+      "p_is_floor": false,
+      "bh_fdr_q": 0.04144
+    },
+    "auc_deg_raw": {
+      "n_allo": 10,
+      "n_ster": 12,
+      "auc": 0.3167,
+      "ci95": [
+        0.0917,
+        0.5667
+      ],
+      "cohen_d": -0.552,
+      "ge_count_50k": 10645,
+      "p_two_sided": 0.212916,
+      "p_is_floor": false,
+      "bh_fdr_q": 0.35237
+    },
+    "auc_hse_asym": {
+      "n_allo": 10,
+      "n_ster": 12,
+      "auc": 0.6333,
+      "ci95": [
+        0.3833,
+        0.8667
+      ],
+      "cohen_d": 0.334,
+      "ge_count_50k": 22246,
+      "p_two_sided": 0.444931,
+      "p_is_floor": false,
+      "bh_fdr_q": 0.51909
+    },
+    "auc_gnm_msf": {
+      "n_allo": 10,
+      "n_ster": 12,
+      "auc": 0.75,
+      "ci95": [
+        0.5167,
+        0.95
+      ],
+      "cohen_d": 0.735,
+      "ge_count_50k": 5170,
+      "p_two_sided": 0.103418,
+      "p_is_floor": false,
+      "bh_fdr_q": 0.24131
+    },
+    "auc_b_factor": {
+      "n_allo": 10,
+      "n_ster": 12,
+      "auc": 0.5917,
+      "ci95": [
+        0.3333,
+        0.85
+      ],
+      "cohen_d": 0.5,
+      "ge_count_50k": 12584,
+      "p_two_sided": 0.251695,
+      "p_is_floor": false,
+      "bh_fdr_q": 0.35237
+    },
+    "n_res": {
+      "n_allo": 10,
+      "n_ster": 12,
+      "auc": 0.4417,
+      "ci95": [
+        0.1917,
+        0.7
+      ],
+      "cohen_d": -0.164,
+      "ge_count_50k": 36917,
+      "p_two_sided": 0.738345,
+      "p_is_floor": false,
+      "bh_fdr_q": 0.73835
+    }
+  },
+  "xray_hotspots_ge3": {
+    "n_targets": 18,
+    "auc_grad_deg": {
+      "n_allo": 8,
+      "n_ster": 10,
+      "auc": 0.8375,
+      "ci95": [
+        0.6,
+        1.0
+      ],
+      "cohen_d": 1.824,
+      "ge_count_50k": 140,
+      "p_two_sided": 0.00282,
+      "p_is_floor": false
+    },
+    "auc_std_deg": {
+      "n_allo": 8,
+      "n_ster": 10,
+      "auc": 0.85,
+      "ci95": [
+        0.6375,
+        1.0
+      ],
+      "cohen_d": 1.69,
+      "ge_count_50k": 153,
+      "p_two_sided": 0.00308,
+      "p_is_floor": false
+    }
+  },
+  "alphafold_36_summary": {
+    "discovery_17_grad_r": {
+      "n_allo": 5,
+      "n_ster": 12,
+      "auc": 0.9833,
+      "ci95": [
+        0.9,
+        1.0
+      ],
+      "cohen_d": 2.932,
+      "ge_count_50k": 16,
+      "p_two_sided": 0.00034,
+      "p_is_floor": false
+    },
+    "prospective_19_grad_r": {
+      "n_allo": 9,
+      "n_ster": 10,
+      "auc": 0.7889,
+      "ci95": [
+        0.5222,
+        0.9778
+      ],
+      "cohen_d": 1.064,
+      "ge_count_50k": 1759,
+      "p_two_sided": 0.035199,
+      "p_is_floor": false,
+      "bh_fdr_q": 0.0704
+    },
+    "prospective_nonkinase_16_grad_r": {
+      "n_allo": 9,
+      "n_ster": 7,
+      "auc": 0.6984,
+      "ci95": [
+        0.3964,
+        0.9683
+      ],
+      "cohen_d": 0.69,
+      "ge_count_50k": 9579,
+      "p_two_sided": 0.191596,
+      "p_is_floor": false
+    },
+    "pooled_36_grad_r": {
+      "n_allo": 14,
+      "n_ster": 22,
+      "auc": 0.8864,
+      "ci95": [
+        0.763,
+        0.9773
+      ],
+      "cohen_d": 1.582,
+      "ge_count_50k": 3,
+      "p_two_sided": 8e-05,
+      "p_is_floor": false,
+      "bh_fdr_q": 0.00032
+    },
+    "pooled_nonkinase_26_grad_r": {
+      "n_allo": 13,
+      "n_ster": 13,
+      "auc": 0.8639,
+      "ci95": [
+        0.6923,
+        0.9941
+      ],
+      "cohen_d": 1.356,
+      "ge_count_50k": 132,
+      "p_two_sided": 0.00266,
+      "p_is_floor": false
+    },
+    "pooled_36_plddt": {
+      "n_allo": 14,
+      "n_ster": 22,
+      "auc": 0.4968,
+      "ci95": [
+        0.3019,
+        0.6883
+      ],
+      "cohen_d": -0.015,
+      "ge_count_50k": 48282,
+      "p_two_sided": 0.965641,
+      "p_is_floor": false,
+      "bh_fdr_q": 0.96564
+    },
+    "pooled_36_inv_pae": {
+      "n_allo": 14,
+      "n_ster": 22,
+      "auc": 0.5097,
+      "ci95": [
+        0.3084,
+        0.7013
+      ],
+      "cohen_d": 0.129,
+      "ge_count_50k": 35299,
+      "p_two_sided": 0.705986,
+      "p_is_floor": false,
+      "bh_fdr_q": 0.94131
+    }
+  },
+  "proteingym_v13_159_assays": {
+    "assays_evaluated": 159,
+    "total_single_mutants": 413106,
+    "overall_macro_spearman": {
+      "plddt": 0.1581,
+      "deg_6A": 0.1264,
+      "deg_10A": 0.2203,
+      "deg_14A": 0.2303,
+      "shell_curv": 0.196,
+      "deg_lr": 0.19,
+      "iso_core": 0.1719,
+      "grad_r": 0.0269,
+      "blosum62": 0.2088,
+      "deg_10A_blosum": 0.2957,
+      "deg_14A_blosum": 0.3045,
+      "multiscale_phys_blosum": 0.2826
+    },
+    "overall_macro_roc_auc": {
+      "plddt": 0.5874,
+      "deg_6A": 0.5785,
+      "deg_10A": 0.6295,
+      "deg_14A": 0.6385,
+      "shell_curv": 0.6156,
+      "deg_lr": 0.6097,
+      "iso_core": 0.6109,
+      "grad_r": 0.518,
+      "blosum62": 0.6161,
+      "deg_10A_blosum": 0.6731,
+      "deg_14A_blosum": 0.6791,
+      "multiscale_phys_blosum": 0.6691
+    },
+    "by_official_category": {
+      "Activity": {
+        "n_assays": 39,
+        "n_mutants": 111719,
+        "mean_spearman": {
+          "plddt": 0.1963,
+          "deg_6A": 0.1438,
+          "deg_10A": 0.2163,
+          "deg_14A": 0.2457,
+          "shell_curv": 0.2274,
+          "deg_lr": 0.1917,
+          "iso_core": 0.1801,
+          "grad_r": 0.0069,
+          "blosum62": 0.2293,
+          "deg_10A_blosum": 0.3122,
+          "deg_14A_blosum": 0.3331,
+          "multiscale_phys_blosum": 0.2936
+        },
+        "mean_roc_auc": {
+          "plddt": 0.6018,
+          "deg_6A": 0.5815,
+          "deg_10A": 0.6283,
+          "deg_14A": 0.6436,
+          "shell_curv": 0.6324,
+          "deg_lr": 0.6047,
+          "iso_core": 0.6156,
+          "grad_r": 0.4986,
+          "blosum62": 0.6332,
+          "deg_10A_blosum": 0.6849,
+          "deg_14A_blosum": 0.6958,
+          "multiscale_phys_blosum": 0.6753
+        }
+      },
+      "Binding": {
+        "n_assays": 11,
+        "n_mutants": 27642,
+        "mean_spearman": {
+          "plddt": 0.2173,
+          "deg_6A": 0.1962,
+          "deg_10A": 0.2325,
+          "deg_14A": 0.2084,
+          "shell_curv": 0.1576,
+          "deg_lr": 0.2031,
+          "iso_core": 0.254,
+          "grad_r": -0.054,
+          "blosum62": 0.2068,
+          "deg_10A_blosum": 0.3063,
+          "deg_14A_blosum": 0.2873,
+          "multiscale_phys_blosum": 0.3067
+        },
+        "mean_roc_auc": {
+          "plddt": 0.6141,
+          "deg_6A": 0.5894,
+          "deg_10A": 0.6269,
+          "deg_14A": 0.6157,
+          "shell_curv": 0.5876,
+          "deg_lr": 0.6122,
+          "iso_core": 0.6326,
+          "grad_r": 0.4781,
+          "blosum62": 0.618,
+          "deg_10A_blosum": 0.675,
+          "deg_14A_blosum": 0.6624,
+          "multiscale_phys_blosum": 0.6691
+        }
+      },
+      "Expression": {
+        "n_assays": 17,
+        "n_mutants": 55261,
+        "mean_spearman": {
+          "plddt": 0.307,
+          "deg_6A": 0.1702,
+          "deg_10A": 0.2765,
+          "deg_14A": 0.289,
+          "shell_curv": 0.2402,
+          "deg_lr": 0.2326,
+          "iso_core": 0.2047,
+          "grad_r": -0.0164,
+          "blosum62": 0.2519,
+          "deg_10A_blosum": 0.3682,
+          "deg_14A_blosum": 0.3765,
+          "multiscale_phys_blosum": 0.3523
+        },
+        "mean_roc_auc": {
+          "plddt": 0.6711,
+          "deg_6A": 0.598,
+          "deg_10A": 0.6581,
+          "deg_14A": 0.6594,
+          "shell_curv": 0.6319,
+          "deg_lr": 0.6243,
+          "iso_core": 0.6185,
+          "grad_r": 0.4776,
+          "blosum62": 0.6379,
+          "deg_10A_blosum": 0.7088,
+          "deg_14A_blosum": 0.71,
+          "multiscale_phys_blosum": 0.7005
+        }
+      },
+      "OrganismalFitness": {
+        "n_assays": 54,
+        "n_mutants": 211250,
+        "mean_spearman": {
+          "plddt": 0.1589,
+          "deg_6A": 0.1519,
+          "deg_10A": 0.2399,
+          "deg_14A": 0.2588,
+          "shell_curv": 0.2441,
+          "deg_lr": 0.2339,
+          "iso_core": 0.2137,
+          "grad_r": 0.0173,
+          "blosum62": 0.2074,
+          "deg_10A_blosum": 0.3122,
+          "deg_14A_blosum": 0.3255,
+          "multiscale_phys_blosum": 0.306
+        },
+        "mean_roc_auc": {
+          "plddt": 0.5898,
+          "deg_6A": 0.5815,
+          "deg_10A": 0.6405,
+          "deg_14A": 0.6504,
+          "shell_curv": 0.6378,
+          "deg_lr": 0.6325,
+          "iso_core": 0.6264,
+          "grad_r": 0.5028,
+          "blosum62": 0.6198,
+          "deg_10A_blosum": 0.6833,
+          "deg_14A_blosum": 0.6894,
+          "multiscale_phys_blosum": 0.6793
+        }
+      },
+      "Stability": {
+        "n_assays": 38,
+        "n_mutants": 7234,
+        "mean_spearman": {
+          "plddt": 0.0339,
+          "deg_6A": 0.0324,
+          "deg_10A": 0.1678,
+          "deg_14A": 0.1542,
+          "shell_curv": 0.0867,
+          "deg_lr": 0.1029,
+          "iso_core": 0.0656,
+          "grad_r": 0.1037,
+          "blosum62": 0.1708,
+          "deg_10A_blosum": 0.2199,
+          "deg_14A_blosum": 0.2179,
+          "multiscale_phys_blosum": 0.1997
+        },
+        "mean_roc_auc": {
+          "plddt": 0.5242,
+          "deg_6A": 0.5594,
+          "deg_10A": 0.603,
+          "deg_14A": 0.6136,
+          "shell_curv": 0.5677,
+          "deg_lr": 0.575,
+          "iso_core": 0.5743,
+          "grad_r": 0.589,
+          "blosum62": 0.5828,
+          "deg_10A_blosum": 0.6302,
+          "deg_14A_blosum": 0.6382,
+          "multiscale_phys_blosum": 0.634
+        }
+      }
+    }
+  }
+}
