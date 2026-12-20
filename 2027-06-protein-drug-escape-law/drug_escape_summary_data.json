@@ -1,6 +1,6 @@
 {
   "license": "MIT (Open Public Good)",
-  "public_url": "https://beaconlightresearch.org/lightbeam-11/",
+  "public_url": "https://beaconlightresearch.org/blog/protein-drug-escape-rigidity-law",
   "clinical_36_targets": [
     {
       "cohort": "prospective",
@@ -9,7 +9,22 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.8548,
       "auc_inv_pae": 0.7978,
-      "auc_plddt": 0.5562
+      "auc_plddt": 0.5562,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P52732-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P52732",
+      "rcsb_pdb_id": "1II6",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/1II6",
+      "n_hotspots": 5,
+      "hotspots_matched": [
+        119,
+        130,
+        133,
+        211,
+        214
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 1II6:A C-alpha coordinates"
     },
     {
       "cohort": "discovery",
@@ -18,7 +33,19 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.8456,
       "auc_inv_pae": 0.4694,
-      "auc_plddt": 0.2461
+      "auc_plddt": 0.2461,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P48735-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P48735",
+      "rcsb_pdb_id": "4JA8",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/4JA8",
+      "n_hotspots": 2,
+      "hotspots_matched": [
+        316,
+        319
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 4JA8:A C-alpha coordinates"
     },
     {
       "cohort": "discovery",
@@ -27,7 +54,19 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.8386,
       "auc_inv_pae": 0.514,
-      "auc_plddt": 0.3459
+      "auc_plddt": 0.3459,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-O75874-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/O75874",
+      "rcsb_pdb_id": "1T0L",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/1T0L",
+      "n_hotspots": 2,
+      "hotspots_matched": [
+        280,
+        316
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 1T0L:A C-alpha coordinates"
     },
     {
       "cohort": "prospective",
@@ -36,7 +75,13 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.8121,
       "auc_inv_pae": 0.5926,
-      "auc_plddt": 0.4257
+      "auc_plddt": 0.4257,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P11387-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P11387",
+      "n_hotspots": 5,
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "prospective",
@@ -45,7 +90,13 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.7704,
       "auc_inv_pae": 0.8798,
-      "auc_plddt": 0.8325
+      "auc_plddt": 0.8325,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q00987-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/Q00987",
+      "n_hotspots": 5,
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "prospective",
@@ -54,7 +105,13 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.7527,
       "auc_inv_pae": 0.777,
-      "auc_plddt": 0.5908
+      "auc_plddt": 0.5908,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P09874-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P09874",
+      "n_hotspots": 4,
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "discovery",
@@ -63,7 +120,26 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.7371,
       "auc_inv_pae": 0.7697,
-      "auc_plddt": 0.6555
+      "auc_plddt": 0.6555,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P00519-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P00519",
+      "rcsb_pdb_id": "2GQG",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/2GQG",
+      "n_hotspots": 9,
+      "hotspots_matched": [
+        250,
+        252,
+        253,
+        255,
+        315,
+        351,
+        355,
+        359,
+        396
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 2GQG:A C-alpha coordinates"
     },
     {
       "cohort": "discovery",
@@ -72,7 +148,21 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.6612,
       "auc_inv_pae": 0.7208,
-      "auc_plddt": 0.6117
+      "auc_plddt": 0.6117,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P03372-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P03372",
+      "rcsb_pdb_id": "1ERE",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/1ERE",
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        380,
+        536,
+        537,
+        538
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 1ERE:A C-alpha coordinates"
     },
     {
       "cohort": "prospective",
@@ -81,7 +171,22 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.6452,
       "auc_inv_pae": 0.4948,
-      "auc_plddt": 0.5833
+      "auc_plddt": 0.5833,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P55072-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P55072",
+      "rcsb_pdb_id": "5FTK",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/5FTK",
+      "n_hotspots": 5,
+      "hotspots_matched": [
+        522,
+        526,
+        530,
+        616,
+        617
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 5FTK:A C-alpha coordinates"
     },
     {
       "cohort": "prospective",
@@ -90,7 +195,22 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.6347,
       "auc_inv_pae": 0.8285,
-      "auc_plddt": 0.7747
+      "auc_plddt": 0.7747,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P04150-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P04150",
+      "rcsb_pdb_id": "1M2Z",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/1M2Z",
+      "n_hotspots": 5,
+      "hotspots_matched": [
+        559,
+        641,
+        729,
+        737,
+        747
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 1M2Z:A C-alpha coordinates"
     },
     {
       "cohort": "prospective",
@@ -99,7 +219,22 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.6099,
       "auc_inv_pae": 0.563,
-      "auc_plddt": 0.5105
+      "auc_plddt": 0.5105,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P43490-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P43490",
+      "rcsb_pdb_id": "2GVG",
+      "rcsb_chain": "B",
+      "rcsb_url": "https://www.rcsb.org/structure/2GVG",
+      "n_hotspots": 5,
+      "hotspots_matched": [
+        191,
+        217,
+        219,
+        311,
+        384
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 2GVG:B C-alpha coordinates"
     },
     {
       "cohort": "discovery",
@@ -108,7 +243,19 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.6005,
       "auc_inv_pae": 0.8843,
-      "auc_plddt": 0.8748
+      "auc_plddt": 0.8748,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q06187-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/Q06187",
+      "rcsb_pdb_id": "5P9J",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/5P9J",
+      "n_hotspots": 2,
+      "hotspots_matched": [
+        481,
+        528
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 5P9J:A C-alpha coordinates"
     },
     {
       "cohort": "prospective",
@@ -117,7 +264,21 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.5879,
       "auc_inv_pae": 0.4732,
-      "auc_plddt": 0.4603
+      "auc_plddt": 0.4603,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P07900-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P07900",
+      "rcsb_pdb_id": "1YES",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/1YES",
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        55,
+        86,
+        107,
+        108
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 1YES:A C-alpha coordinates"
     },
     {
       "cohort": "discovery",
@@ -126,7 +287,21 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.5716,
       "auc_inv_pae": 0.573,
-      "auc_plddt": 0.2926
+      "auc_plddt": 0.2926,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P01116-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P01116",
+      "rcsb_pdb_id": "4OBE",
+      "rcsb_chain": "B",
+      "rcsb_url": "https://www.rcsb.org/structure/4OBE",
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        68,
+        95,
+        96,
+        99
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 4OBE:B C-alpha coordinates"
     },
     {
       "cohort": "prospective",
@@ -135,7 +310,21 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.5631,
       "auc_inv_pae": 0.2981,
-      "auc_plddt": 0.2646
+      "auc_plddt": 0.2646,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P04818-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P04818",
+      "rcsb_pdb_id": "1HVY",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/1HVY",
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        33,
+        49,
+        50,
+        52
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 1HVY:A C-alpha coordinates"
     },
     {
       "cohort": "discovery",
@@ -144,7 +333,24 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.5424,
       "auc_inv_pae": 0.825,
-      "auc_plddt": 0.7522
+      "auc_plddt": 0.7522,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q9UM73-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/Q9UM73",
+      "rcsb_pdb_id": "3LCS",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/3LCS",
+      "n_hotspots": 7,
+      "hotspots_matched": [
+        1151,
+        1152,
+        1156,
+        1171,
+        1196,
+        1202,
+        1269
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 3LCS:A C-alpha coordinates"
     },
     {
       "cohort": "prospective",
@@ -153,7 +359,13 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.5417,
       "auc_inv_pae": 0.4252,
-      "auc_plddt": 0.3825
+      "auc_plddt": 0.3825,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P62942-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P62942",
+      "n_hotspots": 5,
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "discovery",
@@ -162,7 +374,20 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.5254,
       "auc_inv_pae": 0.5149,
-      "auc_plddt": 0.7844
+      "auc_plddt": 0.7844,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P07949-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P07949",
+      "rcsb_pdb_id": "2IVS",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/2IVS",
+      "n_hotspots": 3,
+      "hotspots_matched": [
+        804,
+        806,
+        810
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 2IVS:A C-alpha coordinates"
     },
     {
       "cohort": "prospective",
@@ -171,7 +396,13 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.5157,
       "auc_inv_pae": 0.2713,
-      "auc_plddt": 0.3421
+      "auc_plddt": 0.3421,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P07437-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P07437",
+      "n_hotspots": 5,
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "prospective",
@@ -180,7 +411,18 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.5112,
       "auc_inv_pae": 0.3,
-      "auc_plddt": 0.2883
+      "auc_plddt": 0.2883,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-O14980-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/O14980",
+      "rcsb_pdb_id": "4FGV",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/4FGV",
+      "n_hotspots": 1,
+      "hotspots_matched": [
+        528
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 4FGV:A C-alpha coordinates"
     },
     {
       "cohort": "prospective",
@@ -189,7 +431,13 @@
       "mechanism": "ALLOSTERIC",
       "auc_grad_r": 0.4957,
       "auc_inv_pae": 0.6551,
-      "auc_plddt": 0.5769
+      "auc_plddt": 0.5769,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P10415-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P10415",
+      "n_hotspots": 5,
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "discovery",
@@ -198,7 +446,12 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.4721,
       "auc_inv_pae": 0.823,
-      "auc_plddt": 0.8027
+      "auc_plddt": 0.8027,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P0AES4-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P0AES4",
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "discovery",
@@ -207,7 +460,12 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.4556,
       "auc_inv_pae": 0.817,
-      "auc_plddt": 0.64
+      "auc_plddt": 0.64,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P9WGY9-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P9WGY9",
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "discovery",
@@ -216,7 +474,21 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.4365,
       "auc_inv_pae": 0.5536,
-      "auc_plddt": 0.4198
+      "auc_plddt": 0.4198,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P10721-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P10721",
+      "rcsb_pdb_id": "1T45",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/1T45",
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        654,
+        670,
+        816,
+        822
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 1T45:A C-alpha coordinates"
     },
     {
       "cohort": "discovery",
@@ -225,7 +497,20 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.422,
       "auc_inv_pae": 0.2519,
-      "auc_plddt": 0.2623
+      "auc_plddt": 0.2623,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P08581-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P08581",
+      "rcsb_pdb_id": "2WGJ",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/2WGJ",
+      "n_hotspots": 3,
+      "hotspots_matched": [
+        1228,
+        1230,
+        1248
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 2WGJ:A C-alpha coordinates"
     },
     {
       "cohort": "discovery",
@@ -234,7 +519,20 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.3988,
       "auc_inv_pae": 0.767,
-      "auc_plddt": 0.6688
+      "auc_plddt": 0.6688,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q99835-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/Q99835",
+      "rcsb_pdb_id": "4JKV",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/4JKV",
+      "n_hotspots": 3,
+      "hotspots_matched": [
+        473,
+        477,
+        518
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 4JKV:A C-alpha coordinates"
     },
     {
       "cohort": "prospective",
@@ -243,7 +541,13 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.395,
       "auc_inv_pae": 0.6319,
-      "auc_plddt": 0.6141
+      "auc_plddt": 0.6141,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q16850-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/Q16850",
+      "n_hotspots": 4,
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "discovery",
@@ -252,7 +556,12 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.386,
       "auc_inv_pae": 0.6447,
-      "auc_plddt": 0.4843
+      "auc_plddt": 0.4843,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P9WGR1-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P9WGR1",
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "discovery",
@@ -261,7 +570,20 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.3546,
       "auc_inv_pae": 0.4896,
-      "auc_plddt": 0.4699
+      "auc_plddt": 0.4699,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P00533-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P00533",
+      "rcsb_pdb_id": "1M17",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/1M17",
+      "n_hotspots": 3,
+      "hotspots_matched": [
+        790,
+        792,
+        797
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 1M17:A C-alpha coordinates"
     },
     {
       "cohort": "prospective",
@@ -270,7 +592,13 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.349,
       "auc_inv_pae": 0.7446,
-      "auc_plddt": 0.4979
+      "auc_plddt": 0.4979,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P16234-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P16234",
+      "n_hotspots": 3,
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "prospective",
@@ -279,7 +607,21 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.3265,
       "auc_inv_pae": 0.6892,
-      "auc_plddt": 0.5089
+      "auc_plddt": 0.5089,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P00374-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P00374",
+      "rcsb_pdb_id": "1U72",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/1U72",
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        22,
+        31,
+        34,
+        35
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 1U72:A C-alpha coordinates"
     },
     {
       "cohort": "discovery",
@@ -288,7 +630,12 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.3014,
       "auc_inv_pae": 0.6611,
-      "auc_plddt": 0.7153
+      "auc_plddt": 0.7153,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q2G172-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/Q2G172",
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "prospective",
@@ -297,7 +644,20 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.2948,
       "auc_inv_pae": 0.5918,
-      "auc_plddt": 0.572
+      "auc_plddt": 0.572,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P43405-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P43405",
+      "rcsb_pdb_id": "4FL2",
+      "rcsb_chain": "A",
+      "rcsb_url": "https://www.rcsb.org/structure/4FL2",
+      "n_hotspots": 3,
+      "hotspots_matched": [
+        448,
+        451,
+        512
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 4FL2:A C-alpha coordinates"
     },
     {
       "cohort": "discovery",
@@ -306,7 +666,12 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.2774,
       "auc_inv_pae": 0.4445,
-      "auc_plddt": 0.295
+      "auc_plddt": 0.295,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P9WIE5-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P9WIE5",
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "prospective",
@@ -315,7 +680,13 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.2375,
       "auc_inv_pae": 0.2085,
-      "auc_plddt": 0.207
+      "auc_plddt": 0.207,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-P28074-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/P28074",
+      "n_hotspots": 4,
+      "hotspots_matched": null,
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model (AlphaFold-only target; no paired crystal structure in xray_22_structures)"
     },
     {
       "cohort": "prospective",
@@ -324,7 +695,21 @@
       "mechanism": "STERIC",
       "auc_grad_r": 0.1797,
       "auc_inv_pae": 0.1657,
-      "auc_plddt": 0.1934
+      "auc_plddt": 0.1934,
+      "afdb_version": "v4",
+      "afdb_url": "https://alphafold.ebi.ac.uk/files/AF-Q00537-F1-model_v4.pdb",
+      "uniprot_url": "https://www.uniprot.org/uniprotkb/Q00537",
+      "rcsb_pdb_id": "2EUF",
+      "rcsb_chain": "B",
+      "rcsb_url": "https://www.rcsb.org/structure/2EUF",
+      "n_hotspots": 4,
+      "hotspots_matched": [
+        21,
+        98,
+        100,
+        163
+      ],
+      "provenance": "UniProtKB / clinical resistance literature; AFDB v4 monomer model; residue-level hotspots verified against RCSB PDB 2EUF:B C-alpha coordinates"
     }
   ],
   "xray_22_structures": [
@@ -991,6 +1376,20 @@
       "p_two_sided": 0.705986,
       "p_is_floor": false,
       "bh_fdr_q": 0.94131
+    },
+    "pooled_36_parp1_top1_posthoc_grad_r": {
+      "n_allo": 16,
+      "n_ster": 20,
+      "auc": 0.9563,
+      "ci95": [
+        0.8844,
+        0.9969
+      ],
+      "cohen_d": 2.36,
+      "ge_count_50k": 0,
+      "p_two_sided": 2e-05,
+      "p_is_floor": true,
+      "note": "Post-hoc exploratory relabeling of interfacial DNA-trapping targets PARP1 and TOP1 as allosteric"
     }
   },
   "proteingym_v13_159_assays": {
@@ -1185,6 +1584,46 @@
           "multiscale_phys_blosum": 0.634
         }
       }
+    }
+  },
+  "xray_nonkinase_13": {
+    "n_targets": 13,
+    "excluded_kinases": [
+      "ABL1",
+      "BTK",
+      "ALK",
+      "RET",
+      "KIT",
+      "MET",
+      "EGFR",
+      "SYK",
+      "CDK6"
+    ],
+    "auc_grad_deg": {
+      "n_allo": 9,
+      "n_ster": 4,
+      "auc": 0.6389,
+      "ci95": [
+        0.25,
+        1.0
+      ],
+      "cohen_d": 0.78,
+      "ge_count_50k": 11513,
+      "p_two_sided": 0.230275,
+      "p_is_floor": false
+    },
+    "auc_std_deg": {
+      "n_allo": 9,
+      "n_ster": 4,
+      "auc": 0.5278,
+      "ci95": [
+        0.1389,
+        0.9167
+      ],
+      "cohen_d": 0.493,
+      "ge_count_50k": 22089,
+      "p_two_sided": 0.441791,
+      "p_is_floor": false
     }
   }
 }

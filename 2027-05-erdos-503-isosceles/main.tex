@@ -271,6 +271,9 @@ Lean~4 theorem & Mathematical statement \\
 {\sloppy
 All 65 public theorems and lemmas in \lean{Erdos503Isosceles.lean} are completely unconditional. Alongside our self-contained proof of Blokhuis's $\binom{n+2}{2}$ bound and the closed equalities $\iso(6) = 28$ and $\iso(8) = 45$, upstream \lean{google-deepmind/\allowbreak formal-conjectures} linked independent Palomar-verified Lean~4 formalizations of Kelly's $\R^2$ bound, Croft's $\R^3$ bound, and Blokhuis's bound via merged PR~\#8629~\cite{FormalConjecturesPR8629}; determining the exact value of $\iso(n)$ in general dimensions $n \ge 9$ remains open. All artifacts (\lean{Erdos503Isosceles.lean}, \lean{lean-toolchain}, \lean{lakefile.toml}, pinned \lean{lake-manifest.json}, and \lean{LEAN\us AXIOMS.txt}) are archived at \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} under \lean{2027-05-erdos-503-isosceles/} (the \texttt{2027-} directory prefix is an archive series identifier rather than a publication date).\par}
 
+\section*{Acknowledgments and AI-Use Disclosure}
+Human author Drew Garman directed the research strategy, mathematical formulation, formalization audit, and open public release. AI research and coding assistants aided with Lean~4 tactic scaffolding, proof refactoring, and manuscript preparation. Every mathematical claim and theorem is independently kernel-checked by Lean~4.33.1 (\lean{0 sorry}, \lean{0 native\us decide}, standard axioms only, archived in \lean{LEAN\us AXIOMS.txt}).
+
 {\raggedright
 \begin{thebibliography}{9}
 \bibitem{Kelly1947}

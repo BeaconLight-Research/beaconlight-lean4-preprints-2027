@@ -175,7 +175,7 @@ def run_fast_verification(D):
     assert abs(auc_pros - 0.7889) < 1e-3
     assert abs(auc_pool - 0.8864) < 1e-3
 
-    # 3. Verify 22 experimental RCSB X-ray structures & n_hotspots>=3 sensitivity
+    # 3. Verify 22 experimental RCSB X-ray structures, n_hotspots>=3, & non-kinase (n=13) sensitivity
     x22 = D["xray_22_structures"]
     assert len(x22) == 22
     auc_x = mann_whitney_auc(
@@ -190,10 +190,27 @@ def run_fast_verification(D):
         [r["auc_grad_deg"] for r in x18 if r["mechanism"] == "STERIC"],
     )
     assert abs(auc_x18 - 0.8375) < 1e-3
+    kinases = {"ABL1", "BTK", "ALK", "RET", "KIT", "MET", "EGFR", "PDGFRA", "SYK", "CDK6"}
+    x_nk = [r for r in x22 if r["gene"].replace("Human_", "").replace("_esc", "") not in kinases]
+    assert len(x_nk) == 13
+    auc_x_nk = mann_whitney_auc(
+        [r["auc_grad_deg"] for r in x_nk if r["mechanism"] == "ALLOSTERIC"],
+        [r["auc_grad_deg"] for r in x_nk if r["mechanism"] == "STERIC"],
+    )
+    assert abs(auc_x_nk - D["xray_nonkinase_13"]["auc_grad_deg"]["auc"]) < 1e-3
 
-    # 4. Verify non-kinase paralog-excluded pooled AUC (n=26) & BH-FDR q-value
+    # 4. Verify non-kinase paralog-excluded pooled AUC (n=26), post-hoc PARP1/TOP1 (16v20), provenance, & BH-FDR
     af_sum = D["alphafold_36_summary"]
     assert abs(af_sum["pooled_nonkinase_26_grad_r"]["auc"] - 0.8639) < 1e-3
+    auc_parp_top = mann_whitney_auc(
+        [r["auc_grad_r"] for r in t36 if r["mechanism"] == "ALLOSTERIC" or r["gene"] in ("Human_PARP1", "Human_TOP1")],
+        [r["auc_grad_r"] for r in t36 if r["mechanism"] == "STERIC" and r["gene"] not in ("Human_PARP1", "Human_TOP1")],
+    )
+    assert abs(auc_parp_top - af_sum["pooled_36_parp1_top1_posthoc_grad_r"]["auc"]) < 1e-3
+    for r in t36:
+        assert r.get("afdb_version") == "v4" and r.get("afdb_url", "").startswith("https://alphafold.ebi.ac.uk/")
+        assert r.get("provenance")
+    assert sum(1 for r in t36 if isinstance(r.get("hotspots_matched"), list)) == 22
     assert D["xray_22_summary"]["auc_grad_deg"]["bh_fdr_q"] < 0.05
 
     # 5. Verify full 159-assay ProteinGym v1.3 benchmark (413,106 single mutants)
@@ -205,15 +222,16 @@ def run_fast_verification(D):
     print(
         f"PASS: Drug-Escape Law v2.1 verified | "
         f"AF Disc={auc_disc:.4f} Pros={auc_pros:.4f} Pool={auc_pool:.4f} "
-        f"NonKinase={af_sum['pooled_nonkinase_26_grad_r']['auc']:.4f} | "
+        f"NonKinase={af_sum['pooled_nonkinase_26_grad_r']['auc']:.4f} "
+        f"PARP1/TOP1={auc_parp_top:.4f} | "
         f"XRay22={auc_x:.4f} (q={D['xray_22_summary']['auc_grad_deg']['bh_fdr_q']:.4f}) "
-        f"HS>=3={auc_x18:.4f} | "
+        f"HS>=3={auc_x18:.4f} XRayNK13={auc_x_nk:.4f} | "
         f"PG159 deg14+B62={pg['overall_macro_spearman']['deg_14A_blosum']:.4f} "
         f"vs grad_r={pg['overall_macro_spearman']['grad_r']:.4f}"
     )
 
 
-def run_rcsb_verification(D, tol=1e-3, cache_dir=None):
+def run_rcsb_verification(D, tol=5e-5, cache_dir=None):
     try:
         import numpy  # noqa: F401
     except ImportError:
