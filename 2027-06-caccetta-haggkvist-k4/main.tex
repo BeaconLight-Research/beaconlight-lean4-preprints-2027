@@ -481,6 +481,12 @@ All four exact-integer certificates, standalone zero-float verifiers (\code{veri
 \small\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
 \end{center}
 
+\section*{Limits and Scope}
+Because this proof operates at flag-algebra order $N = 6$, the certified bound $\alpha = 1047/4000 = 0.26175$ sits near the numerical order-$6$ SDP threshold ($\alpha_6^* \in [0.26087, 0.26175]$). Closing the remaining $0.01175$ excess toward the conjectured threshold $1/4 = 0.25000$ will require higher-order flag algebras ($N \ge 7$), symmetry-reduced block diagonalization, or structural reductions beyond $6$-vertex densities. Moreover, verification here is dual zero-float (AST-audited Python standard library and C++17/GMP under ASan/UBSan) rather than a kernel-checked Lean~4 formalization, though the exact-integer witness is directly Lean-ready.
+
+\section*{Acknowledgments and AI-Use Disclosure}
+Human author Drew Garman directed the research strategy, mathematical formulation, exact verification audit, and public release. AI research and coding assistants aided with SDP formulation scripts, exact-arithmetic verifier engineering, and manuscript drafting. All mathematical claims and all $6{,}003/6{,}003$ exact host slacks (and $303/303$ at $N = 5$) are independently verified by both standalone zero-float verifiers listed in Table~\ref{tab:sha}.
+
 {\small
 \begin{thebibliography}{9}\setlength{\itemsep}{2pt}
 

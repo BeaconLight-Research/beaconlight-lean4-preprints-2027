@@ -365,6 +365,12 @@ All formalizations, specifications, and independent replay scripts are archived 
 \end{center}
 The bundle contains both complete zero-dependency Lean~4.36.0 packages (\lean{lean-pg23/} and \lean{lean-ag23/}, each pinning \lean{lean-toolchain}, \lean{lakefile.toml}, and \lean{lake-manifest.json}), the unified standalone specification \lean{Spec.lean}, the verification driver \lean{verify\us nanoda.sh}, and the independent replay scripts (\lean{verify\us plane\us indices.py}, \lean{plane\us split\us indices.txt}, \lean{plane-templates.txt}, \lean{plane\us refinements.cpp}, \lean{color13.hpp}, and \lean{verify\us ag23.py}). Upstream commits are also archived in~\cite{GarmanPG23Lean,GarmanAG23Lean}. From either \lean{lean-pg23/} or \lean{lean-ag23/} with Lean~4.36.0 installed, running \lean{lake clean \&\& lake build} reproduces the full 26-job kernel build with warnings treated as errors and prints \lean{\#print axioms} for all $17$ public theorems of that package.
 
+\section*{Limits and Scope}
+This work determines the exact chromatic index for every binary intact/all-pairs line refinement of $\PG(2,3)$ ($8{,}192$ masks) and $\AG(2,3)$ ($4{,}096$ masks). It does not treat partial line refinements (splitting a line into a proper subset of pairs and sub-edges), general non-plane linear hypergraphs on $9$ or $13$ vertices, or higher-order projective and affine planes $\PG(2,q)$ and $\AG(2,q)$ for $q \ge 4$. Extending exact orbit-level certification to $q \ge 4$ remains open, as both the number of labeled masks ($2^{q^2+q+1}$) and the matching-capacity certificate complexity grow rapidly with $q$.
+
+\section*{Acknowledgments and AI-Use Disclosure}
+Human author Drew Garman directed the research strategy, mathematical formulation, formalization audit, and open public release. AI research and coding assistants aided with Lean~4 proof engineering, integer edge-weight certificate search, independent replay scripts, and manuscript preparation. All $34/34$ public theorems across \lean{Erdos19} and \lean{Erdos19AG23} are independently kernel-checked in zero-dependency Lean~4.36.0 (\texttt{0 sorry}, \texttt{0 admit}, \texttt{0 native\us decide}, standard kernel axioms only), matched against \lean{Spec.lean}, and checked via \lean{verify\us nanoda.sh} alongside the independent Python and C++ replay scripts.
+
 {\small
 \begin{thebibliography}{9}
 \setlength{\itemsep}{2pt}

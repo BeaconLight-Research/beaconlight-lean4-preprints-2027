@@ -957,6 +957,9 @@ under the exact paths:
 \path{2027-05-borsuk-distlap-polytopes/lakefile.toml}, and
 \path{2027-05-borsuk-distlap-polytopes/lake-manifest.json}.\par}
 
+\section*{Acknowledgments and AI-Use Disclosure}
+Human author Drew Garman directed the research strategy, mathematical formulation, exact verification audit, and open public release. AI research and coding assistants aided with symbolic verification scripts, Lean~4 arithmetic certificate scaffolding, and manuscript preparation. All computations---including the near-Jung rational certificates, the exhaustive $\chi>5$ check for $2_{21}$, all six polytope distance-Laplacian spectra, and the branching-tree witness---are replayed by \texttt{verify\_polytope\_spectra.py}, and all $71/71$ public declarations across \texttt{BorsukDistLap.lean}, \texttt{BorsukPolytopesRound6.lean}, and \texttt{BorsukGossetE7E8.lean} are independently kernel-checked in Lean~4.33.1 (\texttt{0 sorry}, \texttt{0 native\_decide}, standard kernel axioms only).
+
 \begin{thebibliography}{10}
 \raggedright
 \bibitem{aalipour} G. Aalipour, A. Abiad, Z. Berikkyzy,

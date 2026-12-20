@@ -420,6 +420,12 @@ Running \code{python3 certify\us grassmannian.py} reproduces all twenty-six cert
 \paragraph{Competing Interests.}
 The author declares no competing financial or personal interests.
 
+\section*{Limits and Scope}
+Our algebraic sweep covers eight structured real line-packing families across $d \in [4, 32]$ against Sloane's frozen 1997 table (\texttt{grassTab.html}), with every Group~A entry explicitly calibrated against Henry Cohn's active successor table (\url{https://cohn.mit.edu/grassmannian/}, verified December~2026). Among the fifteen Group~A cells, only $(16, 31)$ ($D = 28/29$) is a strict new live-table record; thirteen match classical entries already tabulated by Cohn, and $(16, 35)$ is superseded in Cohn's live table by B.~Meadows (2026). The eleven Group~B cells ($N = 2^{d-2}$, even $d \in [12, 32]$) strictly improve the historical \texttt{[CHS96] Hemicube} baseline and lie beyond Cohn's tabulated $N$ range, but are not claimed to be globally optimal (only $(15, 36)$ attains the Welch bound). Verification is zero-float symbolic and exact-integer in Python/SymPy (\code{certify\us grassmannian.py}) rather than a kernel-checked Lean~4 formalization.
+
+\section*{Acknowledgments and AI-Use Disclosure}
+Human author Drew Garman directed the research strategy, algebraic sweep design, live-table calibration, exact verification audit, and open public release. AI research and coding assistants aided with symbolic Gram-matrix verification scripts, combinatorial sweep tooling, and manuscript preparation. All twenty-six certified packings, the sharp $d = 12$ hemicube threshold, and all spectral and overlap invariants are independently verified without floating-point arithmetic by \code{certify\us grassmannian.py}.
+
 {\small
 \begin{thebibliography}{10}
 \setlength{\itemsep}{2pt}

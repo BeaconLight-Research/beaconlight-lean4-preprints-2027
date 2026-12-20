@@ -1071,6 +1071,9 @@ Averaging over $2$-seed switched sets $U = B_2(u,v) = N_X(v) \cup (Y \setminus N
 \emph{$2$-seed Max-Cut optimality (\texttt{mc2}):} since $(X,Y)$ is a maximum cut, the bipartition $(U, V \setminus U)$ has internal edge density at least $q+j$, i.e., $r_U + r_D - 2(q+j) \ge 0$, which multiplied by every $1$-vertex extension on $K_2$, $E_2$, \texttt{SW1}, and \texttt{SW2} seeds gives exact degree-$5$ inequalities.
 \end{enumerate}
 
+\section*{Limits and Scope}
+Theorem~1 establishes the universal sparse-half bound $\beta(G) \le 241/10000 = 0.024100$ for all finite simple triangle-free graphs conditional on the Balogh--Clemen--Lidick\'y maximum-cut budgets~\cite[Theorem~2]{BCL} (which enter the dense-branch threshold $q + j \le 1/25$ for $m \ge 3197/20000$ and the general-branch cap $q + j \le 2/47$); closing the remaining gap to the conjectured sharp constant $1/50 = 0.020000$ remains open. All standalone elementary bounds, rational Cholesky certificates, and Lean~4.36.0 parameter theorems are verified unconditionally in exact arithmetic, while full end-to-end replay of the $64$-slice Round~11 archive requires the $115.17\,\mathrm{MiB}$ SHA-256-pinned slice checkpoint directory.
+
 \begin{thebibliography}{13}
 \bibitem{Erdos} P.~Erd\H{o}s, Problems and results in graph theory and
 combinatorial analysis, \emph{Congressus Numerantium} XV (1976), 169--192.

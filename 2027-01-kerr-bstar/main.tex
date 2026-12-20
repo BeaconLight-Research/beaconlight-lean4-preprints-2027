@@ -910,12 +910,18 @@ repository:
 Path: \texttt{pillars/01-kerr-spin2-bstar/verification/}\\
 Commit: \texttt{86625c6524585074f5d77c1b6cf0b437450bf30f}
 \end{center}
-This manuscript and its build sources are archived in the public preprint
+This manuscript, its build sources, and the standalone symbolic/rational verifier (\texttt{verify\_kerr\_bstar.py}) are archived in the public preprint
 repository:
 \begin{center}
 \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}\\
 Path: \texttt{2027-01-kerr-bstar/}
 \end{center}
+
+\section*{Limits and Scope}
+This work establishes a rigorous rational enclosure and sector/window localization for the real-frequency spin-$2$ Kerr Teukolsky--Starobinsky floor $b_*$ across all subextremal parameters $|a| < M$, $\omega \in \mathbb{R}$, and angular modes $\ell \ge \max(2,|m|)$, conditional on the standard self-adjoint Sturm--Liouville realization interface (\texttt{AngularSpectrum}, proved analytically in Proposition~\ref{prop:realization}). Optimizing $\Ctwo$ over real frequencies proves neither quasinormal mode stability nor a bound on superradiant amplification, and uniformity in separation parameters on a fixed subextremal background is distinct from uniformity in the extremal limit $|a|/M \to 1$.
+
+\section*{Acknowledgments and AI-Use Disclosure}
+Human author Drew Garman directed the research strategy, mathematical formulation, formalization audit, and open public release. AI research and coding assistants aided with symbolic/rational verification scripting, Lean~4 tactic scaffolding, and manuscript preparation. All algebraic identities, rational bounds, and Lean~4 theorems are independently checked by the accompanying verifiers and the Lean~4.33.1 kernel.
 
 \FloatBarrier
 
