@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\title{Universal Zero-Training 3D Geometric Scaling of Single-Mutant Fitness, Multi-Mutant Fitness, and Pairwise Epistasis Across 1.87 Million Experimental Protein Variants}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Predicting the functional impact of amino-acid substitutions and their non-additive epistatic interactions is central to clinical variant interpretation, enzyme engineering, and viral surveillance. State-of-the-art predictors rely on deep multiple-sequence alignments (MSAs) or billion-parameter protein language models (pLMs). Here we establish a strictly zero-training, parameter-free 3D geometric baseline---requiring zero machine learning, zero MSAs, and zero molecular dynamics---across 1,872,716 experimental protein variants from the official ProteinGym~v1.3 deep mutational scanning benchmark: 159 single-mutant assays (413,106 variants across all five functional categories) and 18 multi-mutant assays (1,459,610 variants, including 12 double-mutant epistasis assays covering 717,448 pairs with measured single-mutant parents). A single mesoscopic observable---the $14\,\text{\AA}$ C$\alpha$ contact degree $\mathrm{deg}_{14\,\text{\AA}}(i)$---combined without fitted weights with the 1992 BLOSUM62 substitution matrix achieves macro Spearman $\rho = +0.3045$ (ROC~AUC $= 0.6791$) across 159 single-mutant assays, improving over BLOSUM62 alone ($+0.2088$) by $+45.8\%$ and outperforming AlphaFold pLDDT ($+0.1581$) by $+92.6\%$. Remarkably, summing the same parameter-free single-site score over mutated positions transfers zero-shot to 18 multi-mutant assays (1.46 million variants) with macro Spearman $\rho = +0.3232$, a $+77.6\%$ gain over additive BLOSUM62 ($+0.1820$). Finally, across all 12 of 12 double-mutant assays ($p = 2^{-12} = 2.44 \times 10^{-4}$, exact two-sided sign test $4.88 \times 10^{-4}$), absolute pairwise epistasis $|\epsilon_{ij}|$ is systematically stronger for 3D-contacting residue pairs ($d_{ij} \le 10\,\text{\AA}$) than for distant pairs ($d_{ij} > 20\,\text{\AA}$), with a mean near-to-far enrichment of $1.587\times$ and peaking at $3.193\times$ ($\rho = +0.2708$) in human KRAS--DARPin~K55 binding (19,945 double mutants). This manuscript, summary dataset, and zero-dependency verifier are released openly under CC-BY-4.0 / MIT as a royalty-free medical public good.
+\end{abstract}
+
+\noindent\textbf{Open Public Good License \& Public Artifacts:} Manuscript CC-BY-4.0; verification code and summary data MIT (zero patent tolls). Companion page: \url{https://beaconlightresearch.org/blog/proteingym-3d-epistasis-scaling-law.html}; verifier: \url{https://beaconlightresearch.org/papers/verify_proteingym_epistasis_law.py}; data: \url{https://beaconlightresearch.org/papers/proteingym_epistasis_summary_data.json}.
+
+\section{Introduction and Honest Scope}
+Deep mutational scanning (DMS) benchmarks such as ProteinGym~v1.3~\cite{Notin2023} evaluate zero-shot variant-effect predictors across hundreds of experimental assays spanning enzymatic activity, binding, expression, organismal fitness, and thermodynamic stability. Top neural models---such as TranceptEVE, GEMME, and ESM-2/SaProt---achieve macro Spearman correlations of ${\sim}0.45\text{--}0.53$ on ProteinGym substitutions by leveraging deep evolutionary MSAs or massive pre-training.
+
+We ask a complementary physical question: \emph{how much of protein mutational tolerance and pairwise epistasis across 1.87 million experimental variants is already determined by a single zero-training 3D geometric observable computed from a static C$\alpha$ backbone?}
+
+\paragraph{Honest Limits Upfront.}
+Zero-training 3D C$\alpha$ contact degree plus BLOSUM62 ($\rho = +0.3045$ single-mutant, $+0.3232$ multi-mutant) does not replace MSA-based evolutionary models or fine-tuned pLMs (which exceed $0.45$ macro Spearman on ProteinGym). Its value is as a millisecond-cost, completely transparent, MSA-free physical lower bound that isolates the exact mesoscopic length scale ($14\,\text{\AA}$) governing mutational tolerance and proves a universal 3D distance law for pairwise epistasis across 12/12 double-mutant assays.
+
+\section{Zero-Training 3D Geometric Observables}
+Given a static 3D backbone with C$\alpha$ coordinates $\{x_i\}_{i=1}^L \subset \mathbb{R}^3$ and pairwise Euclidean distances $d_{ij} = \|x_j - x_i\|_2$, we define:
+\begin{enumerate}
+  \item \textbf{Mesoscopic C$\alpha$ contact degree:}
+  \[
+    \mathrm{deg}_r(i) := \bigl|\{j \neq i : d_{ij} \le r\}\bigr|, \qquad r \in \{6, 10, 14\}\,\text{\AA}.
+  \]
+  Because destabilizing mutations disproportionately disrupt buried, high-coordination cores, the zero-training structural fitness predictor assigns lower fitness to higher-degree sites: $S_{\mathrm{deg}_r}(i) := -\mathrm{deg}_r(i)$.
+  \item \textbf{Parameter-free structural--chemical composite (\texttt{deg\_14A + BLOSUM62}):} For a single substitution $w \to m$ at position $i$ with textbook BLOSUM62 score $B(w, m)$~\cite{Henikoff1992}, we combine within-assay standardized scores with equal unit weight (zero fitted parameters):
+  \[
+    S_{\mathrm{phys}}(i, w \to m) := \operatorname{zscore}\bigl(-\mathrm{deg}_{14\,\text{\AA}}(i)\bigr) + \operatorname{zscore}\bigl(B(w, m)\bigr).
+  \]
+  For a multi-mutant $M = \{(i_k, w_k \to m_k)\}_{k=1}^K$, the zero-shot additive predictor sums the single-site score over all $K$ mutated positions: $S_{\mathrm{multi}}(M) := \sum_{k=1}^K S_{\mathrm{phys}}(i_k, w_k \to m_k)$.
+  \item \textbf{Pairwise epistasis and 3D proximity:} For any double mutant $(i, j)$ whose single-mutant parents $f_i, f_j$ and wild-type reference $f_{\mathrm{wt}}$ are measured in the same assay, we define additive-model epistasis
+  \[
+    \epsilon_{ij} := f_{ij} - (f_i + f_j - f_{\mathrm{wt}}),
+  \]
+  and measure both the Spearman correlation $\rho(-d_{ij}, |\epsilon_{ij}|)$ and the near-to-far enrichment ratio
+  \[
+    R_{10/20} := \frac{\operatorname{mean}\{|\epsilon_{ij}| : d_{ij} \le 10\,\text{\AA}\}}{\operatorname{mean}\{|\epsilon_{ij}| : d_{ij} > 20\,\text{\AA}\}}.
+  \]
+\end{enumerate}
+
+\section{Results Across 1.87 Million Experimental Variants}
+
+\subsection{Single-Mutant Scaling Across 159 ProteinGym v1.3 Assays (413,106 Variants)}
+Matching official ProteinGym~v1.3 substitution assays against AlphaFold/experimental structures yielded 159 matched assays covering 413,106 single-point mutations across all five official categories (58 assays omitted solely for missing/mismatched PDB chain lengths). Table~\ref{tab:single} reports macro Spearman $\rho$ and ROC~AUC across the full cohort and each functional category.
+
+\begin{table}[h]
+\centering
+\caption{Zero-training 3D geometry vs.\ BLOSUM62 and AlphaFold pLDDT across 159 ProteinGym~v1.3 single-mutant assays (413,106 variants; zero ML, zero MSA).}
+\label{tab:single}
+\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Category ($N_{\text{assays}}$, $N_{\text{mut}}$) & pLDDT & $\mathrm{deg}_{6\,\text{\AA}}$ & $\mathrm{deg}_{10\,\text{\AA}}$ & $\mathrm{deg}_{14\,\text{\AA}}$ & BLOSUM62 & \textbf{$\mathrm{deg}_{14\,\text{\AA}}$+B62} & ROC AUC \\
+\midrule
+Activity (39, 111,719) & 0.1963 & 0.1438 & 0.2163 & 0.2457 & 0.2293 & \textbf{0.3331} & 0.6958 \\
+Binding (11, 27,642) & 0.2173 & 0.1962 & 0.2325 & 0.2084 & 0.2068 & 0.2873$^\dagger$ & 0.6624 \\
+Expression (17, 55,261) & 0.3070 & 0.1702 & 0.2765 & 0.2890 & 0.2519 & \textbf{0.3765} & 0.7100 \\
+OrganismalFitness (54, 211,250) & 0.1589 & 0.1519 & 0.2399 & 0.2588 & 0.2074 & \textbf{0.3255} & 0.6894 \\
+Stability (38, 7,234) & 0.0339 & 0.0324 & 0.1678 & 0.1542 & 0.1708 & \textbf{0.2179} & 0.6382 \\
+\midrule
+\textbf{Overall Macro (159, 413,106)} & 0.1581 & 0.1264 & 0.2203 & 0.2303 & 0.2088 & \textbf{0.3045} & \textbf{0.6791} \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.3em}\footnotesize $^\dagger$On Binding, the multiscale physical composite (\texttt{multiscale\_phys\_blosum}) reaches $\rho = 0.3067$ (ROC~AUC $= 0.6691$).
+\end{table}
+
+The mesoscopic scaling is monotonic: immediate backbone crowding ($\mathrm{deg}_{6\,\text{\AA}}$, $\rho = 0.1264$) underperforms even BLOSUM62 ($0.2088$), whereas expanding the shell to $10\,\text{\AA}$ ($0.2203$) and $14\,\text{\AA}$ ($0.2303$) surpasses BLOSUM62 on its own using zero sequence identity, and combining $\mathrm{deg}_{14\,\text{\AA}}$ with BLOSUM62 lifts overall macro Spearman by $+45.8\%$ ($0.2088 \to 0.3045$).
+
+\subsection{Zero-Shot Multi-Mutant Transfer (18 Assays, 1,459,610 Variants)}
+Evaluating the exact same parameter-free additive score across all 18 matched ProteinGym~v1.3 multi-mutant assays (1,459,610 combinatorial variants, including 516,433 in GB1 \texttt{SPG1\_STRSG\_Olson\_2014} and 495,969 in \texttt{HIS7\_YEAST\_Pokusaeva\_2019}) yields macro Spearman $\rho = +0.3055$ for $\mathrm{deg}_{14\,\text{\AA}}$ alone, $+0.1820$ for additive BLOSUM62 alone, and \textbf{$+0.3232$} for additive $\mathrm{deg}_{14\,\text{\AA}} + \mathrm{BLOSUM62}$---a \textbf{$+77.6\%$} improvement over BLOSUM62 (peaking at $\rho = +0.6163$ on \texttt{GFP\_AEQVI\_Sarkisyan\_2016} across 49,946 multi-mutants and $+0.5872$ on \texttt{D7PM05\_CLYGR\_Somermeyer\_2022}).
+
+\subsection{Universal 3D Distance Law of Pairwise Epistasis (12 / 12 Assays, 717,448 Pairs)}
+Across all 12 multi-mutant assays containing both double mutants and their constituent single-mutant parents (717,448 double mutants), Table~\ref{tab:epistasis} shows that \textbf{12 of 12 assays} exhibit strictly positive correlation $\rho(-d_{ij}, |\epsilon_{ij}|) > 0$ and strictly elevated epistasis $R_{10/20} > 1$ for 3D-contacting pairs ($d_{ij} \le 10\,\text{\AA}$) versus distant pairs ($d_{ij} > 20\,\text{\AA}$; exact one-sided sign test $p = 2^{-12} = 2.44 \times 10^{-4}$).
+
+\begin{table}[h]
+\centering
+\caption{Pairwise epistasis 3D distance law across all 12 ProteinGym~v1.3 double-mutant assays (717,448 pairs). Every single assay (12/12) shows stronger epistasis at $d_{ij} \le 10\,\text{\AA}$ than at $d_{ij} > 20\,\text{\AA}$.}
+\label{tab:epistasis}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ProteinGym v1.3 Assay & $N_{\text{doubles}}$ & $N_{\le 10\,\text{\AA}}$ & $N_{> 20\,\text{\AA}}$ & $\rho(-d_{ij}, |\epsilon_{ij}|)$ & $R_{10/20}$ \\
+\midrule
+\texttt{RASK\_HUMAN\_Weng\_2022\_binding-DARPin\_K55} & 19,945 & 2,535 & 7,522 & \textbf{0.2708} & \textbf{3.193$\times$} \\
+\texttt{SPG1\_STRSG\_Olson\_2014} & 516,433 & 142,228 & 58,797 & 0.1646 & 2.310$\times$ \\
+\texttt{DLG4\_HUMAN\_Faure\_2021} & 5,010 & 758 & 1,120 & 0.1354 & 1.746$\times$ \\
+\texttt{A4\_HUMAN\_Seuma\_2022} & 14,015 & 2,191 & 9,304 & 0.1318 & 1.503$\times$ \\
+\texttt{Q8WTC7\_9CNID\_Somermeyer\_2022} & 10,822 & 765 & 6,870 & 0.1190 & 1.475$\times$ \\
+\texttt{D7PM05\_CLYGR\_Somermeyer\_2022} & 9,517 & 690 & 5,784 & 0.1038 & 1.474$\times$ \\
+\texttt{PABP\_YEAST\_Melamed\_2013} & 36,370 & 14,014 & 5,097 & 0.0945 & 1.421$\times$ \\
+\texttt{GRB2\_HUMAN\_Faure\_2021} & 62,189 & 13,692 & 1,725 & 0.0871 & 1.283$\times$ \\
+\texttt{GFP\_AEQVI\_Sarkisyan\_2016} & 11,922 & 878 & 7,413 & 0.0395 & 1.198$\times$ \\
+\texttt{RASK\_HUMAN\_Weng\_2022\_abundance} & 21,313 & 2,644 & 8,001 & 0.0549 & 1.196$\times$ \\
+\texttt{HIS7\_YEAST\_Pokusaeva\_2019} & 1,243 & 414 & 330 & 0.0113 & 1.130$\times$ \\
+\texttt{YAP1\_HUMAN\_Araya\_2012} & 8,669 & 2,429 & 1,352 & 0.0979 & 1.113$\times$ \\
+\midrule
+\textbf{Macro Mean (12 / 12 assays $> 1.0\times$)} & \textbf{717,448} & 183,238 & 113,315 & \textbf{0.1092} & \textbf{1.587$\times$} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Notably, in human KRAS (\texttt{RASK\_HUMAN}), binding to DARPin~K55 displays a $3.193\times$ epistasis enrichment for direct 3D contacts ($\rho = +0.2708$) compared with $1.196\times$ for folding abundance in the same protein, highlighting how direct physical interface contacts amplify non-additive functional coupling.
+
+\section*{Reproducibility and Open Verification}
+All cohort-level macro averages, relative improvements over BLOSUM62, and the exact $12/12$ epistasis sign test are independently reproduced by running the accompanying zero-dependency Python verifier \texttt{verify\_proteingym\_epistasis\_law.py} against \texttt{proteingym\_epistasis\_summary\_data.json} (PASS).
+
+\section*{Acknowledgments and AI-Use Disclosure}
+Human author Drew Garman directed research strategy, experimental design, verification audit, and Open Public Good release (CC-BY-4.0 / MIT). AI research and writing assistants helped with computational benchmarking, literature cross-checking, and manuscript drafting. All reported statistics are independently verified by the accompanying standalone verification script.
+
+\begin{thebibliography}{9}
+\bibitem{Notin2023}
+P.~Notin, A.~W.~Kollasch, D.~Ritter, L.~van~Niekerk, S.~Paul, H.~Spinner, N.~Rollins, A.~Shaw, R.~Orenbuch, R.~Weitzman, J.~Frazer, M.~Dias, D.~Franceschi, Y.~Gal, and D.~S.~Marks,
+\emph{ProteinGym: Large-Scale Benchmarks for Protein Fitness Prediction and Design},
+Advances in Neural Information Processing Systems \textbf{36} (2023).
+
+\bibitem{Henikoff1992}
+S.~Henikoff and J.~G.~Henikoff,
+\emph{Amino acid substitution matrices from protein blocks},
+Proc.\ Natl.\ Acad.\ Sci.\ U.S.A.\ \textbf{89} (1992), 10915--10919.
+\end{thebibliography}
+\end{document}

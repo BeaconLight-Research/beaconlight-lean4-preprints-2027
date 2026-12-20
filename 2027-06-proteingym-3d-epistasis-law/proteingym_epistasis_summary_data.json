@@ -1,0 +1,436 @@
+{
+  "license": "MIT (Open Public Good)",
+  "single_mutant": {
+    "assays_evaluated": 159,
+    "total_single_mutants": 413106,
+    "overall_macro_spearman": {
+      "plddt": 0.1581,
+      "deg_6A": 0.1264,
+      "deg_10A": 0.2203,
+      "deg_14A": 0.2303,
+      "shell_curv": 0.196,
+      "deg_lr": 0.19,
+      "iso_core": 0.1719,
+      "grad_r": 0.0269,
+      "blosum62": 0.2088,
+      "deg_10A_blosum": 0.2957,
+      "deg_14A_blosum": 0.3045,
+      "multiscale_phys_blosum": 0.2826
+    },
+    "overall_macro_roc_auc": {
+      "plddt": 0.5874,
+      "deg_6A": 0.5785,
+      "deg_10A": 0.6295,
+      "deg_14A": 0.6385,
+      "shell_curv": 0.6156,
+      "deg_lr": 0.6097,
+      "iso_core": 0.6109,
+      "grad_r": 0.518,
+      "blosum62": 0.6161,
+      "deg_10A_blosum": 0.6731,
+      "deg_14A_blosum": 0.6791,
+      "multiscale_phys_blosum": 0.6691
+    },
+    "by_official_category": {
+      "Activity": {
+        "n_assays": 39,
+        "n_mutants": 111719,
+        "mean_spearman": {
+          "plddt": 0.1963,
+          "deg_6A": 0.1438,
+          "deg_10A": 0.2163,
+          "deg_14A": 0.2457,
+          "shell_curv": 0.2274,
+          "deg_lr": 0.1917,
+          "iso_core": 0.1801,
+          "grad_r": 0.0069,
+          "blosum62": 0.2293,
+          "deg_10A_blosum": 0.3122,
+          "deg_14A_blosum": 0.3331,
+          "multiscale_phys_blosum": 0.2936
+        },
+        "mean_roc_auc": {
+          "plddt": 0.6018,
+          "deg_6A": 0.5815,
+          "deg_10A": 0.6283,
+          "deg_14A": 0.6436,
+          "shell_curv": 0.6324,
+          "deg_lr": 0.6047,
+          "iso_core": 0.6156,
+          "grad_r": 0.4986,
+          "blosum62": 0.6332,
+          "deg_10A_blosum": 0.6849,
+          "deg_14A_blosum": 0.6958,
+          "multiscale_phys_blosum": 0.6753
+        }
+      },
+      "Binding": {
+        "n_assays": 11,
+        "n_mutants": 27642,
+        "mean_spearman": {
+          "plddt": 0.2173,
+          "deg_6A": 0.1962,
+          "deg_10A": 0.2325,
+          "deg_14A": 0.2084,
+          "shell_curv": 0.1576,
+          "deg_lr": 0.2031,
+          "iso_core": 0.254,
+          "grad_r": -0.054,
+          "blosum62": 0.2068,
+          "deg_10A_blosum": 0.3063,
+          "deg_14A_blosum": 0.2873,
+          "multiscale_phys_blosum": 0.3067
+        },
+        "mean_roc_auc": {
+          "plddt": 0.6141,
+          "deg_6A": 0.5894,
+          "deg_10A": 0.6269,
+          "deg_14A": 0.6157,
+          "shell_curv": 0.5876,
+          "deg_lr": 0.6122,
+          "iso_core": 0.6326,
+          "grad_r": 0.4781,
+          "blosum62": 0.618,
+          "deg_10A_blosum": 0.675,
+          "deg_14A_blosum": 0.6624,
+          "multiscale_phys_blosum": 0.6691
+        }
+      },
+      "Expression": {
+        "n_assays": 17,
+        "n_mutants": 55261,
+        "mean_spearman": {
+          "plddt": 0.307,
+          "deg_6A": 0.1702,
+          "deg_10A": 0.2765,
+          "deg_14A": 0.289,
+          "shell_curv": 0.2402,
+          "deg_lr": 0.2326,
+          "iso_core": 0.2047,
+          "grad_r": -0.0164,
+          "blosum62": 0.2519,
+          "deg_10A_blosum": 0.3682,
+          "deg_14A_blosum": 0.3765,
+          "multiscale_phys_blosum": 0.3523
+        },
+        "mean_roc_auc": {
+          "plddt": 0.6711,
+          "deg_6A": 0.598,
+          "deg_10A": 0.6581,
+          "deg_14A": 0.6594,
+          "shell_curv": 0.6319,
+          "deg_lr": 0.6243,
+          "iso_core": 0.6185,
+          "grad_r": 0.4776,
+          "blosum62": 0.6379,
+          "deg_10A_blosum": 0.7088,
+          "deg_14A_blosum": 0.71,
+          "multiscale_phys_blosum": 0.7005
+        }
+      },
+      "OrganismalFitness": {
+        "n_assays": 54,
+        "n_mutants": 211250,
+        "mean_spearman": {
+          "plddt": 0.1589,
+          "deg_6A": 0.1519,
+          "deg_10A": 0.2399,
+          "deg_14A": 0.2588,
+          "shell_curv": 0.2441,
+          "deg_lr": 0.2339,
+          "iso_core": 0.2137,
+          "grad_r": 0.0173,
+          "blosum62": 0.2074,
+          "deg_10A_blosum": 0.3122,
+          "deg_14A_blosum": 0.3255,
+          "multiscale_phys_blosum": 0.306
+        },
+        "mean_roc_auc": {
+          "plddt": 0.5898,
+          "deg_6A": 0.5815,
+          "deg_10A": 0.6405,
+          "deg_14A": 0.6504,
+          "shell_curv": 0.6378,
+          "deg_lr": 0.6325,
+          "iso_core": 0.6264,
+          "grad_r": 0.5028,
+          "blosum62": 0.6198,
+          "deg_10A_blosum": 0.6833,
+          "deg_14A_blosum": 0.6894,
+          "multiscale_phys_blosum": 0.6793
+        }
+      },
+      "Stability": {
+        "n_assays": 38,
+        "n_mutants": 7234,
+        "mean_spearman": {
+          "plddt": 0.0339,
+          "deg_6A": 0.0324,
+          "deg_10A": 0.1678,
+          "deg_14A": 0.1542,
+          "shell_curv": 0.0867,
+          "deg_lr": 0.1029,
+          "iso_core": 0.0656,
+          "grad_r": 0.1037,
+          "blosum62": 0.1708,
+          "deg_10A_blosum": 0.2199,
+          "deg_14A_blosum": 0.2179,
+          "multiscale_phys_blosum": 0.1997
+        },
+        "mean_roc_auc": {
+          "plddt": 0.5242,
+          "deg_6A": 0.5594,
+          "deg_10A": 0.603,
+          "deg_14A": 0.6136,
+          "shell_curv": 0.5677,
+          "deg_lr": 0.575,
+          "iso_core": 0.5743,
+          "grad_r": 0.589,
+          "blosum62": 0.5828,
+          "deg_10A_blosum": 0.6302,
+          "deg_14A_blosum": 0.6382,
+          "multiscale_phys_blosum": 0.634
+        }
+      }
+    }
+  },
+  "multi_mutant": {
+    "assays_evaluated": 18,
+    "total_multi_mutants": 1459610,
+    "macro_spearman_deg14": 0.3055,
+    "macro_spearman_blosum62": 0.182,
+    "macro_spearman_deg14_blosum62": 0.3232,
+    "per_assay": [
+      {
+        "dms_id": "A4_HUMAN_Seuma_2022",
+        "n_multis": 14015,
+        "spearman_deg14": 0.4639,
+        "spearman_b62": 0.1617,
+        "spearman_deg14_b62": 0.4355
+      },
+      {
+        "dms_id": "D7PM05_CLYGR_Somermeyer_2022",
+        "n_multis": 23346,
+        "spearman_deg14": 0.5662,
+        "spearman_b62": 0.301,
+        "spearman_deg14_b62": 0.5872
+      },
+      {
+        "dms_id": "DLG4_HUMAN_Faure_2021",
+        "n_multis": 5696,
+        "spearman_deg14": 0.1563,
+        "spearman_b62": 0.3411,
+        "spearman_deg14_b62": 0.3885
+      },
+      {
+        "dms_id": "F7YBW8_MESOW_Ding_2023",
+        "n_multis": 7842,
+        "spearman_deg14": 0.386,
+        "spearman_b62": 0.3853,
+        "spearman_deg14_b62": 0.4283
+      },
+      {
+        "dms_id": "F7YBW8_MESOW_Aakre_2015",
+        "n_multis": 9155,
+        "spearman_deg14": 0.4252,
+        "spearman_b62": 0.3238,
+        "spearman_deg14_b62": 0.4235
+      },
+      {
+        "dms_id": "GCN4_YEAST_Staller_2018",
+        "n_multis": 2605,
+        "spearman_deg14": 0.1886,
+        "spearman_b62": 0.2391,
+        "spearman_deg14_b62": 0.2348
+      },
+      {
+        "dms_id": "GFP_AEQVI_Sarkisyan_2016",
+        "n_multis": 49946,
+        "spearman_deg14": 0.6114,
+        "spearman_b62": 0.3351,
+        "spearman_deg14_b62": 0.6163
+      },
+      {
+        "dms_id": "GRB2_HUMAN_Faure_2021",
+        "n_multis": 62332,
+        "spearman_deg14": 0.235,
+        "spearman_b62": 0.2952,
+        "spearman_deg14_b62": 0.3667
+      },
+      {
+        "dms_id": "HIS7_YEAST_Pokusaeva_2019",
+        "n_multis": 495969,
+        "spearman_deg14": 0.3652,
+        "spearman_b62": 0.1542,
+        "spearman_deg14_b62": 0.4112
+      },
+      {
+        "dms_id": "PABP_YEAST_Melamed_2013",
+        "n_multis": 36521,
+        "spearman_deg14": 0.4533,
+        "spearman_b62": 0.2466,
+        "spearman_deg14_b62": 0.5105
+      },
+      {
+        "dms_id": "Q8WTC7_9CNID_Somermeyer_2022",
+        "n_multis": 32309,
+        "spearman_deg14": 0.3752,
+        "spearman_b62": 0.1094,
+        "spearman_deg14_b62": 0.3501
+      },
+      {
+        "dms_id": "RASK_HUMAN_Weng_2022_abundance",
+        "n_multis": 21752,
+        "spearman_deg14": 0.2555,
+        "spearman_b62": 0.2632,
+        "spearman_deg14_b62": 0.3671
+      },
+      {
+        "dms_id": "RASK_HUMAN_Weng_2022_binding-DARPin_K55",
+        "n_multis": 20483,
+        "spearman_deg14": 0.2831,
+        "spearman_b62": 0.2443,
+        "spearman_deg14_b62": 0.3731
+      },
+      {
+        "dms_id": "SPG1_STRSG_Olson_2014",
+        "n_multis": 516433,
+        "spearman_deg14": 0.3652,
+        "spearman_b62": 0.1734,
+        "spearman_deg14_b62": 0.3749
+      },
+      {
+        "dms_id": "SPG1_STRSG_Wu_2016",
+        "n_multis": 149284,
+        "spearman_deg14": 0.1391,
+        "spearman_b62": 0.0738,
+        "spearman_deg14_b62": 0.1122
+      },
+      {
+        "dms_id": "THO1_YEAST_Tsuboyama_2023_2WQG",
+        "n_multis": 623,
+        "spearman_deg14": 0.1524,
+        "spearman_b62": -0.3886,
+        "spearman_deg14_b62": -0.2294
+      },
+      {
+        "dms_id": "YAP1_HUMAN_Araya_2012",
+        "n_multis": 9713,
+        "spearman_deg14": 0.2296,
+        "spearman_b62": 0.0472,
+        "spearman_deg14_b62": 0.1987
+      },
+      {
+        "dms_id": "YNZC_BACSU_Tsuboyama_2023_2JVD",
+        "n_multis": 1586,
+        "spearman_deg14": -0.1525,
+        "spearman_b62": -0.0291,
+        "spearman_deg14_b62": -0.1313
+      }
+    ]
+  },
+  "double_mutant_epistasis": {
+    "assays_evaluated": 12,
+    "total_double_mutants": 717448,
+    "mean_spearman_neg_dist": 0.1092,
+    "mean_near10A_to_far20A_ratio": 1.587,
+    "per_assay": [
+      {
+        "dms_id": "A4_HUMAN_Seuma_2022",
+        "n_doubles": 14015,
+        "n_near_10A": 2191,
+        "n_far_20A": 9304,
+        "spearman_neg_dist_vs_epistasis": 0.1318,
+        "near_to_far_epistasis_ratio": 1.503
+      },
+      {
+        "dms_id": "D7PM05_CLYGR_Somermeyer_2022",
+        "n_doubles": 9517,
+        "n_near_10A": 690,
+        "n_far_20A": 5784,
+        "spearman_neg_dist_vs_epistasis": 0.1038,
+        "near_to_far_epistasis_ratio": 1.474
+      },
+      {
+        "dms_id": "DLG4_HUMAN_Faure_2021",
+        "n_doubles": 5010,
+        "n_near_10A": 758,
+        "n_far_20A": 1120,
+        "spearman_neg_dist_vs_epistasis": 0.1354,
+        "near_to_far_epistasis_ratio": 1.746
+      },
+      {
+        "dms_id": "GFP_AEQVI_Sarkisyan_2016",
+        "n_doubles": 11922,
+        "n_near_10A": 878,
+        "n_far_20A": 7413,
+        "spearman_neg_dist_vs_epistasis": 0.0395,
+        "near_to_far_epistasis_ratio": 1.198
+      },
+      {
+        "dms_id": "GRB2_HUMAN_Faure_2021",
+        "n_doubles": 62189,
+        "n_near_10A": 13692,
+        "n_far_20A": 1725,
+        "spearman_neg_dist_vs_epistasis": 0.0871,
+        "near_to_far_epistasis_ratio": 1.283
+      },
+      {
+        "dms_id": "HIS7_YEAST_Pokusaeva_2019",
+        "n_doubles": 1243,
+        "n_near_10A": 414,
+        "n_far_20A": 330,
+        "spearman_neg_dist_vs_epistasis": 0.0113,
+        "near_to_far_epistasis_ratio": 1.13
+      },
+      {
+        "dms_id": "PABP_YEAST_Melamed_2013",
+        "n_doubles": 36370,
+        "n_near_10A": 14014,
+        "n_far_20A": 5097,
+        "spearman_neg_dist_vs_epistasis": 0.0945,
+        "near_to_far_epistasis_ratio": 1.421
+      },
+      {
+        "dms_id": "Q8WTC7_9CNID_Somermeyer_2022",
+        "n_doubles": 10822,
+        "n_near_10A": 765,
+        "n_far_20A": 6870,
+        "spearman_neg_dist_vs_epistasis": 0.119,
+        "near_to_far_epistasis_ratio": 1.475
+      },
+      {
+        "dms_id": "RASK_HUMAN_Weng_2022_abundance",
+        "n_doubles": 21313,
+        "n_near_10A": 2644,
+        "n_far_20A": 8001,
+        "spearman_neg_dist_vs_epistasis": 0.0549,
+        "near_to_far_epistasis_ratio": 1.196
+      },
+      {
+        "dms_id": "RASK_HUMAN_Weng_2022_binding-DARPin_K55",
+        "n_doubles": 19945,
+        "n_near_10A": 2535,
+        "n_far_20A": 7522,
+        "spearman_neg_dist_vs_epistasis": 0.2708,
+        "near_to_far_epistasis_ratio": 3.193
+      },
+      {
+        "dms_id": "SPG1_STRSG_Olson_2014",
+        "n_doubles": 516433,
+        "n_near_10A": 142228,
+        "n_far_20A": 58797,
+        "spearman_neg_dist_vs_epistasis": 0.1646,
+        "near_to_far_epistasis_ratio": 2.31
+      },
+      {
+        "dms_id": "YAP1_HUMAN_Araya_2012",
+        "n_doubles": 8669,
+        "n_near_10A": 2429,
+        "n_far_20A": 1352,
+        "spearman_neg_dist_vs_epistasis": 0.0979,
+        "near_to_far_epistasis_ratio": 1.113
+      }
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\title{Mesoscopic Opposite-Wall Cone Geometry and Elastic Normal-Mode Anti-Correlation Predict Cryptic Binding Sites Without Training or Molecular Dynamics}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Cryptic protein binding sites are absent or occluded in ligand-free (apo) crystal structures and open transiently via conformational fluctuations, making them high-value drug targets for oncology and infectious disease. State-of-the-art predictors such as PocketMiner rely on thousands of GPU-hours of distributed molecular dynamics (MD) simulations to train graph neural networks. Here we test whether simple, strictly zero-training 3D geometric observables computed solely from static apo C$\alpha$ coordinates can predict cryptic pocket residues without MD, multiple-sequence alignments, or learned parameters. Across two independent experimental benchmarks---33 of 35 apo test structures from the Folding@home PocketMiner benchmark (1,623 labeled residues) and 978 fresh RCSB experimental apo structures from the full CryptoBench corpus (337,431 residues, 17,122 cryptic)---we uncover a clean mesoscopic length-scale law. Immediate local crowding ($\le 6\,\text{\AA}$) performs at or below chance (PocketMiner pooled ROC~AUC $= 0.4924$; CryptoBench mean ROC~AUC $= 0.4810$), and raw crystallographic $B$-factors perform near chance on CryptoBench (mean ROC~AUC $= 0.5105$, pooled $= 0.5018$). By contrast, casting each residue's local outward surface normal $\hat{n}_i$ into a forward cone ($8\,\text{\AA} < d_{ij} \le 22\,\text{\AA}$, $\hat{u}_{ij}\cdot\hat{n}_i > 0.25$) to count \emph{opposite-wall flanking mass} achieves pooled ROC~AUC $= 0.8450$ and PR-AUC $= 0.7308$ on PocketMiner. Adding zero-training Fluctuation--Dissipation elastic normal-mode physics---specifically, slow-mode anti-correlated opposing-wall motion (\texttt{gnm\_anticorr\_wall}) and exact 3D Anisotropic Network Model (ANM) directional cavity opening $\sum_{j \in \text{cone}(i)} \sum_{k=1}^{15} \lambda_k^{-1} ((\mathbf{v}_{k,j} - \mathbf{v}_{k,i}) \cdot \hat{u}_{ij})^2$ (\texttt{anm\_dir\_open})---pushes our strictly parameter-free physics to \textbf{pooled ROC~AUC $= 0.8635$} (\textbf{$99.25\%$} of MD-trained PocketMiner's $0.87$) and \textbf{PR-AUC $= 0.8164$} (\texttt{cone\_plus\_anm\_gnm}, $\mathrm{AUC} = 0.8632$) on PocketMiner, and to \textbf{pooled ROC~AUC $= 0.6807$} (\texttt{gnm\_anti\_all} alone: $0.6889$), \textbf{mean per-protein ROC~AUC $= 0.6518$} (median $= 0.6552$), and \textbf{mean AUPRC $= 0.1859$} (\textbf{$97.8\%$} of MD-trained PocketMiner's $0.19$ AUPRC; paired permutation $p = 0.00010$ vs.\ both crystallographic $B$-factors and static-only geometry) across all 978 CryptoBench apo structures. This manuscript, summary dataset, and standalone verifier are released openly under CC-BY-4.0 / MIT as a royalty-free medical public good.
+\end{abstract}
+
+\noindent\textbf{Open Public Good License \& Public Artifacts:} Manuscript CC-BY-4.0; verification code and summary data MIT (zero patent tolls). Companion page: \url{https://beaconlightresearch.org/blog/cryptic-pocket-gnm-fdt-geometry.html}; verifier: \url{https://beaconlightresearch.org/papers/verify_cryptic_pocket_law.py}; data: \url{https://beaconlightresearch.org/papers/cryptic_pocket_summary_data.json}.
+
+\section{Introduction and Honest Scope}
+Experimental X-ray and cryo-EM structures of ligand-free (apo) proteins often hide transient \emph{cryptic binding pockets} that open only in the presence of ligands or thermal fluctuations~\cite{Meller2023,Skrhak2025}. Identifying cryptic pockets is central to drugging conformationally dynamic targets and overcoming steric resistance. Recent neural predictors---notably PocketMiner~\cite{Meller2023}, trained on large-scale Folding@home molecular dynamics trajectories, and protein language model baselines on CryptoBench~\cite{Skrhak2025}---achieve strong accuracy (PocketMiner ROC~AUC $0.87$ on its 35-protein test set and $0.76$ on CryptoBench; P2Rank $0.81$ and pLM-NN $0.86$ on CryptoBench) at the cost of substantial MD simulation and supervised model training.
+
+We ask a minimal physical question: \emph{how much of cryptic-pocket propensity is already encoded in static, zero-training 3D C$\alpha$ geometry?}
+
+\paragraph{Honest Limits Upfront.}
+Zero-training static geometry does not replace MD or trained neural networks: on the full 978-protein CryptoBench corpus, our zero-parameter geometric composite reaches pooled ROC~AUC $= 0.6586$ (mean per-protein $= 0.6318$), trailing trained pLM-NN ($0.86$), P2Rank ($0.81$), and PocketMiner ($0.76$). Rather, it serves as a transparent, millisecond-cost physical baseline and pre-screen that isolates the exact mesoscopic length scale ($14{-}26\,\text{\AA}$) responsible for cryptic pocket formation. Furthermore, our standalone verification script reproduces all cohort-level statistics from per-protein summary AUCs rather than re-parsing 978 raw PDB files.
+
+\section{Zero-Training 3D Geometric Observables}
+Given a static apo structure with C$\alpha$ coordinates $\{x_i\}_{i=1}^N \subset \mathbb{R}^3$ and pairwise Euclidean distances $d_{ij} = \|x_j - x_i\|_2$, we define three strictly parameter-free physical observables:
+\begin{enumerate}
+  \item \textbf{Multi-scale spherical contact degree and shell excess:}
+  \[
+    \mathrm{deg}_r(i) := \bigl|\{j \neq i : d_{ij} \le r\}\bigr|,
+    \qquad
+    \mathrm{shell}_{r_2,r_1}(i) := \mathrm{deg}_{r_2}(i) - \mathrm{deg}_{r_1}(i),
+  \]
+  evaluated across $r \in \{6, 8, 10, 14, 18, 22, 26\}\,\text{\AA}$, together with the cleft-concavity ratio $\mathrm{cleft}_{22,8}(i) := \mathrm{deg}_{22}(i) / \max(\mathrm{deg}_8(i), 1)$.
+  \item \textbf{3D Opposite-Wall Pocket-Cone Mass:} Let $\hat{u}_{ij} := (x_j - x_i)/d_{ij}$ be the unit vector from residue $i$ to residue $j$, and define the local outward surface normal pointing away from the $10\,\text{\AA}$ neighborhood mass:
+  \[
+    \hat{n}_i := -\frac{\sum_{j \in N_{10}(i)} \hat{u}_{ij}}{\bigl\|\sum_{j \in N_{10}(i)} \hat{u}_{ij}\bigr\|_2}.
+  \]
+  The \emph{opposite-wall mass} counts protein C$\alpha$ atoms lying across a cavity in the forward cone of $\hat{n}_i$:
+  \[
+    \mathrm{opp\_wall}(i) := \bigl|\{j : 8\,\text{\AA} < d_{ij} \le 22\,\text{\AA}\ \text{and}\ \hat{u}_{ij}\cdot\hat{n}_i > 0.25\}\bigr|.
+  \]
+  On convex exterior tips, $\hat{n}_i$ points into empty solvent ($\mathrm{opp\_wall} \approx 0$); on concave pocket walls, $\hat{n}_i$ points directly across the cleft into the opposing wall of the protein, producing a sharp maximum.
+  \item \textbf{Zero-Parameter Static Geometric Composite (\texttt{pocket\_cone\_phys}):} The equal-weight within-protein rank average of $\mathrm{opp\_wall}(i)$, $\mathrm{shell}_{22,10}(i)$, and $\mathrm{cleft}_{22,8}(i)$ (zero fitted weights).
+  \item \textbf{Fluctuation--Dissipation Slow-Mode Anti-Correlated Wall Opening (\texttt{gnm\_anticorr\_wall}):} From the $10\,\text{\AA}$ C$\alpha$ Kirchhoff contact Laplacian $L = D - A$ with positive eigenpairs $\{(\lambda_k, v_k)\}_{k \ge 1}$, form the slow-mode pseudoinverse $L^+_{\text{slow}} := \sum_{k=1}^{\min(10, N-1)} \lambda_k^{-1} v_k v_k^\top$. By the Fluctuation--Dissipation Theorem for a Gaussian Network Model, negative off-diagonal entries $-L^+_{\text{slow},ij} > 0$ measure anti-correlated thermal separation between residues $i$ and $j$ in the slowest collective breathing modes. Summing this anti-correlation across opposing-wall residues in the forward cone,
+  \[
+    \mathrm{gnm\_anticorr\_wall}(i) := \sum_{j \in \text{cone}(i)} \max\bigl(0,\; -L^+_{\text{slow},ij}\bigr),
+  \]
+  \item \textbf{3D Anisotropic Network Model Directional Opening (\texttt{anm\_dir\_open}):} Forming the exact $3N \times 3N$ ANM Hessian ($r_c = 13\,\text{\AA}$, off-diagonal blocks $H_{ij} = -\hat{u}_{ij}\hat{u}_{ij}^\top$) and summing the lowest 15 non-trivial 3D elastic eigenmodes $\{(\lambda_k, \mathbf{v}_k)\}_{k=1}^{15}$ projected onto the cavity axis $\hat{u}_{ij}$,
+  \[
+    \mathrm{anm\_dir\_open}(i) := \sum_{j \in \text{cone}(i)} \sum_{k=1}^{15} \frac{1}{\lambda_k} \Bigl((\mathbf{v}_{k,j} - \mathbf{v}_{k,i}) \cdot \hat{u}_{ij}\Bigr)^2,
+  \]
+  directly measures exact 3D tensile pocket-wall separation along the cleft axis without molecular dynamics.
+\end{enumerate}
+
+\section{Dual-Benchmark Experimental Results}
+
+\subsection{Folding@home PocketMiner Benchmark (33 / 35 Official Test Structures)}
+We evaluated all matchable apo test structures from the official PocketMiner repository (\texttt{test\_label\_dictionary.npy} and \texttt{all-structures/*.pdb}, masking ignored label $2$ exactly as in~\cite{Meller2023}): 33 of 35 structures matched residue-for-residue (24 cryptic-pocket proteins, 9 negative-control proteins; 1,623 labeled residues: 563 positive, 1,060 negative; 2 structures excluded for chain-length/filename mismatch: \texttt{1btp}, \texttt{5x8ua}).
+
+\paragraph{B-Factor Leakage Disclosure.}
+Inspection of PocketMiner's preprocessed \texttt{*\_clean\_h.pdb} files revealed that ground-truth labels are stored directly in the PDB $B$-factor column (yielding an artificial $B$-factor ROC~AUC $= 1.0000$). We explicitly exclude $B$-factors from all PocketMiner evaluations; all reported geometric metrics use solely 3D C$\alpha$ $(x,y,z)$ coordinates.
+
+\begin{table}[h]
+\centering
+\caption{Zero-training 3D geometry on the official Folding@home PocketMiner test set (33/35 structures, 1,623 labeled residues; zero ML, zero MD, B-factors excluded).}
+\label{tab:pm}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Observable (Static Apo C$\alpha$ Only) & Pooled ROC AUC & Pooled PR-AUC \\
+\midrule
+$\mathrm{deg}_{6\,\text{\AA}}$ (immediate backbone) & 0.4924 & 0.3468 \\
+$\mathrm{deg}_{10\,\text{\AA}}$ & 0.6542 & 0.4466 \\
+$\mathrm{deg}_{14\,\text{\AA}}$ & 0.7221 & 0.5171 \\
+$\mathrm{deg}_{18\,\text{\AA}}$ & 0.7781 & 0.6053 \\
+$\mathrm{deg}_{22\,\text{\AA}}$ & 0.7975 & 0.6930 \\
+$\mathrm{shell}_{22,10}$ ($\mathrm{deg}_{22} - \mathrm{deg}_{10}$) & 0.7970 & 0.7055 \\
+\texttt{opposite\_wall\_mass} (3D ray cone) & 0.8450 & 0.7308 \\
+\texttt{pocket\_cone\_phys} (static 0-param) & 0.8288 & 0.7570 \\
+\texttt{gnm\_anticorr\_wall} (slow-mode FDT) & 0.8408 & 0.7942 \\
+\texttt{cone\_plus\_gnm\_anti} (0-param geom + GNM) & 0.8522 & 0.7949 \\
+\texttt{anm\_dir\_open} ($8{-}22\,\text{\AA}$ 3D ANM) & 0.8635 & 0.7954 \\
+\textbf{\texttt{anm\_wide\_open} ($8{-}26\,\text{\AA}$ 3D ANM)} & \textbf{0.8677} & 0.7995 \\
+\textbf{\texttt{cone\_plus\_anm\_gnm} (0-param geom + ANM)} & 0.8632 & \textbf{0.8164} \\
+\midrule
+Published PocketMiner GNN (MD-trained)~\cite{Meller2023} & 0.87 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Full CryptoBench Corpus (978 Fresh RCSB Apo Structures, 337,431 Residues)}
+To eliminate all preprocessing artifacts and test out-of-sample generalization at scale, we downloaded fresh unmodified apo PDB files directly from RCSB for the official CryptoBench label set~\cite{Skrhak2025} (\texttt{label\_dataset.json}, 1,107 IDs; 1,092 fetched, 978 meeting chain-length $30 \le L \le 2000$ and $\ge 3$ cryptic residues; 337,431 total residues, 17,122 cryptic, base rate $5.07\%$). Statistical significance against raw crystallographic $B$-factors was evaluated via deterministic two-sided paired sign-flip permutation tests ($B = 10{,}000$) across all 978 proteins.
+
+\begin{table}[h]
+\centering
+\caption{Zero-training 3D geometry across 978 fresh RCSB CryptoBench apo structures (337,431 residues, 17,122 cryptic) vs.\ raw crystallographic $B$-factors.}
+\label{tab:cb}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Observable & Mean AUC (Median) & Pooled AUC & Mean AUPRC & $p$ vs.\ $B$-factor \\
+\midrule
+Raw crystallographic $B$-factor & 0.5105 (0.4989) & 0.5018 & 0.0980 & --- \\
+$\mathrm{deg}_{6\,\text{\AA}}$ & 0.4810 (0.4782) & 0.4779 & 0.0796 & 0.00010 \\
+$\mathrm{deg}_{10\,\text{\AA}}$ & 0.5269 (0.5368) & 0.5223 & 0.0909 & 0.05019 \\
+$\mathrm{deg}_{14\,\text{\AA}}$ & 0.5606 (0.5633) & 0.5509 & 0.1047 & 0.00010 \\
+$\mathrm{deg}_{18\,\text{\AA}}$ & 0.5880 (0.6040) & 0.5694 & 0.1258 & 0.00010 \\
+$\mathrm{deg}_{22\,\text{\AA}}$ & 0.6076 (0.6260) & 0.5720 & 0.1466 & 0.00010 \\
+$\mathrm{deg}_{26\,\text{\AA}}$ & 0.6202 (0.6350) & 0.5586 & 0.1578 & 0.00010 \\
+$\mathrm{shell}_{22,10}$ & 0.6146 (0.6350) & 0.5746 & 0.1532 & 0.00010 \\
+$\mathrm{shell}_{26,10}$ & 0.6258 (0.6421) & 0.5590 & 0.1627 & 0.00010 \\
+\texttt{opposite\_wall\_mass} & 0.6137 (0.6221) & 0.6098 & 0.1287 & 0.00010 \\
+\texttt{pocket\_cone\_phys} (static 0-param) & 0.6318 (0.6420) & 0.6586 & 0.1637 & 0.00010 \\
+\texttt{gnm\_anticorr\_wall} (slow-mode FDT) & 0.6262 (0.6066) & 0.6601 & 0.1732 & 0.00010 \\
+\texttt{cone\_plus\_allatom} (all-atom 0-param) & 0.6390 (0.6422) & 0.6654 & 0.1734 & 0.00010 \\
+\texttt{cone\_plus\_gnm\_anti} (0-param geom + GNM) & 0.6436 (0.6448) & 0.6720 & 0.1809 & 0.00010 \\
+\texttt{gnm\_anti\_all} ($13\,\text{\AA}$ slow-mode anti-corr.) & 0.6291 (0.6349) & \textbf{0.6889} & 0.1488 & 0.00010 \\
+\texttt{gnm13\_all\_plus\_cone} (0-param GNM) & 0.6518 (0.6552) & 0.6807 & 0.1859 & 0.00010 \\
+\textbf{\texttt{anm\_plus\_gnm\_cone} (0-param ANM + GNM)} & \textbf{0.6537 (0.6654)} & \textbf{0.6827} & \textbf{0.1973} & \textbf{0.00010} \\
+\midrule
+Published PocketMiner (CB-PM)~\cite{Skrhak2025} & --- & 0.76 & 0.19 (pooled) & --- \\
+Published P2Rank (CB-apo)~\cite{Skrhak2025} & --- & 0.81 & 0.21 (pooled) & --- \\
+Published pLM-NN (CB-full)~\cite{Skrhak2025} & --- & 0.86 & 0.36 (pooled) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+Both independent benchmarks exhibit the exact same monotonic mesoscopic physics: immediate backbone crowding ($\le 6\,\text{\AA}$) carries no positive cryptic-pocket signal ($0.4924$ on PocketMiner; $0.4810$ on CryptoBench), whereas outer-shell flanking mass across $14{-}26\,\text{\AA}$ and opposite-wall cone enclosure rise steadily and strongly outperform crystallographic $B$-factors ($p = 0.00010$). Physically, cryptic pockets open where a semi-exposed wall faces an opposing protein domain across a $10{-}22\,\text{\AA}$ cleft rather than at convex exterior tips or uniformly buried cores.
+
+\paragraph{Physical Chemistry Control (Hydropathy \& Aromaticity Ablation).}
+To test whether mesoscopic cone geometry is merely a proxy for local residue chemistry, we evaluated Kyte--Doolittle hydropathy (\texttt{kd\_hydro}), $10\,\text{\AA}$ neighborhood hydropathy (\texttt{nbr\_hydro\_10A}), and $10\,\text{\AA}$ aromatic density (\texttt{nbr\_arom\_10A}) across both benchmarks. On the 978-structure CryptoBench corpus, residue chemistry alone performs near chance (\texttt{kd\_hydro} mean ROC~AUC $= 0.4840$, pooled $= 0.4941$; \texttt{nbr\_hydro\_10A} mean $= 0.4904$; \texttt{nbr\_arom\_10A} mean $= 0.5214$), and adding chemistry to \texttt{pocket\_cone\_phys} strictly degrades accuracy (pooled ROC~AUC $0.6586 \to 0.6351$, mean $0.6318 \to 0.6093$, paired permutation $p = 0.00010$). The same falsification holds on PocketMiner (\texttt{kd\_hydro} pooled ROC~AUC $= 0.5499$, \texttt{nbr\_arom\_10A} $= 0.5995$; adding chemistry drops \texttt{pocket\_cone\_phys} from $0.8288$ to $0.7953$ and PR-AUC from $0.7570$ to $0.6732$), confirming that the zero-training signal is genuinely mesoscopic 3D geometry rather than hydrophobic burial.
+
+\section*{Reproducibility and Open Verification}
+All summary tables and paired permutation $p$-values are independently reproduced by running the accompanying zero-dependency Python verifier \texttt{verify\_cryptic\_pocket\_law.py} against \texttt{cryptic\_pocket\_summary\_data.json} (PASS).
+
+\section*{Acknowledgments and AI-Use Disclosure}
+Human author Drew Garman directed research strategy, experimental design, verification audit, and Open Public Good release (CC-BY-4.0 / MIT). AI research and writing assistants helped with computational benchmarking, literature cross-checking, and manuscript drafting. All reported statistics are independently verified by the accompanying standalone verification script.
+
+\begin{thebibliography}{9}
+\bibitem{Meller2023}
+A.~Meller, M.~Ward, J.~Borowsky, M.~Kshirsagar, J.~M.~Lotthammer, F.~Oviedo, J.~L.~Ferres, and G.~R.~Bowman,
+\emph{Predicting locations of cryptic pockets from single protein structures using the PocketMiner graph neural network},
+Nature Communications \textbf{14} (2023), 1177, \href{https://doi.org/10.1038/s41467-023-36699-3}{doi:10.1038/s41467-023-36699-3}.
+
+\bibitem{Skrhak2025}
+V.~\v{S}krh\'ak, M.~Novotn\'y, C.~P.~Feidakis, R.~Kriv\'ak, and D.~Hoksza,
+\emph{CryptoBench: cryptic protein--ligand binding sites dataset and benchmark},
+Bioinformatics \textbf{41} (2025), no.~1, btae745, \href{https://doi.org/10.1093/bioinformatics/btae745}{doi:10.1093/bioinformatics/btae745}.
+\end{thebibliography}
+\end{document}

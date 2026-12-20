@@ -40,7 +40,7 @@ Unit-Distance Lower Bounds in Lean~4}
 \author{Drew Garman\\
 \small BeaconLight Research, Phoenix, AZ\\
 \small \texttt{dru@drewgarman.dev}}
-\date{December 2026$^*$}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -168,11 +168,11 @@ To obtain enough primes $p \equiv 1 \pmod 4$ without appealing to external analy
       + 2 \sum_{\substack{p \le N \\ p \equiv 1 \pmod 4}} \log p \sum_{k \ge 1} |B(\lfloor N / p^k \rfloor)| \\
     &\quad + 2 \sum_{\substack{q \le N \\ q \equiv 3 \pmod 4}} \log q \sum_{k \ge 1} |B(\lfloor N / q^{2k} \rfloor)|.
   \end{align*}
-  Comparing this against the Abel-summation estimate $\sum_{z \in B(N)} \log N(z) = \pi N \log N + O(N)$ obtained from Proposition~\ref{prop:gauss-circle} and bounding the $p=2$, $k \ge 2$ higher-power, and inert-prime sums by explicit dyadic constants yields
+  Comparing this against the dyadic-shell estimate $\sum_{z \in B(N)} \log N(z) = \pi N \log N + O(N)$ obtained from Proposition~\ref{prop:gauss-circle} and bounding the $p=2$, $k \ge 2$ higher-power, and inert-prime sums by explicit dyadic constants yields (as proved directly in \lean{Erdos1085LowerD2.lean})
   \[
-    \left|\, 2\pi N \sum_{\substack{p \le N \\ p \equiv 1 \pmod 4}} \frac{\log p}{p} - \pi N \log N \,\right| \le 1000 \pi N,
+    \left|\, 2\pi N \sum_{\substack{p \le N \\ p \equiv 1 \pmod 4}} \frac{\log p}{p} - \pi N \log N \,\right| \le 2500 N \quad (< 1000 \pi N),
   \]
-  and dividing by $2\pi N$ gives Proposition~\ref{prop:mertens}.
+  and dividing by $2\pi N$ gives Proposition~\ref{prop:mertens} (with error constant $500 > 2500/(2\pi)$).
 
   \item \textbf{Chebyshev lower bound and asymptotic assembly.} Applying Proposition~\ref{prop:mertens} at $N$ and $\lfloor N/K \rfloor$ with $K = \lceil e^{3000} \rceil + 1$ forces
   \[
@@ -221,7 +221,7 @@ Module & Exported declaration & Result proved \\
 \texttt{Erdos1085LowerD2.lean} & \texttt{erdos\us 1085\us finite\us prime\us product} & $f_2(n) \ge (n/8)\cdot 2^{|S|}$ for $n \ge 64\prod_{p\in S} p$ \\
 \texttt{Erdos1085LowerD2.lean} & \texttt{gaussBall\us card\us error} & $||B(N)| - \pi N| \le 32\sqrt{N}$ ($N \ge 1$) \\
 \texttt{Erdos1085LowerD2.lean} & \texttt{mertens\us primesMod1} & $|\sum_{p \le N, p \equiv 1 (4)} \frac{\log p}{p} - \frac{1}{2}\log N| \le 500$ \\
-\texttt{Erdos1085LowerD2.lean} & \texttt{primesMod1\us card\us lower\us bound} & $\pi(N; 4, 1) \ge c_1 N/\log N$ ($N \ge N_0$) \\
+\texttt{Erdos1085LowerD2.lean} & \texttt{primesMod1\us card\us lower\us bound} & $\pi(N; 4, 1) \ge c_1 N/\log N$ ($N \ge \max(K, 2)$) \\
 \texttt{Erdos1085LowerD2.lean} & \texttt{erdos\us 1085.variants.lower\us d2} & $\exists c > 0,\ \forall^\infty n,\ n^{1 + c/\log\log n} < f_2(n)$ \\
 \midrule
 \texttt{Erdos1085Lenz.lean} & \texttt{erdos\us 1085\us lower\us d4\us lenz\us explicit} & $f_d(n) \ge \frac{p-1}{2p}n^2 - \frac{p}{8}$ ($d \ge 4$, $p = \lfloor d/2 \rfloor$) \\
@@ -234,7 +234,7 @@ Module & Exported declaration & Result proved \\
 \end{table}
 
 \paragraph{Scope, open problems, and data availability.}
-All 8 public declarations in \lean{Erdos1085Lenz.lean} and all 48 public declarations (plus 22 private helper lemmas) in \lean{Erdos1085LowerD2.lean} are completely unconditional. What remains open mathematically is determining the exact asymptotic growth rate of $f_2(n)$ (now known to lie between $n^{1+c}$~\cite{Sawin2026,AlonEtAl2026} and $O(n^{4/3})$~\cite{SST1984}), settling whether $f_3(n) = O(n^{4/3}\log\log n)$ (between Erd\H{o}s's~\cite{Erdos1960} $\Omega(n^{4/3}\log\log n)$ lower bound and Zahl's~\cite{Zahl2019} $O(n^{295/197+\varepsilon})$ upper bound), and sharpening the leading constant of the $n^{4/3}$ second-order term for odd $d \ge 5$~\cite{ErdosPach1990} (whereas even $d \ge 4$ was completely settled by Brass~\cite{Brass1997}, van Wamelen~\cite{vanWamelen1999}, and Swanepoel~\cite{Swanepoel2009}). All source files (\lean{Erdos1085Lenz.lean}, \lean{Erdos1085LowerD2.lean}, \lean{lean-toolchain}, \lean{lakefile.toml}, pinned \lean{lake-manifest.json}, and \lean{LEAN\us AXIOMS.txt}) are archived at \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} under \lean{2027-05-erdos-1085-lenz/} (commit \texttt{\detokenize{83fc8af8d93df772aee0929e43ec7c97ebaadecf}}).
+All 8 public declarations in \lean{Erdos1085Lenz.lean} and all 48 public declarations (plus 22 private helper lemmas) in \lean{Erdos1085LowerD2.lean} are completely unconditional. What remains open mathematically is determining the exact asymptotic growth rate of $f_2(n)$ (now known to lie between $n^{1+c}$~\cite{Sawin2026,AlonEtAl2026} and $O(n^{4/3})$~\cite{SST1984}), settling whether $f_3(n) = O(n^{4/3}\log\log n)$ (between Erd\H{o}s's~\cite{Erdos1960} $\Omega(n^{4/3}\log\log n)$ lower bound and Zahl's~\cite{Zahl2019} $O(n^{295/197+\varepsilon})$ upper bound), and sharpening the leading constant of the $n^{4/3}$ second-order term for odd $d \ge 5$~\cite{ErdosPach1990} (whereas even $d \ge 4$ was completely settled by Brass~\cite{Brass1997}, van Wamelen~\cite{vanWamelen1999}, and Swanepoel~\cite{Swanepoel2009}). All source files (\lean{Erdos1085Lenz.lean}, \lean{Erdos1085LowerD2.lean}, \lean{lean-toolchain}, \lean{lakefile.toml}, pinned \lean{lake-manifest.json}, and \lean{LEAN\us AXIOMS.txt}) are archived at \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} under \lean{2027-05-erdos-1085-lenz/} (commit \texttt{\detokenize{83fc8af8d93df772aee0929e43ec7c97ebaadecf}}; the \texttt{2027-} directory prefix is an archive series identifier rather than a publication date).
 
 {\raggedright
 \begin{thebibliography}{99}
@@ -294,7 +294,7 @@ L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming lang
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\item[$\bullet$] \textbf{v2.0 (December 2026$^*$):} Corrected three literature statements (Erd\H{o}s 1960 disproof of $f_3 \ll n^{4/3}$, May 2026 disproof of Erd\H{o}s~\#90, and Brass 1997 / Swanepoel 2009 resolution of even $d \ge 4$), added missing classical references and concurrent Lean formalizations, aligned the $32\sqrt{N}$ constant across prose and Lean comments, added pinned \texttt{lake-manifest.json} and 56/56 \texttt{\#print axioms} transcripts, and pinned artifacts to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v2.0 (December 2026):} Corrected three literature statements (Erd\H{o}s 1960 disproof of $f_3 \ll n^{4/3}$, May 2026 disproof of Erd\H{o}s~\#90, and Brass 1997 / Swanepoel 2009 resolution of even $d \ge 4$), added missing classical references and concurrent Lean formalizations, aligned the $32\sqrt{N}$ constant across prose and Lean comments, added pinned \texttt{lake-manifest.json} and 56/56 \texttt{\#print axioms} transcripts, and pinned artifacts to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
 \item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
 \end{itemize}
 }

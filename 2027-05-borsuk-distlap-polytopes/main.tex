@@ -12,7 +12,7 @@ distance-Laplacian spectra of polytope graphs}
 \author{Drew Garman\\
 \small BeaconLight Research, Phoenix, AZ\\
 \small \texttt{dru@drewgarman.dev}}
-\date{December 2026$^*$}
+\date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -659,7 +659,7 @@ $(1,27,27,1)$, yielding $D_g=3$, $T=27+54+3=84$, $W=56\cdot 84/2=2352$,
 $D=2J-2I-A+P$, and $\mathcal{L}=86I+A-P-2J$. Letting
 $G=\frac{1}{24}VV^\top$ be the normalized Gram matrix, one has
 $G=I-P+\frac13(A-AP)$. On the $28$-dimensional odd subspace ($Pf=-f$,
-$Jf=0$), $G=2I+\frac23 A$ and hence $\mathcal{L}=84I+\frac32 G$. By
+$Jf=0$), $G=2I+(2/3)A$ and hence $\mathcal{L}=84I+(3/2)G$. By
 $S_8$-symmetry, $G$ acts on the $7$-dimensional coordinate image as
 $56/7=8$ and vanishes on its $21$-dimensional odd complement, giving
 odd eigenvalues $96^{(7)}$ and $84^{(21)}$. On the $28$-dimensional
@@ -941,8 +941,9 @@ Article 138, doi:10.1007/s40314-025-03095-0.
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\item[$\bullet$] \textbf{v2.0 (December 2026$^*$):} Added self-contained proofs of the explicit 27 integer vertices of $2_{21}$, the strong regularity of $\mathrm{srg}(16,10,6,6)$ and $\mathrm{srg}(27,16,10,8)$, and the $E_8$ inner-product shell decomposition ($1+56+126+56+1=240$), bundled \texttt{verify\_polytope\_spectra.py} and all three Lean~4.33.1 modules with 71/71 \texttt{\#print axioms} transcripts and pinned \texttt{lake-manifest.json}, and pinned all paths to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v2.0 (December 2026):} Added self-contained proofs of the explicit 27 integer vertices of $2_{21}$, the strong regularity of $\mathrm{srg}(16,10,6,6)$ and $\mathrm{srg}(27,16,10,8)$, and the $E_8$ inner-product shell decomposition ($1+56+126+56+1=240$), bundled \texttt{verify\_polytope\_spectra.py} and all three Lean~4.33.1 modules with 71/71 \texttt{\#print axioms} transcripts and pinned \texttt{lake-manifest.json}, and pinned all paths to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
 \item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
 \end{itemize}
 }
+\par\noindent{\footnotesize\emph{Archive naming note:} The \texttt{2027-} prefix in companion repository paths is an archive series identifier rather than a publication date.}\par
 \end{document}

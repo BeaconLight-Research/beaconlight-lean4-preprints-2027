@@ -13,7 +13,7 @@
 \address{BeaconLight Research, Phoenix, AZ}
 \email{dru@drewgarman.dev}
 \subjclass[2020]{05C50, 05E45}
-\date{December 2026$^*$}
+\date{December 2026}
 \begin{document}
 \begin{abstract}
 Lew's Conjecture~1.5 bounds the sum of the $k$ largest eigenvalues of the
@@ -184,7 +184,7 @@ opposite incidences from its two containing faces, giving $A=-(J-I)$
 (spectrum $1^{m-1},(-(m-1))^1$). Neither spectrum matches $3^5,(-3)^5$.
 Finally, for $1\le k\le m$ we have $S_k(J-I)=m-k\le m-k+\binom{k}{2}$,
 while $S_k(-(J-I))\le k$ (and $0$ when $k=m$), which is at most
-$m-k+\binom{k}{2}$ for all $1\le k\le m$.
+$m-k+\binom{k}{2}$ for all $1\le k\le m$; for $k>m$ the inequality \eqref{target} holds unconditionally by the trace bound $S_k(BB^\top)=\tr(BB^\top)=(r+1)m\le m+rk+\binom{k}{2}$.
 \end{proof}
 
 \section{Bounded ridge degree}
@@ -226,14 +226,13 @@ For $k>0$, comparison with $rk+\binom{k}{2}$ is equivalent to
 At $r=2$ the difference factors as $(k-v+2)(k+(v-1)(v-3))$, yielding the
 threshold $k\ge v-2$. For every admissible $k\ge R$, all nonzero
 eigenvalues of $BB^\top$ are already summed in the top $R$ eigenvalues,
-so $S_k(BB^\top)=\tr(BB^\top)=(r+1)m$; once \eqref{target} holds at
+so $S_k(BB^\top)=\tr(BB^\top)=(r+1)m$; since $m\le\binom{v}{r+1}$ directly bounds the total face count on $v$ vertices, once \eqref{target} holds at
 $k=R$, its right-hand side $m+rk+\binom{k}{2}$ strictly increases with
 $k$, so \eqref{target} holds for all admissible $k\ge R$.
 
 Finally, we briefly note the relationship to companion computational
-work. Coning a uniform family $F$ with a fresh apex vertex (oriented
-last) extends each old ridge row by the apex and adds one private ridge
-row per old face, transforming $B^\top B$ into $B^\top B+I$ and
+work. Coning a uniform family $F$ of $r$-faces with a fresh apex vertex $w$ (oriented
+last) turns each $r$-face $\sigma\in F$ into an $(r+1)$-face $\sigma\cup\{w\}$ whose boundary consists of the $r+1$ coned ridges $\tau\cup\{w\}$ (each shared by exactly the same faces as the old ridge $\tau$, with identical signs) plus one private ridge $\sigma$ contained in no other coned face. Thus the new boundary matrix $B_{\mathrm{cone}}$ has row-blocks $B$ and $I_m$, giving $B_{\mathrm{cone}}^\top B_{\mathrm{cone}} = B^\top B + I_m$ identically and
 preserving the excess in \eqref{target} for $k\le m$ (a mechanism
 complementary to Lew's extremal lifting in \cite[Proposition 7.3]{Lew}).
 Define the uniform index threshold
@@ -315,8 +314,9 @@ arXiv:2508.04209 (2025).
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\item[$\bullet$] \textbf{v2.0 (December 2026$^*$):} Corrected the Kothari--Tudose statement to reflect resolution of Brouwer's conjecture for all $1 \le k \le n$, explicitly bounded the scope of \texttt{AlanLewConj15.lean} to the $k = 5$ instance alongside general scalar arithmetic lemmas, verified 12/12 \texttt{\#print axioms} transcripts under Lean~4.33.1, and pinned canonical \texttt{BeaconLight-Research} paths to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v2.0 (December 2026):} Corrected the Kothari--Tudose statement to reflect resolution of Brouwer's conjecture for all $1 \le k \le n$, explicitly bounded the scope of \texttt{AlanLewConj15.lean} to the $k = 5$ instance alongside general scalar arithmetic lemmas, verified 12/12 \texttt{\#print axioms} transcripts under Lean~4.33.1, and pinned canonical \texttt{BeaconLight-Research} paths to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
 \item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
 \end{itemize}
 }
+\par\noindent{\footnotesize\emph{Archive naming note:} The \texttt{2027-} prefix in companion repository paths is an archive series identifier rather than a publication date.}\par
 \end{document}

@@ -40,7 +40,7 @@ in Lean~4}
 \author{Drew Garman\\
 \small BeaconLight Research, Phoenix, AZ\\
 \small \texttt{dru@drewgarman.dev}}
-\date{December 2026$^*$}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -60,7 +60,7 @@ A nonempty subset $A \subseteq \R^n$ is called \emph{isosceles} if every triple 
 \[
   \iso(n) := \sup \{ |A| : A \subseteq \R^n,\ A \text{ is isosceles} \}.
 \]
-Every 2-distance set in $\R^n$ is trivially isosceles by the pigeonhole principle, and adjoining the circumcenter of a spherical 2-distance set preserves the isosceles property. Blokhuis~\cite{Blokhuis1984TwoDist} proved the polynomial-method upper bound $\binom{n+2}{2}$ for 2-distance sets in $\R^n$, and in his monograph~\cite{Blokhuis1984FewDist} extended the same universal upper bound $\iso(n) \le \binom{n+2}{2}$ to all isosceles sets in $\R^n$ ($n \ge 1$). For general $n$, the edge midpoints of a regular $n$-simplex yield $\binom{n+1}{2}$ points forming a spherical 2-distance set, and adjoining the centroid raises this to $\binom{n+1}{2} + 1$. Remarkably, Blokhuis's upper bound is attained in dimensions $n = 6$ (via the 27 vertices of the Schl\"afli polytope $2_{21}$ plus its circumcenter, giving $28 = \binom{8}{2}$) and $n = 8$ (via Lison\v{e}k's 45-point 2-distance set~\cite{Lisonek1997}, giving $45 = \binom{10}{2}$).
+Every 2-distance set in $\R^n$ is trivially isosceles by the pigeonhole principle, and adjoining the circumcenter of a spherical 2-distance set preserves the isosceles property. Blokhuis~\cite{Blokhuis1984TwoDist} proved the polynomial-method upper bound $\binom{n+2}{2}$ for 2-distance sets in $\R^n$, and in his monograph~\cite{Blokhuis1984FewDist} extended the same universal upper bound $\iso(n) \le \binom{n+2}{2}$ to all isosceles sets in $\R^n$ ($n \ge 1$). For general $n$, the edge midpoints of a regular $n$-simplex yield $\binom{n+1}{2}$ points forming a spherical 2-distance set, and adjoining the centroid raises this to $\binom{n+1}{2} + 1$ (for comparison, the known exact low-dimensional maxima are $\iso(2) = 6$, $\iso(3) = 8$, $\iso(4) = 12$, and $\iso(5) = 16$, studied by Kelly, Croft, and Alweiss--Ionin~\cite{AlweissIonin2009}, where $\binom{n+1}{2}+1$ gives $4, 7, 11, 16$ and becomes exact at $n=5$). Remarkably, Blokhuis's upper bound is attained in dimensions $n = 6$ (via the 27 vertices of the Schl\"afli polytope $2_{21}$ plus its circumcenter, giving $28 = \binom{8}{2}$) and $n = 8$ (via Lison\v{e}k's 45-point 2-distance set~\cite{Lisonek1997}, giving $45 = \binom{10}{2}$).
 
 \paragraph{Relation to \lean{formal-conjectures}.}
 Our standalone module \lean{Erdos503Isosceles.lean} defines local copies of \lean{Set.IsIsosceles} and the notation $\R^n$ (rather than importing \lean{Formal\allowbreak Conjectures\allowbreak Util}) so that it builds directly against pinned Mathlib with no external benchmark-library dependency. In upstream \lean{google-deepmind/\allowbreak formal-conjectures}~\cite{FormalConjectures} (\lean{Formal\allowbreak Conjectures/\allowbreak ErdosProblems/\allowbreak 503.lean}), PR~\#6951 (merged 2026-11-01) removed \lean{sSup} from \lean{erdos\us 503.\allowbreak variants.\allowbreak lower\us bound} and replaced it with the existential statement
@@ -235,7 +235,7 @@ Lean~4 theorem & Mathematical statement \\
 
 \paragraph{Scope, prior formalizations, and data availability.}
 {\sloppy
-All 59 public theorems and lemmas in \lean{Erdos503Isosceles.lean} are completely unconditional. Blokhuis's general $\binom{n+2}{2}$ polynomial-method upper bound (along with Kelly's $\R^2$ and Croft's $\R^3$ exact values) has already been formalized in Lean~4 and linked in \lean{google-deepmind/\allowbreak formal-conjectures} via merged PR~\#8629~\cite{FormalConjecturesPR8629}; determining the exact value of $\iso(n)$ in general dimensions $n \ge 9$ remains open. All artifacts (\lean{Erdos503Isosceles.lean}, \lean{lean-toolchain}, \lean{lakefile.toml}, pinned \lean{lake-manifest.json}, and \lean{LEAN\us AXIOMS.txt}) are archived at \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} under \lean{2027-05-erdos-503-isosceles/} (commit \texttt{\detokenize{83fc8af8d93df772aee0929e43ec7c97ebaadecf}}).\par}
+All 59 public theorems and lemmas in \lean{Erdos503Isosceles.lean} are completely unconditional. Blokhuis's general $\binom{n+2}{2}$ polynomial-method upper bound (along with Kelly's $\R^2$ and Croft's $\R^3$ exact values) has already been formalized in Lean~4 and linked in \lean{google-deepmind/\allowbreak formal-conjectures} via merged PR~\#8629~\cite{FormalConjecturesPR8629}; determining the exact value of $\iso(n)$ in general dimensions $n \ge 9$ remains open. All artifacts (\lean{Erdos503Isosceles.lean}, \lean{lean-toolchain}, \lean{lakefile.toml}, pinned \lean{lake-manifest.json}, and \lean{LEAN\us AXIOMS.txt}) are archived at \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} under \lean{2027-05-erdos-503-isosceles/} (commit \texttt{\detokenize{83fc8af8d93df772aee0929e43ec7c97ebaadecf}}; the \texttt{2027-} directory prefix is an archive series identifier rather than a publication date).\par}
 
 {\raggedright
 \begin{thebibliography}{9}
@@ -244,6 +244,9 @@ L.~M.~Kelly, \emph{Elementary problems and solutions: isosceles $n$-points}, Ame
 
 \bibitem{Croft1962}
 H.~T.~Croft, \emph{9-point and 7-point configurations in 3-space}, Proc.\ London Math.\ Soc.\ (3) \textbf{12} (1962), 400--424.
+
+\bibitem{AlweissIonin2009}
+R.~Alweiss and Y.~Ionin, \emph{Isosceles sets in $\R^n$}, Discrete Math.\ \textbf{309} (2009), 5011--5017.
 
 \bibitem{Blokhuis1984TwoDist}
 A.~Blokhuis, \emph{A new upper bound for the cardinality of 2-distance sets in Euclidean space}, in Convexity and Graph Theory (Jerusalem, 1981), Annals of Discrete Mathematics \textbf{20} (North-Holland Math.\ Stud.\ \textbf{87}), North-Holland, Amsterdam, 1984, pp.~65--66.
@@ -271,7 +274,7 @@ L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming lang
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\item[$\bullet$] \textbf{v2.0 (December 2026$^*$):} Rewrote Sec.~3.2 line-for-line around the exact Lean~4 proof (\texttt{Erdos503Isosceles.lean}) valid for all $n \in \mathbb{N}$ including $n = 0, 1$, exposed \texttt{A.Finite} in \texttt{isosceles\_ncard\_le}, dropped the exact upstream signature-match claim (documenting upstream PR~\#6951 and local definitions), corrected the Blokhuis (1984) citation and credited merged upstream PR~\#8629, and added pinned \texttt{lake-manifest.json} with 59/59 \texttt{\#print axioms} transcripts at commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v2.0 (December 2026):} Rewrote Sec.~3.2 line-for-line around the exact Lean~4 proof (\texttt{Erdos503Isosceles.lean}) valid for all $n \in \mathbb{N}$ including $n = 0, 1$, exposed \texttt{A.Finite} in \texttt{isosceles\_ncard\_le}, dropped the exact upstream signature-match claim (documenting upstream PR~\#6951 and local definitions), corrected the Blokhuis (1984) citation and credited merged upstream PR~\#8629, and added pinned \texttt{lake-manifest.json} with 59/59 \texttt{\#print axioms} transcripts at commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
 \item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
 \end{itemize}
 }
