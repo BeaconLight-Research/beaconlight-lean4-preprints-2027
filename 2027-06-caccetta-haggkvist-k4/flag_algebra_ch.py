@@ -9,7 +9,10 @@ import time
 from collections import defaultdict
 import numpy as np
 import scipy.sparse as sp
-import clarabel
+try:
+    import clarabel
+except ImportError:
+    clarabel = None
 
 from enumerate_hosts import enumerate_up_to, decode_adj
 

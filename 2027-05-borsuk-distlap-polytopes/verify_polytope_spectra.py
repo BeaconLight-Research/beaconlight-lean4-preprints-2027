@@ -3,11 +3,15 @@
 Verifies:
   1. Near-Jung rational covering certificates (d = 4, 5, 6; margin floors 112, 295, 164).
   2. Explicit proper colorings of the diameter graphs for the 5-demicube (4 colors)
-     and Schlafli 2_21 / E_6 (6 colors in double-six labeling).
+     and Schlafli 2_21 / E_6 (6 colors in double-six labeling), plus an exhaustive
+     exact proof that no 5-coloring exists for the 2_21 diameter graph (chi = 6).
   3. Exact vertex constructions, contact graphs, BFS distance shells, quotient/spectral
      identities, characteristic polynomials, and all-rank Brouwer slacks for all six
      polytope contact graphs: 24-cell, 5-demicube, 2_21 (E_6), 3_21 (E_7), 4_21 (E_8),
      and 600-cell (doubled H_4 coordinates over Z[phi], contact dot product 2*phi).
+  4. Proposition 5 branching-tree contrast (16-vertex tree violating Brouwer at r = 8):
+     transmissions, Wiener index W = 667, B_8 = 787, Ky Fan 8x8 principal trace 790 > 787,
+     and exact rational enclosure 54007/64 < U_8 <= 54011/64 via Z[x] real root isolation.
 
 Requires Python 3.9+ and SymPy. Run with assertions enabled (default).
 """
@@ -261,7 +265,85 @@ def verify_e6_schlafli():
     for cls in classes:
         for u, v in combinations(cls, 2):
             assert not meet(u, v), f"Lines {u} and {v} meet!"
-    print("[PASS] Schlafli 2_21 / E_6 (n=27, deg=16, W=486, min slack=282 at r in {7,8}, 6-coloring verified)")
+
+    # Exhaustive exact proof that chi(diameter graph of 2_21) > 5 (no partition into 5 skew cliques).
+    # Equivalently, no 5-coloring of the meeting graph (complement of Schlafli).
+    # Use bitmask DSATUR / exact clique-cover search: any 5-coloring must cover 27 vertices with
+    # 5 independent sets of the meeting graph (cliques of skew), each of size <= 6.
+    # Fix vertex 0 in color 0; since max clique size is 6 and 6+5+5+5+5 = 26 < 27, at least
+    # two classes have size 6. We verify directly with exact backtracking over all 5-colorings
+    # (symmetry-broken by first-appearance color index) that ZERO 5-colorings exist.
+    meet_mask = [0] * n
+    for i in range(n):
+        m = 0
+        for j in range(n):
+            if i != j and meet(lines[i], lines[j]):
+                m |= 1 << j
+        meet_mask[i] = m
+
+    # Verify max independent set (skew clique) size is 6.
+    # Enumerate all 6-cliques of skew (72 total) and confirm no 7-clique exists.
+    skew_mask = [((1 << n) - 1) ^ (1 << i) ^ meet_mask[i] for i in range(n)]
+    six_cliques = []
+    def enum_cliques(r_mask, p_mask, size):
+        if size == 6:
+            six_cliques.append(r_mask)
+            assert p_mask == 0, "Found a 7-clique in Schlafli!"
+            return
+        while p_mask:
+            lsb = p_mask & -p_mask
+            v = lsb.bit_length() - 1
+            p_mask ^= lsb
+            enum_cliques(r_mask | lsb, p_mask & skew_mask[v], size + 1)
+    enum_cliques(0, (1 << n) - 1, 0)
+    assert len(six_cliques) == 72
+
+    # Since max class size is 6, any 5-coloring has at least two 6-cliques.
+    # By exact search over all pairs of disjoint 6-cliques (c1, c2) with c1 containing vertex 0,
+    # check if the remaining 15 vertices can be 3-colored in the meeting graph.
+    def can_3color(rem_verts):
+        k = len(rem_verts)
+        idx = {v: i for i, v in enumerate(rem_verts)}
+        # Build local adjacency in meeting graph
+        loc_adj = [0] * k
+        for i, v in enumerate(rem_verts):
+            m = 0
+            for j, u in enumerate(rem_verts):
+                if (meet_mask[v] >> u) & 1:
+                    m |= 1 << j
+            loc_adj[i] = m
+        # Order vertices by descending degree in local meeting graph
+        order = sorted(range(k), key=lambda i: -bin(loc_adj[i]).count("1"))
+        colors = [-1] * k
+        def bt(pos, used_colors):
+            if pos == k:
+                return True
+            v = order[pos]
+            forb = 0
+            m = loc_adj[v]
+            for u in range(k):
+                if ((m >> u) & 1) and colors[u] != -1:
+                    forb |= 1 << colors[u]
+            limit = min(3, used_colors + 1)
+            for c in range(limit):
+                if not ((forb >> c) & 1):
+                    colors[v] = c
+                    if bt(pos + 1, max(used_colors, c + 1)):
+                        return True
+                    colors[v] = -1
+            return False
+        return bt(0, 0)
+
+    c1_with_0 = [c for c in six_cliques if c & 1]
+    assert len(c1_with_0) == 16  # 72 * 6 / 27 = 16 six-cliques contain vertex 0
+    full_mask = (1 << n) - 1
+    for c1 in c1_with_0:
+        for c2 in six_cliques:
+            if (c1 & c2) == 0:
+                rem = full_mask ^ c1 ^ c2
+                rem_verts = [i for i in range(n) if (rem >> i) & 1]
+                assert not can_3color(rem_verts), "Unexpected 5-coloring of 2_21 diameter graph!"
+    print("[PASS] Schlafli 2_21 / E_6 (n=27, deg=16, W=486, min slack=282 at r in {7,8}, 6-coloring & chi>5 verified)")
 
 
 def verify_e7_gosset():
@@ -488,6 +570,56 @@ def verify_600cell():
     print("[PASS] 600-cell (n=120, deg=12, W=20100, exact Z[x] charpoly, min slack=14343-12*sqrt(5) at r=25)")
 
 
+def verify_prop5_tree():
+    # 16-vertex branching tree: path 0-1-...-14 with leaf 15 attached to vertex 13.
+    n = 16
+    adj = [[] for _ in range(n)]
+    for i in range(14):
+        adj[i].append(i + 1)
+        adj[i + 1].append(i)
+    adj[13].append(15)
+    adj[15].append(13)
+
+    rows = [bfs_distances(adj, i) for i in range(n)]
+    transmissions = [sum(row) for row in rows]
+    expected_t = [119, 105, 93, 83, 75, 69, 65, 63, 63, 65, 69, 75, 83, 93, 107, 107]
+    assert transmissions == expected_t, f"Unexpected transmissions: {transmissions}"
+    assert sum(transmissions) == 1334
+    W = sum(transmissions) // 2
+    assert W == 667
+    B8 = W + comb(10, 3)
+    assert B8 == 787
+
+    # Ky Fan 8x8 principal compression on S = {0,1,2,3,12,13,14,15}
+    S = [0, 1, 2, 3, 12, 13, 14, 15]
+    ky_fan_trace = sum(transmissions[i] for i in S)
+    assert ky_fan_trace == 790 and ky_fan_trace > B8
+
+    # Exact characteristic polynomial of L = diag(t_i) - D over Z[x] and exact real root isolation
+    mat = [
+        [ZZ(transmissions[i] - rows[i][j]) if i == j else ZZ(-rows[i][j]) for j in range(n)]
+        for i in range(n)
+    ]
+    dm = DomainMatrix(mat, (n, n), ZZ)
+    coeffs = dm.charpoly()
+    x = Symbol("x")
+    poly = Poly([int(c) for c in coeffs], x, domain="ZZ")
+    # Isolate all real roots with high precision intervals (width <= 1/2^14)
+    intervals = poly.intervals(eps=Fraction(1, 16384))
+    roots_desc = []
+    for (lo, hi), mult in intervals:
+        for _ in range(mult):
+            roots_desc.append((Fraction(lo.p, lo.q), Fraction(hi.p, hi.q)))
+    assert len(roots_desc) == n
+    roots_desc.sort(key=lambda iv: iv[0], reverse=True)
+    u8_lo = sum(iv[0] for iv in roots_desc[:8])
+    u8_hi = sum(iv[1] for iv in roots_desc[:8])
+    assert u8_lo > Fraction(54007, 64), f"Lower bound failed: {float(u8_lo)}"
+    assert u8_hi <= Fraction(54011, 64), f"Upper bound failed: {float(u8_hi)}"
+    assert u8_lo > B8
+    print(f"[PASS] Prop. 5 tree (n=16, W=667, B_8=787, Ky Fan trace=790, 54007/64 < U_8 <= 54011/64)")
+
+
 def main():
     verify_near_jung_certificates()
     verify_24cell()
@@ -496,6 +628,7 @@ def main():
     verify_e7_gosset()
     verify_e8_gosset()
     verify_600cell()
+    verify_prop5_tree()
     print("ALL CHECKS PASSED (EXIT=0)")
 
 

@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "erdos108",
+  "name": "borsuk_distlap_polytopes",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

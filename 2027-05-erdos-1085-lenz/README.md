@@ -4,11 +4,12 @@
 - **Date:** December 2026
 - **arXiv Categories:** `math.CO`, `math.MG`
 - **MSC2020:** `52C10`, `05C35`, `11N05`, `68V20`
-- **Repository:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-erdos-1085-lenz/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
-- **Lean 4.35.0 Modules:**
+- **Repository:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-erdos-1085-lenz/`)
+- **Lean 4 Modules:**
+  - [`Common.lean`](Common.lean) (shared definitions `ℝ^d`, `unitDistNum`, `f`, and 3 helper lemmas)
   - [`Erdos1085Lenz.lean`](Erdos1085Lenz.lean) (8 public declarations: 7 theorems, 1 lemma; `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms)
   - [`Erdos1085LowerD2.lean`](Erdos1085LowerD2.lean) (48 public declarations: 8 theorems, 40 helper lemmas; plus 22 private helper lemmas for 70 proven declarations total; `0 sorry`, `0 admit`, `0 native_decide`, `0` custom axioms)
-- **Pinned Build Files:** [`lean-toolchain`](lean-toolchain) (`leanprover/lean4:v4.35.0`), [`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json) (Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`), [`LEAN_AXIOMS.txt`](LEAN_AXIOMS.txt)
+- **Pinned Build Files:** [`lean-toolchain`](lean-toolchain), [`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json), [`LEAN_AXIOMS.txt`](LEAN_AXIOMS.txt)
 
 ## Main Theorem Statements
 
@@ -52,4 +53,4 @@ Let $f_d(n)$ denote the maximum number of unordered pairs at Euclidean distance 
 lake build
 ```
 
-All 8/8 public declarations in `Erdos1085Lenz.lean` and all 48/48 public declarations in `Erdos1085LowerD2.lean` depend exclusively on subsets of `[propext, Classical.choice, Quot.sound]`, with `0 sorry`, `0 admit`, `0 native_decide`, and `0` custom axioms. See [`LEAN_AXIOMS.txt`](LEAN_AXIOMS.txt) for the complete 56-declaration `#print axioms` transcript.
+All 3/3 shared lemmas in `Common.lean`, 8/8 public declarations in `Erdos1085Lenz.lean`, and 48/48 public declarations in `Erdos1085LowerD2.lean` depend exclusively on subsets of `[propext, Classical.choice, Quot.sound]`, with `0 sorry`, `0 admit`, `0 native_decide`, and `0` custom axioms. See [`LEAN_AXIOMS.txt`](LEAN_AXIOMS.txt) for the complete 59-declaration `#print axioms` transcript.

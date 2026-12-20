@@ -1,7 +1,13 @@
 import Std
 
-/-! Bit i splits the translate i + {0, 1, 3, 9} into all six pairs.
-The full package proves this statement with `Erdos19.exact_chromatic_index`. -/
+/-! Standalone zero-dependency specifications for the binary intact/all-pairs
+line refinements of both `PG(2,3)` (`Erdos19Spec.Statement`) and `AG(2,3)`
+(`Erdos19AG23Spec.Statement`).
+
+- `Erdos19.exact_chromatic_index` (in `lean-pg23/`) inhabits `Erdos19Spec.Statement`.
+- `Erdos19AG23.exact_chromatic_index` (in `lean-ag23/`) inhabits `Erdos19AG23Spec.Statement`.
+-/
+
 namespace Erdos19Spec
 abbrev Point := Fin 13
 abbrev Edge := Fin 91
@@ -35,3 +41,51 @@ def indexFormula (m : Mask) : Nat :=
 def Statement : Prop := ∀ m : Mask,
   Colorable m (indexFormula m) ∧ ∀ k, Colorable m k → indexFormula m ≤ k
 end Erdos19Spec
+
+namespace Erdos19AG23Spec
+abbrev Point := Fin 9
+abbrev Line := Fin 12
+abbrev Edge := Fin 48
+abbrev Mask := Fin 4096
+
+def pointOn (i : Line) (t : Fin 3) : Point :=
+  let d := i.val / 3
+  let b := i.val % 3
+  if d = 3 then ⟨b + 3 * t.val, by dsimp [b]; omega⟩
+  else ⟨t.val + 3 * ((d * t.val + b) % 3), by omega⟩
+
+def linePoints (i : Line) : List Point := [pointOn i 0, pointOn i 1, pointOn i 2]
+
+-- The four edge labels for each affine line list the intact 3-edge first.
+def vertices (e : Edge) : List Point :=
+  let i : Line := ⟨e.val / 4, by have := e.isLt; omega⟩
+  let p := pointOn i
+  match e.val % 4 with
+  | 0 => linePoints i
+  | 1 => [p 0, p 1]
+  | 2 => [p 0, p 2]
+  | _ => [p 1, p 2]
+
+def edges (m : Mask) : List Edge := (List.finRange 12).flatMap fun i =>
+  let label (j : Fin 4) : Edge :=
+    ⟨4 * i.val + j.val, by have := i.isLt; have := j.isLt; omega⟩
+  if m.val.testBit i.val then [1, 2, 3].map label else [label 0]
+
+def Colorable (m : Mask) (k : Nat) : Prop :=
+  ∃ classes : List (List Edge), classes.length ≤ k ∧ classes.flatten.Perm (edges m) ∧
+    ∀ c ∈ classes, (c.flatMap vertices).Nodup
+
+def indexFormula (m : Mask) : Nat :=
+  let lines := List.finRange 12
+  let t := (lines.filter fun i => m.val.testBit i.val).length
+  let deg (p : Point) :=
+    4 + (lines.filter fun i => m.val.testBit i.val && (linePoints i).contains p).length
+  let ds := (List.finRange 9).map deg
+  let exc : Bool :=
+    t == 1 || (t == 2 && ds.foldl max 0 == 5) ||
+    (t == 4 && ds.count 6 == 5) || (t == 7 && ds.count 4 != 0)
+  max ((12 + 2 * t + 3) / 4) (ds.foldl max 0) + (if exc then 1 else 0)
+
+def Statement : Prop := ∀ m : Mask,
+  Colorable m (indexFormula m) ∧ ∀ k, Colorable m k → indexFormula m ≤ k
+end Erdos19AG23Spec

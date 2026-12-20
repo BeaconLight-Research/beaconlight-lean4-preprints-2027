@@ -265,6 +265,13 @@ def verify_certificate(cert_path, mutate=False):
     y_int = list(cert["y_int"])
     blocks_cert = cert["blocks"]
 
+    assert type(N) is int and N >= 3, f"Invalid N: {N}"
+    assert type(k) is int and k >= 3, f"Invalid k: {k}"
+    assert type(a_num) is int and a_num > 0, f"Non-positive alpha_num: {a_num}"
+    assert type(a_den) is int and a_den > 0, f"Non-positive alpha_den: {a_den}"
+    assert a_num < a_den, f"Expected 0 < alpha < 1, got {a_num}/{a_den}"
+    assert type(K) is int and K > 0, f"Non-positive K: {K}"
+
     for val in y_int:
         assert type(val) is int, f"Non-integer y_int entry: {type(val)}"
 
@@ -312,8 +319,11 @@ def verify_certificate(cert_path, mutate=False):
     for bc in blocks_cert:
         t = bc["t"]
         m = bc["m"]
+        assert type(t) is int and type(m) is int, f"Non-integer block (t, m): {(t, m)}"
+        assert t >= 0 and m > t, f"Invalid block (t, m): {(t, m)}"
         s = m - t
         L = 2 * m - t
+        assert L <= N, f"Invalid block: 2m - t = {L} > N = {N}"
         expected_denom = factorial_int(N) // (factorial_int(s) * factorial_int(s) * factorial_int(N - L))
         assert expected_denom == bc["denom"], f"Denom mismatch: {expected_denom} vs {bc['denom']}"
         L_den = lcm_int(L_den, expected_denom)
@@ -348,13 +358,14 @@ def verify_certificate(cert_path, mutate=False):
         type_exact = {}
         for local_idx, bc in enumerate(bc_list):
             if t == 0:
-                type_exact[0] = local_idx
+                code = 0
             else:
                 tadj = decode_adj(bc["type_code"], t)
                 code = 0
                 for i in range(t):
                     code = (code << t) | tadj[i]
-                type_exact[code] = local_idx
+            assert code not in type_exact, f"Duplicate type_code {code} in (t={t}, m={m})"
+            type_exact[code] = local_idx
 
         flag_maps = [{} for _ in range(len(bc_list))]
         block_counts = [defaultdict(int) for _ in range(len(bc_list))]

@@ -1,12 +1,12 @@
 # Partial Sums of Upper Laplacian Eigenvalues in Simplicial Complexes
 
 - **Author:** Drew Garman (BeaconLight Research, Phoenix, AZ · `dru@drewgarman.dev`)
-- **Date:** December 2026
-- **Canonical Preprint Archive:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-03-alan-lew-conjecture-1-5/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
+- **Date / Version:** December 2026 (v2.1)
+- **Canonical Preprint Archive:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-03-alan-lew-conjecture-1-5/`)
 - **arXiv Category:** `math.CO`
 - **MSC2020:** `05C50`, `05E45`
 - **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)
-- **Lean 4.33.1 Module:** [`AlanLewConj15.lean`](AlanLewConj15.lean) (pinned via [`lean-toolchain`](lean-toolchain) to `leanprover/lean4:v4.33.1`; 12 theorems; `Std`-only, zero Mathlib; `0 sorry`, `0 native_decide`, `#print axioms` audited on 12/12 theorems, standard axioms only; SHA-256 `7cf6aa2eb25eb10e7cf16f01cc8f3407ab01789fcaf575335b53a4710f16e549`)
+- **Lean 4.33.1 Module:** [`AlanLewConj15.lean`](AlanLewConj15.lean) (pinned via [`lean-toolchain`](lean-toolchain) to `leanprover/lean4:v4.33.1`; 14 theorems; `Std`-only, zero Mathlib; `0 sorry`, `0 native_decide`, `#print axioms` audited on 14/14 theorems, standard axioms only; SHA-256 `c6830c600d83926200842c876acb454e3fbaf496344dd194dc89a4d8b0577c21`)
 
 ## Main Theorem Statements
 
@@ -25,8 +25,8 @@
 
 ## Scope (Unconditional vs. Conditional / External)
 
-- **Unconditional (proved in `main.tex`):** The integer face cutoff $m \le N(k)$ (Theorem 1), abstract signed-matrix sharpness at index $k = 5, m = 10$ and $m \ge 11$ violation (Theorem 2), Johnson-graph simplicial non-realizability of complete ridge-adjacency conference signings (Proposition 1), the bounded ridge-degree criterion (Corollary 1), and the vertex-count moment comparison for $k \ge R = \binom{v-1}{r}$.
-- **Lean 4.33.1 scope (`AlanLewConj15.lean`):** Formalizes the **$k = 5$ instance** of Theorem 1 (`ten_faces`, giving $N(5) = 10$ and $11 > N(5)$) and the $k = 5$ finite $10 \times 10$ conference-matrix and extension-barrier checks of Theorem 2 (`conference`, `trace_and_row`, `equality_five`, `extension_barrier`), the general $(r, \Delta, k, x, b)$ scalar arithmetic of Corollary 1 (`ridge_charge`, `ridge_square`, `theoremC`), and the conditional ledger-start ratio `cutoff_bound` ($K \le \texttt{certifiedStart}(r+1) \implies 7K \le 12(r+1)$). The general-$k$ analytical proof of Theorem 1, spectral interpretations, and Johnson-graph realizability (Proposition 1) are proved in `main.tex`.
+- **Unconditional (proved in `main.tex`):** The integer face cutoff $m \le N(k)$ (Theorem 1), abstract signed-matrix sharpness at index $k = 5, m = 10$ and $m \ge 11$ violation (Theorem 2), Johnson-graph simplicial non-realizability of complete ridge-adjacency conference signings (Proposition 1), the bounded ridge-degree criterion (Corollary 1), the self-contained vertex-count moment bound (Proposition 2) and $k \ge R = \binom{v-1}{r}$ reduction, and the apex-last coning identity $B_{\mathrm{cone}}^\top B_{\mathrm{cone}} = B^\top B + I_m$.
+- **Lean 4.33.1 scope (`AlanLewConj15.lean`):** Formalizes the **$k = 5$ instance** of Theorem 1 (`ten_faces`, giving $N(5) = 10$ and $11 > N(5)$) and the $k = 5$ finite $10 \times 10$ conference-matrix and extension-barrier checks of Theorem 2 (`conference`, `conf_symm`, `conf_offdiag_unit`, `trace_and_row`, `equality_five`, `extension_barrier`), the general $(r, \Delta, k, x, b)$ scalar arithmetic of Corollary 1 (`ridge_charge`, `ridge_square`, `theoremC`), and the conditional ledger-start ratio `cutoff_bound` ($K \le \texttt{certifiedStart}(r+1) \implies 7K \le 12(r+1)$). The general-$k$ analytical proof of Theorem 1, spectral interpretations, Johnson-graph realizability (Proposition 1), and the vertex-count moment bound (Proposition 2) are proved in `main.tex`.
 - **External companion archive (`BeaconLight-Research/alan-lew-conjecture-1-5`, rev. `375e313d94c7`):** Contains separate Lean reductions ($k=1,2$), finite computational sweeps, and pending audit items (such as $r=5$ count-cell sweeps and $12/7$ spectral coverage) whose inputs are external to this manuscript and not claimed as self-contained theorems here.
 - **Open:** Full resolution of Lew's Conjecture 1.5 for general simplicial complexes with $m > N(k)$ remains open.
 
@@ -38,4 +38,4 @@
 lean AlanLewConj15.lean
 ```
 
-Verified theorems (12): `finite_ratios`, `uniform_ratio`, `cutoff_bound`, `maximal_row`, `ten_faces`, `conference`, `trace_and_row`, `equality_five`, `extension_barrier`, `ridge_charge`, `ridge_square`, `theoremC`.
+Verified theorems (14): `finite_ratios`, `uniform_ratio`, `cutoff_bound`, `maximal_row`, `ten_faces`, `conference`, `conf_symm`, `conf_offdiag_unit`, `trace_and_row`, `equality_five`, `extension_barrier`, `ridge_charge`, `ridge_square`, `theoremC`.

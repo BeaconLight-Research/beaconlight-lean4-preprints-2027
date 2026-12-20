@@ -26,7 +26,7 @@
 ## Scope (Unconditional vs. Conditional)
 
 - **Unconditional:** The exact metric-relaxation evaluations $E(R) = Z(R) = 32$, $Z(S) = 576/17$, $\operatorname{MaxCut}(C) = E(C) = Z(C) = 32$, $E(T(6)) = Z(T(6)) = 75/2$, and $E(KG(6,2)) < Z(KG(6,2)) = 135/4$ are unconditional.
-- **Proof provenance:** The optimization upper bounds, Euclidean $T(6)$ witness, and $KG(6,2)$ Ptolemy obstruction are proved analytically in `main.tex`; exact copositivity of the rational witnesses for $S$, $KG(6,2)$, and $T(6)$ is verified by the self-contained SymPy listing in `main.tex`. `CospectralSRG.lean` formalizes finite graph enumeration on the $4 \times 4$ torus and scalar arithmetic (`adjacency_squares`, `restricted_roots` over `Rat`, `multiplicities` from the dimension and trace equations, `zhou_separation` as the scalar inequality $32 < 576/17$, `triangle_gluing`, `induced_four_cycles`).
+- **Proof provenance:** The optimization upper bounds, the analytical PSD witness $J + 3(I - A) \succeq 0$ for $KG(6,2)$, the Euclidean $T(6)$ witness, and the $KG(6,2)$ Ptolemy obstruction are proved analytically in `main.tex`; exact copositivity of the rational witness for the Shrikhande graph $S$ is verified by the self-contained SymPy listing in `main.tex`. `CospectralSRG.lean` formalizes finite graph enumeration on the $4 \times 4$ torus and scalar arithmetic (`adjacency_squares`, `restricted_roots` over `Rat`, `multiplicities` from the dimension and trace equations, `zhou_separation` as the scalar inequality $32 < 576/17$, `triangle_gluing`, `induced_four_cycles`).
 - **Open:** Whether the curvature-constrained optimum for Shrikhande satisfies $E(S) = 32$ remains open (currently $32 \le E(S) \le 169/5$).
 
 ## Lean 4.33.1 Verification

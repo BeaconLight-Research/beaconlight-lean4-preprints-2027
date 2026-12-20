@@ -38,14 +38,16 @@ $CW(14,13)$ codes and their $\oplus O_1$ lifts across
 $d\in\{25,26,29,30\}$, credited in \cite{table}), while the remaining
 fourteen ($d\in\{27,31,32\}$) have since been superseded by Vadim
 Borisov (2026) and are retained as formally verified pre-Borisov
-historical improvements and explicit algebraic witnesses. Four
-standalone Lean~4 modules (108~public declarations, zero
-\texttt{sorry}, zero \texttt{native\_decide}, standard axioms only)
+historical improvements and explicit algebraic witnesses. Four Lean~4.33.1 modules (106~unique public declarations, zero
+\texttt{sorry}, zero \texttt{native\_decide}, standard axioms only, with
+\texttt{TammesRound11Records.lean} importing shared definitions from
+\texttt{TammesRound10Records.lean})
 verify the scalar identities, concrete matrix orthogonality checks,
 vector-level code and lift feasibility ($\le t^*$), root isolations,
 and all thirty strict pre-Borisov benchmark inequalities; entrywise
 Gram rationality, exact contact attainment, spectra, and regularity
-are proved geometrically in the text. We also classify tight-frame
+are proved geometrically in the text and independently replayed by a
+bundled standalone Python/SymPy verifier (\texttt{verify\_tammes\_records.py}). We also classify tight-frame
 collapse in the $m=1,2$ families and include exact certificates for
 sharp Delsarte bounds, low-dimensional witnesses, and the
 $E_8$-to-$600$-cell projector.
@@ -445,15 +447,16 @@ entries of $C_{10}$) and $-1/7\pm 2/7\in\{-3/7,1/7\}$ (from nonzero
 entries of $C_{10}$).
 
 \paragraph{A Hadamard core outside the family.}
-For $m=7$ ($S^7$, $d=8$) let $H_8=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)^{\otimes3}$
+For $m=7$ ($S^7$, $d=8$), let $H_8 = H_2^{\otimes 3}$ with
+$H_2 = \bigl(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\bigr)$,
 and delete its first row and column to form $M$. With $J$ the
 all-ones matrix, $M^2=8I-J$ and $MJ=-J$. Consequently
 \[
- Q=\tfrac{\sqrt2}{4}M+\tfrac{\sqrt2-4}{28}J
+ Q = \frac{\sqrt{2}}{4}\,M + \frac{\sqrt{2}-4}{28}\,J
 \]
 squares to $I_7$. The four negative entries per row have magnitude
-$h=(2+3\sqrt2)/14$, exceeding the other three magnitudes.
-This gives $t=(1+2\sqrt2)/21$ and $224$ edges (degree $16$) on $S^7$.
+$h=(2+3\sqrt{2})/14$, exceeding the other three magnitudes.
+This gives $t=(1+2\sqrt{2})/21$ and $224$ edges (degree $16$) on $S^7$.
 
 \paragraph{Deletions of the 32-point Hadamard code on $S^8$.}
 For $m=8$ ($S^8$, ambient dimension $d=9$), Theorem~\ref{thm:orthoplex}
@@ -624,7 +627,7 @@ $WW^T=sI_{mk}$, and set $Q=s^{-1/2}W\in O(mk)$. Placing $k$ mutually
 orthogonal copies of $\Delta_m$ at latitude $+z$ and $k$ mutually
 orthogonal copies of $-\Delta_m$ rotated by $Q^T$ at latitude $-z$
 on $S^{mk}\subset\mathbb R^{mk}\oplus\mathbb R$ ($d=mk+1$,
-$N=2(m+1)k$ points), with $z=(t^*(m,s))^{1/2}=\sqrt{t^*(m,s)}$, produces a spherical
+$N=2(m+1)k$ points), with $z=\sqrt{t^*(m,s)}$, produces a spherical
 code of exact rank $mk+1$ whose Gram matrix is positive semidefinite
 and whose exact contact parameter is
 \[
@@ -805,7 +808,9 @@ $\mathbb Z[\omega]$ orthogonality for $BH(12,3)$, $CW(14,13)$,
 $CW(5,4)$, and $BH(9,3)$, vector-level feasibility at the rational
 upper bounds $1/9$ on $S^{10}$ and $1/13$ on $S^{18}$, and strict
 benchmark inequalities for all nine standing base records on $S^{24}$
-and $S^{28}$. In \texttt{TammesRound11Records.lean} (31~public theorems
+and $S^{28}$. In \texttt{TammesRound11Records.lean} (importing shared
+$\mathbb Z[\omega]$, $\omega$, $BH(12,3)$, and $CW(14,13)$ definitions
+from \texttt{TammesRound10Records.lean}; 29~public theorems
 and 3~public lemmas, zero \texttt{sorry}, zero \texttt{native\_decide},
 standard axioms only), the scalar $m$-simplex identities
 (\texttt{tStarSimplex\_\allowbreak quadratic},
@@ -884,8 +889,10 @@ $A$--$C$ margin identity are verified in
 The following $(2d+1)$-point construction on $S^{d-1}$, its three
 classes of contacts, and the resulting cubic equation with unique
 root in $(0,1/d)$ were introduced by Ballinger, Blekherman, Cohn,
-Giansiracusa, Kelly and Sch\"urmann \cite[\S3.3]{bbcgs} (with ambient
-dimension denoted $n$ there, where setting $n = d$ gives $n^3-4n^2+4n=d(d-2)^2$).
+Giansiracusa, Kelly and Sch\"urmann \cite[\S3.3]{bbcgs} (where ambient
+dimension is denoted $n$ and the cubic is written in expanded form
+$(n^3-4n^2+4n)t^3-n^2t^2-nt+1=0$, whose leading coefficient factors at
+$n=d$ as $d^3-4d^2+4d=d(d-2)^2$).
 Conjecture~3.1 of \cite{bbcgs} concerns unrestricted optimality and
 uniqueness of this configuration; here we provide a self-contained
 algebraic verification of exact feasibility, root uniqueness, and
@@ -985,21 +992,23 @@ this subset.
 \hline
 Method & Scope and status \\ \hline
 Lean~4 kernel &
-\raggedright Four standalone modules (83~public theorems and 25~public
-lemmas; 108~public declarations total, zero \texttt{sorry}, zero
+\raggedright Four Lean~4.33.1 modules (81~public theorems and 25~public
+lemmas; 106~unique public declarations total, zero \texttt{sorry}, zero
 \texttt{native\_decide}, standard axioms \texttt{propext},
-\texttt{Classical.choice}, \texttt{Quot.sound} only) verified cleanly
-via \texttt{lake env lean} against Lean~4.33.1 (Mathlib
-\texttt{v4.33.1}; \texttt{TammesRound10Records.lean} and
-\texttt{TammesRound11Records.lean} also checked on Lean~4.35.0):
-\texttt{TammesRound11Records.lean} (31~public theorems, 3~public
+\texttt{Classical.choice}, \texttt{Quot.sound} only; pinned via
+\texttt{lean-toolchain} and \texttt{lakefile.toml}) verified cleanly
+with \texttt{-DwarningAsError=true} against Lean~4.33.1 (Mathlib
+\texttt{v4.33.1}):
+\texttt{TammesRound11Records.lean} (importing shared
+$\mathbb Z[\omega]$, $\omega$, $BH(12,3)$, and $CW(14,13)$ definitions
+from \texttt{TammesRound10Records.lean}; 29~public theorems, 3~public
 lemmas: scalar $m$-simplex identities, orthogonal direct-sum lift
 feasibility, vector-level feasibility of the $m=3$ tetrahedron
 antiprism and $80$-point code at threshold $1/19$ on $S^{30}$,
 kernel-decided orthogonality of $GW(10,9;\mathbb Z_4)$ and
 $CW(15,12)=F_3\otimes CW(5,4)$, and twenty-one strict December~1, 2026
 pre-Borisov benchmark inequalities across $S^{25}$--$S^{31}$ (seven
-standing, fourteen superseded by Borisov~2026);
+standing, fourteen superseded by Borisov~2026));
 \texttt{TammesRound10Records.lean} (27~public theorems, 22~public
 lemmas: vector-level feasibility $\le t^*$ for the complex
 $k$-triangle antiprism, $\mathbb Z[\omega]$ orthogonality checks of
@@ -1014,10 +1023,17 @@ isolation on $S^3$); and \texttt{TammesOrthoplexFamily.lean}
 $s\in\{m-1,m\}$, exact roots $1/5$ and $1/7$, root isolations for
 $S^6$ and $S^8$, and contact-formula evaluations at
 $(4,4),(6,5),(8,8),(10,9),(12,12),(14,13)$).\tabularnewline
-Exact algebra &
-\raggedright Symbolic calculations in $\mathbb Q$ and $\mathbb Q(\sqrt5)$ give the
-cyclotomic resultant and mod-$3$ irreducibility certificate, Gram
-identities, $240$-root shell enumeration, and layer equations.\tabularnewline
+Exact Python/SymPy verifier &
+\raggedright Bundled standalone script \texttt{verify\_tammes\_records.py}
+independently checks all symbolic algebra in $\mathbb Q$ and $\mathbb Q(\sqrt5)$
+(Delsarte LP expansions, order-$12$ block-Schur Gram matrix, cyclotomic
+resultant and mod-$3$ irreducibility certificate, Hadamard-core $Q^2=I_7$,
+$S^4$ and bipyramid cubics, $240$-root $600$-cell projector), exact
+contact attainment $s(X)=t^*$ and regularity for $BH(12,3)$, $CW(14,13)$,
+$CW(15,12)$, and $GW(10,9;\mathbb Z_4)$, the exact raw-coordinate
+rational verification at $(8,28)$ ($246$ positive pairs $<453/2500$),
+and all thirty entries of the archived December~1, 2026 pre-Borisov
+baseline snapshot.\tabularnewline
 Geometric proof &
 \raggedright Harmonic positivity and explicit attainment give the two sharp
 LP bounds in Theorem~\ref{thm:sharp}; the general weighing-matrix
@@ -1067,15 +1083,18 @@ of December~4, 2026 while fourteen ($d\in\{27,31,32\}$) were
 subsequently tightened by Vadim Borisov~(2026) and serve as certified
 algebraic benchmarks.
 
+\begin{sloppypar}
 \paragraph{Data and code availability.}
-The manuscript sources and all four Lean~4 verification modules
+The manuscript sources, Lean~4.33.1 manifest (\texttt{lean-toolchain},
+\texttt{lakefile.toml}), all four Lean~4 verification modules
 (\texttt{TammesExactCerts.lean}, \texttt{TammesOrthoplexFamily.lean},
 \texttt{TammesRound10Records.lean}, and
-\texttt{TammesRound11Records.lean}) are publicly archived at:
+\texttt{TammesRound11Records.lean}), and the standalone Python/SymPy
+verifier (\texttt{verify\_tammes\_records.py}) are publicly archived at:
+\end{sloppypar}
 \begin{center}
 \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}\\
-Path: \texttt{2027-04-tammes-spherical-codes/}\\
-Commit: \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}
+Path: \texttt{2027-04-tammes-spherical-codes/}
 \end{center}
 
 \paragraph{Competing interests.}
@@ -1141,7 +1160,8 @@ archived data \url{https://hdl.handle.net/1721.1/142661}.
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\item[$\bullet$] \textbf{v2.0 (December 2026):} Reconciled all 30 certified constructions against the live \texttt{spherical-codes.org} table (verified December 4, 2026), pinning the pre-Borisov baseline snapshot to December 1, 2026 and explicitly separating the 16 standing world records from the 14 historical improvements subsequently superseded by Vadim Borisov (2026) across the Abstract, Table~1, Sec.~4, Sec.~7, and Lean docstrings (zero change to executable Lean proofs), pinned to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v2.1 (December 2026):} Cleaned up Theorem~\ref{thm:msimplex} latitude notation ($z=\sqrt{t^*(m,s)}$), clarified the Theorem~\ref{thm:bipyramid} expanded-form cubic relation $(n^3-4n^2+4n)=d(d-2)^2$, improved Hadamard-core $Q$ fraction typesetting, added \texttt{lean-toolchain} and \texttt{lakefile.toml}, deduplicated shared \texttt{ZOmega}/\texttt{omegaC}/$BH(12,3)$/$CW(14,13)$ definitions across \texttt{TammesRound10Records.lean} and \texttt{TammesRound11Records.lean} (106 unique public declarations verified under Lean~4.33.1 with \texttt{-DwarningAsError=true}), and bundled standalone verifier \texttt{verify\_tammes\_records.py} covering symbolic algebra, $(8,28)$ raw coordinates, exact contact attainment $s(X)=t^*$, and the archived December~1, 2026 baseline snapshot.
+\item[$\bullet$] \textbf{v2.0 (December 2026):} Reconciled all 30 certified constructions against the live \texttt{spherical-codes.org} table (verified December 4, 2026), pinning the pre-Borisov baseline snapshot to December 1, 2026 and explicitly separating the 16 standing world records from the 14 historical improvements subsequently superseded by Vadim Borisov (2026) across the Abstract, Table~1, Sec.~4, Sec.~7, and Lean docstrings.
 \item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release against the December 1, 2026 \texttt{spherical-codes.org} baseline.
 \end{itemize}
 }

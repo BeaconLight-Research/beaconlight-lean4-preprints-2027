@@ -2,23 +2,26 @@
 
 ## Release artifacts
 
-Package only the six release files below (plus this receipt and `README.md`) for public distribution; do not archive working notes or auxiliary files.
+Package only the release files below (plus this receipt and `README.md`) for public distribution; do not archive working notes or auxiliary files.
 
 | File | SHA-256 | Role |
 | --- | --- | --- |
-| `main.tex` | `6ccea9aebbf10bc4e356ceac4e76e8432606495324eeb13aef116711dfec2249` | Pure-ASCII LaTeX manuscript source (61,639 bytes) |
-| `main.pdf` | `01f886982c7fa09ac6c4439be0dd6bc00146abbb4bbd2b7c2c9e40ef975228e5` | Compiled 17-page US Letter PDF (183,011 bytes) |
-| `TammesExactCerts.lean` | `cb1121354a607312f5086037b8eff2415f279cfb479e9b89ea9f671a5ff6d821` | Lean 4 Delsarte LP arithmetic + sextic root-isolation certificates (13 public theorems, 0 public lemmas; 109 lines) |
-| `TammesOrthoplexFamily.lean` | `2338ea6696ba7319ecd745d065b0f9b7667a1a905a2d95f1dc70ccd56d56cc02` | Lean 4 arithmetic collapse, exact roots, isolations, and contact-formula evaluations (12 public theorems, 0 public lemmas; 100 lines) |
-| `TammesRound10Records.lean` | `d4b9056858494fc99378e90cdbc2396f002d7b18e29ac5aa890f7da8bd8549d6` | Lean 4 vector-level complex $k$-triangle antiprism feasibility, $\mathbb{Z}[\omega]$ orthogonality, rational-threshold feasibility ($1/9, 1/13$), 9 standing base benchmark inequalities (Dec 1, 2026 baseline), and $S^4$ cubic isolation/margin (27 public theorems, 22 public lemmas; 807 lines) |
-| `TammesRound11Records.lean` | `cea528c4a4a756a52d930f70469516adcfbff58e937f44d059cfa0d30a40573c` | Lean 4 scalar $m$-simplex identities, $X\oplus O_r$ lift feasibility, $m=3$ tetrahedron antiprism & $80$-point $S^{30}$ feasibility at $1/19$, $GW(10,9;\mathbb{Z}_4)$ and $CW(15,12)$ orthogonality, and 21 Dec 1, 2026 pre-Borisov benchmark inequalities (7 standing, 14 superseded by Borisov 2026; 31 public theorems, 3 public lemmas; 1,491 lines) |
+| `main.tex` | `70d54ae1d464b39be599aa0f7bdb71d27fa1c250eca692e3fd74e5663709a490` | Pure-ASCII LaTeX manuscript source (v2.1) |
+| `main.pdf` | `0d98804b320769db9e653c3fe11f6dd1b289ffe80fe37fcd471592bdd335eaad` | Compiled 17-page US Letter PDF |
+| `TammesExactCerts.lean` | `cb1121354a607312f5086037b8eff2415f279cfb479e9b89ea9f671a5ff6d821` | Lean 4.33.1 Delsarte LP arithmetic + sextic root-isolation certificates (13 public theorems, 0 public lemmas; 109 lines) |
+| `TammesOrthoplexFamily.lean` | `2338ea6696ba7319ecd745d065b0f9b7667a1a905a2d95f1dc70ccd56d56cc02` | Lean 4.33.1 arithmetic collapse, exact roots, isolations, and contact-formula evaluations (12 public theorems, 0 public lemmas; 100 lines) |
+| `TammesRound10Records.lean` | `d4b9056858494fc99378e90cdbc2396f002d7b18e29ac5aa890f7da8bd8549d6` | Lean 4.33.1 vector-level complex $k$-triangle antiprism feasibility, $\mathbb{Z}[\omega]$ orthogonality, rational-threshold feasibility ($1/9, 1/13$), 9 standing base benchmark inequalities (Dec 1, 2026 baseline), and $S^4$ cubic isolation/margin (27 public theorems, 22 public lemmas; 807 lines) |
+| `TammesRound11Records.lean` | `d02edacfb0474d4e453df252242d095489c73eb21d2d966739cfe6aa92f1953b` | Lean 4.33.1 scalar $m$-simplex identities, $X\oplus O_r$ lift feasibility, $m=3$ tetrahedron antiprism & $80$-point $S^{30}$ feasibility at $1/19$, $GW(10,9;\mathbb{Z}_4)$ and $CW(15,12)$ orthogonality, and 21 Dec 1, 2026 pre-Borisov benchmark inequalities (imports shared `ZOmega`/`omegaC`/`bh12Matrix`/`paley14Matrix` from `TammesRound10Records.lean`; 29 public theorems, 3 public lemmas; 1,283 lines) |
+| `verify_tammes_records.py` | `1156568c83f2301f096a3d896536feaef18015b66b313f2493ac661648d51473` | Standalone Python/SymPy verifier (symbolic algebra, Hadamard-core $Q^2=I_7$, exact contact attainment $s(X)=t^*$ & regularity, $E_8\to 600$-cell projector, $(8,28)$ raw coordinates, and archived Dec 1, 2026 30-row baseline snapshot) |
+| `lakefile.toml` | `a92cccafb4480d06f420bef1f29ddcbe37987c3b3b2993fbe380e31fefb14235` | Lake v4.33.1 package manifest (`tammes_spherical_codes`) |
+| `lean-toolchain` | `3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71` | Pinned Lean toolchain (`leanprover/lean4:v4.33.1`) |
 
 ## Manuscript build
 
-- **Date:** 2026-12-04
-- **Command:** `tectonic -X compile main.tex`
-- **Result:** exit status `0`, `0` errors, `0` warnings, `0` undefined references, `0` overfull/underfull hboxes, `17` US Letter pages (`612 x 792 pts`).
-- **Hygiene:** `main.tex` is pure 7-bit ASCII (`0` non-ASCII bytes). Both `main.tex` and extracted `main.pdf` text contain an explicit `Drew Garman / BeaconLight Research, Phoenix, AZ / dru@drewgarman.dev` author block, `December 2026` date, canonical `BeaconLight-Research` repository URL (`83fc8af8d93df772aee0929e43ec7c97ebaadecf`), and no local workstation paths or internal host labels.
+- **Version / Date:** v2.1 (December 2026)
+- **Command:** `tectonic main.tex`
+- **Result:** exit status `0`, `0` errors, `0` undefined references (`0 [?]`), `0` overfull hboxes, `17` US Letter pages (`612 x 792 pts`).
+- **Hygiene:** `main.tex` is pure 7-bit ASCII (`0` non-ASCII bytes). Both `main.tex` and extracted `main.pdf` text contain an explicit `Drew Garman / BeaconLight Research, Phoenix, AZ / dru@drewgarman.dev` author block, `December 2026` date, canonical `BeaconLight-Research` repository URL, and no local workstation paths or internal host labels.
 
 ## Lean 4 formal verification
 
@@ -32,7 +35,7 @@ Package only the six release files below (plus this receipt and `README.md`) for
   - `lake env lean TammesRound11Records.lean`
 - **Trust boundary:** All four modules contain `0 sorry`, `0 admit`, `0 native_decide`, and `0` custom `axiom` declarations, using only standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). The Lean modules verify scalar identities, concrete matrix orthogonality checks (via `decide`), vector-level spherical-code feasibility (unit norms and pairwise inner products $\le t^*$), orthogonal direct-sum lift feasibility, real-root isolations, and all 30 strict benchmark inequalities against the December 1, 2026 pre-Borisov snapshot of the Table of Spherical Codes (16 standing world records as of December 4, 2026 + 14 pre-Borisov historical improvements superseded by Borisov 2026). Entrywise Gram rationality, exact contact attainment (including surviving-base-neighbor attainment for Table 1 deletions), contact regularity, Gram spectra, PSD/rank via the frame operator, spherical harmonic positivity, and symbolic resultant elimination are established by the geometric and algebraic proofs in `main.tex`.
 
-## Complete 108-declaration public inventory (83 theorems + 25 lemmas)
+## Complete 106-declaration unique public inventory (81 theorems + 25 lemmas)
 
 ### 1. `TammesExactCerts.lean` (13 public theorems, 0 public lemmas)
 
@@ -73,13 +76,13 @@ Package only the six release files below (plus this receipt and `README.md`) for
 **Public theorems (27):**
 `tStar_quadratic`, `card_antiprismIdx`, `antiprismVec_unit_norm`, `antiprismVec_inner_le`, `antiprism_subcode`, `butson3_tight_frame_collapse_unique`, `bh12_isButson3Weighing`, `tStar_12_eq`, `tStar_12_quadratic`, `tStar_12_bounds`, `record_d25_beats_benchmarks`, `record_s24_codes`, `paley14_isButson3Weighing`, `tStar_13_eq`, `tStar_13_quadratic`, `tStar_13_bounds`, `record_d29_beats_benchmarks`, `record_s28_codes`, `paley5_isButson3Weighing`, `tStar_4_eq`, `rational_code_s10_n30`, `bh9_isButson3Weighing`, `tStar_9_eq`, `rational_code_s18_n54`, `s4Cubic_strictMonoOn`, `s4Cubic_isolated_root`, `s4_ac_margin`.
 
-### 4. `TammesRound11Records.lean` (31 public theorems, 3 public lemmas; 34 total)
+### 4. `TammesRound11Records.lean` (29 public theorems, 3 public lemmas; 32 total; imports shared definitions from `TammesRound10Records.lean`)
 
 **Public lemmas (3):**
 `eucDot_symm`, `card_liftIdx`, `card_tetraAntiprismIdx`.
 
-**Public theorems (31):**
-`tStarSimplex_eq_inv`, `tStarSimplex_pos`, `tStarSimplex_lt_one`, `tStarSimplex_quadratic`, `tStarSimplex_balance`, `tStarSimplex_rational_sq`, `tStarSimplex_3_9`, `tStarSimplex_2_12`, `tStarSimplex_2_13`, `sphericalCode_orthoplex_lift`, `sphericalCode_subcode`, `gwBlock_orth`, `tetraAntiprismVec_unit_norm`, `tetraAntiprismVec_inner_le`, `tetraAntiprism_code`, `paleyGW10_isGWZ4`, `paleyGW10_s30_code`, `triAntiprism_code`, `cw15_isButson3Weighing`, `cw15_s30_code`, `bh12_isButson3Weighing`, `bh12_s24_code`, `paley14_isButson3Weighing`, `paley14_s28_code`, `tStar_2_12_bounds`, `tStar_2_13_bounds`, `records_paleyGW10_six`, `records_cw15_three`, `records_bh12_lifts_five`, `records_paley14_lifts_seven`, `all_21_round11_records`.
+**Public theorems (29):**
+`tStarSimplex_eq_inv`, `tStarSimplex_pos`, `tStarSimplex_lt_one`, `tStarSimplex_quadratic`, `tStarSimplex_balance`, `tStarSimplex_rational_sq`, `tStarSimplex_3_9`, `tStarSimplex_2_12`, `tStarSimplex_2_13`, `sphericalCode_orthoplex_lift`, `sphericalCode_subcode`, `gwBlock_orth`, `tetraAntiprismVec_unit_norm`, `tetraAntiprismVec_inner_le`, `tetraAntiprism_code`, `paleyGW10_isGWZ4`, `paleyGW10_s30_code`, `triAntiprism_code`, `cw15_isButson3Weighing`, `cw15_s30_code`, `bh12_s24_code`, `paley14_s28_code`, `tStar_2_12_bounds`, `tStar_2_13_bounds`, `records_paleyGW10_six`, `records_cw15_three`, `records_bh12_lifts_five`, `records_paley14_lifts_seven`, `all_21_round11_records`.
 
 ## Exact algebraic and external-table checks
 

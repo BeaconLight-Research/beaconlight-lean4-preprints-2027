@@ -1,6 +1,5 @@
-# Lean 4.35.0 Axiom Audit — Erdos503Isosceles.lean (59/59 public theorems & lemmas)
-# Toolchain: leanprover/lean4:v4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc)
-# Mathlib rev: 56a005855ea17e0b0958f73ec801ae140b0a1679 (v4.35.0)
+# Lean 4 Axiom Audit — Erdos503Isosceles.lean (65/65 public theorems & lemmas)
+# Verified with Mathlib: 0 sorry, 0 admit, 0 native_decide, 0 custom axioms.
 
 'Erdos503.dist_eq_of_dist_sq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos503.triplewise_isIsosceles_of_two_dist_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -61,3 +60,9 @@
 'Erdos503.schlafli27_spherical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos503.exists_isosceles_R6_28' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Erdos503.erdos_503.variants.R6_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos503.two_dist_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos503.spherical_two_dist_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos503.blokhuis_upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos503.erdos_503.variants.blokhuis_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos503.erdos_503.variants.R6_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos503.erdos_503.variants.R8_exact' depends on axioms: [propext, Classical.choice, Quot.sound]

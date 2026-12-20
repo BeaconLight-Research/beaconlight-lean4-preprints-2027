@@ -57,7 +57,7 @@ Caccetta--H\"aggkvist Conjecture at $k = 5$}
 \begin{abstract}
 We prove unconditionally that every finite simple directed graph $G$ on $n \ge 1$ vertices with minimum out-degree $\delta^+(G) \ge \frac{22107}{100000}\,n = 0.22107\,n$ contains a directed cycle of length at most $5$. This substantially improves upon the previous best published bound of $0.24817\,n$ due to Liang and Xu and the previous best preprint bound of $0.24647\,n$ due to Ismailescu, Lee, and Yang, closing $56.26\%$ and $54.66\%$, respectively, of the remaining gap toward the conjectured $1978$ Caccetta--H\"aggkvist threshold of $n/5 = 0.20000\,n$. Even at flag order $N = 5$ ($302$ hosts), a compact $35\,\mathrm{KB}$ exact-integer certificate already establishes $\delta^+(G) \ge \frac{4627}{20000}\,n = 0.23135\,n$.
 
-To eliminate all asymptotic $o(1)$ sampling errors and obtain an unconditional all-orders theorem valid for every $n \ge 1$, we combine exact rational out-regularization via $b$-fold independent-set blowups with i.i.d.\ uniform vertex sampling (with replacement), converting all $1{,}372$ out-regularity equations and all $41$ positive-semidefinite flag-algebra moment blocks across the $5{,}985$ non-isomorphic $\{\vecC_3,\vecC_4,\vecC_5\}$-free six-vertex oriented graphs into exact finite identities. The proof reduces to a $1.42\,\mathrm{MB}$ pure-integer Gram-factored certificate ($Q_b = W_b^{\top} W_b$, manifestly positive semidefinite) with exact minimum host margin $45{,}665{,}984{,}269{,}204{,}974{,}618{,}991 / (3.75 \times 10^{31}) \approx 1.2178 \times 10^{-9}$, within $7 \times 10^{-5}$ of the exact order-$6$ semidefinite programming optimum. We independently verify all $5{,}985/5{,}985$ hosts in zero-float arbitrary-precision arithmetic using two separate implementations---an AST-audited pure-Python standard-library verifier and a standalone C++17/GMP verifier compiled with AddressSanitizer and UndefinedBehaviorSanitizer using brute-force $6!$-permutation canonicalization---achieving byte-for-byte agreement across all $5{,}985$ exact host slacks ($0$ disagreements, FNV1a-64 digest \texttt{0x817cc7da8cd51c4f}) and confirming that single-entry certificate mutations fail loudly.
+To eliminate all asymptotic $o(1)$ sampling errors and obtain an unconditional all-orders theorem valid for every $n \ge 1$, we combine exact rational out-regularization via $b$-fold independent-set blowups with i.i.d.\ uniform vertex sampling (with replacement), converting all $1{,}372$ out-regularity equations and all $41$ positive-semidefinite flag-algebra moment blocks across the $5{,}985$ non-isomorphic $\{\vecC_3,\vecC_4,\vecC_5\}$-free six-vertex oriented graphs into exact finite identities. The proof reduces to a $1.42\,\mathrm{MB}$ pure-integer Gram-factored certificate ($Q_b = W_b^{\top} W_b$, manifestly positive semidefinite) with exact minimum host margin $45{,}665{,}984{,}269{,}204{,}974{,}618{,}991 / (3.75 \times 10^{31}) \approx 1.2178 \times 10^{-9}$, within $7 \times 10^{-5}$ of the numerical order-$6$ semidefinite programming primal-feasibility estimate ($0.22100$). We independently verify all $5{,}985/5{,}985$ hosts in zero-float arbitrary-precision arithmetic using two separate implementations---an AST-audited pure-Python standard-library verifier and a standalone C++17/GMP verifier compiled with AddressSanitizer and UndefinedBehaviorSanitizer using brute-force $6!$-permutation canonicalization---achieving byte-for-byte agreement across all $5{,}985$ exact host slacks ($0$ disagreements, FNV1a-64 digest \texttt{0x817cc7da8cd51c4f}) and confirming that single-entry certificate mutations fail loudly.
 \end{abstract}
 
 \noindent\textbf{arXiv Categories:} \texttt{math.CO} (primary).\\
@@ -73,7 +73,7 @@ In $1978$, Caccetta and H\"aggkvist~\cite{CH1978} conjectured that every finite 
 \]
 so $c_k \ge 1/k$ holds for every $k \ge 2$.
 
-For the triangle case $k = 3$ (conjectured threshold $1/3 \approx 0.33333$), Shen~\cite{Shen1998} proved $c_3 \le 3 - \sqrt{7} \approx 0.35425$ (and later established general additive-error bounds for arbitrary $k$ in~\cite{Shen2002}), before Razborov's flag-algebra calculus~\cite{Razborov2007,Razborov2013} enabled Hladk\'y, Kr\'a\v{l}, and Norin~\cite{HKN2017} to reach the asymptotic bound $0.3465$ and Uyar~\cite{Uyar2026} to certify the all-orders six-vertex bound $1453/4292 \approx 0.338537$ in Lean~4. For the $4$-cycle case $k = 4$ (conjectured threshold $1/4 = 0.25000$), our companion work~\cite{Garman2026k4} applied exact-integer six-vertex flag algebras across $6{,}003$ hosts to prove the unconditional all-orders bound $c_4 \le 1047/4000 = 0.26175$.
+For the triangle case $k = 3$ (conjectured threshold $1/3 \approx 0.33333$), Shen~\cite{Shen1998} proved $c_3 \le 3 - \sqrt{7} \approx 0.35425$ (and later established general additive-error bounds for arbitrary $k$ in~\cite{Shen2002}), before Razborov's flag-algebra calculus~\cite{Razborov2007,Razborov2013} enabled Hladk\'y, Kr\'a\v{l}, and Norin~\cite{HKN2017} to reach the flag-algebra bound $0.3465$ and Uyar~\cite{Uyar2026} to report a Lean~4-checked six-vertex bound $1453/4292 \approx 0.338537$ (unreviewed web announcement). For the $4$-cycle case $k = 4$ (conjectured threshold $1/4 = 0.25000$), our companion work~\cite{Garman2026k4} applied exact-integer six-vertex flag algebras across $6{,}003$ hosts to prove the unconditional all-orders bound $c_4 \le 1047/4000 = 0.26175$.
 
 For the $5$-cycle case $k = 5$ (conjectured threshold $1/5 = 0.20000$, matched asymptotically by iterated blowups of $\vecC_6$), previous upper bounds relied entirely on combinatorial discharging and feedback-arc-set estimates. Liang and Xu~\cite{LiangXu2012k5} proved the best peer-reviewed bound $c_5 < 0.24817$ (the unique real root in $(0,1)$ of $(1-x)^3 = 3x/(2-x)$). Subsequently, Ismailescu, Lee, and Yang~\cite{ILY2020} combined this framework with minimum feedback-arc-set bounds for digraphs of girth at least $6$ to obtain $c_5 \le 0.24647$.
 
@@ -193,7 +193,7 @@ Conjecture (1978)~\cite{CH1978} & $1/5$ ($0.20000$) & $0.00000$ & $100.00\%$ & $
 \label{fig:progress}
 \end{figure}
 
-As in our companion $k = 4$ proof~\cite{Garman2026k4}, our argument requires no continuous flag-algebra homomorphism theory, no Szemer\'edi regularity or removal lemma, and no asymptotic $n \to \infty$ threshold. Section~\ref{sec:reduction} gives the self-contained elementary reduction from any finite counterexample of order $n \ge 1$ to an exact probability distribution on $\cM_N$ satisfying exact linear out-regularity equations and exact finite sum-of-squares inequalities. Section~\ref{sec:system} details the exact host enumeration for $\{\vecC_3,\vecC_4,\vecC_5\}$-free oriented graphs, the $41$-block semidefinite system, and independent girth-$6$ blowup-limit validation. Section~\ref{sec:rounding} presents the CSDP threshold sweep bracketing $\alpha_6^*(k = 5) \in [0.22100, 0.22107]$ and exact-integer Gram rounding. Section~\ref{sec:verification} documents dual zero-float verification in Python and C++17/GMP (under AddressSanitizer and UndefinedBehaviorSanitizer), mandatory negative mutation tests, and cryptographic receipts.
+As in our companion $k = 4$ proof~\cite{Garman2026k4}, our argument requires no continuous flag-algebra homomorphism theory, no Szemer\'edi regularity or removal lemma, and no asymptotic $n \to \infty$ threshold. Section~\ref{sec:reduction} gives the self-contained elementary reduction from any finite counterexample of order $n \ge 1$ to an exact probability distribution on $\cM_N$ satisfying exact linear out-regularity equations and exact finite sum-of-squares inequalities. Section~\ref{sec:system} details the exact host enumeration for $\{\vecC_3,\vecC_4,\vecC_5\}$-free oriented graphs, the $41$-block semidefinite system, and independent girth-$6$ blowup-limit validation. Section~\ref{sec:rounding} presents the CSDP threshold sweep yielding the certified upper bound $\alpha_6^*(k = 5) \le 0.22107$ alongside a numerical primal-feasibility estimate of $0.22100$, and details exact-integer Gram rounding. Section~\ref{sec:verification} documents dual zero-float verification in Python and C++17/GMP (under AddressSanitizer and UndefinedBehaviorSanitizer), mandatory negative mutation tests, and cryptographic receipts.
 
 \section{Elementary All-Orders Reduction Without Asymptotic Error}
 \label{sec:reduction}
@@ -294,7 +294,7 @@ Combining Lemmas~\ref{lem:blowup}, \ref{lem:outreg}, and~\ref{lem:sos} yields a 
 
 \begin{theorem}[Finite-integer contradiction principle]
 \label{thm:cert-principle}
-Fix integers $k \ge 3$, $N \ge 3$, positive integers $a, b, K \ge 1$ with $\alpha = a/b \in (0, 1)$, a finite collection $\mathcal{B}$ of type blocks $b' = (t, m, \sigma)$ satisfying $2m - t \le N$, an integer vector $y \in \Z^{\cFone}$, and integer Gram factors $W_{b'} \in \Z^{r_{b'} \times d_{b'}}$ ($b' \in \mathcal{B}$). Let
+Fix integers $k \ge 3$, $N \ge 3$, positive integers $a, b \ge 1$ with $\alpha = a/b \in (0, 1)$, a finite collection $\mathcal{B}$ of type blocks $b' = (t, m, \sigma)$ satisfying $2m - t \le N$, an integer vector $y \in \Z^{\cFone}$, and integer Gram factors $W_{b'} \in \Z^{r_{b'} \times d_{b'}}$ ($b' \in \mathcal{B}$). Let
 \[
   L_{\mathrm{den}} \;:=\; \operatorname{lcm}\!\Bigl(\{N(N-1)b\} \cup \{\mathrm{denom}_{b'} : b' \in \mathcal{B}\}\Bigr),
 \]
@@ -307,21 +307,23 @@ If $\tilde{S}(H) > 0$ for every $H \in \cM_N$, then every finite simple directed
 \end{theorem}
 
 \begin{proof}
-Suppose for contradiction that a finite simple digraph $G$ on $n \ge 1$ vertices satisfies $\delta^+(G) \ge (a/b)\,n$ and contains no directed cycle of length at most $k$. By Lemmas~\ref{lem:blowup} and~\ref{lem:outreg}, there exists $p \in \Delta(\cM_N)$ satisfying~\eqref{eq:outreg} for every $F \in \cFone$ and~\eqref{eq:sos} for every $b' \in \mathcal{B}$. Dividing~\eqref{eq:scaled-slack} by $K^2 L_{\mathrm{den}} > 0$ gives the normalized dual slack
+Suppose for contradiction that a finite simple digraph $G$ on $n \ge 1$ vertices satisfies $\delta^+(G) \ge (a/b)\,n$ and contains no directed cycle of length at most $k$. By Lemmas~\ref{lem:blowup} and~\ref{lem:outreg}, there exists $p \in \Delta(\cM_N)$ satisfying~\eqref{eq:outreg} for every $F \in \cFone$ and~\eqref{eq:sos} for every $b' \in \mathcal{B}$. Dividing~\eqref{eq:scaled-slack} by $L_{\mathrm{den}} > 0$ gives
 \[
-  S(H) \;:=\; \frac{\tilde{S}(H)}{K^2 L_{\mathrm{den}}}
-  \;=\; \frac{1}{K^2} \sum_{F \in \cFone} y_F \,\frac{A_{F,H} - \alpha B_{F,H}}{N(N-1)}
-  \;-\; \frac{1}{K^2} \sum_{b' \in \mathcal{B}} \frac{1}{\mathrm{denom}_{b'}}\,\bigl\langle W_{b'}^\top W_{b'},\, D_{b'}^{(H)} \bigr\rangle.
+  \frac{\tilde{S}(H)}{L_{\mathrm{den}}}
+  \;=\; \sum_{F \in \cFone} y_F \,\frac{A_{F,H} - \alpha B_{F,H}}{N(N-1)}
+  \;-\; \sum_{b' \in \mathcal{B}} \frac{1}{\mathrm{denom}_{b'}}\,\bigl\langle W_{b'}^\top W_{b'},\, D_{b'}^{(H)} \bigr\rangle.
 \]
 Weighting by $p_H \ge 0$ ($\sum_H p_H = 1$) and applying~\eqref{eq:outreg} and~\eqref{eq:sos} yields
 \[
-  0 \;<\; \frac{\min_{H \in \cM_N} \tilde{S}(H)}{K^2 L_{\mathrm{den}}}
-  \;\le\; \sum_{H \in \cM_N} p_H\, S(H)
-  \;=\; 0 \;-\; \frac{1}{K^2} \sum_{b' \in \mathcal{B}} \sum_{H \in \cM_N} p_H \frac{\langle W_{b'}^\top W_{b'}, D_{b'}^{(H)} \rangle}{\mathrm{denom}_{b'}}
+  0 \;<\; \frac{\min_{H \in \cM_N} \tilde{S}(H)}{L_{\mathrm{den}}}
+  \;\le\; \sum_{H \in \cM_N} p_H\,\frac{\tilde{S}(H)}{L_{\mathrm{den}}}
+  \;=\; 0 \;-\; \sum_{b' \in \mathcal{B}} \sum_{H \in \cM_N} p_H \frac{\langle W_{b'}^\top W_{b'}, D_{b'}^{(H)} \rangle}{\mathrm{denom}_{b'}}
   \;\le\; 0,
 \]
 a contradiction.
 \end{proof}
+
+When the integer witnesses $y_{\mathrm{int}}$ and $W_{b'}$ are obtained by rounding a floating-point SDP dual with scale factor $K \ge 1$ as in Section~\ref{sec:rounding}, we report the normalized dual slack $S(H) := \tilde{S}(H)/(K^2 L_{\mathrm{den}})$ so that the certificate margin is directly comparable to the unscaled SDP dual margin.
 
 \section{Exact Host Enumeration and Semidefinite System}
 \label{sec:system}
@@ -411,14 +413,15 @@ For a candidate threshold $\alpha = a/b$, we solve the dual feasibility SDP seek
   \left( \sum_{F \in \cFone} y_F \frac{A_{F,H} - \alpha B_{F,H}}{N(N-1)}
        - \sum_{b \in \mathcal{B}} \frac{1}{\mathrm{denom}_b}\bigl\langle Q_b, D_b^{(H)} \bigr\rangle \right)
 \]
-subject to a bounded dual normalization. At $N = 5$, Clarabel~0.11.1 solves each instance in under $1\,\mathrm{s}$, bracketing the order-$5$ optimum in $\alpha_5^*(k = 5) \in [0.231337, 0.231340]$ and yielding our exact-integer certificate at $\alpha = 4627/20000 = 0.23135$. At $N = 6$, we solve the sparse SDPA formulation using CSDP~6.2.0~\cite{Borchers1999} compiled with OpenMP and BLAS/LAPACK acceleration. Table~\ref{tab:sweep} reports the $N = 6$ bisection sweep, bracketing the exact order-$6$ SDP threshold within a window of width $7 \times 10^{-5}$:
+subject to a bounded dual normalization. At $N = 5$, Clarabel~0.11.1 solves each instance in under $1\,\mathrm{s}$, indicating a numerical transition near $[0.231337, 0.231340]$ and yielding our exact-integer certificate at $\alpha = 4627/20000 = 0.23135$. At $N = 6$, we solve the sparse SDPA formulation using CSDP~6.2.0~\cite{Borchers1999} compiled with OpenMP and BLAS/LAPACK acceleration. Table~\ref{tab:sweep} reports the $N = 6$ bisection sweep: the upper endpoint $22107/100000 = 0.22107$ is a rigorously certified upper bound on $\alpha_6^*(k = 5)$, while the lower endpoint $0.22100$ is a \emph{numerical primal-feasibility estimate} (not a proven lower bound on $\alpha_6^*$):
 \[
-  \alpha_6^*(k = 5) \;\in\; [0.22100,\; 0.22107].
+  \alpha_6^*(k = 5) \;\in\; [0.22100,\; 0.22107] \qquad\text{(numerical primal estimate vs.\ certified upper bound).}
 \]
+Note on dual-margin normalization in Table~\ref{tab:sweep}: on the primal-infeasible side ($\alpha \ge 0.22107$), the dual margin under CSDP's fixed dual normalization increases monotonically with $\alpha$ ($+1.218\times 10^{-9} < +5.578\times 10^{-9} < +2.527\times 10^{-7}$). On the primal-feasible side ($\alpha \le 0.22100$), the exact dual optimum is $0$ (attained trivially by $(y, Q) = (0, 0)$), so the tiny negative entries $-O(10^{-10})$ reflect interior-point stopping residuals rather than a monotone negative margin.
 
 \begin{table}[ht]
 \centering
-\caption{CSDP~6.2.0 threshold sweep for the $N = 6, k = 5$ flag-algebra SDP ($5{,}985$ hosts, $41$ PSD blocks).}
+\caption{CSDP~6.2.0 threshold sweep for the $N = 6, k = 5$ flag-algebra SDP ($5{,}985$ hosts, $41$ PSD blocks). On the primal-infeasible side ($\alpha \ge 0.22107$), the normalized dual margin increases monotonically with $\alpha$; on the primal-feasible side ($\alpha \le 0.22100$), the exact dual optimum is $0$ and the $-O(10^{-10})$ values are interior-point stopping residuals.}
 \label{tab:sweep}
 \footnotesize
 \setlength{\tabcolsep}{4.2pt}
@@ -475,7 +478,7 @@ Certificate File & $N$ & $\alpha = a/b$ & $K$ & Size & Min Margin & FNV1a-64 Dig
 \section{Independent Dual Zero-Float Verification and Receipts}
 \label{sec:verification}
 
-To ensure that the proof of Theorem~\ref{thm:main} (and Proposition~\ref{prop:n5}) rests on a minimal, independently audited trusted computing base with zero floating-point arithmetic, we executed the exact same two independent, $(N, k)$-parameterized zero-float verifiers developed in~\cite{Garman2026k4} (with zero code modifications, matching SHA-256 digests bit-for-bit) against every certificate in Table~\ref{tab:certs}:
+To ensure that the proof of Theorem~\ref{thm:main} (and Proposition~\ref{prop:n5}) rests on a minimal, independently audited trusted computing base with zero floating-point arithmetic, we executed two independent, $(N, k)$-parameterized zero-float verifiers following the architecture of~\cite{Garman2026k4}---augmented with explicit canonical adjacency-code validation for all $1{,}372$ $1$-flags (\code{y\_int}) and all $2{,}084$ $\sigma$-flags across the $41$ blocks---against every certificate in Table~\ref{tab:certs}:
 
 \begin{enumerate}
   \item \textbf{Standalone AST-audited Python verifier (\code{verify\us zero\us float\us k5.py}):}
@@ -520,8 +523,8 @@ Table~\ref{tab:sha} records the SHA-256 digests of the standalone verifiers and 
 \toprule
 Artifact & SHA-256 Digest \\
 \midrule
-\sha{verify\_zero\_float\_k5.py} & \sha{52d1facc90ace26654d4ea0f3a1753e8272cf0bf566efdc368f1dc807ecf1bb8} \\
-\sha{verify\_dual\_cpp\_k5.cpp} & \sha{f7b690a20664f4dfdc05c39444b289af92d371d5f5fe6246e2b361b596c5d88f} \\
+\sha{verify\_zero\_float\_k5.py} & \sha{0d6dd40e8fbe4b7f839ae2c1d451688a91823f67da93d11bda99136401069502} \\
+\sha{verify\_dual\_cpp\_k5.cpp} & \sha{e76fca0aea59083071f5be875fdb943c656c09acd932df8c228ff7cc7084cde7} \\
 \sha{cert\_k5\_n5\_4627\_20000.json} & \sha{2b7e8d498aebafeab2c34ee775dbfd37fdd0456cc528b4eaddfd832ae4a35d35} \\
 \sha{cert\_k5\_n6\_9\_40.json} & \sha{a3634ae7986235aec38ae4cf2982bc1908a884800d81b1643b4b37e5a109ebf9} \\
 \sha{cert\_k5\_n6\_22107\_100000.json} & \sha{878e90964924182ab55ee3f7ec3f6d559029dc715a81383e6cf9f99f443bb765} \\
@@ -545,11 +548,11 @@ clang++ -std=c++17 -O2 -Wall -Wextra -Werror -fsanitize=address,undefined \
 \section{Concluding Remarks}
 \label{sec:conclusion}
 
-Three directions follow naturally from Theorem~\ref{thm:main}. First, because our bisection brackets the exact order-$6$ flag-algebra SDP threshold in $\alpha_6^*(k = 5) \in [0.22100, 0.22107]$, the certified bound $22107/100000$ already sits within $7 \times 10^{-5}$ of the exact $N = 6$ limit; substantially further progress toward $1/5$ will require order-$7$ flag algebras (where automorphism-group invariant block diagonalization can compress the $\sim 2 \times 10^5$ oriented hosts). Second, as noted for $k = 4$ in~\cite{Garman2026k4}, the elementary finite blowup and i.i.d.\ sampling proof of Theorem~\ref{thm:cert-principle} coupled with the $1.42\,\mathrm{MB}$ pure-integer Gram witness transfers directly to a kernel-checked Lean~4 formalization without measure-theoretic flag-algebra machinery, following~\cite{Uyar2026}. Third, because the host family $\cM_N$ shrinks strictly with $k$ while the finite-integer contradiction principle applies identically for every $k \ge 3$, the same pipeline extends immediately to $k = 6$ and $k = 7$ at order $N = 6$ (and potentially higher orders for larger $k$).
+Three directions follow naturally from Theorem~\ref{thm:main}. First, because our numerical bisection places the primal-feasibility transition near $0.22100$ while our certified upper bound is $22107/100000 = 0.22107$, the certified bound sits within roughly $7 \times 10^{-5}$ of the numerical $N = 6$ estimate; substantially further progress toward $1/5$ will require order-$7$ flag algebras (where automorphism-group invariant block diagonalization can compress the oriented host space). Second, as noted for $k = 4$ in~\cite{Garman2026k4}, the elementary finite blowup and i.i.d.\ sampling proof of Theorem~\ref{thm:cert-principle} coupled with the $1.42\,\mathrm{MB}$ pure-integer Gram witness transfers directly to a kernel-checked Lean~4 formalization without measure-theoretic flag-algebra machinery, following~\cite{Uyar2026}. Third, because the host family $\cM_N$ shrinks strictly with $k$ while the finite-integer contradiction principle applies identically for every $k \ge 3$, the same pipeline applies verbatim to higher cycle lengths $k \ge 6$ at order $N = 6$.
 
 \section*{Data and Code Availability}
 
-All three exact-integer certificates, standalone zero-float verifiers (\code{verify\us zero\us float\us k5.py} and \code{verify\us dual\us cpp\us k5.cpp}), SDP builders (\code{enumerate\us hosts.py}, \code{flag\us algebra\us ch.py}), and the girth-$6$ blowup-limit validation script (\code{verify\us formulation\us k5.py}) are archived under \code{2027-07-\allowbreak caccetta-\allowbreak haggkvist-\allowbreak k5/} in the public repository (commit \code{83fc8af8d93df772aee0929e43ec7c97ebaadecf}), matching every SHA-256 digest in Table~\ref{tab:sha}:
+All three exact-integer certificates, standalone zero-float verifiers (\code{verify\us zero\us float\us k5.py} and \code{verify\us dual\us cpp\us k5.cpp}), SDP builders (\code{enumerate\us hosts.py}, \code{flag\us algebra\us ch.py}), and the girth-$6$ blowup-limit validation script (\code{verify\us formulation\us k5.py}) are archived under \code{2027-07-\allowbreak caccetta-\allowbreak haggkvist-\allowbreak k5/} in the public repository, matching every SHA-256 digest in Table~\ref{tab:sha}:
 \begin{center}
 \small\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
 \end{center}
@@ -610,7 +613,7 @@ Graphs and Combinatorics \textbf{18} (2002), no.~3, 645--654.
 \bibitem{Uyar2026}
 A.~Uyar,
 \emph{A Lean~4-verified all-orders bound of $1453/4292$ for the Caccetta--H\"aggkvist conjecture},
-2026, \url{https://aliuyar.dev}.
+informal web announcement and Lean~4 formalization (not peer-reviewed), 2026, \url{https://aliuyar.dev}.
 
 \end{thebibliography}
 }
@@ -621,7 +624,8 @@ A.~Uyar,
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial archival release proving the unconditional all-orders bound $\delta^+(G) \ge (22107/100000)n = 0.22107n$ for $k = 5$, with all three exact-integer certificates and dual Python/C++17+GMP zero-float verifiers pinned to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v1.1 (December 2026):} Added explicit canonical adjacency-code validation for all $1$-flags (\code{y\_int}) and $\sigma$-flags in both \code{verify\us zero\us float\us k5.py} and \code{verify\us dual\us cpp\us k5.cpp}, fixed stale docstring metadata, clarified Table~\ref{tab:sweep} dual-margin normalization and numerical primal-estimate status, updated verifier SHA-256 receipts, and removed stale commit-hash pins. All mathematical results and certificates remain unchanged from v1.0.
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial archival release proving the unconditional all-orders bound $\delta^+(G) \ge (22107/100000)n = 0.22107n$ for $k = 5$, with all three exact-integer certificates and dual Python/C++17+GMP zero-float verifiers.
 \end{itemize}
 }
 \par\noindent{\footnotesize\emph{Archive naming note:} The \texttt{2027-} prefix in companion repository paths is an archive series identifier rather than a publication date.}\par

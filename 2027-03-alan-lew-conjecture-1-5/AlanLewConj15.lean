@@ -68,6 +68,12 @@ def squareEntry (i j : Nat) : Int :=
 theorem conference : ∀ i j : Fin 10,
     squareEntry i.val j.val = (if i = j then 9 else 0) := by decide
 
+theorem conf_symm : ∀ i j : Fin 10,
+    entry i.val j.val = entry j.val i.val := by decide
+
+theorem conf_offdiag_unit : ∀ i j : Fin 10, i ≠ j →
+    entry i.val j.val = 1 ∨ entry i.val j.val = -1 := by decide
+
 theorem trace_and_row : ∀ i : Fin 10, entry i.val i.val = 0 ∧
     ((List.range 10).map (entry i.val)).sum = 3 := by decide
 
@@ -109,6 +115,8 @@ end AlanLewConj15
 #print axioms AlanLewConj15.maximal_row
 #print axioms AlanLewConj15.ten_faces
 #print axioms AlanLewConj15.conference
+#print axioms AlanLewConj15.conf_symm
+#print axioms AlanLewConj15.conf_offdiag_unit
 #print axioms AlanLewConj15.trace_and_row
 #print axioms AlanLewConj15.equality_five
 #print axioms AlanLewConj15.extension_barrier

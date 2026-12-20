@@ -57,7 +57,9 @@ an interval of width $2 \times 10^{-7}$, and localize every regular mode with
 $c = a\omega \ge 0$ satisfying the extremal lower-envelope threshold
 $F(c,m,L) := B(c,m,L) + 144c^2 \le 1505725061/10^7$ to the critical sector
 $(\ell,m) = (2,2)$ within the open frequency window
-$c \in (7386/10000,\, 7387/10000)$. The proof combines: (i)~reflection symmetry
+$c \in (7386/10000,\, 7387/10000)$ (and, by reflection symmetry
+$(c,m) \mapsto (-c,-m)$, every such mode with $c \le 0$ to $(\ell,m) = (2,-2)$
+within $c \in (-7387/10000,\, -7386/10000)$). The proof combines: (i)~reflection symmetry
 and a high-frequency cutoff at $|c| = 33/32$; (ii)~Rayleigh--Ritz min--max
 comparison with exact polynomial certificates for the 27 finite excited sectors
 $\ell \in \{3,4,5\}$ and a closed-form bivariate orthant certificate for all
@@ -66,17 +68,17 @@ weighted Wronskian contact (Rolle's theorem), and an exact algebraic
 divided-difference Lipschitz transfer for the five ground sectors $\ell = 2$,
 $|m| \le 2$; and (iv)~a global quadratic minorant for $(\ell,m)=(2,2)$ paired
 with a strictly subextremal upper witness at $c = 92331/125000$,
-$M\omega = c + 10^{-12}$. The entire quantitative argument---from interior
-operator conjugation and weighted Wronskian contact through the rational
-quasimode cancellation, tail majorants, polynomial positivity certificates,
-quadratic minorant, and witness enclosure---is kernel-checked end-to-end in a
-13-module Lean~4.33.1 development (76 theorems and lemmas, 1{,}396 lines of
+$M\omega = c + 10^{-12}$. Modulo the four-field spectral interface
+\texttt{AngularSpectrum} (whose physical realization for the singular
+spin-weighted spheroidal operator is proved at paper level in
+Proposition~\ref{prop:realization}), the entire quantitative argument---from
+interior operator conjugation and weighted Wronskian contact through the
+rational quasimode cancellation, tail majorants, polynomial positivity
+certificates, quadratic minorant, and witness enclosure---is kernel-checked in
+a 13-module Lean~4.33.1 development (76 theorems and lemmas, 1{,}396 lines of
 code, \texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{-DwarningAsError=true},
 standard kernel axioms \texttt{propext}, \texttt{Classical.choice}, and
-\texttt{Quot.sound} only), parameterized transparently by four spectral
-interface hypotheses in \texttt{AngularSpectrum} whose physical realization
-for the singular spin-weighted spheroidal operator is proved at paper level in
-Proposition~\ref{prop:realization}. Independent Python/SymPy and UBSan
+\texttt{Quot.sound} only). Independent Python/SymPy and UBSan
 C++17/OpenSSL \texttt{BIGNUM} verifiers reproduce byte-identical 601-byte
 exact-rational receipts and pass a negative mutation check at $150.57250605$.
 \end{abstract}
@@ -151,6 +153,13 @@ must belong to the critical sector $(\ell,m) = (2,2)$ and satisfy
 \begin{equation}\label{eq:critical-window}
   \frac{7386}{10000} < c < \frac{7387}{10000}.
 \end{equation}
+Symmetrically, by the reflection invariance $(c,m) \mapsto (-c,-m)$ of
+Lemma~\ref{lem:envelope}(1), every regular mode with $c = a\omega \le 0$
+satisfying~\eqref{eq:F-def} must belong to the reflected critical sector
+$(\ell,m) = (2,-2)$ and satisfy
+\begin{equation}\label{eq:critical-window-neg}
+  -\frac{7387}{10000} < c < -\frac{7386}{10000}.
+\end{equation}
 \end{theorem}
 
 The strict upper bound in~\eqref{eq:main-enclosure} is witnessed inside the
@@ -163,21 +172,23 @@ $c \neq 0$, holding $(c,\ell,m)$ fixed and lowering $|u| \downarrow |c|$
 strictly decreases $\Ctwo$, whereas at $c = 0$ the lowest value is
 $\Ctwo = 4^2 \cdot 6^2 = 576$.
 
-A distinguishing feature of this work is its formal verification architecture.
-Rather than splitting the computation across an external floating-point or
-scripting layer and a lightweight algebraic checker, the quantitative proof is
-kernel-checked end-to-end in Lean~4.33.1~\cite{deMouraUllrich2021} across 13
-modules (76 theorems and lemmas, 1{,}396 lines of code, \texttt{0 sorry},
-\texttt{0 native\_decide}, \texttt{0} custom axioms). Because the Lean kernel
-executes every rational polynomial cancellation, tail majorant,
-divided-difference Lipschitz transfer, Horner/quadratic lower bound, and upper
-witness directly inside its type-theoretic core, the formal trust boundary
-reduces to a single four-field interface structure (\texttt{AngularSpectrum})
-whose physical realization for the singular spin-weighted spheroidal operator
-is established in Proposition~\ref{prop:realization} using~\cite{TdCCasals2021}.
-Two independent exact-arithmetic implementations in Python/SymPy and UBSan
-C++17/OpenSSL \texttt{BIGNUM} further corroborate all certificates via rational
-Bernstein subdivision and a negative mutation test.
+A distinguishing feature of this work is its explicit formal verification
+architecture. Rather than splitting the quantitative computation across an
+external floating-point or scripting layer and a lightweight algebraic checker,
+the entire quantitative proof is kernel-checked in Lean~4.33.1~\cite{deMouraUllrich2021}
+across 13 modules (76 theorems and lemmas, 1{,}396 lines of code,
+\texttt{0 sorry}, \texttt{0 native\_decide}, \texttt{0} custom axioms),
+explicitly conditional on a four-field spectral interface structure
+(\texttt{AngularSpectrum}). Because the Lean kernel executes every rational
+polynomial cancellation, tail majorant, divided-difference Lipschitz transfer,
+Horner/quadratic lower bound, and upper witness directly inside its
+type-theoretic core, the formal trust boundary reduces cleanly to those four
+hypotheses of \texttt{AngularSpectrum}, whose physical realization for the
+singular spin-weighted spheroidal operator is proved at paper level in
+Proposition~\ref{prop:realization}. Two independent exact-arithmetic
+implementations in Python/SymPy and UBSan C++17/OpenSSL \texttt{BIGNUM} further
+corroborate all certificates via rational Bernstein subdivision and a negative
+mutation test.
 
 The paper is organized as follows. Section~\ref{sec:domain} fixes the angular
 operator normalization, proves reflection symmetry and the high-frequency
@@ -221,6 +232,35 @@ $s$~\cite[Proposition~2.1]{TdCCasals2021}. Introducing the shifted eigenvalue
 the shifted angular operator $\mathcal{L}_{c,m} := \mathcal{A}_{c,m} - 2mc + 2$
 satisfies $\mathcal{L}_{c,m} S = L S$, with $c = 0$ eigenvalues
 $L(0,\ell,m) = \ell(\ell+1) - 2$.
+
+\begin{remark}[Sign of $+4cx$ and normalization check against~\protect{\cite[Lemma~2.9]{TdCCasals2021}}]\label{rem:sign-check}
+In the Boyer--Lindquist convention $e^{-i\omega t + i m \varphi}$ with
+$x = \cos\theta$, $c = a\omega$, and spin weight $s = +2$, the linear
+spin--frequency coupling in~\eqref{eq:angular-op} is $+2scx = +4cx$, and the
+quadratic term is rewritten via $-c^2 x^2 = c^2(1-x^2) - c^2$ so that
+$\Lambda(0,\ell,m) = \ell(\ell+1) - s^2 = \ell(\ell+1) - 4$. As a direct
+algebraic check against the angular Teukolsky--Starobinsky norm identity
+of~\cite[Lemma~2.9]{TdCCasals2021}, define the Chandrasekhar angular ladder
+operators
+\[
+  \mathcal{L}_n := \partial_\theta + n\cot\theta + \frac{m}{\sin\theta} - c\sin\theta,
+  \qquad
+  \mathcal{L}_n^\dagger := \partial_\theta + n\cot\theta - \frac{m}{\sin\theta} + c\sin\theta,
+\]
+where $\partial_\theta = -\sqrt{1-x^2}\,\partial_x$. Direct symbolic reduction
+modulo $\mathcal{A}_{c,m} S = \Lambda S$ with $L = \Lambda - 2mc + 2$ yields
+the exact fourth-order differential identity
+\[
+  \mathcal{L}_{-1}^\dagger \mathcal{L}_0^\dagger \mathcal{L}_1^\dagger \mathcal{L}_2^\dagger\,
+  \mathcal{L}_{-1} \mathcal{L}_0 \mathcal{L}_1 \mathcal{L}_2 S
+  = B(c,m,L)\, S,
+\]
+with $B(c,m,L)$ given by~\eqref{eq:B-def}. Reversing $+4cx$ to $-4cx$ in~\eqref{eq:angular-op}
+breaks this identity (replacing $B(c,m,L)$ by $B(-c,m,L)$ unless $m$ is
+simultaneously reflected), confirming that the $+4cx$ sign in~\eqref{eq:angular-op}
+and the shift~\eqref{eq:shifted-L} match~\cite[Proposition~2.1 and Lemma~2.9]{TdCCasals2021}
+uniquely.
+\end{remark}
 
 \begin{lemma}[Reflection symmetry and high-frequency cutoff]\label{lem:envelope}
 Recall $F(c,m,L) := B(c,m,L) + 144c^2$ from~\eqref{eq:F-def}, and set
@@ -659,7 +699,12 @@ The three top-level exported theorems audited in \texttt{KerrFloor.lean} are:
   $1505725059/10^7 < \inf(\mathrm{values}\ S) < 1505725061/10^7$.
 \item \texttt{Kerr.critical\_window}: proves that every regular ground mode at
   $m = 2$, $c \in [0,33/32]$ with $F(c,2,L) \le 1505725061/10^7$ satisfies
-  $7386/10000 < c < 7387/10000$.
+  $7386/10000 < c < 7387/10000$ (together with \texttt{Kerr.large\_frequency},
+  \texttt{Kerr.excited\_small}, \texttt{Kerr.excited\_tail}, and
+  \texttt{Kerr.negTwo\_floor} through \texttt{Kerr.one\_floor}, each of which proves
+  $F \ge 151 > 1505725061/10^7$, this yields the full sector-and-window
+  localization of Theorem~\ref{thm:main} for $c \ge 0$, and by
+  \texttt{S.reflection} for $c \le 0$).
 \item \texttt{Kerr.casteljau\_bisect}: proves soundness of midpoint de Casteljau
   Bernstein subdivision.
 \end{itemize}
@@ -710,34 +755,113 @@ physical subextremal values of $\Ctwo(M,a,\omega,\ell,m)$.
 \end{proposition}
 
 \begin{proof}
-(1)~\emph{Reflection:} The unitary involution $(Uf)(x) := f(-x)$ on $L^2(-1,1)$
-preserves the smooth spin-weighted form domain and satisfies
-$U \mathcal{A}_{c,m} U = \mathcal{A}_{-c,-m}$, yielding
-$L(-m,\ell,-c) = L(m,\ell,c)$ on admissible indices (and identically $0 = 0$ on
+We verify each of the four fields of \texttt{AngularSpectrum} directly from the
+Sturm--Liouville and perturbation theory of $\mathcal{A}_{c,m}$.
+
+\smallskip\noindent
+(1)~\emph{Reflection.}
+The unitary involution $(Uf)(x) := f(-x)$ on $L^2(-1,1)$ leaves the smooth
+spin-weighted test space invariant (mapping $(1-x)^{(2+m)/2}(1+x)^{(2-m)/2}$
+to $(1+x)^{(2+m)/2}(1-x)^{(2-m)/2} = w_{-m}(x)$), hence preserves the
+Friedrichs form domain $\mathcal{Q}(\mathcal{A}_{0,m})$ and satisfies
+$U \mathcal{A}_{c,m} U = \mathcal{A}_{-c,-m}$. Thus $\mathcal{A}_{c,m}$ and
+$\mathcal{A}_{-c,-m}$ are unitarily equivalent with identical ordered spectra
+$\Lambda(-c,\ell,-m) = \Lambda(c,\ell,m)$, giving
+$L(-m,\ell,-c) = L(m,\ell,c)$ on admissible indices (and $0 = 0$ on
 inadmissible indices).
-(2)~\emph{Angular nonnegativity and radial identification:} By~\cite[Lemmas~2.7, 2.9, and~3.4]{TdCCasals2021},
-the physical radial TS constant is $\Ctwo = B(c,m,L) + 144M^2\omega^2$ with
-$B(c,m,L) \ge 0$ on every regular eigenmode.
-(3)~\emph{Min--max comparison:} Since $V_c(x) = 4cx + c^2(1-x^2)$ is a bounded
-multiplication operator with $V_c(x) \ge -4c$ for $c \ge 0$, the Friedrichs
-quadratic form domain is independent of $c$, and the fixed-$m$ eigenvalues
-$\Lambda(c,\ell,m)$ depend continuously on $c$ without crossing, preserving
-their min--max index $\ell \ge \max(2,|m|)$ from $c = 0$. Min--max comparison
-against $\mathcal{A}_{0,m}$ gives
-$\Lambda(c,\ell,m) \ge \ell(\ell+1) - 4 - 4c$, hence
-$L(m,\ell,c) \ge \ell(\ell+1) - 2 - (4+2m)c$.
-(4)~\emph{Ground regularity:} For $\ell = 2$ and $|m| \le 2$, the lowest
-eigenfunction $S$ of the Friedrichs realization has no interior zeros on
-$(-1,1)$ and may be chosen strictly positive there. Near $x = \pm 1$, the
-indicial exponents of~\eqref{eq:angular-op} are $\pm |m \pm 2|/2$. For
-$|m| < 2$ the Friedrichs domain excludes the singular branch; for the
-zero-exponent cases $m = \pm 2$ (where the indicial roots coincide at $0$ at
-one pole), the second Frobenius solution has a logarithmic singularity
-$\log(1 \mp x)$ and is excluded by regularity in the smooth spin-weighted
-domain (analyticity at both poles). Factoring out
-$w_m(x) = (1-x)^{(2+m)/2}(1+x)^{(2-m)/2}$ therefore leaves a function
-$g = S/w_m$ analytic on a neighborhood of $[-1,1]$ with $g > 0$ on $(-1,1)$,
-so $g, g' \in C([-1,1])$, instantiating \texttt{RegularGround m c (L m 2 c)}.
+
+\smallskip\noindent
+(2)~\emph{Angular nonnegativity and radial identification.}
+By~\cite[Lemmas~2.7, 2.9, and~3.4]{TdCCasals2021} together with
+Remark~\ref{rem:sign-check}, the physical radial TS constant is
+$\Ctwo = B(c,m,L) + 144M^2\omega^2$, and integrating the fourth-order angular
+identity by parts over $(-1,1)$ yields
+$B(c,m,L)\,\|S\|_{L^2}^2 = \|\mathcal{L}_{-1}\mathcal{L}_0\mathcal{L}_1\mathcal{L}_2 S\|_{L^2}^2 \ge 0$
+on every regular eigenmode, establishing $B(c,m,L) \ge 0$.
+
+\smallskip\noindent
+(3)~\emph{$c$-independent form domain, eigenvalue simplicity/non-crossing, and min--max labeling.}
+At $c = 0$, the spin-weighted spherical operator $\mathcal{A}_{0,m}$ is
+essentially self-adjoint on the smooth spin-weighted functions (equivalently,
+coincides with its Friedrichs extension on the quadratic form domain
+$\mathcal{Q}(\mathcal{A}_{0,m}) = \{f \in L^2(-1,1) : p^{1/2} f' \in L^2(-1,1),\ (m+2x)p^{-1/2} f \in L^2(-1,1)\}$),
+has compact resolvent, and possesses discrete simple eigenvalues
+$\Lambda(0,\ell,m) = \ell(\ell+1) - 4$ for $\ell \ge \max(2,|m|)$~\cite[Proposition~2.1]{TdCCasals2021}.
+For every $c \in \mathbb{R}$, the perturbation $V_c(x) := 4cx + c^2(1-x^2)$ is
+real-valued and bounded on $(-1,1)$ with $\|V_c\|_{L^\infty} \le 4|c| + c^2$.
+By the Kato--Rellich and KLMN theorems~\cite[Ch.~VI--VII]{Kato1995},
+$\mathcal{A}_{c,m} = \mathcal{A}_{0,m} + V_c$ is self-adjoint on the
+$c$-independent operator domain $\mathcal{D}(\mathcal{A}_{c,m}) = \mathcal{D}(\mathcal{A}_{0,m})$
+and $c$-independent quadratic form domain
+$\mathcal{Q}(\mathcal{A}_{c,m}) = \mathcal{Q}(\mathcal{A}_{0,m})$, has compact
+resolvent, and forms a self-adjoint holomorphic family of type~(A) in
+$c \in \mathbb{R}$~\cite[Ch.~VII, \S2]{Kato1995}.
+
+To see that every eigenvalue of $\mathcal{A}_{c,m}$ is simple (and hence
+branches never cross as $c$ varies), observe that for any $\Lambda \in \mathbb{R}$
+the ODE $\mathcal{A}_{c,m} S = \Lambda S$ is a second-order Sturm--Liouville
+equation on $(-1,1)$ with regular singular points at $x = \pm 1$. If
+$S_1, S_2 \in \mathcal{D}(\mathcal{A}_{c,m})$ solve $\mathcal{A}_{c,m} S_j = \Lambda S_j$,
+their Lagrange Wronskian $W(S_1, S_2)(x) := p(x)(S_1(x)S_2'(x) - S_2(x)S_1'(x))$
+is constant on $(-1,1)$. Because every $S_j \in \mathcal{D}(\mathcal{A}_{c,m})$
+satisfies the Friedrichs boundary condition at $x = \pm 1$ (selecting the unique
+regular Frobenius branch at each pole, as shown in~(4) below),
+$\lim_{x \to \pm 1} W(S_1, S_2)(x) = 0$; hence $W(S_1, S_2) \equiv 0$, so
+$S_1$ and $S_2$ are linearly dependent~\cite[Theorem~5.8]{Weidmann1987}.
+Because the eigenvalues of a self-adjoint holomorphic family with compact
+resolvent depend continuously (indeed real-analytically) on $c$ and remain
+simple for all $c \in \mathbb{R}$, no two eigenvalue curves for fixed $m$ can
+cross. The $k$-th ordered min--max eigenvalue ($k := \ell - \max(2,|m|) + 1 \ge 1$)
+of $\mathcal{A}_{c,m}$ therefore coincides globally with the analytic branch
+$\Lambda(c,\ell,m)$ indexed by $\ell \ge \max(2,|m|)$ from $c = 0$.
+Since $V_c(x) \ge -4c$ for $c \ge 0$ and $\mathcal{Q}(\mathcal{A}_{c,m}) = \mathcal{Q}(\mathcal{A}_{0,m})$,
+the Courant--Fischer min--max principle~\cite[Theorem~XIII.1]{ReedSimonIV} gives
+$\Lambda(c,\ell,m) \ge \Lambda(0,\ell,m) - 4c = \ell(\ell+1) - 4 - 4c$, whence
+$L(m,\ell,c) = \Lambda(c,\ell,m) - 2mc + 2 \ge \ell(\ell+1) - 2 - (4+2m)c$.
+
+\smallskip\noindent
+(4)~\emph{Ground positivity and exclusion of singular Frobenius branches.}
+For $\ell = 2$ and $|m| \le 2$, $\Lambda(c,2,m)$ is the lowest (ground-state)
+eigenvalue of $\mathcal{A}_{c,m}$. Because $\mathcal{A}_{c,m}$ is a real
+second-order Sturm--Liouville operator in the Friedrichs realization, the
+ground eigenfunction $S$ has no interior zeros on $(-1,1)$: if $S$ changed sign
+at an interior point, then $|S| \in \mathcal{Q}(\mathcal{A}_{c,m})$ would have
+the same Rayleigh quotient as $S$ and would therefore also be a ground
+eigenfunction by the variational principle, contradicting uniqueness of the
+initial-value problem at an interior zero (equivalently, by Sturm oscillation
+theory~\cite[Theorem~14.2]{Weidmann1987} or~\cite[Theorem~XIII.44]{ReedSimonIV}).
+Multiplying by $-1$ if necessary, we take $S > 0$ on $(-1,1)$.
+
+Near the regular singular pole $x = +1$ (resp.\ $x = -1$), the indicial
+equation of~\eqref{eq:angular-op} is $\rho^2 - ((m+2)/2)^2 = 0$
+(resp.\ $\rho^2 - ((m-2)/2)^2 = 0$), with Frobenius exponents
+$\rho_\pm = \pm (2+m)/2$ at $x = +1$ and $\rho_\pm = \pm (2-m)/2$ at $x = -1$
+(both $(2+m)/2 \ge 0$ and $(2-m)/2 \ge 0$ since $|m| \le 2$).
+We exclude the singular Frobenius branch in all cases:
+\begin{itemize}
+\item If $2+m \ge 2$ at $x = +1$ (resp.\ $2-m \ge 2$ at $x = -1$), the negative
+  exponent satisfies $-(2 \pm m)/2 \le -1$, so the singular Frobenius branch
+  is not in $L^2(-1,1)$ (limit-point endpoint).
+\item If $2+m = 1$ at $x = +1$ (i.e.\ $m = -1$, resp.\ $2-m = 1$ at $x = -1$,
+  i.e.\ $m = +1$), the negative exponent is $-1/2$; although
+  $(1 \mp x)^{-1/2} \in L^2(-1,1)$ (limit-circle endpoint), its derivative
+  satisfies $p(x)|S'(x)|^2 \sim \frac{1}{2}(1 \mp x)^{-2}$, which is not
+  integrable near $x = \pm 1$, excluding it from the Friedrichs form domain
+  $\mathcal{Q}(\mathcal{A}_{0,m})$.
+\item If $2+m = 0$ at $x = +1$ (i.e.\ $m = -2$, resp.\ $2-m = 0$ at $x = -1$,
+  i.e.\ $m = +2$), the indicial roots coincide at $\rho = 0$. The two
+  Frobenius solutions behave as $1 + O(1 \mp x)$ and
+  $\log(1 \mp x) + O((1 \mp x)\log(1 \mp x))$; the logarithmic branch satisfies
+  $p(x)|S'(x)|^2 \sim 2(1 \mp x)^{-1} \notin L^1$, and is therefore also
+  excluded from $\mathcal{Q}(\mathcal{A}_{0,m})$ (and from the smooth
+  spin-weighted domain of~\cite[Proposition~2.1]{TdCCasals2021}).
+\end{itemize}
+Hence $S$ lies purely on the regular Frobenius branch at both poles. By
+Frobenius's theorem for regular singular ODEs with analytic coefficients,
+factoring out $w_m(x) = (1-x)^{(2+m)/2}(1+x)^{(2-m)/2}$ leaves a function
+$g := S/w_m$ that extends analytically to an open neighborhood of $[-1,1]$ with
+$g > 0$ on $(-1,1)$. In particular $g, g' \in C([-1,1])$, instantiating
+\texttt{RegularGround m c (L m 2 c)}.
 \end{proof}
 
 Combining Proposition~\ref{prop:realization} with the kernel-checked theorem
@@ -782,19 +906,20 @@ Lean~4.33.1 modules, build scripts, and dual-language verifiers are openly
 archived on Zenodo~\cite{Garman2026Zenodo} and in the public companion
 repository:
 \begin{center}
-\url{https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems}
+\url{https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems}\\
+Path: \texttt{pillars/01-kerr-spin2-bstar/verification/}\\
+Commit: \texttt{86625c6524585074f5d77c1b6cf0b437450bf30f}
 \end{center}
 This manuscript and its build sources are archived in the public preprint
 repository:
 \begin{center}
 \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}\\
-Path: \texttt{2027-01-kerr-bstar/}\\
-Commit: \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}
+Path: \texttt{2027-01-kerr-bstar/}
 \end{center}
 
 \FloatBarrier
 
-\begin{thebibliography}{12}
+\begin{thebibliography}{15}
 
 \bibitem{TdCCasals2021}
 R.~Teixeira da Costa and M.~Casals,
@@ -833,10 +958,20 @@ D.~Garman,
 Zenodo, 2026,
 \href{https://doi.org/10.5281/zenodo.24669305}{doi:\allowbreak 10.5281/\allowbreak zenodo.24669305}.
 
+\bibitem{Kato1995}
+T.~Kato,
+\emph{Perturbation Theory for Linear Operators},
+Classics in Mathematics, reprint of the 2nd ed., Springer-Verlag, Berlin, 1995.
+
 \bibitem{PressTeukolsky1973}
 W.~H.~Press and S.~A.~Teukolsky,
 \emph{Perturbations of a rotating black hole. II. Dynamical stability of the Kerr metric},
 Astrophysical Journal \textbf{185} (1973), 649--674.
+
+\bibitem{ReedSimonIV}
+M.~Reed and B.~Simon,
+\emph{Methods of Modern Mathematical Physics, Vol.~IV: Analysis of Operators},
+Academic Press, New York, 1978.
 
 \bibitem{ShlapentokhRothmanTeixeiraDaCosta2020}
 Y.~Shlapentokh-Rothman and R.~Teixeira da Costa,
@@ -859,6 +994,11 @@ S.~A.~Teukolsky and W.~H.~Press,
 \emph{Perturbations of a rotating black hole. III. Interaction of the hole with gravitational and electromagnetic radiation},
 Astrophysical Journal \textbf{193} (1974), 443--461.
 
+\bibitem{Weidmann1987}
+J.~Weidmann,
+\emph{Spectral Theory of Ordinary Differential Operators},
+Lecture Notes in Mathematics, Vol.~1258, Springer-Verlag, Berlin, 1987.
+
 \bibitem{Whiting1989}
 B.~F.~Whiting,
 \emph{Mode stability of the Kerr black hole},
@@ -872,6 +1012,7 @@ Journal of Mathematical Physics \textbf{30} (1989), 1301--1305.
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v1.2 (December 2026):} Expanded Proposition~\ref{prop:realization} into a self-contained Sturm--Liouville and Frobenius realization proof (with Kato, Reed--Simon, and Weidmann citations); added Remark~\ref{rem:sign-check} verifying the $+4cx$ sign and normalization of~\eqref{eq:angular-op} against~\cite[Lemma~2.9]{TdCCasals2021}; added the explicit $c \le 0$ reflection localization~\eqref{eq:critical-window-neg} to Theorem~\ref{thm:main}; calibrated Abstract/Introduction wording for the \texttt{AngularSpectrum} interface; and pinned the companion verification repository commit \texttt{86625c6524585074f5d77c1b6cf0b437450bf30f}.
 \item[$\bullet$] \textbf{v1.1 (December 2026):} Updated publication date to December 2026, standardized canonical \texttt{BeaconLight-Research} repository URLs and author affiliation, and pinned archival verification artifacts to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}. All mathematical proofs, constants, and verification certificates remain unchanged from v1.0.
 \item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
 \end{itemize}

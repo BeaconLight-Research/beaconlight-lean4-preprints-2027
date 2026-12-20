@@ -1,0 +1,17 @@
+name = "borsuk_distlap_polytopes"
+version = "0.2.1"
+defaultTargets = ["BorsukDistLap", "BorsukPolytopesRound6", "BorsukGossetE7E8"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "BorsukDistLap"
+
+[[lean_lib]]
+name = "BorsukPolytopesRound6"
+
+[[lean_lib]]
+name = "BorsukGossetE7E8"

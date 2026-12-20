@@ -4,7 +4,7 @@
 - **Date:** December 2026
 - **arXiv Category:** `math.CO` (primary)
 - **MSC 2020:** `05C20`, `05C35` (primary); `05C38`, `90C22` (secondary)
-- **Canonical Repository Path:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-06-caccetta-haggkvist-k4/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
+- **Canonical Repository Path:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-06-caccetta-haggkvist-k4/`)
 
 ## Main Result
 
@@ -47,12 +47,12 @@ tectonic main.tex
 
 | File | Description | SHA-256 |
 |---|---|---|
-| `verify_zero_float.py` | AST-audited pure-Python zero-float verifier | `52d1facc90ace26654d4ea0f3a1753e8272cf0bf566efdc368f1dc807ecf1bb8` |
-| `verify_dual_cpp.cpp` | Standalone C++17/GMP ASan+UBSan brute-force dual verifier | `f7b690a20664f4dfdc05c39444b289af92d371d5f5fe6246e2b361b596c5d88f` |
+| `verify_zero_float.py` | AST-audited pure-Python zero-float verifier | `6f46bf79843477b5e15ab9b2fc0520a692b885742a8a0b9f4e6638ae6d4609ff` |
+| `verify_dual_cpp.cpp` | Standalone C++17/GMP ASan+UBSan brute-force dual verifier | `4649d920df019c8f28764767f3bbe1dcb9e37fe4a5ccf9c769492a2cb38434d7` |
 | `cert_k4_n6_1047_4000.json` | Flagship $N=6, k=4$ exact-integer certificate ($\alpha = 1047/4000$) | `bb9ce978374cd0ac1072da3bce7c663abd465d4ceb526ace52f80d30ed5d86bf` |
 | `cert_k4_n6_527_2000.json` | Intermediate $N=6, k=4$ certificate ($\alpha = 527/2000$) | `f70a47f9c5cc6295638861253da4bfbcc98c80603bb1a36fa9a7b99376ac3fd4` |
 | `cert_k4_n6_53_200.json` | Intermediate $N=6, k=4$ certificate ($\alpha = 53/200$) | `8e258822a81db6274d8bcaa5a750a0733e59e0b35124d38dac5035c83438b49c` |
 | `cert_k4_n5_27391_100000.json` | Order-$5$ $k=4$ certificate ($\alpha = 27391/100000$) | `746b723f715206dee9264928b70cb1df2248c2a13c08b757e5d91d059dd2f906` |
 | `enumerate_hosts.py` | Inductive oriented-graph host enumerator | `158fb33b20af1e36592bd1e901a92a1b046ec79fa8bbaefd98727b186dbcf4c4` |
-| `flag_algebra_ch.py` | Flag-algebra SDP matrix builder | `2b54eacc1e61fb732578c759e87a46e85daebc5f2444d180e028f90edda2a477` |
-| `verify_formulation.py` | Exact blowup-limit formulation validator | `f40f689934b512e925f644026c0bf8848c997bafa964c92f33c0af3eed98b357` |
+| `flag_algebra_ch.py` | Flag-algebra SDP matrix builder | `1db630b897c729627f1fe18554da576c8885c767e15513b51f0461500a22d9fe` |
+| `verify_formulation.py` | Exact blowup-limit formulation validator | `9a85ba4e9616f255eb91edd375aa4c68eeebf237b6c3ae8155226f402ef3dfac` |

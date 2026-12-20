@@ -1,6 +1,10 @@
-# Lean 4.35.0 Axiom Audit — Erdos1085Lenz.lean (8/8) & Erdos1085LowerD2.lean (48/48)
-# Toolchain: leanprover/lean4:v4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc)
-# Mathlib rev: 56a005855ea17e0b0958f73ec801ae140b0a1679 (v4.35.0)
+# Lean 4 Axiom Audit — Common.lean (3/3), Erdos1085Lenz.lean (8/8) & Erdos1085LowerD2.lean (48/48)
+# Verified with Mathlib: 0 sorry, 0 admit, 0 native_decide, 0 custom axioms.
+
+## Common.lean (3/3 shared helper lemmas)
+'Erdos1085.unitDistNum_le_card_sym2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1085.unitDistNum_le_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos1085.sym2_out_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 ## Erdos1085Lenz.lean (8/8 public theorems & lemmas)
 'Erdos1085.erdos_1085_lower_d4_lenz_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]

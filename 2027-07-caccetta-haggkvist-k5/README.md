@@ -4,7 +4,7 @@
 - **Date:** December 2026
 - **arXiv Category:** `math.CO` (primary)
 - **MSC 2020:** `05C20`, `05C35` (primary); `05C38`, `90C22` (secondary)
-- **Canonical Repository Path:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-07-caccetta-haggkvist-k5/`, commit `83fc8af8d93df772aee0929e43ec7c97ebaadecf`)
+- **Canonical Repository Path:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-07-caccetta-haggkvist-k5/`)
 
 ## Main Result
 
@@ -51,8 +51,8 @@ tectonic main.tex
 
 | File | Description | SHA-256 |
 |---|---|---|
-| `verify_zero_float_k5.py` | AST-audited pure-Python zero-float verifier | `52d1facc90ace26654d4ea0f3a1753e8272cf0bf566efdc368f1dc807ecf1bb8` |
-| `verify_dual_cpp_k5.cpp` | Standalone C++17/GMP ASan+UBSan brute-force dual verifier | `f7b690a20664f4dfdc05c39444b289af92d371d5f5fe6246e2b361b596c5d88f` |
+| `verify_zero_float_k5.py` | AST-audited pure-Python zero-float verifier | `0d6dd40e8fbe4b7f839ae2c1d451688a91823f67da93d11bda99136401069502` |
+| `verify_dual_cpp_k5.cpp` | Standalone C++17/GMP ASan+UBSan brute-force dual verifier | `e76fca0aea59083071f5be875fdb943c656c09acd932df8c228ff7cc7084cde7` |
 | `cert_k5_n6_22107_100000.json` | Flagship $N=6, k=5$ exact-integer certificate ($\alpha = 22107/100000$) | `878e90964924182ab55ee3f7ec3f6d559029dc715a81383e6cf9f99f443bb765` |
 | `cert_k5_n6_9_40.json` | Intermediate $N=6, k=5$ certificate ($\alpha = 9/40$) | `a3634ae7986235aec38ae4cf2982bc1908a884800d81b1643b4b37e5a109ebf9` |
 | `cert_k5_n5_4627_20000.json` | Order-$5$ $k=5$ certificate ($\alpha = 4627/20000$) | `2b7e8d498aebafeab2c34ee775dbfd37fdd0456cc528b4eaddfd832ae4a35d35` |

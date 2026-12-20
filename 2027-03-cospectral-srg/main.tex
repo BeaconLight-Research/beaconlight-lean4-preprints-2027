@@ -34,8 +34,8 @@ equivalently copositivity of $J-2P$, where $J$ is all ones. The subset $\mathcal
 A cut gives a line metric on $\{0,1\}\subset\mathbb R$. Its support inequality is $4st\le(s+t)^2$ for the two color-class masses. Thus $\operatorname{MaxCut}(G)\le E(G)\le Z(G)$. Since $\mathcal Z(G)$ is convex, averaging over automorphisms preserves feasibility and the objective.
 \section{Two graphs on the four-by-four torus}
 Use coordinates $(x,y)\in(\mathbb Z/4)^2$ and labels $4x+y$. In the rook graph $R=K_4\mathbin{\square}K_4$ distinct vertices agree in one coordinate. The Shrikhande graph $S$ has differences in $D=\{\pm(1,0),\pm(0,1),\pm(1,1)\}$.
-Both have degree six. Two distinct rook vertices have two common neighbors, by inspecting their rows and columns. In $S$ each nonzero difference occurs twice among ordered differences of elements of $D$. Hence both have parameters $(16,6,2,2)$ and adjacency matrix satisfying $A^2=4I+2J$. On the complement of the constants the roots are $2,-2$. Dimension and trace give multiplicities $6,9$, respectively.
-Each graph has $48\cdot2/3=32$ triangles and $\binom{16}{2}/2=60$ four-cycles by counting opposite vertex pairs. The neighborhoods of the origin induce $2K_3$ and $C_6$, respectively (in $S$ the cyclic order is $(1,0),(1,1),(0,1)$ followed by their negatives). Each rook edge therefore has adjacent common neighbors, whereas each Shrikhande edge has nonadjacent common neighbors. The eight rook cliques of order four account for all $24$ chorded four-cycles. Each Shrikhande edge is the unique chord of one cycle. The induced counts are therefore $36$ and $12$.
+Both have degree six. Two distinct rook vertices have two common neighbors, by inspecting their rows and columns. In $S$ each nonzero difference occurs twice among ordered differences of elements of $D$. Hence both are strongly regular with parameters $(16,6,2,2)$ and adjacency matrix satisfying $A^2=4I+2J$. On the $15$-dimensional orthogonal complement of the all-ones vector, $A^2=4I$ has eigenvalues $2$ and $-2$; since $\operatorname{tr}(A)=0$ and the constant eigenvalue is $6$, solving $p+m=15$ and $6+2p-2m=0$ gives multiplicities $6$ and $9$, respectively.
+Each graph has $48\cdot2/3=32$ triangles, and because every unordered pair of distinct vertices has exactly $\lambda=\mu=2$ common neighbors (forming a unique $4$-cycle with that opposite pair), each graph has $\binom{16}{2}/2=60$ four-cycles. The neighborhoods of the origin induce $2K_3$ and $C_6$, respectively (in $S$ the cyclic order is $(1,0),(1,1),(0,1)$ followed by their negatives). Each rook edge therefore has adjacent common neighbors, whereas each Shrikhande edge has nonadjacent common neighbors. The eight rook cliques of order four account for all $24$ chorded four-cycles. Each Shrikhande edge is the unique chord of one cycle. The induced counts are therefore $36$ and $12$.
 
 \begin{theorem}
 $E(R)=Z(R)=32<576/17=Z(S)$.
@@ -57,10 +57,13 @@ checkable analytic upper certificate for $Z(S)\le576/17$.
 For the matching lower bound take $a=12/17$ and $b=c=6/17$. The triangle inequalities follow from $a=2c$. The matrix $17(J-2P)=5J+12(I-A)$ is copositive by the exact support calculation below. This gives the required edge sum.
 \end{proof}
 \paragraph{Exact support calculation.}
-Write $M=5J+12(I-A)$. If its minimum on the probability simplex were negative, choose a minimizer of smallest support $U$. Stationarity gives $M_U x=\mu \mathbf1$ with $x>0$ and $\mu<0$. Every kernel vector of $M_U$ is then orthogonal to $\mathbf1$, by symmetry. A nonzero kernel direction would reach the boundary at constant objective, contradicting minimality. Hence $M_U$ is nonsingular and $M_U^{-1}\mathbf1<0$ componentwise. The following Python calculation in SymPy excludes this case in exact arithmetic, verifying at runtime that $A$ is symmetric with zero diagonal, that \texttt{actions} contains the identity and consists solely of graph automorphisms preserving $A$ (justifying orbit reduction), and that the exact counts match the expected triples. The listing uses Python 3.9.6 and SymPy 1.14.0. It prints the number of support orbits, nonsingular systems solved, and labeled subsets covered, in that order. The triples are $(4155,2695,65535)$ for $S$, $(155,22,32767)$ for $KG(6,2)$ and $(155,96,32767)$ for $T(6)$.
+Write $M=5J+12(I-A)$. If its minimum on the probability simplex were negative, choose a minimizer of smallest support $U$. Stationarity gives $M_U x=\mu \mathbf1$ with $x>0$ and $\mu<0$. Every kernel vector of $M_U$ is then orthogonal to $\mathbf1$, by symmetry. A nonzero kernel direction would reach the boundary at constant objective, contradicting minimality. Hence $M_U$ is nonsingular and $M_U^{-1}\mathbf1<0$ componentwise. The following Python calculation in SymPy excludes this case in exact arithmetic, verifying at runtime that $A$ is symmetric with zero diagonal, that \texttt{actions} contains the identity and consists solely of graph automorphisms preserving $A$ (justifying orbit reduction), and that the exact counts match the expected triple $(4155,2695,65535)$ (support orbits, nonsingular systems solved, and labeled nonempty subsets covered). The listing uses Python 3.9.6 and SymPy 1.14.0.
+
+\medskip
+\noindent\begin{minipage}{\linewidth}
 {\small
 \begin{verbatim}
-from itertools import combinations, permutations
+from itertools import combinations
 from sympy import Matrix, ones, eye
 
 def check(A, j, t, actions, exp):
@@ -97,18 +100,12 @@ def shift(i, a):
 D = (1, 3, 4, 12, 5, 15)
 A = Matrix(16, 16, lambda i,j: int(j in [shift(i,d) for d in D]))
 check(A, 5, 12, [[shift(i,a) for i in V] for a in V], (4155, 2695))
-
-pairs = list(combinations(range(6), 2))
-actions = [[pairs.index(tuple(sorted((p[i], p[j]))))
-            for i,j in pairs] for p in permutations(range(6))]
-for size, j, t, exp in [(0, 1, 3, (155, 22)), (1, 3, 5, (155, 96))]:
-    def adjacent(i, k):
-        return int(len(set(pairs[i]) & set(pairs[k])) == size)
-    check(Matrix(15, 15, adjacent), j, t, actions, exp)
 \end{verbatim}
 }
+\end{minipage}
+\medskip
 \paragraph{Effect of curvature.}
-Parity of $x$ cuts $32$ Shrikhande edges. In either graph the least eigenvalue bounds every cut by $(48-(-2)16/2)/2=32$, by applying the Rayleigh bound to its sign vector. For $S$ the certified four-point bound $E(S)\le169/5$ in \cite[Table 1 and Section 2]{srg} gives $Z(S)-E(S)\ge7/85$, whereas the rook gap vanishes. The interval $32\le E(S)\le169/5$ leaves open whether $E(S)=E(R)=32$. The companion certificate
+Parity of $x$ cuts $32$ Shrikhande edges. In either graph the least eigenvalue bounds every cut by $(48-(-2)16/2)/2=32$, by applying the Rayleigh bound to its sign vector. For $S$ the certified four-point bound $E(S)\le169/5$ in \cite[Table 1 and Section 2]{srg} gives $Z(S)-E(S)\ge7/85$, whereas the rook gap vanishes. \emph{Scope note on $E(S)=32$:} the strict curvature separation $E(S)\le 169/5 < 576/17 = Z(S)$ is unconditional given the companion four-point certificate~\cite{srg}, whereas determining whether the curvature-constrained optimum collapses to the cut value $E(S)=\operatorname{MaxCut}(S)=E(R)=32$ remains open within the interval $32\le E(S)\le 169/5$. The companion certificate
 \cite{srg} uses the labels $4x+y$ and the six steps $D$ above.
 In its release directory run
 {\small
@@ -140,15 +137,10 @@ $Z(KG(6,2))=135/4$ and $Z(T(6))=75/2$.
 \begin{proof}
 On the two-subsets of a six-set, let disjointness define $KG(6,2)$ and intersection in one point define its complement $T(6)$. For an arbitrary feasible pseudometric $P\in\mathcal Z(KG(6,2))$, the fifteen perfect matchings of $K_6$ partition the $45$ edges of $KG(6,2)$ into triangles; unit weights on each triangle bound its edge sum by $9/4$, giving $L_{KG(6,2)}(P)\le 15(9/4)=135/4$. Likewise, for any $P\in\mathcal Z(T(6))$, the six stars of $K_6$ partition the $60$ edges of $T(6)$ into five-cliques; unit weights on each five-clique bound its edge sum by $25/4$, giving $L_{T(6)}(P)\le 6(25/4)=75/2$.
 
-For attainment, define a rational witness $P^*$ by giving edges length $t$ and nonedges length $t/2$.
-Then $J-2P^*=(1-t)J+t(I-A)$. The last two calls in the listing test positive multiples of this matrix
-for $t=3/4$ and $5/8$, respectively. Each covers 155 orbits of
-32767 nonempty subsets. Since the two lengths satisfy the triangle
-inequalities, $P^*\in\mathcal Z(G)$ in both cases, and the resulting edge sums $45(3/4)=135/4$ and $60(5/8)=75/2$
-attain the respective clique ceilings.
+For attainment on $KG(6,2)$, define the rational pseudometric $P^*$ by assigning length $3/4$ to edges and $3/8$ to nonedges (which satisfies all triangle inequalities since $3/4=2(3/8)$). Then $4(J-2P^*)=J+3(I-A)$. Because $KG(6,2)$ is strongly regular with parameters $(15,6,1,3)$, its adjacency matrix $A$ has eigenvalues $6$ (on $\mathbf1$), $1$ (multiplicity~$9$), and $-3$ (multiplicity~$5$); hence $J+3(I-A)$ has eigenvalues $15+3(1-6)=0$, $3(1-1)=0$, and $3(1+3)=12$, so $J+3(I-A)\succeq 0$ and is therefore copositive. Thus $P^*\in\mathcal Z(KG(6,2))$ and $L_{KG(6,2)}(P^*)=45(3/4)=135/4$, proving $Z(KG(6,2))\ge 135/4$. For attainment on $T(6)$, Theorem~\ref{thm:fifteen} below constructs an explicit Euclidean (hence $\mathrm{CAT}(0)$ and Zhou-feasible) witness $P\in\mathcal F(T(6))\subseteq\mathcal Z(T(6))$ attaining $L_{T(6)}(P)=75/2$, which directly yields $Z(T(6))\ge E(T(6))\ge 75/2$.
 \end{proof}
 
-\begin{theorem}
+\begin{theorem}\label{thm:fifteen}
 For the triangular and Kneser graphs on fifteen vertices,
 \[
 E(T(6))=Z(T(6))=\frac{75}{2} \qquad\text{and}\qquad E(KG(6,2))<Z(KG(6,2))=\frac{135}{4}.
@@ -168,23 +160,22 @@ where the right-hand inequality holds because $1-a(1-b)-b(1-a)=(1-a)(1-b)+ab\ge 
 Such a proper three-coloring of $KG(6,2)$ is impossible: a color class is a pairwise intersecting family of edges of $K_6$, so it is contained in a star (at most five edges) or a triangle (three edges). Covering all fifteen edges with three such classes requires three stars of size five, which necessarily overlap on the edges joining their centers. Finally, the triangle inequalities, Ptolemy inequalities, and Zhou copositivity constraints define a compact subset of $[0,1]^{105}$ containing $\mathcal F(KG(6,2))$. Excluding attainment on this compact set therefore yields the strict inequality $E(KG(6,2))<135/4=Z(KG(6,2))$.
 \end{proof}
 
+\paragraph{Structural remarks on the $T(2m)$ and $KG(2m,2)$ families.}
+Both evaluations extend cleanly to the infinite families on $\binom{2m}{2}=m(2m-1)$ vertices. For every $m\ge 2$, the $2m$ stars of $K_{2m}$ partition $E(T(2m))$ into $2m$ cliques of size $q=2m-1$ (each bounded by $q^2/4$), while a $1$-factorization of $K_{2m}$ into $q$ perfect matchings maps each edge to a vertex of a regular Euclidean $(q-1)$-simplex of side length $t=\frac{q}{2(q-1)}=\frac{2m-1}{4(m-1)}$, giving $E(T(2m))=Z(T(2m))=\frac{m(2m-1)^2}{2}$ (reducing to $75/2$ at $m=3$). For $KG(2m,2)$ with $m\ge 3$, the $(2m-1)!!$ perfect matchings of $K_{2m}$ uniformly cover $E(KG(2m,2))$ by $m$-cliques (each edge in $(2m-5)!!$ matchings), yielding $Z(KG(2m,2))\le \frac{m^2(2m-1)(2m-3)}{4}$. Setting edge length $t=\frac{m}{2(m-1)}$ and nonedge length $t/2$ produces $J-2P^*=(1-t)J+t(I-A)$; since $A(KG(2m,2))$ has eigenvalues $(m-1)(2m-3)$ (on $\mathbf1$), $1$, and $-(2m-3)$, the eigenvalues of $J-2P^*$ are $0$, $0$, and $m>0$, so $J-2P^*\succeq 0$ and $Z(KG(2m,2))=\frac{m^2(2m-1)(2m-3)}{4}$ for all $m\ge 3$ (reducing to $135/4$ at $m=3$). In contrast to $T(2m)$, where a $1$-factorization embeds the optimum into a $(2m-2)$-simplex, the chromatic number $\chi(KG(2m,2))=2m-2>m$ ($m\ge 3$) obstructs any $m$-point metric collapse.
+
 \paragraph{Data and code availability.}
 The manuscript sources and the core Lean~4.33.1 module \texttt{CospectralSRG.lean} (six theorems, no Mathlib dependencies, zero \texttt{sorry}, zero \texttt{native\_decide}, standard axioms only) are publicly archived at:
 \begin{center}\footnotesize
 \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}\\
-Path: \texttt{2027-03-cospectral-srg/}\\
-Commit: \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}
+Path: \texttt{2027-03-cospectral-srg/}
 \end{center}
 
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{anand} E. Anand, \emph{The Asymptotic Rank of the Five-Cycle Tensor}, arXiv:2611.36285v1 (2026).
 \bibitem{fls} T. Foertsch, A. Lytchak, and V. Schroeder, \emph{Nonpositive curvature and the Ptolemy inequality}, Int. Math. Res. Not. IMRN (2007), no.~22, Art.\ ID rnm100.
-\bibitem{srg} D. Garman, SRG and circulant certificate archive,
-\url{https://github.com/idirectships/solved-conjectures/releases/tag/cat0-srg-circulant-tensor-rank-v1.0.0},
-subdirectory \texttt{solves/cat0-srg-circulant-tensor-rank}
-(\texttt{paper.tex}, Table~1 and Section~2).
-\bibitem{openai2026} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, November 24, 2026 (commit \texttt{3344da5}; cited as [18] in \cite{anand}).
+\bibitem{srg} D. Garman, \emph{SRG and circulant certificate archive} (release \texttt{cat0-srg-circulant-tensor-rank-v1.0.0}), GitHub, \url{https://github.com/idirectships/solved-conjectures/releases/tag/cat0-srg-circulant-tensor-rank-v1.0.0}, subdirectory \texttt{solves/cat0-srg-circulant-tensor-rank} (\texttt{paper.tex}, Table~1 and Section~2).
+\bibitem{openai2026} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, preprint, November 24, 2026, GitHub repository \url{https://github.com/openai/math} (commit \texttt{3344da5}; cited as [18] in \cite{anand}).
 \bibitem{zhou} H. Zhou, \emph{Asymptotic Rank of Weighted Graph Tensors via Completely Positive Bounds}, arXiv:2610.34273v3 (2026).
 \end{thebibliography}
 
@@ -193,7 +184,8 @@ subdirectory \texttt{solves/cat0-srg-circulant-tensor-rank}
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\item[$\bullet$] \textbf{v1.1 (December 2026):} Added live-tested SymPy runtime assertions verifying graph symmetry, automorphism preservation, and exact orbit counts, expanded Ref.~[3] with its full canonical URL, standardized US English spelling, verified 6/6 Lean~4 \texttt{\#print axioms} transcripts, and pinned artifacts to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}. All mathematical results remain unchanged from v1.0.
+\item[$\bullet$] \textbf{v1.2 (December 2026):} Replaced SymPy support enumeration in Proposition~3 with the direct analytical PSD witness $J+3(I-A)\succeq 0$ for $KG(6,2)$ and a direct citation to Theorem~\ref{thm:fifteen} for $T(6)$, clarified the Section~2 eigenvalue-multiplicity and $4$-cycle derivation, added structural remarks on the $T(2m)$ and $KG(2m,2)$ families and an explicit scope note on $E(S)=32$, kept the verbatim SymPy listing unbroken across page breaks, completed Ref.~[3]/[4] canonical URLs, and removed stale commit-hash pins. All mathematical results remain unchanged.
+\item[$\bullet$] \textbf{v1.1 (December 2026):} Added live-tested SymPy runtime assertions verifying graph symmetry, automorphism preservation, and exact orbit counts, expanded Ref.~[3] with its full canonical URL, standardized US English spelling, and verified 6/6 Lean~4 \texttt{\#print axioms} transcripts. All mathematical results remain unchanged from v1.0.
 \item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
 \end{itemize}
 }

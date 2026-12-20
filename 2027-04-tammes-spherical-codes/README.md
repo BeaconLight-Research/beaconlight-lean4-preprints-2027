@@ -1,14 +1,17 @@
 # Exact Contact Parameters and Machine-Verified Certificates for Spherical Codes
 
 - **Author:** Drew Garman (BeaconLight Research)
+- **Date / Version:** December 2026 (v2.1)
 - **arXiv Categories:** `math.MG` (primary), `math.CO` (cross-list)
 - **MSC2020:** `52C17` (primary), `05B30`, `68V20` (secondary)
 - **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)
-- **Lean 4 Modules (`4` modules, `83` public theorems, `25` public lemmas, `108` public declarations; `0 sorry`, `0 native_decide`, standard axioms only):**
-  - [`TammesRound11Records.lean`](TammesRound11Records.lean) (31 public theorems, 3 public lemmas; 34 public declarations; verified on Lean 4.35.0 and Lean 4.33.1)
-  - [`TammesRound10Records.lean`](TammesRound10Records.lean) (27 public theorems, 22 public lemmas; 49 public declarations; verified on Lean 4.35.0 and Lean 4.33.1)
-  - [`TammesExactCerts.lean`](TammesExactCerts.lean) (13 theorems; verified on Lean 4.33.1)
-  - [`TammesOrthoplexFamily.lean`](TammesOrthoplexFamily.lean) (12 public theorems; verified on Lean 4.33.1)
+- **Standalone Python/SymPy Verifier:** [`verify_tammes_records.py`](verify_tammes_records.py) (checks symbolic algebra, Hadamard-core $Q^2 = I_7$, exact contact attainment $s(X) = t^*$ and regularity across all four witnesses, $E_8 \to 600$-cell projector, exact raw-coordinate rational bound at $(8, 28)$, and the archived Dec 1, 2026 30-row baseline snapshot)
+- **Pinned Lean 4.33.1 Manifest:** [`lean-toolchain`](lean-toolchain) (`leanprover/lean4:v4.33.1`) · [`lakefile.toml`](lakefile.toml)
+- **Lean 4 Modules (`4` modules, `81` public theorems, `25` public lemmas, `106` unique public declarations; `0 sorry`, `0 native_decide`, standard axioms only; compiled with `-DwarningAsError=true` on Lean 4.33.1):**
+  - [`TammesRound11Records.lean`](TammesRound11Records.lean) (imports shared `ZOmega`, `omegaC`, `BH(12,3)`, and `CW(14,13)` definitions from `TammesRound10Records.lean`; 29 public theorems, 3 public lemmas; 32 public declarations)
+  - [`TammesRound10Records.lean`](TammesRound10Records.lean) (27 public theorems, 22 public lemmas; 49 public declarations)
+  - [`TammesExactCerts.lean`](TammesExactCerts.lean) (13 theorems)
+  - [`TammesOrthoplexFamily.lean`](TammesOrthoplexFamily.lean) (12 public theorems)
 
 ## Main Theorem Statements
 
@@ -29,15 +32,11 @@
 ## Scope (Lean 4 Kernel vs. Geometric Proofs)
 
 - **Lean 4 kernel (`0 sorry`, `0 native_decide`, standard axioms only):** `TammesRound11Records.lean` verifies the scalar $m$-simplex identities, orthogonal direct-sum lift feasibility ($X \oplus O_r$), vector-level feasibility ($\le t^*$) of the $m = 3$ regular-tetrahedron antiprism and $80$-point code at threshold $1/19$ on $S^{30}$, kernel-decided orthogonality of Paley $GW(10, 9; \mathbb{Z}_4)$ and $CW(15, 12) = F_3 \otimes CW(5, 4)$, and all 21 additional December 1, 2026 pre-Borisov benchmark inequalities across $S^{25}$–$S^{31}$ (7 standing, 14 superseded by Borisov 2026). `TammesRound10Records.lean` verifies vector-level feasibility ($\le t^*$) of the complex $k$-triangle antiprism on $\mathbb{C}^k \times \mathbb{R}$, kernel-decided $\mathbb{Z}[\omega]$ orthogonality of $BH(12, 3)$, $CW(14, 13)$, $CW(5, 4)$, and $BH(9, 3)$, rational-threshold feasibility at $1/9$ on $S^{10}$ and $1/13$ on $S^{18}$, all 9 standing base strict benchmark inequalities on $S^{24}$ and $S^{28}$, and $S^4$ cubic root isolation and margin. `TammesExactCerts.lean` verifies Delsarte LP sharpness arithmetic for $d = 5, 6$ and sextic root isolation on $S^3$. `TammesOrthoplexFamily.lean` verifies the arithmetic equation $m^2 = 4s$ for $s \in \{m - 1, m\}$, exact roots $1/5$ and $1/7$, root isolations for $S^6$ and $S^8$, and contact-formula evaluations at six parameter pairs.
-- **Geometric & algebraic proofs in `main.tex`:** Entrywise Gram rationality, exact contact attainment ($s(X) = t^*$, including surviving-base-neighbor attainment for all Table 1 deletions), contact regularity, Gram spectra, PSD/rank via the frame operator, tight-frame collapse geometry, harmonic positivity, and symbolic resultant elimination. See [`BUILD_RECEIPT.md`](BUILD_RECEIPT.md) for current SHA-256 hashes and the complete 108-declaration inventory.
+- **Geometric & algebraic proofs in `main.tex` & `verify_tammes_records.py`:** Entrywise Gram rationality, exact contact attainment ($s(X) = t^*$, including surviving-base-neighbor attainment for all Table 1 deletions), contact regularity, Gram spectra, PSD/rank via the frame operator, tight-frame collapse geometry, harmonic positivity, and symbolic resultant elimination. See [`BUILD_RECEIPT.md`](BUILD_RECEIPT.md) for current SHA-256 hashes and the complete 106-declaration inventory.
 
-## Lean 4 Verification
-
-From any Lean 4.33.1 (or Lean 4.35.0 for `TammesRound10Records.lean` and `TammesRound11Records.lean`) workspace with `Mathlib`:
+## Verification
 
 ```bash
-lake env lean TammesExactCerts.lean
-lake env lean TammesOrthoplexFamily.lean
-lake env lean TammesRound10Records.lean
-lake env lean TammesRound11Records.lean
+python3 verify_tammes_records.py
+lake build
 ```

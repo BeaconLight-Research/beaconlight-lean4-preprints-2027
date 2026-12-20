@@ -146,9 +146,11 @@ The general-$k$ face cutoff of Theorem~\ref{small} is proved analytically
 above. The accompanying Lean~4.33.1 module \texttt{AlanLewConj15.lean}
 formally verifies the $k=5$ cutoff instance (\texttt{ten\_faces}:
 $N(5)=10$ and $11>N(5)$) together with the finite $10\times10$ symmetric
-conference-matrix identities and extension-barrier inequality of
-Theorem~\ref{sharp5} (\texttt{conference}, \texttt{trace\_and\_row},
-\texttt{equality\_five}, \texttt{extension\_barrier}); spectral eigenvalue
+conference-matrix properties (symmetry \texttt{conf\_symm}, unit
+off-diagonal entries \texttt{conf\_offdiag\_unit}, zero diagonal and row
+sum \texttt{trace\_and\_row}, and $C^2=9I$ in \texttt{conference}) and
+extension-barrier inequality of Theorem~\ref{sharp5}
+(\texttt{equality\_five}, \texttt{extension\_barrier}); spectral eigenvalue
 deductions and general-$k$ real-radical estimates remain in the paper text.
 \end{remark}
 
@@ -184,7 +186,13 @@ opposite incidences from its two containing faces, giving $A=-(J-I)$
 (spectrum $1^{m-1},(-(m-1))^1$). Neither spectrum matches $3^5,(-3)^5$.
 Finally, for $1\le k\le m$ we have $S_k(J-I)=m-k\le m-k+\binom{k}{2}$,
 while $S_k(-(J-I))\le k$ (and $0$ when $k=m$), which is at most
-$m-k+\binom{k}{2}$ for all $1\le k\le m$; for $k>m$ the inequality \eqref{target} holds unconditionally by the trace bound $S_k(BB^\top)=\tr(BB^\top)=(r+1)m\le m+rk+\binom{k}{2}$.
+$m-k+\binom{k}{2}$ for all $1\le k\le m$: indeed, $k\le m-k+\binom{k}{2}$
+is equivalent to $k(5-k)/2\le m$, which holds whenever $m\ge3$ (since
+$k(5-k)/2\le 3$) and whenever $k=1$, leaving only $k=m=2$ where
+$S_2(-(J-I))=0\le 1$. For $k>m$, the inequality \eqref{target} holds
+unconditionally: since $BB^\top$ has at most $m$ nonzero eigenvalues,
+$S_k(BB^\top)=\tr(BB^\top)=(r+1)m=m+rm$, and $m<k$ gives
+$rm\le r(k-1)<rk+\binom{k}{2}$, whence $S_k(BB^\top)\le m+rk+\binom{k}{2}$.
 \end{proof}
 
 \section{Bounded ridge degree}
@@ -213,27 +221,120 @@ certificates extend this to all indices for $2\le r\le15$ \cite{pseudo}.
 
 \section{Vertex-count comparison and companion work}
 An independent bound in terms of the vertex count $v=|V(X)|$ uses
-$R=\binom{v-1}{r}$, the rank of the $r$-th boundary map of the full
-$(v-1)$-simplex. For $r\ge2$ and $1\le k\le R$, the moment estimate of
-\cite{mom} gives
+$R=\binom{v-1}{r}$, the rank of the $r$-th boundary map $B_\Delta$ of the
+full $(v-1)$-simplex $\Delta_{v-1}$ on $[v]$. We give a self-contained
+derivation of this moment bound.
+
+\begin{proposition}[Vertex-count moment bound]\label{prop:vertex-moment}
+For every $r\ge2$, $v\ge r+1$, $R=\binom{v-1}{r}$, every $r$-face family
+$F\subseteq\binom{[v]}{r+1}$ of size $m=|F|$, and every $1\le k\le R$,
+\begin{equation}\label{eq:vertex-moment}
+ S_k(BB^\top)-m\le \frac{vk\bigl((r-1)R+k\bigr)}{rR+k}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the full simplex $\Delta_{v-1}$, the combinatorial Hodge identity
+$B_\Delta B_\Delta^\top + \partial_{r-1}^\top \partial_{r-1}=vI$ and
+$\partial_{r-1}B_\Delta=0$ imply $B_\Delta B_\Delta^\top=vW$, where $W$ is
+the orthogonal projector onto $\operatorname{im}(B_\Delta)=\ker(\partial_{r-1})$
+of rank $R=\binom{v-1}{r}$. Let $b_t$ denote the $t$-th column of $B_\Delta$
+for $t\in\binom{[v]}{r+1}$, so $BB^\top=\sum_{t\in F} b_t b_t^\top$ is
+supported in $\operatorname{im}(W)$.
+
+Let $C_j$ be the $\{0,1\}$ inclusion matrix between $\binom{[v]}{j-1}$ and
+$\binom{[v]}{j}$. Direct entrywise counting shows that the overlap kernel
+$K_{t,t'}:=(b_t^\top b_{t'})^2$ satisfies
+$K=r(r+1)I+C_{r+1}^\top C_{r+1}$ and, for $2\le j\le r+1$,
+$C_j C_j^\top=(v-2j+2)I+C_{j-1}^\top C_{j-1}$. Since each row and column of
+$C_j$ has constant sum, $C_j$ maps $\mathbf1^\perp$ into $\mathbf1^\perp$ with
+adjoint $C_j^\top|_{\mathbf1^\perp}$. Induction on $j=1,\dots,r+1$ (starting
+from $C_1|_{\mathbf1^\perp}=0$) gives
+$\|C_j u\|_2^2\le(j-1)(v-j)\|u\|_2^2$ for all $u\in\mathbf1^\perp$, and
+therefore
 \[
- S_k(BB^\top)-m\le \frac{vk((r-1)R+k)}{rR+k}.
+ y^\top K y = r(r+1)\|y\|_2^2+\|C_{r+1}y\|_2^2
+ \le \bigl(r(r+1)+r(v-r-1)\bigr)\|y\|_2^2 = rv\|y\|_2^2
 \]
-For $k>0$, comparison with $rk+\binom{k}{2}$ is equivalent to
+for every $y\in\mathbf1^\perp$.
+
+Now let $P$ be any orthogonal projector of rank $p\in\{1,\dots,R\}$ with
+$WP=P$, and set $x_t:=b_t^\top P b_t=\|P b_t\|_2^2\ge0$. Then
+$\sum_t x_t=\tr(PB_\Delta B_\Delta^\top)=v\tr(PW)=vp$. Define
+$Z:=P-(p/R)W$, so $\|Z\|_F^2=\tr(Z^2)=p-p^2/R$, and let $\mathcal A$ be the
+linear map $M\mapsto (b_t^\top M b_t)_t$, whose Gram matrix is
+$\mathcal A\mathcal A^*=K$. Since $b_t^\top W b_t=\|b_t\|_2^2=r+1$ and
+$(r+1)\binom{v}{r+1}=vR$, the vector
+$y:=\mathcal A(Z)=x-\frac{(r+1)p}{R}\mathbf1$ lies in $\mathbf1^\perp$.
+Cauchy--Schwarz gives
+$\|y\|_2^4=\langle Z,\mathcal A^* y\rangle_F^2\le\|Z\|_F^2(y^\top Ky)\le rv(p-p^2/R)\|y\|_2^2$,
+whence $\|y\|_2^2\le rv(p-p^2/R)$ and
+\begin{align*}
+ \sum_{t\in\binom{[v]}{r+1}} x_t^2
+ &= \|y\|_2^2 + \binom{v}{r+1}\Bigl(\frac{(r+1)p}{R}\Bigr)^2 \\
+ &\le rv\Bigl(p-\frac{p^2}{R}\Bigr)+\frac{(r+1)vp^2}{R}
+  = vp\Bigl(r+\frac{p}{R}\Bigr).
+\end{align*}
+Set $c:=r+p/R>2$ (as $r\ge2$ and $p\ge1$) and
+$h_c(u):=u^2/c^2+(1-2/c)u$. For all $u\ge0$, we have $h_c(u)\ge0$ and
+$h_c(u)-(u-1)=(u-c)^2/c^2\ge0$. Summing $x_t-1\le h_c(x_t)$ over $t\in F$
+and $0\le h_c(x_t)$ over $t\notin F$ yields
+\begin{align*}
+ \tr(PBB^\top)-m \le \sum_t h_c(x_t)
+ &\le \frac{vpc}{c^2}+\Bigl(1-\frac{2}{c}\Bigr)vp \\
+ &= vp\Bigl(1-\frac{1}{c}\Bigr)
+  = \frac{vp\bigl((r-1)R+p\bigr)}{rR+p}.
+\end{align*}
+The right-hand side is strictly increasing in $p\ge0$. Taking $P$ to be the
+orthogonal projector onto the span of $p=\min(k,\operatorname{rank}(BB^\top))\le\min(k,R)$
+top eigenvectors of $BB^\top$ (with $p=0$ trivial since $-m\le0$) yields
+\eqref{eq:vertex-moment}.
+\end{proof}
+
+For $k>0$, comparison of \eqref{eq:vertex-moment} with $rk+\binom{k}{2}$ is
+equivalent to
 \[
- (2r+k-1)(rR+k)\ge 2v((r-1)R+k).
+ (2r+k-1)(rR+k)\ge 2v\bigl((r-1)R+k\bigr).
 \]
 At $r=2$ the difference factors as $(k-v+2)(k+(v-1)(v-3))$, yielding the
-threshold $k\ge v-2$. For every admissible $k\ge R$, all nonzero
-eigenvalues of $BB^\top$ are already summed in the top $R$ eigenvalues,
-so $S_k(BB^\top)=\tr(BB^\top)=(r+1)m$; since $m\le\binom{v}{r+1}$ directly bounds the total face count on $v$ vertices, once \eqref{target} holds at
-$k=R$, its right-hand side $m+rk+\binom{k}{2}$ strictly increases with
-$k$, so \eqref{target} holds for all admissible $k\ge R$.
+threshold $k\ge v-2$. At $k=R$, the bound \eqref{eq:vertex-moment} also
+follows directly from $S_R(BB^\top)=\tr(BB^\top)=(r+1)m$ and
+$m\le\binom{v}{r+1}=\frac{vR}{r+1}$, which give
+$S_R(BB^\top)-m=rm\le\frac{rvR}{r+1}=\frac{vR((r-1)R+R)}{rR+R}$. For every
+admissible $k\ge R$, all nonzero eigenvalues of $BB^\top$ are already summed
+in the top $R$ eigenvalues, so $S_k(BB^\top)=\tr(BB^\top)=(r+1)m$; once
+\eqref{target} holds at $k=R$, its right-hand side $m+rk+\binom{k}{2}$
+strictly increases with $k$, so \eqref{target} holds for all admissible
+$k\ge R$.
 
 Finally, we briefly note the relationship to companion computational
-work. Coning a uniform family $F$ of $r$-faces with a fresh apex vertex $w$ (oriented
-last) turns each $r$-face $\sigma\in F$ into an $(r+1)$-face $\sigma\cup\{w\}$ whose boundary consists of the $r+1$ coned ridges $\tau\cup\{w\}$ (each shared by exactly the same faces as the old ridge $\tau$, with identical signs) plus one private ridge $\sigma$ contained in no other coned face. Thus the new boundary matrix $B_{\mathrm{cone}}$ has row-blocks $B$ and $I_m$, giving $B_{\mathrm{cone}}^\top B_{\mathrm{cone}} = B^\top B + I_m$ identically and
-preserving the excess in \eqref{target} for $k\le m$ (a mechanism
+work. Coning a uniform family $F$ of $r$-faces with a fresh apex vertex $w$
+(appended last in the vertex ordering) maps each oriented $r$-face
+$\sigma=[v_0,\dots,v_r]\in F$ to the oriented $(r+1)$-face
+$\hat\sigma=[v_0,\dots,v_r,w]$, and each oriented $(r-1)$-face
+$\tau=[u_0,\dots,u_{r-1}]$ to the coned $r$-face
+$\hat\tau=[u_0,\dots,u_{r-1},w]$. The simplicial boundary operator gives
+\begin{align*}
+ \partial_{r+1}\hat\sigma
+ &= \sum_{j=0}^{r}(-1)^j[v_0,\dots,\widehat{v_j},\dots,v_r,w]
+    + (-1)^{r+1}[v_0,\dots,v_r] \\
+ &= \widehat{\partial_r\sigma} + (-1)^{r+1}\sigma.
+\end{align*}
+Because $w\notin\sigma$, the private $r$-faces $\{\sigma:\sigma\in F\}$ are
+disjoint from the coned $r$-faces $\{\hat\tau\}$ and each $\sigma\in F$
+occurs in the boundary of $\hat\sigma$ alone with sign $(-1)^{r+1}$. Ordering
+the rows of the coned boundary matrix $B_{\mathrm{cone}}$ by the coned ridges
+$\hat\tau$ first and the private ridges $\sigma\in F$ second yields the block
+form
+\begin{align*}
+ B_{\mathrm{cone}} &= \begin{pmatrix}B\\ (-1)^{r+1}I_m\end{pmatrix}, \\
+ B_{\mathrm{cone}}^\top B_{\mathrm{cone}}
+ &= B^\top B + \bigl((-1)^{r+1}\bigr)^2 I_m
+  = B^\top B + I_m.
+\end{align*}
+Hence every eigenvalue of $B^\top B$ increases by $+1$, so for $1\le k\le m$
+we have $S_k(B_{\mathrm{cone}}^\top B_{\mathrm{cone}})=S_k(B^\top B)+k$,
+matching the $+k$ shift of $m+rk+\binom{k}{2}$ to $m+(r+1)k+\binom{k}{2}$ and
+preserving the excess in \eqref{target} identically (a mechanism
 complementary to Lew's extremal lifting in \cite[Proposition 7.3]{Lew}).
 Define the uniform index threshold
 \[
@@ -253,13 +354,14 @@ self-contained proof of $K(r)\le 12(r+1)/7$ here.
 {\raggedright
 The standalone Lean~4.33.1 module \texttt{AlanLewConj15.lean} (importing
 \texttt{Std} only, zero Mathlib dependencies, pinned via
-\texttt{lean-toolchain} to \texttt{leanprover/lean4:v4.33.1}; 12 public
+\texttt{lean-toolchain} to \texttt{leanprover/lean4:v4.33.1}; 14 public
 theorems, \texttt{0 sorry}, \texttt{0 native\_decide}, with
-\texttt{\#print axioms} audited on all 12 declarations confirming standard
+\texttt{\#print axioms} audited on all 14 declarations confirming standard
 kernel axioms only) formally verifies:
 (i)~the $k=5$ face-cutoff check of Theorem~\ref{small} (\texttt{ten\_faces})
 and the $k=5$ conference-matrix and extension-barrier arithmetic of
-Theorem~\ref{sharp5} (\texttt{conference}, \texttt{trace\_and\_row},
+Theorem~\ref{sharp5} (\texttt{conference}, \texttt{conf\_symm},
+\texttt{conf\_offdiag\_unit}, \texttt{trace\_and\_row},
 \texttt{equality\_five}, \texttt{extension\_barrier});
 (ii)~the general $(r,\Delta,k,x,b)$ scalar arithmetic of
 Corollary~\ref{ridge} (\texttt{ridge\_charge}, \texttt{ridge\_square},
@@ -269,12 +371,12 @@ Corollary~\ref{ridge} (\texttt{ridge\_charge}, \texttt{ridge\_square},
 $K\le\texttt{certifiedStart}(r+1)\implies 7K\le12(r+1)$, and
 \texttt{maximal\_row}).
 The general-$k$ analytical proof of Theorem~\ref{small}, spectral
-interpretations, and Johnson-graph simplicial non-realizability
-(Proposition~\ref{johnson}) are proved in the text above.
+interpretations, Johnson-graph simplicial non-realizability
+(Proposition~\ref{johnson}), and the vertex-count moment bound
+(Proposition~\ref{prop:vertex-moment}) are proved in the text above.
 The manuscript and Lean module are archived at
 \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
-at path \path{2027-03-alan-lew-conjecture-1-5/AlanLewConj15.lean}
-(commit \path{83fc8af8d93df772aee0929e43ec7c97ebaadecf})~\cite{archive}.\par}
+at path \path{2027-03-alan-lew-conjecture-1-5/AlanLewConj15.lean}~\cite{archive}.\par}
 
 \begin{thebibliography}{9}
 \raggedright
@@ -285,8 +387,7 @@ Laplacian eigenvalues of abstract simplicial complexes, unpublished
 report, University of Minnesota REU (2012).
 \bibitem{archive} D. Garman, \emph{AlanLewConj15.lean} and preprint archive,
 \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027},
-path \path{2027-03-alan-lew-conjecture-1-5/AlanLewConj15.lean},
-commit \path{83fc8af8d93df772aee0929e43ec7c97ebaadecf}; companion external sweep archive,
+path \path{2027-03-alan-lew-conjecture-1-5/AlanLewConj15.lean}; companion external sweep archive,
 \url{https://github.com/BeaconLight-Research/alan-lew-conjecture-1-5},
 revision \texttt{375e313d94c7} (2026).
 \bibitem{pseudo} D. Garman, Sums of Laplacian eigenvalues on simplicial
@@ -295,10 +396,6 @@ pseudomanifolds through dimension fifteen (2026). GitHub,
 revision \texttt{9c718e503bd1},
 \path{solves/lew-pseudomanifolds-through-fifteen/Proof.lean},
 line~2429.
-\bibitem{mom} D. Garman, Universal moment bounds and high-index resolution
-of Lew's higher-dimensional Brouwer conjecture (2026). Same repository and
-revision as \cite{pseudo}, \path{solves/lew-simplicial-high-indices/paper.tex},
-lines~117--124.
 \bibitem{triple} D. Garman, Sums of simplicial Laplacian eigenvalues for
 triple junctions and equal-link suspensions (2026). Same repository and
 revision as \cite{pseudo}, \path{solves/lew-triple-junctions-and-suspensions/paper.tex},
@@ -314,7 +411,8 @@ arXiv:2508.04209 (2025).
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\item[$\bullet$] \textbf{v2.0 (December 2026):} Corrected the Kothari--Tudose statement to reflect resolution of Brouwer's conjecture for all $1 \le k \le n$, explicitly bounded the scope of \texttt{AlanLewConj15.lean} to the $k = 5$ instance alongside general scalar arithmetic lemmas, verified 12/12 \texttt{\#print axioms} transcripts under Lean~4.33.1, and pinned canonical \texttt{BeaconLight-Research} paths to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v2.1 (December 2026):} Added a self-contained proof of the vertex-count moment bound (Proposition~\ref{prop:vertex-moment}) and the $k=R$ face-count reduction, made the coning identity $B_{\mathrm{cone}}^\top B_{\mathrm{cone}} = B^\top B + I_m$ explicit with the apex-last sign $(-1)^{r+1}$, expanded the $k>m$ trace check in Proposition~\ref{johnson}, and added explicit Lean~4.33.1 theorems \texttt{conf\_symm} and \texttt{conf\_offdiag\_unit} (14/14 audited theorems).
+\item[$\bullet$] \textbf{v2.0 (December 2026):} Corrected the Kothari--Tudose statement to reflect resolution of Brouwer's conjecture for all $1 \le k \le n$, explicitly bounded the scope of \texttt{AlanLewConj15.lean} to the $k = 5$ instance alongside general scalar arithmetic lemmas, and verified \texttt{\#print axioms} transcripts under Lean~4.33.1.
 \item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
 \end{itemize}
 }

@@ -50,6 +50,16 @@ def directed_cycle(L):
     return adj, L
 
 
+def circulant_digraph(n, steps):
+    adj = [0] * n
+    for i in range(n):
+        row = 0
+        for s in steps:
+            row |= (1 << ((i + s) % n))
+        adj[i] = row
+    return adj, n
+
+
 def blowup_limit_distribution(adj, n, N, host_code_to_idx):
     """
     Compute the EXACT q -> infinity blowup limit induced N-vertex subgraph density
@@ -127,9 +137,18 @@ if __name__ == "__main__":
     c5_2, n5_2 = blowup_graph(c5, n5, c5, n5)
     check_graph_limit("C5[C5] (6/25=0.24)", c5_2, n5_2, sys4)
 
-    # Also test dual certificate at alpha = 0.2745 against C5[C5] (should NOT apply to 0.24,
-    # wait: test that at alpha=0.24 the SDP is FEASIBLE with eps~0, and at alpha=0.2745 INFEASIBLE!)
-    res_feas = solve_primal_feasibility_clarabel(sys4, 0.25)
-    print(f"\n  SDP at alpha=0.2500 (conjectured extremal): eps={res_feas['eps']:.2e}, min_slack={res_feas['min_slack']:.2e}")
-    res_inf = solve_primal_feasibility_clarabel(sys4, 0.2745)
-    print(f"  SDP at alpha=0.2745 (above threshold):      eps={res_inf['eps']:.2e}, min_slack={res_inf['min_slack']:.2e}, min_eig={res_inf['min_eig']:.2e}")
+    # Also test dual certificate at alpha = 0.2745 against C5[C5] if clarabel is installed
+    import flag_algebra_ch
+    if flag_algebra_ch.clarabel is not None:
+        res_feas = solve_primal_feasibility_clarabel(sys4, 0.25)
+        print(f"\n  SDP at alpha=0.2500 (conjectured extremal): eps={res_feas['eps']:.2e}, min_slack={res_feas['min_slack']:.2e}")
+        res_inf = solve_primal_feasibility_clarabel(sys4, 0.2745)
+        print(f"  SDP at alpha=0.2745 (above threshold):      eps={res_inf['eps']:.2e}, min_slack={res_inf['min_slack']:.2e}, min_eig={res_inf['min_eig']:.2e}")
+    else:
+        print("\n  [SKIP] Optional Clarabel SDP feasibility check skipped (clarabel not installed).")
+
+    print("\n=== Verifying k=4, N=6 against exact blowup limits ===")
+    sys4_n6 = build_flag_system(6, 4)
+    check_graph_limit("C5 (1/5)", c5, n5, sys4_n6)
+    circ9, n9 = circulant_digraph(9, [1, 2])
+    check_graph_limit("Circ(Z_9; {1,2}) (2/9)", circ9, n9, sys4_n6)

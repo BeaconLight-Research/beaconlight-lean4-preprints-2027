@@ -1,4 +1,5 @@
 import Mathlib
+import TammesRound10Records
 
 /-!
 # Higher-Dimensional Simplex Generalized-Weighing Antiprisms and Orthogonal Direct-Sum Spherical Codes
@@ -818,170 +819,10 @@ theorem paleyGW10_s30_code :
 
 /-! ## 4. Complex Butson-3 / Paley-3 Triangle Antiprisms in `R^(2k+1)` -/
 
-/-- An element `a + b * omega` of the Eisenstein integer ring `Z[omega]`. -/
-structure ZOmega where
-  a : ℤ
-  b : ℤ
-  deriving DecidableEq, Repr
-
-namespace ZOmega
-
-def zero : ZOmega := ⟨0, 0⟩
-def one : ZOmega := ⟨1, 0⟩
-def omega : ZOmega := ⟨0, 1⟩
-def omega2 : ZOmega := ⟨-1, -1⟩
-def ofNat (n : ℕ) : ZOmega := ⟨(n : ℤ), 0⟩
-
-def ofExp : Fin 3 → ZOmega
-  | ⟨0, _⟩ => one
-  | ⟨1, _⟩ => omega
-  | ⟨2, _⟩ => omega2
-
-def add (x y : ZOmega) : ZOmega := ⟨x.a + y.a, x.b + y.b⟩
-
-def mul (x y : ZOmega) : ZOmega :=
-  ⟨x.a * y.a - x.b * y.b, x.a * y.b + x.b * y.a - x.b * y.b⟩
-
-def conj (x : ZOmega) : ZOmega := ⟨x.a - x.b, -x.b⟩
-
-end ZOmega
-
-noncomputable def omegaC : ℂ := ⟨-(1 / 2 : ℝ), Real.sqrt 3 / 2⟩
-
-private lemma omegaC_sq : omegaC ^ 2 = -1 - omegaC := by
-  apply Complex.ext
-  · simp [pow_two, Complex.mul_re, omegaC]
-    have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
-    nlinarith
-  · simp [pow_two, Complex.mul_im, omegaC]
-    ring
-
-private lemma star_omegaC : star omegaC = -1 - omegaC := by
-  apply Complex.ext
-  · simp [omegaC]; ring
-  · simp [omegaC]
-
-private lemma omegaC_mul_star : omegaC * star omegaC = 1 := by
-  rw [star_omegaC]
-  apply Complex.ext
-  · simp [Complex.mul_re, omegaC]
-    have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
-    nlinarith
-  · simp [Complex.mul_im, omegaC]; ring
-
-private lemma omegaC_cube : omegaC ^ 3 = 1 := by
-  calc
-    omegaC ^ 3 = omegaC ^ 2 * omegaC := by ring
-    _ = (-1 - omegaC) * omegaC := by rw [omegaC_sq]
-    _ = -omegaC - omegaC ^ 2 := by ring
-    _ = -omegaC - (-1 - omegaC) := by rw [omegaC_sq]
-    _ = 1 := by ring
-
-private lemma omegaC_pow_mul_star (a : ℕ) : omegaC ^ a * star (omegaC ^ a) = 1 := by
-  induction a with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ, star_mul]
-    calc
-      omegaC ^ n * omegaC * (star omegaC * star (omegaC ^ n))
-          = (omegaC ^ n * star (omegaC ^ n)) * (omegaC * star omegaC) := by ring
-      _ = 1 * 1 := by rw [ih, omegaC_mul_star]
-      _ = 1 := by ring
-
-private lemma omegaC_pow_re_eq (a b : Fin 3) (hab : a ≠ b) :
-    (omegaC ^ (a : ℕ) * star (omegaC ^ (b : ℕ))).re = -(1 / 2 : ℝ) := by
-  have hsq : omegaC * omegaC = -1 - omegaC := by rw [← pow_two, omegaC_sq]
-  have hstar2 : (-1 - omegaC) * (-1 - omegaC) = omegaC := by linear_combination omegaC_sq
-  have h12 : omegaC * ((-1 - omegaC) * (-1 - omegaC)) = -1 - omegaC := by rw [hstar2, hsq]
-  fin_cases a <;> fin_cases b
-  · exact absurd rfl hab
-  · simp [omegaC]
-  · simp only [pow_zero, one_mul, pow_two, star_mul, star_omegaC]; rw [hstar2]; rfl
-  · simp [omegaC]
-  · exact absurd rfl hab
-  · simp only [pow_one, pow_two, star_mul, star_omegaC]; rw [h12]; simp [omegaC]; norm_num
-  · simp only [pow_zero, star_one, mul_one, pow_two]; rw [hsq]; simp [omegaC]; norm_num
-  · simp only [pow_one, pow_two, star_omegaC]; rw [hsq, hstar2]; rfl
-  · exact absurd rfl hab
-
-private lemma neg_omegaC_triple_re_le (a b c : Fin 3) :
-    -(omegaC ^ (a : ℕ) * star (omegaC ^ (b : ℕ) * omegaC ^ (c : ℕ))).re ≤ (1 / 2 : ℝ) := by
-  have hsq : omegaC * omegaC = -1 - omegaC := by rw [← pow_two, omegaC_sq]
-  have hre : ∀ r : Fin 3, -(omegaC ^ (r : ℕ)).re ≤ (1 / 2 : ℝ) := by
-    intro r
-    fin_cases r
-    · norm_num
-    · simp [omegaC]
-    · simp only [pow_two]; rw [hsq]; simp [omegaC]; norm_num
-  have hstar : ∀ d : Fin 3, star (omegaC ^ (d : ℕ)) = omegaC ^ ((3 - (d : ℕ)) % 3) := by
-    intro d
-    fin_cases d
-    · simp
-    · simp only [pow_one, Nat.reduceSub, Nat.reduceMod, pow_two]; rw [star_omegaC, hsq]
-    · simp only [Nat.reduceSub, Nat.one_mod, pow_one, pow_two, star_mul, star_omegaC]
-      linear_combination omegaC_sq
-  rw [star_mul, hstar b, hstar c]
-  have hpow : omegaC ^ (a : ℕ) * (omegaC ^ ((3 - (c : ℕ)) % 3) * omegaC ^ ((3 - (b : ℕ)) % 3)) =
-      omegaC ^ (((a : ℕ) + (3 - (c : ℕ)) % 3 + (3 - (b : ℕ)) % 3) % 3) := by
-    rw [← pow_add, ← pow_add, add_assoc]
-    set n := (a : ℕ) + ((3 - (c : ℕ)) % 3 + (3 - (b : ℕ)) % 3)
-    have hdiv : n = 3 * (n / 3) + n % 3 := (Nat.div_add_mod n 3).symm
-    conv_lhs => rw [hdiv, pow_add, pow_mul, omegaC_cube, one_pow, one_mul]
-  rw [hpow]
-  exact hre ⟨((a : ℕ) + (3 - (c : ℕ)) % 3 + (3 - (b : ℕ)) % 3) % 3, Nat.mod_lt _ (by norm_num)⟩
-
-noncomputable def ZOmega.toComplex (z : ZOmega) : ℂ :=
-  (z.a : ℂ) + (z.b : ℂ) * omegaC
-
-private lemma ZOmega.toComplex_zero : ZOmega.zero.toComplex = 0 := by
-  simp [ZOmega.toComplex, ZOmega.zero]
-
-private lemma ZOmega.toComplex_ofNat (n : ℕ) : (ZOmega.ofNat n).toComplex = (n : ℂ) := by
-  simp [ZOmega.toComplex, ZOmega.ofNat]
-
-private lemma ZOmega.toComplex_add (x y : ZOmega) :
-    (x.add y).toComplex = x.toComplex + y.toComplex := by
-  simp [ZOmega.toComplex, ZOmega.add]; ring
-
-private lemma ZOmega.toComplex_mul (x y : ZOmega) :
-    (x.mul y).toComplex = x.toComplex * y.toComplex := by
-  simp only [ZOmega.toComplex, ZOmega.mul, Int.cast_sub, Int.cast_mul, Int.cast_add]
-  linear_combination -(x.b : ℂ) * (y.b : ℂ) * omegaC_sq
-
-private lemma ZOmega.toComplex_conj (x : ZOmega) :
-    x.conj.toComplex = star x.toComplex := by
-  simp only [ZOmega.toComplex, ZOmega.conj, Int.cast_sub, Int.cast_neg,
-    Complex.star_def, map_add, map_mul, map_intCast]
-  have hs : (starRingEnd ℂ) omegaC = -1 - omegaC := star_omegaC
-  rw [hs]; ring
-
-private lemma ZOmega.toComplex_ofExp (c : Fin 3) :
-    (ZOmega.ofExp c).toComplex = omegaC ^ (c : ℕ) := by
-  fin_cases c
-  · simp [ZOmega.ofExp, ZOmega.one, ZOmega.toComplex]
-  · simp [ZOmega.ofExp, ZOmega.omega, ZOmega.toComplex]
-  · simp only [ZOmega.ofExp, ZOmega.omega2, ZOmega.toComplex, Int.cast_neg, Int.cast_one]
-    rw [omegaC_sq]; ring
-
-def sumFin : {n : ℕ} → (Fin n → ZOmega) → ZOmega
-  | 0, _ => ZOmega.zero
-  | n + 1, f => (sumFin (fun i : Fin n => f i.castSucc)).add (f (Fin.last n))
-
-private lemma toComplex_sumFin : ∀ {n : ℕ} (f : Fin n → ZOmega),
-    (sumFin f).toComplex = ∑ i : Fin n, (f i).toComplex
-  | 0, _ => by simp [sumFin, ZOmega.toComplex_zero]
-  | n + 1, f => by
-    rw [sumFin, ZOmega.toComplex_add, toComplex_sumFin, Fin.sum_univ_castSucc]
-
-/-- A `k x k` complex Butson-3 weighing matrix of weight `s` over `{0, 1, omega, omega^2}`. -/
-def IsButson3Weighing (k s : ℕ) (W : Fin k → Fin k → ZOmega) : Prop :=
-  (∀ i j, W i j = ZOmega.zero ∨ ∃ c : Fin 3, W i j = ZOmega.ofExp c) ∧
-  (∀ i j, sumFin (fun m => (W i m).mul (W j m).conj) =
-    if i = j then ZOmega.ofNat s else ZOmega.zero)
-
-instance (k s : ℕ) (W : Fin k → Fin k → ZOmega) : Decidable (IsButson3Weighing k s W) := by
-  unfold IsButson3Weighing
-  infer_instance
+open TammesRound10Records (ZOmega omegaC omegaC_sq star_omegaC omegaC_mul_star omegaC_cube
+  omegaC_pow_mul_star omegaC_pow_re_eq neg_omegaC_triple_re_le sumFin toComplex_sumFin
+  IsButson3Weighing paley5Matrix bh12Matrix bh12_isButson3Weighing
+  paley14Matrix paley14_isButson3Weighing)
 
 abbrev TriAntiprismIdx (k : ℕ) := Bool × Fin k × Fin 3
 
@@ -1266,15 +1107,8 @@ theorem triAntiprism_code {k s : ℕ} {W : Fin k → Fin k → ZOmega}
 
 /-! ### Explicit Base Witnesses: `CW(15, 12) = F_3 (x) CW(5, 4)`, `BH(12, 3)`, and `CW(14, 13)` -/
 
-/-- Explicit Paley-3 `CW(5, 4)` matrix over `F_4`. -/
-def paley5Matrix (i j : Fin 5) : ZOmega :=
-  if i = j then ZOmega.zero
-  else if (i : ℕ) = 0 ∨ (j : ℕ) = 0 then ZOmega.one
-  else
-    let d := ((i : ℕ) - 1) ^^^ ((j : ℕ) - 1)
-    ZOmega.ofExp ⟨(d - 1) % 3, Nat.mod_lt _ (by norm_num)⟩
-
-/-- Explicit Kronecker product `CW(15, 12) = F_3 (x) CW(5, 4)` over `Z[omega]`. -/
+/-- Explicit Kronecker product `CW(15, 12) = F_3 (x) CW(5, 4)` over `Z[omega]`
+(reusing `paley5Matrix` from `TammesRound10Records`). -/
 def cw15Matrix (i j : Fin 15) : ZOmega :=
   let i1 := (i : ℕ) / 5
   let i2 : Fin 5 := ⟨(i : ℕ) % 5, Nat.mod_lt _ (by norm_num)⟩
@@ -1291,56 +1125,14 @@ theorem cw15_s30_code :
     ∃ X : Fin 90 → Fin 31 → ℝ, IsSphericalCode 31 90 (tStarSimplex 2 12) X :=
   triAntiprism_code (by norm_num) cw15_isButson3Weighing
 
-private def bh12RowA : Fin 6 → Fin 3
-  | ⟨0, _⟩ => 0 | ⟨1, _⟩ => 0 | ⟨2, _⟩ => 1
-  | ⟨3, _⟩ => 0 | ⟨4, _⟩ => 1 | ⟨5, _⟩ => 2
-
-private def bh12RowB : Fin 6 → Fin 3
-  | ⟨0, _⟩ => 0 | ⟨1, _⟩ => 0 | ⟨2, _⟩ => 0
-  | ⟨3, _⟩ => 0 | ⟨4, _⟩ => 2 | ⟨5, _⟩ => 1
-
-private def bh12RowC : Fin 6 → Fin 3
-  | ⟨0, _⟩ => 2 | ⟨1, _⟩ => 2 | ⟨2, _⟩ => 2
-  | ⟨3, _⟩ => 2 | ⟨4, _⟩ => 1 | ⟨5, _⟩ => 0
-
-private def circ6 (row : Fin 6 → Fin 3) (i j : Fin 6) : ZOmega :=
-  ZOmega.ofExp (row ⟨((j : ℕ) + 6 - (i : ℕ)) % 6, Nat.mod_lt _ (by norm_num)⟩)
-
-/-- Explicit 2-block circulant `BH(12, 3)` matrix over `Z[omega]`. -/
-def bh12Matrix (i j : Fin 12) : ZOmega :=
-  let bi := (i : ℕ) < 6
-  let bj := (j : ℕ) < 6
-  let ri : Fin 6 := ⟨(i : ℕ) % 6, Nat.mod_lt _ (by norm_num)⟩
-  let rj : Fin 6 := ⟨(j : ℕ) % 6, Nat.mod_lt _ (by norm_num)⟩
-  if bi then
-    if bj then circ6 bh12RowA ri rj else circ6 bh12RowB ri rj
-  else
-    if bj then circ6 bh12RowC ri rj else circ6 bh12RowA ri rj
-
-theorem bh12_isButson3Weighing : IsButson3Weighing 12 12 bh12Matrix := by
-  decide
-
+/-- Certified `72`-point spherical code on `S^24` (`d = 25`) from `BH(12, 3)`
+(reusing `bh12_isButson3Weighing` from `TammesRound10Records`). -/
 theorem bh12_s24_code :
     ∃ X : Fin 72 → Fin 25 → ℝ, IsSphericalCode 25 72 (tStarSimplex 2 12) X :=
   triAntiprism_code (by norm_num) bh12_isButson3Weighing
 
-private def chi13 : Fin 13 → Fin 3
-  | ⟨0, _⟩ => 0
-  | ⟨1, _⟩ => 0  | ⟨2, _⟩ => 1  | ⟨3, _⟩ => 1  | ⟨4, _⟩ => 2
-  | ⟨5, _⟩ => 0  | ⟨6, _⟩ => 2  | ⟨7, _⟩ => 2  | ⟨8, _⟩ => 0
-  | ⟨9, _⟩ => 2  | ⟨10, _⟩ => 1 | ⟨11, _⟩ => 1 | ⟨12, _⟩ => 0
-
-/-- Explicit Paley-3 `CW(14, 13)` matrix over `Z[omega]`. -/
-def paley14Matrix (i j : Fin 14) : ZOmega :=
-  if i = j then ZOmega.zero
-  else if (i : ℕ) = 0 ∨ (j : ℕ) = 0 then ZOmega.one
-  else
-    let d := ((i : ℕ) + 13 - (j : ℕ)) % 13
-    ZOmega.ofExp (chi13 ⟨d, Nat.mod_lt _ (by norm_num)⟩)
-
-theorem paley14_isButson3Weighing : IsButson3Weighing 14 13 paley14Matrix := by
-  decide
-
+/-- Certified `84`-point spherical code on `S^28` (`d = 29`) from `CW(14, 13)`
+(reusing `paley14_isButson3Weighing` from `TammesRound10Records`). -/
 theorem paley14_s28_code :
     ∃ X : Fin 84 → Fin 29 → ℝ, IsSphericalCode 29 84 (tStarSimplex 2 13) X :=
   triAntiprism_code (by norm_num) paley14_isButson3Weighing

@@ -1,0 +1,20 @@
+name = "tammes_spherical_codes"
+version = "0.2.1"
+defaultTargets = ["TammesExactCerts", "TammesOrthoplexFamily", "TammesRound10Records", "TammesRound11Records"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "TammesExactCerts"
+
+[[lean_lib]]
+name = "TammesOrthoplexFamily"
+
+[[lean_lib]]
+name = "TammesRound10Records"
+
+[[lean_lib]]
+name = "TammesRound11Records"

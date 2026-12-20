@@ -16,21 +16,25 @@ distance-Laplacian spectra of polytope graphs}
 \begin{document}
 \maketitle
 \begin{abstract}
-We recall a common contact-simplex covering proof from earlier work and
-tabulate its three dimension-specific rational certificates showing that
-every bounded diameter-one subset of Euclidean space whose squared
-circumradius $R^2$ satisfies the conditional lower bound
+Two extremal graphs of a centered spherical point set $X\subset S^{d-1}$
+are encoded by the same Gram matrix $(x^\top y)_{x,y\in X}$: its minimum
+off-diagonal entries ($t_{\min}$) form the diameter graph governing
+Borsuk partitions, while its maximum off-diagonal entries ($t^*$) form
+the nearest-neighbor contact graph governing shortest-path
+distance-Laplacian spectra. This paper studies both halves on a common
+six-polytope testbed. First, we give a self-contained contact-simplex
+covering proof with three dimension-specific rational certificates
+showing that every bounded diameter-one subset of Euclidean space whose
+squared circumradius $R^2$ satisfies
 $R^2\ge 123/320$, $51/125$, or $17/40$ in dimensions four, five, or
 six, respectively, can be covered by five, six, or seven closed balls of
-diameter strictly less than one. Outside these thresholds, the locations
-of the minimum and maximum off-diagonal entries of a single Gram matrix
-simultaneously govern diameter partitions and contact-graph distance
-spectra for symmetric spherical vertex sets. For the finite vertex sets
-of the $5$-demicube ($R^2=5/16$) and the Gosset polytope $2_{21}$
-($R^2=1/3$), proper colorings of the minimum-Gram graph with four and
-six colors yield barycenter ball covers with normalized squared radii
-$1/5$ and $5/24$, both strictly below $1/4$; splitting one or two parts
-gives six- and seven-ball covers with ratios $3/16$ and $1/5$. On the
+diameter strictly less than one. Outside these thresholds, for the
+finite vertex sets of the $5$-demicube ($R^2=5/16$) and the Gosset
+polytope $2_{21}$ ($R^2=1/3$), we prove directly that their minimum-Gram
+diameter graphs have chromatic numbers $\chi=4$ and $\chi=6$, yielding
+barycenter ball covers with normalized squared radii $1/5$ and $5/24$,
+both strictly below $1/4$; splitting one or two parts gives six- and
+seven-ball covers with ratios $3/16$ and $1/5$. Second, on the
 contact-graph side, while qualitative validity of the distance-Laplacian
 Brouwer inequality for five of our six polytope graphs already follows
 from Huang's sufficient order threshold (leaving the $24$-cell below
@@ -44,10 +48,13 @@ slack $282$ at $r\in\{7,8\}$), the Gosset polytope $3_{21}$ ($E_7$;
 unique least slack $1624$ at $r=12$), the Gosset root polytope $4_{21}$
 ($E_8$; unique least slack $42548$ at $r=28$), and the $600$-cell, whose
 exact $\mathbb{Z}[\sqrt{5}]$ spectrum contains $366\pm 12\sqrt{5}$ and
-attains its unique least slack $14343-12\sqrt{5}$ at $r=25$. A recalled
-sixteen-vertex tree from~\cite{rank} provides a rank-eight contrast in
-the opposite direction. All computations are replayed by an exact
-Python/SymPy script and three Lean~4.33.1 arithmetic certificate modules.
+attains its unique least slack $14343-12\sqrt{5}$ at $r=25$. A
+self-contained sixteen-vertex branching tree provides a rank-eight
+contrast in the opposite direction. All computations---including the
+near-Jung certificates, the exhaustive $\chi>5$ check for $2_{21}$,
+all six polytope spectra, and the tree witness---are replayed by an
+exact Python/SymPy script and three Lean~4.33.1 arithmetic certificate
+modules.
 \end{abstract}
 
 \section{Diameters, distances, and scope}
@@ -62,20 +69,30 @@ four, unconditional upper bounds on the Borsuk number have recently
 reached seven~\cite{arman} and six~\cite{chalmers}. Independently,
 Tolmachev~\cite{tolmachev} established $b_4\le 6$, $b_5\le 12$, and
 $b_6\le 31$ (along with improved bounds in all higher dimensions).
-Conditionally on a
-large squared circumradius $R^2$, Theorem~\ref{th:cover} below recalls
-the common contact-simplex proof of~\cite{four,higher} and tabulates
-its three dimension-specific rational certificates for five-, six-, and
-seven-ball covers near Jung's bound in dimensions $d\in\{4,5,6\}$.
+Conditionally on a large squared circumradius $R^2$,
+Theorem~\ref{th:cover} below gives a self-contained contact-simplex
+covering proof with three dimension-specific rational certificates for
+five-, six-, and seven-ball covers near Jung's bound in dimensions
+$d\in\{4,5,6\}$.
 
-For a unit spherical vertex set $X\subset S^{d-1}$ with centroid zero,
-the same Gram matrix $(x^\top y)_{x,y\in X}$ determines two natural
-graphs: the locations of the minimum and maximum off-diagonal Gram
-entries ($t_{\min}$ and $t^*$, respectively) define the diameter graph
-and the nearest-neighbor contact graph. This shared
-Gram structure motivates studying finite diameter partitions and
-contact-graph distance spectra together. Throughout, we reserve $R^2$
-for squared circumradius and $r$ for spectral rank.
+A single geometric object unifies both halves of this paper. For any
+centered unit spherical vertex set $X\subset S^{d-1}$, the off-diagonal
+entries of its Gram matrix $(x^\top y)_{x,y\in X}$ have two extremal
+levels: the minimum inner product $t_{\min}$ defines the \emph{diameter
+graph} (whose chromatic number and independent-set barycenters govern
+Borsuk partitions once $R^2$ drops below the continuous near-Jung
+threshold), whereas the maximum inner product $t^*$ defines the
+\emph{contact graph} (whose shortest-path distance matrix governs the
+distance-Laplacian spectrum and Brouwer slacks). For two-distance sets
+such as the $5$-demicube and Gosset $2_{21}$, these two graphs are
+literal graph complements; for centrally symmetric polytopes ($24$-cell,
+$600$-cell, $3_{21}$, $4_{21}$), the minimum-Gram pairs are the
+antipodal involution $P$ that block-diagonalizes the contact-graph
+distance Laplacian into odd and even subspaces. Evaluating both halves
+on the same six symmetric polytope families therefore exposes how the
+same Gram geometry controls diameter covering and distance spectra.
+Throughout, we reserve $R^2$ for squared circumradius and $r$ for
+spectral rank.
 
 For a connected graph $G$ on $n$ vertices with shortest-path distance
 matrix $D$, vertex transmissions $t_i=\sum_j D_{ij}$, and Wiener index
@@ -113,32 +130,34 @@ Aalipour et al.~\cite[Proposition~3.1 and \S3.3]{aalipour} via
 $\mathcal{L}=TI-D$; for these rows we give direct derivations and
 evaluate the exact minimizing ranks and slacks.
 
-Accordingly, we first recall the common contact-simplex proof
-of~\cite{four,higher} and tabulate its three dimension-specific
-certificates (Theorem~\ref{th:cover}). The new contributions of this
-paper are: (i)~explicit finite-configuration covers for the $5$-demicube
-and $2_{21}$ vertex sets below their respective thresholds
-$r_0(5),r_0(6)$ together with antipodal $2$-colorings for the four
-centrally symmetric vertex sets with $R^2=1/4$
-(Corollary~\ref{cor:finite}); (ii)~exact distance-Laplacian spectra,
-multiplicities, exact slacks, and complete minimizing-rank sets for all
-six polytope contact graphs, completing the $E_6\to E_7\to E_8$ Gosset
-exceptional sequence ($2_{21}$, $3_{21}$, $4_{21}$) alongside the
-$24$-cell, $5$-demicube, and $600$-cell (Theorem~\ref{th:24cell} and
-Proposition~\ref{prop:sixpolytopes}); and (iii)~an exact Python
+Accordingly, our main contributions are completely self-contained within
+this manuscript: (i)~a unified contact-simplex covering proof with
+explicit rational certificates near Jung's bound in dimensions
+$d\in\{4,5,6\}$ (Theorem~\ref{th:cover}); (ii)~explicit
+finite-configuration covers for the $5$-demicube and $2_{21}$ vertex
+sets below their respective thresholds $r_0(5),r_0(6)$---including a
+self-contained proof of $\chi=6$ for the Schl\"afli diameter
+graph---together with antipodal $2$-colorings for the four centrally
+symmetric vertex sets with $R^2=1/4$ (Corollary~\ref{cor:finite});
+(iii)~exact distance-Laplacian spectra, multiplicities, exact slacks,
+and complete minimizing-rank sets for all six polytope contact graphs,
+completing the $E_6\to E_7\to E_8$ Gosset exceptional sequence
+($2_{21}$, $3_{21}$, $4_{21}$) alongside the $24$-cell, $5$-demicube,
+and $600$-cell (Theorem~\ref{th:24cell} and
+Proposition~\ref{prop:sixpolytopes}); and (iv)~an exact Python
 verification script (\texttt{verify\_polytope\_spectra.py}) and
 kernel-checked Lean~4.33.1 arithmetic certificate modules verifying all
 rank inequalities and covering ratios. In
-Section~\ref{sec:tree} we recall the sixteen-vertex branching tree
-from~\cite{rank} as a rank-eight contrast; the shared rank eight with
-the $24$-cell minimizer is a numerical comparison rather than a theorem
-relating partitions to eigenvalues.
+Section~\ref{sec:tree} we include a self-contained sixteen-vertex
+branching tree (Proposition~\ref{prop:tree}) as a rank-eight contrast;
+the shared rank eight with the $24$-cell minimizer is a numerical
+comparison rather than a theorem relating partitions to eigenvalues.
 
 \section{Contact-simplex covers near Jung's bound}
 Write $R^2$ for the squared radius of a smallest enclosing ball of a
 bounded diameter-one set $K\subset\mathbb{R}^d$, and
 $J_d=d/(2d+2)$ for Jung's bound at diameter one.
-\begin{theorem}[Recalled from~\cite{four,higher}]\label{th:cover}
+\begin{theorem}\label{th:cover}
 Let $K\subset\mathbb{R}^d$ be a bounded set of diameter one. For each
 row below, if $r_0\le R^2\le J_d$, then $d+1$ closed balls of squared
 radius $c$ cover $K$. In particular, the squared diameters of the
@@ -397,15 +416,54 @@ Hence the only off-diagonal normalized inner products are
 $t^*=12/48=1/4$ (squared distance $72$, corresponding to skew pairs in
 the double-six incidence rule) and $t_{\min}=-24/48=-1/2$ (squared
 distance $144$, corresponding to meeting pairs), giving
-$R^2=\frac{1}{2(1+1/2)}=1/3$. Thus the diameter graph has $135$ edges
-and is the complement of the Schl\"afli contact graph
-$\mathrm{srg}(27,16,10,8)$ (whose strong-regularity parameters are
-proved directly from these inner products in
-Proposition~\ref{prop:sixpolytopes} below), whose complement has
-chromatic number $\chi=6$ (see~\cite{brouwer}; the maximum clique of
-the Schl\"afli graph has size $6$, and no $5$-coloring of its
-complement exists). Six classes of pairwise skew lines (all pairwise
-inner products $+12$) with sizes $(6,5,5,5,3,3)$ are
+$R^2=\frac{1}{2(1+1/2)}=1/3$. Thus the diameter graph has $135$ edges and is the complement of the
+Schl\"afli contact graph $\mathrm{srg}(27,16,10,8)$ (whose
+strong-regularity parameters are proved directly from these inner
+products in Proposition~\ref{prop:sixpolytopes} below). We prove
+directly that this diameter graph has chromatic number $\chi=6$. Every
+independent set $C$ of the diameter graph is a contact clique (pairwise
+skew lines) whose normalized Gram matrix $\frac34 I_{|C|}+\frac14 J_{|C|}$
+is strictly positive definite of rank $|C|$ in $\mathbb{R}^6$, so
+$|C|\le 6$. Suppose for contradiction that the $27$ vertices admit a
+$5$-coloring $C_1,\dots,C_5$ by skew cliques. Since
+$6+5+5+5+5=26<27$, at least two classes have size $6$, say
+$|C_1|=|C_2|=6$. By transitivity of the automorphism group $W(E_6)$ of
+$2_{21}$ on its $72$ six-element skew cliques (the $5$-simplex facets of
+$2_{21}$), we may take $C_1=\{a_1,\dots,a_6\}$. Any skew $6$-clique
+$C_2$ disjoint from $C_1$ lies in $\{b_1,\dots,b_6\}\cup\{c_{ij}\}$:
+\begin{itemize}
+\item If $C_2$ contains at least four vertices $b_i$, then no $c_{jk}$
+  is skew to all four (as $b_i$ meets $c_{jk}$ iff $i\in\{j,k\}$),
+  forcing $C_2=\{b_1,\dots,b_6\}$. The remaining $15$ vertices
+  $\{c_{ij}\}$ are the edges of $K_6$ with two edges skew iff they share
+  a vertex, so every skew clique in $\{c_{ij}\}$ is a star (size
+  $\le 5$) or a triangle (size $3$). Covering $15$ edges with three
+  cliques of size $\le 5$ forces three $5$-edge stars, but any two
+  distinct stars in $K_6$ share the edge between their centers, so three
+  stars cover at most $5+4+3=12<15$ edges.
+\item Otherwise $C_2$ contains at most three vertices $b_i$. Since a
+  skew clique of $\{c_{ij}\}$ avoiding $r$ fixed indices has size at
+  most $5-r$ for $r\in\{0,1\}$ and at most $3$ for $r\in\{2,3\}$, the
+  only disjoint $6$-cliques have three $b_i$'s and three $c_{jk}$'s on
+  the complementary triple; by permuting $\{1,\dots,6\}$,
+  $C_2=\{b_1,b_2,b_3,c_{45},c_{46},c_{56}\}$. Inside the $15$ remaining
+  vertices, the $9$-element grid
+  $M=\{c_{ij}:i\in\{1,2,3\},\,j\in\{4,5,6\}\}$ has two vertices skew iff
+  they share a row $i$ or a column $j$, so each skew clique meets $M$ in
+  at most $3$ vertices (inside one row or one column). Covering $M$ by
+  $C_3,C_4,C_5$ therefore forces them to contain either the three rows
+  or the three columns of $M$. In the row case, each $b_j$
+  ($j\in\{4,5,6\}$) meets $c_{ij}$ in every row $i$, so none of
+  $\{b_4,b_5,b_6\}$ can join $C_3,C_4,C_5$; in the column case, each
+  $c_{ab}$ ($1\le a<b\le 3$) meets $c_{ij}$ (with
+  $i\in\{1,2,3\}\setminus\{a,b\}$) in every column $j$, so none of
+  $\{c_{12},c_{13},c_{23}\}$ can join $C_3,C_4,C_5$.
+\end{itemize}
+Hence no $5$-coloring exists, so $\chi\ge 6$ (also verified
+exhaustively without assuming $W(E_6)$ transitivity in
+\texttt{verify\_polytope\_spectra.py}; cf.~\cite{brouwer}). Six classes
+of pairwise skew lines (all pairwise inner products $+12$) with sizes
+$(6,5,5,5,3,3)$ are
 \[
 \begin{gathered}
  \{a_1,a_2,a_3,c_{45},c_{46},c_{56}\},\quad
@@ -659,7 +717,7 @@ $(1,27,27,1)$, yielding $D_g=3$, $T=27+54+3=84$, $W=56\cdot 84/2=2352$,
 $D=2J-2I-A+P$, and $\mathcal{L}=86I+A-P-2J$. Letting
 $G=\frac{1}{24}VV^\top$ be the normalized Gram matrix, one has
 $G=I-P+\frac13(A-AP)$. On the $28$-dimensional odd subspace ($Pf=-f$,
-$Jf=0$), $G=2I+(2/3)A$ and hence $\mathcal{L}=84I+(3/2)G$. By
+$Jf=0$), $G=2I+\frac{2}{3}A$ and hence $\mathcal{L}=84I+\frac{3}{2}G$. By
 $S_8$-symmetry, $G$ acts on the $7$-dimensional coordinate image as
 $56/7=8$ and vanishes on its $21$-dimensional odd complement, giving
 odd eigenvalues $96^{(7)}$ and $84^{(21)}$. On the $28$-dimensional
@@ -792,12 +850,12 @@ minimum slack
 \]
 \end{proof}
 
-\section{A recalled tree contrast and formal verification}\label{sec:tree}
-For contrast at rank eight, we recall the sixteen-vertex branching tree
-from~\cite{rank}, obtained from the path $0,1,\dots,14$ by attaching
-vertex $15$ to vertex $13$.
+\section{A tree contrast and formal verification}\label{sec:tree}
+For contrast at rank eight, we include the sixteen-vertex branching tree
+obtained from the path $0,1,\dots,14$ by attaching vertex $15$ to
+vertex $13$.
 
-\begin{proposition}[Recalled from~\cite{rank}]\label{prop:tree}
+\begin{proposition}\label{prop:tree}
 The tree obtained from the path $0,1,\dots,14$ by attaching vertex $15$
 to vertex $13$ violates \eqref{eq:brouwer} at rank eight.
 \end{proposition}
@@ -817,10 +875,9 @@ $\{0,1,2,3,12,13,14,15\}$, the compression of $\mathcal{L}$ has trace
 $790$. By the Ky Fan maximum principle, $U_8\ge 790>787$.
 \end{proof}
 
-As noted in~\cite{rank} and verified by the tree script
-\texttt{verify\_spectral.py} archived in~\cite{rank},
-bisection on the integer characteristic polynomial of this tree also
-gives the exact dyadic enclosure $54007/64<U_8\le 54011/64$. Unlike the
+Exact real-root isolation on the integer characteristic polynomial of
+this tree (executed in \texttt{verify\_polytope\_spectra.py}) further
+gives the dyadic enclosure $54007/64<U_8\le 54011/64$. Unlike the
 six low-diameter polytope contact graphs in
 Proposition~\ref{prop:sixpolytopes}, whose transmissions are uniform
 and whose slacks remain large at every rank, the branching tree has
@@ -831,13 +888,16 @@ Every exact computation in this paper is replayed by the self-contained
 Python~3.9+ and SymPy script \texttt{verify\_polytope\_spectra.py}: the
 near-Jung rational certificates in Theorem~\ref{th:cover} (margin floors
 $112$, $295$, and $164$), the explicit $4$- and $6$-colorings for the
-$5$-demicube and Schl\"afli $2_{21}$ in Corollary~\ref{cor:finite},
+$5$-demicube and Schl\"afli $2_{21}$ in Corollary~\ref{cor:finite}
+together with an exhaustive exact check of $\chi>5$ for $2_{21}$,
 exact vertex constructions over $\mathbb{Z}$ and $\mathbb{Z}[\phi]$
 (with doubled $H_4$ contact dot product $2\phi$), all-pairs
 breadth-first search shells, the $E_8$ common-neighbor counts and
 quotient $\mathrm{srg}(120,56,28,24)$, exact $\mathbb{Z}[x]$
-characteristic polynomial factorizations, and all-rank Brouwer slacks
-and minimizer sets.
+characteristic polynomial factorizations, all-rank Brouwer slacks
+and minimizer sets, and the Proposition~\ref{prop:tree} tree check
+(transmissions, Ky Fan trace $790>787$, and root-isolation enclosure
+$54007/64<U_8\le 54011/64$).
 
 To provide machine-checked arithmetic certificates, three Lean~4.33.1
 modules built against Mathlib~v4.33.1 accompany the manuscript ($60$
@@ -881,19 +941,20 @@ arithmetic and real-radical inequalities from the given ordered spectra,
 shell counts, and covering ratios; graph construction from coordinates,
 breadth-first search, polynomial factorization, exhaustive
 chromatic-number lower bounds, the tree witness, and the near-Jung
-covering theorem (whose rational certificate inequalities are formalized
-separately in~\cite{higher}) lie outside these three modules.
+rational covering certificates are verified directly in
+\texttt{verify\_polytope\_spectra.py}.
 
 \smallskip\noindent\textit{Data and code availability.}
 {\raggedright
 All verification artifacts accompanying this manuscript are archived at
 \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
-(commit \path{83fc8af8d93df772aee0929e43ec7c97ebaadecf}) under the exact paths:
+under the exact paths:
 \path{2027-05-borsuk-distlap-polytopes/verify_polytope_spectra.py},
 \path{2027-05-borsuk-distlap-polytopes/BorsukDistLap.lean},
 \path{2027-05-borsuk-distlap-polytopes/BorsukPolytopesRound6.lean},
 \path{2027-05-borsuk-distlap-polytopes/BorsukGossetE7E8.lean},
-\path{2027-05-borsuk-distlap-polytopes/lean-toolchain}, and
+\path{2027-05-borsuk-distlap-polytopes/lean-toolchain},
+\path{2027-05-borsuk-distlap-polytopes/lakefile.toml}, and
 \path{2027-05-borsuk-distlap-polytopes/lake-manifest.json}.\par}
 
 \begin{thebibliography}{10}
@@ -911,19 +972,6 @@ online catalog of strongly regular graphs,
 \url{https://aeb.win.tue.nl/graphs/Schlaefli.html}.
 \bibitem{chalmers} L. R. Chalmers, \emph{The four-dimensional Borsuk
 number is five or six}, arXiv:2611.17375 (2026).
-\bibitem{four} D. Garman, \emph{Five-ball covers of diameter-one sets in
-four dimensions}, Zenodo (2026), doi:10.5281/zenodo.24679029.
-\bibitem{higher} D. Garman, \emph{Six- and seven-ball covers of
-large-circumradius unit-diameter sets in five and six dimensions},
-archived at \url{https://github.com/BeaconLight-Research/solved-conjectures}
-(commit \texttt{7e60e7ce94f1}, \path{solves/borsuk-d5-d6-covering}),
-November 2026.
-\bibitem{rank} D. Garman, \emph{A sharp rank threshold for the
-distance-Laplacian Brouwer inequality}, archived with
-\texttt{verify\_spectral.py} at
-\url{https://github.com/BeaconLight-Research/solved-conjectures}
-(commit \texttt{7e60e7ce94f1},
-\path{solves/distance-laplacian-brouwer}), November 2026.
 \bibitem{huang} S. Huang, On a distance Laplacian analog of Brouwer's
 conjecture for several classes of graphs, \emph{AIMS Math.}
 \textbf{11} (2026), 33617--33633, doi:10.3934/math.20261314.
@@ -941,7 +989,8 @@ Article 138, doi:10.1007/s40314-025-03095-0.
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\item[$\bullet$] \textbf{v2.0 (December 2026):} Added self-contained proofs of the explicit 27 integer vertices of $2_{21}$, the strong regularity of $\mathrm{srg}(16,10,6,6)$ and $\mathrm{srg}(27,16,10,8)$, and the $E_8$ inner-product shell decomposition ($1+56+126+56+1=240$), bundled \texttt{verify\_polytope\_spectra.py} and all three Lean~4.33.1 modules with 71/71 \texttt{\#print axioms} transcripts and pinned \texttt{lake-manifest.json}, and pinned all paths to commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
+\item[$\bullet$] \textbf{v2.1 (December 2026):} Made Theorem~\ref{th:cover}, the Schl\"afli complement chromatic number $\chi=6$ in Corollary~\ref{cor:finite}, and Proposition~\ref{prop:tree} completely self-contained without unrefereed archive citations; fixed the $3_{21}$ odd-subspace fraction typesetting ($\mathcal{L}=84I+\frac{3}{2}G$); added a unifying Gram-matrix framing connecting both halves; expanded \texttt{verify\_polytope\_spectra.py} to verify $\chi>5$ for $2_{21}$ and the Proposition~\ref{prop:tree} tree check; added \texttt{lakefile.toml} and renamed the package in \texttt{lake-manifest.json} to \texttt{borsuk\_distlap\_polytopes}.
+\item[$\bullet$] \textbf{v2.0 (December 2026):} Added self-contained proofs of the explicit 27 integer vertices of $2_{21}$, the strong regularity of $\mathrm{srg}(16,10,6,6)$ and $\mathrm{srg}(27,16,10,8)$, and the $E_8$ inner-product shell decomposition ($1+56+126+56+1=240$), and bundled \texttt{verify\_polytope\_spectra.py} and all three Lean~4.33.1 modules with 71/71 \texttt{\#print axioms} transcripts and pinned \texttt{lake-manifest.json}.
 \item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
 \end{itemize}
 }

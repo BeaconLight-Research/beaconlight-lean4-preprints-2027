@@ -685,6 +685,14 @@ int main(int argc, char** argv) {
         std::cerr << "1-flag count mismatch: " << flag1_map.size() << " vs " << cert.y_int.size() << "\n";
         return 1;
     }
+    for (const auto& kv : flag1_map) {
+        Adj fadj = decode_adj(kv.first, N - 1);
+        if (!is_valid_oriented_girth_gt_k(fadj, N - 1, k) ||
+            canon_flag_bruteforce(fadj, N - 1, 1) != kv.first) {
+            std::cerr << "Invalid or non-canonical 1-flag adjacency code: " << kv.first << "\n";
+            return 1;
+        }
+    }
 
     // Step 4: Exact PSD Gram contributions grouped by (t, m), using brute-force (m-t)! flag canonicalization
     std::map<std::pair<int, int>, std::vector<const BlockCert*>> by_tm;
@@ -807,6 +815,25 @@ int main(int argc, char** argv) {
                 std::cerr << "Flag dim mismatch for (t=" << t << ", m=" << m << "): "
                           << d << " vs " << bc.dim << "\n";
                 return 1;
+            }
+            for (const auto& kv : flag_maps[li]) {
+                Adj fadj = decode_adj(kv.first, m);
+                if (!is_valid_oriented_girth_gt_k(fadj, m, k) ||
+                    canon_flag_bruteforce(fadj, m, t) != kv.first) {
+                    std::cerr << "Invalid or non-canonical sigma-flag adjacency code: " << kv.first << "\n";
+                    return 1;
+                }
+                if (t > 0) {
+                    uint64_t pcode = 0;
+                    uint8_t tmask = static_cast<uint8_t>((1u << t) - 1u);
+                    for (int i = 0; i < t; ++i) {
+                        pcode = (pcode << t) | (fadj[i] & tmask);
+                    }
+                    if (pcode != bc.type_code) {
+                        std::cerr << "sigma-flag type prefix mismatch: " << pcode << " vs " << bc.type_code << "\n";
+                        return 1;
+                    }
+                }
             }
             std::vector<std::vector<mpz_class>> Q_int(d, std::vector<mpz_class>(d, mpz_class(0)));
             for (const auto& row : bc.W_int) {

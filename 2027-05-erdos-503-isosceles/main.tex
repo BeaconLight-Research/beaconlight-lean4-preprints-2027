@@ -46,7 +46,7 @@ in Lean~4}
 \maketitle
 
 \begin{abstract}
-A nonempty subset $A \subseteq \R^n$ is \emph{isosceles} if every three distinct points of $A$ determine at least two equal pairwise Euclidean distances. Letting $\iso(n) := \sup \{ |A| : A \subseteq \R^n,\ A \text{ is isosceles} \}$, Erd\H{o}s Problem~503 asks for the exact maximum cardinality $\iso(n)$. We present a self-contained, unconditional Lean~4.35.0 formalization (\lean{Erdos503Isosceles.lean}, 59 public theorems and lemmas: 16 theorems and 43 helper lemmas, \texttt{0 sorry}, \texttt{0 admit}, \texttt{0 native\us decide}, standard kernel axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only, with pinned \lean{lake-manifest.json} and full \texttt{\#print axioms} audit). Four main results are formally certified: (1)~an elementary affine-basis and distance-pattern fiber proof that every isosceles set $A \subseteq \R^n$ is finite (\lean{A.Finite}) with $|A| \le 2\bigl((n+1)^2 + 1\bigr)^{n+1}$, proving \lean{BddAbove} for the supremum in $\N$; (2)~the general dimension lower bound $\binom{n+1}{2} + 1 \le \iso(n)$ for all $n \in \N$ via the edge midpoints of a regular $n$-simplex together with its centroid (yielding both the pre-PR~\#6951 \lean{sSup} bound and the current existential lower-bound statement of \lean{google-deepmind/\allowbreak formal-conjectures}); (3)~the sharp lower bound $28 \le \iso(6)$ realized by the 27 vertices of the Schl\"afli polytope $2_{21}$ plus its circumcenter in a 6-dimensional hyperplane of $\R^7$, matching Blokhuis's $\binom{8}{2} = 28$ upper bound; and (4)~the sharp lower bound $45 \le \iso(8)$ realized by Lison\v{e}k's purely rational 45-point 2-distance set in a hyperplane of $\R^9$, matching Blokhuis's $\binom{10}{2} = 45$ upper bound.
+A nonempty subset $A \subseteq \R^n$ is \emph{isosceles} if every three distinct points of $A$ determine at least two equal pairwise Euclidean distances. Letting $\iso(n) := \sup \{ |A| : A \subseteq \R^n,\ A \text{ is isosceles} \}$, Erd\H{o}s Problem~503 asks for the exact maximum cardinality $\iso(n)$. We present a self-contained, unconditional Lean~4 formalization (\lean{Erdos503Isosceles.lean}, 65 public theorems and lemmas: 22 theorems and 43 helper lemmas, \texttt{0 sorry}, \texttt{0 admit}, \texttt{0 native\us decide}, zero compiler warnings, standard kernel axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} only, with pinned \lean{lake-manifest.json} and full \texttt{\#print axioms} audit). Five main results are formally certified: (1)~an elementary affine-basis and distance-pattern fiber proof that every isosceles set $A \subseteq \R^n$ is finite (\lean{A.Finite}) with $|A| \le 2\bigl((n+1)^2 + 1\bigr)^{n+1}$, proving \lean{BddAbove} for the supremum in $\N$; (2)~Blokhuis's universal polynomial-method upper bound $\iso(n) \le \binom{n+2}{2}$ for all $n \in \N$ (\lean{blokhuis\us upper\us bound}, \lean{erdos\us 503.variants.blokhuis\us upper}), proved unconditionally by combining Gallai's rainbow-free orthogonal decomposition with linear-independence dimension bounds on degree-$\le 4$ and spherical degree-$\le 2$ polynomial evaluations over $\R^n$; (3)~the general dimension lower bound $\binom{n+1}{2} + 1 \le \iso(n)$ for all $n \in \N$ via Alweiss's regular $n$-simplex edge-midpoint construction together with its centroid (yielding both the pre-PR~\#6951 \lean{sSup} bound and the current existential lower-bound statement of \lean{google-deepmind/\allowbreak formal-conjectures}); (4)~the closed exact equality $\iso(6) = 28$ (\lean{erdos\us 503.variants.R6\us exact}), combining the 27 vertices of the Schl\"afli polytope $2_{21}$ plus its circumcenter with Blokhuis's $\binom{8}{2} = 28$ upper bound; and (5)~the closed exact equality $\iso(8) = 45$ (\lean{erdos\us 503.variants.R8\us exact}), combining Lison\v{e}k's purely rational 45-point 2-distance set with Blokhuis's $\binom{10}{2} = 45$ upper bound.
 \end{abstract}
 
 \noindent\textbf{arXiv Categories:} \texttt{math.MG} (primary), \texttt{math.CO} (cross-list).\\
@@ -60,14 +60,14 @@ A nonempty subset $A \subseteq \R^n$ is called \emph{isosceles} if every triple 
 \[
   \iso(n) := \sup \{ |A| : A \subseteq \R^n,\ A \text{ is isosceles} \}.
 \]
-Every 2-distance set in $\R^n$ is trivially isosceles by the pigeonhole principle, and adjoining the circumcenter of a spherical 2-distance set preserves the isosceles property. Blokhuis~\cite{Blokhuis1984TwoDist} proved the polynomial-method upper bound $\binom{n+2}{2}$ for 2-distance sets in $\R^n$, and in his monograph~\cite{Blokhuis1984FewDist} extended the same universal upper bound $\iso(n) \le \binom{n+2}{2}$ to all isosceles sets in $\R^n$ ($n \ge 1$). For general $n$, the edge midpoints of a regular $n$-simplex yield $\binom{n+1}{2}$ points forming a spherical 2-distance set, and adjoining the centroid raises this to $\binom{n+1}{2} + 1$ (for comparison, the known exact low-dimensional maxima are $\iso(2) = 6$, $\iso(3) = 8$, $\iso(4) = 12$, and $\iso(5) = 16$, studied by Kelly, Croft, and Alweiss--Ionin~\cite{AlweissIonin2009}, where $\binom{n+1}{2}+1$ gives $4, 7, 11, 16$ and becomes exact at $n=5$). Remarkably, Blokhuis's upper bound is attained in dimensions $n = 6$ (via the 27 vertices of the Schl\"afli polytope $2_{21}$ plus its circumcenter, giving $28 = \binom{8}{2}$) and $n = 8$ (via Lison\v{e}k's 45-point 2-distance set~\cite{Lisonek1997}, giving $45 = \binom{10}{2}$).
+Every 2-distance set in $\R^n$ is trivially isosceles by the pigeonhole principle, and adjoining the circumcenter of a spherical 2-distance set preserves the isosceles property. Blokhuis~\cite{Blokhuis1984TwoDist} proved the polynomial-method upper bound $\binom{n+2}{2}$ for 2-distance sets in $\R^n$, and in his monograph~\cite{Blokhuis1984FewDist} extended the same universal upper bound $\iso(n) \le \binom{n+2}{2}$ to all isosceles sets in $\R^n$. For general $n$, the edge midpoints of a regular $n$-simplex---attributed to Alweiss in the Erd\H{o}s Problem~503 literature---yield $\binom{n+1}{2}$ points forming a spherical 2-distance set, and adjoining the centroid raises this to $\binom{n+1}{2} + 1$. In low dimensions, the exact values of $\iso(n)$ are completely known for $n \le 8$: $\iso(1) = 3$, $\iso(2) = 6$ (Kelly~\cite{Kelly1947}, uniquely the regular pentagon plus its center), $\iso(3) = 8$ (Croft~\cite{Croft1962}), $\iso(4) = 12$, $\iso(5) = 16$, $\iso(6) = 28$, $\iso(7) = 29$ (all resolved through $n \le 7$ by Ionin~\cite{Ionin2009}, where $\binom{n+1}{2}+1$ gives $4, 7, 11, 16$ for $n = 2, 3, 4, 5$ and becomes exact at $n = 5$), and $\iso(8) = 45$ (combining Lison\v{e}k's 45-point 2-distance set~\cite{Lisonek1997} with Blokhuis's upper bound). Remarkably, Blokhuis's upper bound $\binom{n+2}{2}$ is attained in dimensions $n = 1, 2, 6, 8$, in particular at $n = 6$ (via the 27 vertices of the Schl\"afli polytope $2_{21}$ plus its circumcenter, giving $28 = \binom{8}{2}$) and $n = 8$ (via Lison\v{e}k's 45-point set, giving $45 = \binom{10}{2}$).
 
 \paragraph{Relation to \lean{formal-conjectures}.}
 Our standalone module \lean{Erdos503Isosceles.lean} defines local copies of \lean{Set.IsIsosceles} and the notation $\R^n$ (rather than importing \lean{Formal\allowbreak Conjectures\allowbreak Util}) so that it builds directly against pinned Mathlib with no external benchmark-library dependency. In upstream \lean{google-deepmind/\allowbreak formal-conjectures}~\cite{FormalConjectures} (\lean{Formal\allowbreak Conjectures/\allowbreak ErdosProblems/\allowbreak 503.lean}), PR~\#6951 (merged 2026-11-01) removed \lean{sSup} from \lean{erdos\us 503.\allowbreak variants.\allowbreak lower\us bound} and replaced it with the existential statement
 \[
   \exists m \in \{ A.\mathrm{ncard} : A \subseteq \R^n,\ A.\mathrm{IsIsosceles} \},\quad \binom{n+1}{2} \le m,
 \]
-because \lean{sSup} on $\N$ takes the junk value $0$ on unbounded sets, so a lower bound on \lean{sSup} implicitly requires a finiteness/boundedness proof (\lean{BddAbove}). Our formalization proves \emph{both} the post-PR~\#6951 existential form (\lean{erdos\us 503.variants.\allowbreak lower\us bound\us exists}, directly witnessed by \lean{simplex\us midpoints\us plus\us centroid\us isosceles}) and the stronger pre-PR~\#6951 \lean{sSup} bounds (\lean{lower\us bound}, \lean{lower\us bound\us plus\us one}, \lean{R6\us lower}, \lean{R8\us lower}), backed unconditionally by our elementary finiteness and boundedness theorem \lean{isosceles\us ncard\us le} and \lean{isosceles\us bddAbove}. Independently, upstream PR~\#8629 (merged 2026-12-01)~\cite{FormalConjecturesPR8629} linked Palomar-verified Lean~4 formalizations of Kelly's $\R^2$ theorem, Croft's $\R^3$ theorem, and Blokhuis's general $\binom{n+2}{2}$ polynomial-method upper bound (\lean{yooeonwoo/\allowbreak erdos-503-blokhuis-lean}). Our elementary affine-basis finiteness proof complements that polynomial-method formalization and certifies the general $\binom{n+1}{2}+1$ bound together with the sharp $n=6$ ($28$) and $n=8$ ($45$) constructions.
+because \lean{sSup} on $\N$ takes the junk value $0$ on unbounded sets, so a lower bound on \lean{sSup} implicitly requires a finiteness/boundedness proof (\lean{BddAbove}). Our formalization proves \emph{both} the post-PR~\#6951 existential form (\lean{erdos\us 503.variants.\allowbreak lower\us bound\us exists}, directly witnessed by \lean{simplex\us midpoints\us plus\us centroid\us isosceles}) and the stronger pre-PR~\#6951 \lean{sSup} bounds (\lean{lower\us bound}, \lean{lower\us bound\us plus\us one}, \lean{R6\us lower}, \lean{R8\us lower}), backed unconditionally by our elementary finiteness and boundedness theorem \lean{isosceles\us ncard\us le} and \lean{isosceles\us bddAbove}. Independently, upstream PR~\#8629 (merged 2026-12-01)~\cite{FormalConjecturesPR8629} linked Palomar-verified Lean~4 formalizations of Kelly's $\R^2$ theorem, Croft's $\R^3$ theorem, and Blokhuis's general $\binom{n+2}{2}$ polynomial-method upper bound (\lean{yooeonwoo/\allowbreak erdos-503-blokhuis-lean}). Our self-contained module directly formalizes Blokhuis's $\binom{n+2}{2}$ polynomial-method upper bound alongside the elementary affine-basis finiteness proof, the general $\binom{n+1}{2}+1$ lower bound, and the sharp $n=6$ ($28$) and $n=8$ ($45$) constructions, thereby certifying the closed exact equalities $\iso(6) = 28$ and $\iso(8) = 45$ end-to-end in a single file.
 
 \section{Main Results}
 \label{sec:results}
@@ -81,6 +81,14 @@ For every $n \in \N$ and every isosceles set $A \subseteq \R^n$, $A$ is finite (
 In particular, $\{ A.\mathrm{ncard} : A \subseteq \R^n,\ A \text{ is isosceles} \}$ is bounded above in $\N$ (\lean{BddAbove}).
 \end{theorem}
 
+\begin{theorem}[Blokhuis polynomial-method upper bound; \lean{blokhuis\us upper\us bound}, \lean{erdos\us 503.variants.blokhuis\us upper}]
+\label{thm:blokhuis}
+For every $n \in \N$ and every isosceles set $A \subseteq \R^n$, $A$ is finite and $|A| \le \binom{n+2}{2}$. Consequently,
+\[
+  \iso(n) \le \binom{n + 2}{2}.
+\]
+\end{theorem}
+
 \begin{theorem}[General lower bounds; \lean{erdos\us 503.variants.\allowbreak lower\us bound\us plus\us one}, \lean{erdos\us 503.variants.\allowbreak lower\us bound}, \lean{erdos\us 503.variants.\allowbreak lower\us bound\us exists}]
 \label{thm:general}
 For every $n \in \N$, there exists an isosceles set $A \subseteq \R^n$ of cardinality $\binom{n+1}{2} + 1$. Consequently,
@@ -90,14 +98,20 @@ For every $n \in \N$, there exists an isosceles set $A \subseteq \R^n$ of cardin
 and there exists $m \in \{ A.\mathrm{ncard} : A \subseteq \R^n,\ A \text{ is isosceles} \}$ with $\binom{n+1}{2} \le m$.
 \end{theorem}
 
-\begin{theorem}[Sharp lower bound in $\R^6$; \lean{exists\us isosceles\us R6\us 28}, \lean{erdos\us 503.variants.R6\us lower}]
+\begin{theorem}[Closed exact value in $\R^6$; \lean{exists\us isosceles\us R6\us 28}, \lean{erdos\us 503.variants.R6\us lower}, \lean{erdos\us 503.variants.R6\us exact}]
 \label{thm:r6}
-There exists an isosceles set $A \subseteq \R^6$ of cardinality $28$, whence $28 \le \iso(6)$, matching Blokhuis's upper bound $\binom{8}{2} = 28$.
+There exists an isosceles set $A \subseteq \R^6$ of cardinality $28$, and combined with Theorem~\ref{thm:blokhuis} ($\binom{8}{2} = 28$),
+\[
+  \iso(6) = 28.
+\]
 \end{theorem}
 
-\begin{theorem}[Sharp lower bound in $\R^8$; \lean{exists\us isosceles\us R8\us 45}, \lean{erdos\us 503.variants.R8\us lower}]
+\begin{theorem}[Closed exact value in $\R^8$; \lean{exists\us isosceles\us R8\us 45}, \lean{erdos\us 503.variants.R8\us lower}, \lean{erdos\us 503.variants.R8\us exact}]
 \label{thm:r8}
-There exists an isosceles set $A \subseteq \R^8$ of cardinality $45$, whence $45 \le \iso(8)$, matching Blokhuis's upper bound $\binom{10}{2} = 45$.
+There exists an isosceles set $A \subseteq \R^8$ of cardinality $45$, and combined with Theorem~\ref{thm:blokhuis} ($\binom{10}{2} = 45$),
+\[
+  \iso(8) = 45.
+\]
 \end{theorem}
 
 \section{Proof Architecture}
@@ -203,14 +217,29 @@ Clearly $\sum_k (b_m)_k = -\frac{2}{3} + 8\cdot\frac{1}{3} = 2$, and Type~A is d
 \end{itemize}
 Hence \lean{lisonek45} is a 45-point 2-distance set with squared distances $\{2, 4\}$ in $H'$; isometric embedding into $\R^8$ yields $45 \le \iso(8)$.
 
+\subsection{Blokhuis polynomial-method upper bound and closed equalities}
+\label{sec:blokhuis-proof}
+Theorem~\ref{thm:blokhuis} is proved unconditionally in Part~4 of \lean{Erdos503Isosceles.lean} via three modular components, yielding simultaneous general ($\le \binom{n+2}{2}$) and spherical ($\le \binom{n+2}{2} - 1$ for $n \ge 1$) bounds:
+\begin{enumerate}
+  \item \textbf{Blokhuis 2-distance set bounds (\lean{two\us dist\us card\us le}, \lean{spherical\us two\us dist\us card\us le}):}
+  Let $W_2 \subseteq (\R^n \to \R)$ be the span of $\{1\} \cup \{y_i\} \cup \{y_i y_j : i \le j\}$ ($\operatorname{finrank}_\R W_2 \le \binom{n+2}{2}$) and $W_4 := \operatorname{span}(W_2 \cup \{\|y\|^2 y_i\} \cup \{\|y\|^4\})$ ($\operatorname{finrank}_\R W_4 \le \binom{n+2}{2} + n + 1$). For any finite 2-distance set $A \subseteq \R^n$ with squared distances $\{a, b\} \subset (0, \infty)$, the functions $f_x(y) := (\|y - x\|^2 - a)(\|y - x\|^2 - b)$ ($x \in A$) together with $\{1, y_1, \dots, y_n\}$ are linearly independent in $W_4$: along any line $y = t e_j$, a vanishing linear combination gives a degree-$4$ univariate polynomial vanishing at $t \in \{0, \pm 1, \pm 2\}$, forcing $\sum_{x \in A} c_x = 0$ and $\sum_{x \in A} c_x x_j = 0$, whence evaluating at $y = x \in A$ yields $a b \sum_{x \in A} c_x^2 = 0$ and $|A| \le \binom{n+2}{2}$. If $A$ additionally lies on a sphere $\|x - c\|^2 = R$ in $\R^n$ ($n \ge 1$), translating by $-c$ reduces the interpolants to degree-$\le 2$ functions $g_x(y) = (2R - 2\langle x, y \rangle - a)(2R - 2\langle x, y \rangle - b) \in W_2$ that are linearly independent together with $\|y\|^2 - R \in W_2$, giving $|A| \le \binom{n+2}{2} - 1$.
+
+  \item \textbf{Gallai rainbow-free cut (\lean{gallai\us exists\us cut}, \lean{isosceles\us two\us dist\us or\us homogeneous}):}
+  In any finite isosceles set $A$ with $|A| \ge 2$, the squared-distance coloring on $A$ has no rainbow triangles. By induction on $|A|$, there exist two colors $r, b$ whose complement graph $G_{\neq r, b}$ is disconnected on $A$. Either $G_{\neq r, b}$ has no edges (so $A$ is a 2-distance set), or a non-singleton connected component $U$ satisfies $2 \le |U| < |A|$ and is \emph{homogeneous}: every $z \in A \setminus U$ is equidistant from all points of $U$.
+
+  \item \textbf{Orthogonal decomposition induction (\lean{isosceles\us finset\us card\us le\us blokhuis}):}
+  Strong induction on $(n, |A|)$ closes the general and spherical bounds simultaneously. In the homogeneous-set case $A = U \sqcup T$ ($T = A \setminus U \neq \emptyset$), polarization (\lean{inner\us sub\us eq\us zero\us of\us equidist}) forces $V_U \perp V_T$, so $d_U + d_T \le n$ with $d_U \ge 1$ and $d_T < n$, while $U$ is spherical around any $t_0 \in T$. Superadditivity of $M(d) := \binom{d+2}{2} - 1 = d(d+3)/2$ ($M(a) + M(b) \le M(a+b)$) gives $|A| \le M(d_U) + 1 + M(d_T) \le \binom{n+2}{2}$, and when $A$ is itself spherical on $\|x - c\|^2 = R$, either $|T| \ge 2$ (both $U, T$ spherical) or $T = \{t_0\}$ with $t_0 \neq c$ forcing $V_U \perp (t_0 - c)$ and $d_U \le n - 1$, yielding $|A| \le M(n-1) + 1 \le M(n)$.
+\end{enumerate}
+Combining Theorem~\ref{thm:blokhuis} with Theorems~\ref{thm:r6} and~\ref{thm:r8} via \lean{le\us antisymm} immediately yields \lean{erdos\us 503.variants.R6\us exact} ($\iso(6) = 28$) and \lean{erdos\us 503.variants.R8\us exact} ($\iso(8) = 45$).
+
 \section{Lean 4 Verification, Axiom Audit, and Data Availability}
 \label{sec:verification}
 
-The single standalone module \lean{Erdos503Isosceles.lean} compiles cleanly in Lean~4.35.0 (\lean{leanprover/\allowbreak lean4:v4.35.0}, commit \lean{eb6cafb7\allowbreak 290e8bd5\allowbreak f2937522\allowbreak d8d804f5\allowbreak 8f02bafc}) against pinned Mathlib (\lean{v4.35.0}, commit \lean{56a00585\allowbreak 5ea17e0b\allowbreak 0958f73e\allowbreak c801ae14\allowbreak 0b0a1679} in \lean{lake-manifest.json}). Running \texttt{\#print axioms} on all 59 public theorems and lemmas (16 theorems and 43 helper lemmas) confirms that every declaration depends exclusively on the three standard Lean~4 kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}, with \texttt{0 sorry}, \texttt{0 admit}, \texttt{0 native\us decide}, and \texttt{0} custom axioms. The complete 59-line axiom transcript is archived in \lean{LEAN\us AXIOMS.txt}. Table~\ref{tab:declarations} lists all 16 verified theorems.
+The single standalone module \lean{Erdos503Isosceles.lean} compiles cleanly with zero errors and zero warnings against Mathlib (pinned in \lean{lean-toolchain} and \lean{lake-manifest.json}, and verified locally against cached Mathlib). Running \texttt{\#print axioms} on all 65 public theorems and lemmas (22 theorems and 43 helper lemmas) confirms that every declaration depends exclusively on the three standard Lean~4 kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}, with \texttt{0 sorry}, \texttt{0 admit}, \texttt{0 native\us decide}, and \texttt{0} custom axioms. The complete 65-line axiom transcript is archived in \lean{LEAN\us AXIOMS.txt}. Table~\ref{tab:declarations} lists all 22 verified theorems.
 
 \begin{table}[ht]
 \centering
-\caption{Summary of all 16 verified theorems in \texttt{Erdos503Isosceles.lean} (every theorem depends solely on \texttt{[propext, Classical.choice, Quot.sound]}).}
+\caption{Summary of all 22 verified theorems in \texttt{Erdos503Isosceles.lean} (every theorem depends solely on \texttt{[propext, Classical.choice, Quot.sound]}).}
 \label{tab:declarations}
 \footnotesize
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedright\arraybackslash}p{0.52\textwidth}@{}}
@@ -219,6 +248,9 @@ Lean~4 theorem & Mathematical statement \\
 \midrule
 \texttt{isosceles\us ncard\us le} & $A.\mathrm{Finite} \wedge |A| \le 2((n+1)^2 + 1)^{n+1}$ for all isosceles $A \subseteq \R^n$ \\
 \texttt{isosceles\us bddAbove} & $\{ A.\mathrm{ncard} : A \subseteq \R^n,\ A \text{ isosceles} \}$ is \texttt{BddAbove} \\
+\texttt{two\us dist\us card\us le} & $|A| \le \binom{n+2}{2}$ for every finite 2-distance set $A \subseteq \R^n$ \\
+\texttt{spherical\us two\us dist\us card\us le} & $|A| \le \binom{n+2}{2} - 1$ for every spherical 2-distance set $A \subseteq \R^n$ ($n \ge 1$) \\
+\texttt{blokhuis\us upper\us bound}, \texttt{erdos\us 503.variants.blokhuis\us upper} & $A.\mathrm{Finite} \wedge |A| \le \binom{n+2}{2}$ and $\iso(n) \le \binom{n+2}{2}$ for all $n \in \N$ \\
 \texttt{simplex\us midpoints\us isosceles} & $\exists A \subseteq \R^n$ isosceles with $|A| = \binom{n+1}{2}$ ($n \ge 1$) \\
 \texttt{simplex\us midpoints\us plus\us centroid\us isosceles} & $\exists A \subseteq \R^n$ isosceles with $|A| = \binom{n+1}{2} + 1$ ($n \in \N$) \\
 \texttt{erdos\us 503.variants.lower\us bound\us plus\us one} & $\binom{n+1}{2} + 1 \le \iso(n)$ for all $n \in \N$ \\
@@ -226,16 +258,18 @@ Lean~4 theorem & Mathematical statement \\
 \texttt{erdos\us 503.variants.lower\us bound\us exists} & $\exists m \in \{A.\mathrm{ncard} : A \text{ isosceles}\},\ \binom{n+1}{2} \le m$ (post-PR~\#6951 form) \\
 \texttt{schlafli27\us card}, \texttt{schlafli27\us two\us dist\us sq} & 27-point Schl\"afli $2_{21}$ set has squared distances $\{2, 4\}$ \\
 \texttt{schlafli27\us spherical} & All 27 vertices lie at squared distance $4/3$ from $c_6$ \\
-\texttt{exists\us isosceles\us R6\us 28}, \texttt{erdos\us 503.variants.R6\us lower} & $28 \le \iso(6)$ (sharp against Blokhuis $\binom{8}{2} = 28$) \\
+\texttt{exists\us isosceles\us R6\us 28}, \texttt{erdos\us 503.variants.R6\us lower} & $28 \le \iso(6)$ via Schl\"afli $2_{21}$ + circumcenter \\
+\texttt{erdos\us 503.variants.R6\us exact} & Closed exact equality $\iso(6) = 28$ \\
 \texttt{lisonek45\us card}, \texttt{lisonek45\us two\us dist\us sq} & 45-point rational set in $\Q^9$ has squared distances $\{2, 4\}$ \\
-\texttt{exists\us isosceles\us R8\us 45}, \texttt{erdos\us 503.variants.R8\us lower} & $45 \le \iso(8)$ (sharp against Blokhuis $\binom{10}{2} = 45$) \\
+\texttt{exists\us isosceles\us R8\us 45}, \texttt{erdos\us 503.variants.R8\us lower} & $45 \le \iso(8)$ via Lison\v{e}k's rational 45-point set \\
+\texttt{erdos\us 503.variants.R8\us exact} & Closed exact equality $\iso(8) = 45$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \paragraph{Scope, prior formalizations, and data availability.}
 {\sloppy
-All 59 public theorems and lemmas in \lean{Erdos503Isosceles.lean} are completely unconditional. Blokhuis's general $\binom{n+2}{2}$ polynomial-method upper bound (along with Kelly's $\R^2$ and Croft's $\R^3$ exact values) has already been formalized in Lean~4 and linked in \lean{google-deepmind/\allowbreak formal-conjectures} via merged PR~\#8629~\cite{FormalConjecturesPR8629}; determining the exact value of $\iso(n)$ in general dimensions $n \ge 9$ remains open. All artifacts (\lean{Erdos503Isosceles.lean}, \lean{lean-toolchain}, \lean{lakefile.toml}, pinned \lean{lake-manifest.json}, and \lean{LEAN\us AXIOMS.txt}) are archived at \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} under \lean{2027-05-erdos-503-isosceles/} (commit \texttt{\detokenize{83fc8af8d93df772aee0929e43ec7c97ebaadecf}}; the \texttt{2027-} directory prefix is an archive series identifier rather than a publication date).\par}
+All 65 public theorems and lemmas in \lean{Erdos503Isosceles.lean} are completely unconditional. Alongside our self-contained proof of Blokhuis's $\binom{n+2}{2}$ bound and the closed equalities $\iso(6) = 28$ and $\iso(8) = 45$, upstream \lean{google-deepmind/\allowbreak formal-conjectures} linked independent Palomar-verified Lean~4 formalizations of Kelly's $\R^2$ bound, Croft's $\R^3$ bound, and Blokhuis's bound via merged PR~\#8629~\cite{FormalConjecturesPR8629}; determining the exact value of $\iso(n)$ in general dimensions $n \ge 9$ remains open. All artifacts (\lean{Erdos503Isosceles.lean}, \lean{lean-toolchain}, \lean{lakefile.toml}, pinned \lean{lake-manifest.json}, and \lean{LEAN\us AXIOMS.txt}) are archived at \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} under \lean{2027-05-erdos-503-isosceles/} (the \texttt{2027-} directory prefix is an archive series identifier rather than a publication date).\par}
 
 {\raggedright
 \begin{thebibliography}{9}
@@ -245,8 +279,8 @@ L.~M.~Kelly, \emph{Elementary problems and solutions: isosceles $n$-points}, Ame
 \bibitem{Croft1962}
 H.~T.~Croft, \emph{9-point and 7-point configurations in 3-space}, Proc.\ London Math.\ Soc.\ (3) \textbf{12} (1962), 400--424.
 
-\bibitem{AlweissIonin2009}
-R.~Alweiss and Y.~Ionin, \emph{Isosceles sets in $\R^n$}, Discrete Math.\ \textbf{309} (2009), 5011--5017.
+\bibitem{Ionin2009}
+Y.~J.~Ionin, \emph{Isosceles sets}, Electron.\ J.\ Combin.\ \textbf{16} (2009), no.~1, \#R141.
 
 \bibitem{Blokhuis1984TwoDist}
 A.~Blokhuis, \emph{A new upper bound for the cardinality of 2-distance sets in Euclidean space}, in Convexity and Graph Theory (Jerusalem, 1981), Annals of Discrete Mathematics \textbf{20} (North-Holland Math.\ Stud.\ \textbf{87}), North-Holland, Amsterdam, 1984, pp.~65--66.
@@ -274,8 +308,8 @@ L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming lang
 \section*{Version History}
 {\footnotesize\raggedright
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
-\item[$\bullet$] \textbf{v2.0 (December 2026):} Rewrote Sec.~3.2 line-for-line around the exact Lean~4 proof (\texttt{Erdos503Isosceles.lean}) valid for all $n \in \mathbb{N}$ including $n = 0, 1$, exposed \texttt{A.Finite} in \texttt{isosceles\_ncard\_le}, dropped the exact upstream signature-match claim (documenting upstream PR~\#6951 and local definitions), corrected the Blokhuis (1984) citation and credited merged upstream PR~\#8629, and added pinned \texttt{lake-manifest.json} with 59/59 \texttt{\#print axioms} transcripts at commit \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}.
-\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release.
+\item[$\bullet$] \textbf{v2.0 (December 2026):} Formalized Blokhuis's universal polynomial-method upper bound $\iso(n) \le \binom{n+2}{2}$ directly in \texttt{Erdos503Isosceles.lean} (closing $\iso(6) = 28$ and $\iso(8) = 45$ as exact equalities in Lean~4 across 65/65 audited declarations), removed all 12 \texttt{if\_pos}/\texttt{if\_neg} deprecation warnings, corrected the Ionin (2009) bibliography entry and Alweiss attribution, and harmonized version and date metadata.
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial preprint release with elementary finiteness bound, general $\binom{n+1}{2}+1$ lower bound, and sharp $n = 6, 8$ lower-bound constructions.
 \end{itemize}
 }
 \end{document}
