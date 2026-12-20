@@ -1,0 +1,211 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={A Dyadic 64-Mode Perturbation Certificate and Offline Arb Replay Harness for the 1D Positive Sign Uncertainty Constant (Teorth 93a / C93)},
+  pdfauthor={Drew Garman}
+}
+
+\lstset{
+  basicstyle=\normalfont\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!20},
+  backgroundcolor=\color{black!3},
+  columns=fullflexible,
+  keepspaces=true,
+  mathescape=true
+}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{remark}[proposition]{Remark}
+
+\title{\textbf{A Dyadic 64-Mode Perturbation Certificate and Offline Arb Replay Harness\\
+for the 1D Positive Sign Uncertainty Constant $C_{93}$ (Teorth \texttt{93a})}}
+
+\author{Drew Garman\\
+\small BeaconLight Research\\
+\small \texttt{drew@beaconlightresearch.org}}
+
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We document and audit the baseline dyadic perturbation certificate (\nolinkurl{control-2e-08.json}, $3{,}099$ bytes) and offline interval-arithmetic replay harness (\nolinkurl{replay_candidate.py}, $34$ lines) archived for the one-dimensional Bourgain--Clozel--Kahane positive sign uncertainty constant $C_{93} = A_+(1)^2$ (Teorth problem \texttt{93a}). Built as a $64$-mode exact dyadic perturbation (all denominators powers of $2$ bounded by $2^{60}$) atop the pinned degree-$16384$ base witness \nolinkurl{BCK-degree-16384.json}, the certificate shifts the spectral cutoff from $t_c = 1906884279970892581 / 10^{18}$ down to $t_1 = 4767174289474163 / (2.5 \times 10^{15})$, yielding the exact rational upper bound
+\[
+  U = \frac{2370997977345021857}{7812500000000000000} = 0.303487741100162797696.
+\]
+Using $50$-digit Arb ball arithmetic (\texttt{python-flint~0.6.0}), we verify unconditionally that $t_1/(2\pi) < U < t_c/(2\pi)$ with safety margin $U - t_1/(2\pi) \approx 9.0916 \times 10^{-22} > 0$ and cutoff reduction $t_c/(2\pi) - U \approx 2.3180 \times 10^{-6}$. We provide exact $64$-hex SHA-256 digests for all archived files, specify the replay contract enforced by \nolinkurl{replay_candidate.py}, and delineate the trust boundary separating the self-contained local arithmetic checks from the external pinned upstream Arb auditor and degree-$16384$ base witness.
+\end{abstract}
+
+\section{Introduction}
+
+In 2010, Bourgain, Clozel, and Kahane~\cite{bck2010} introduced the positive sign uncertainty principle for the Fourier transform on $\mathbb{R}^d$: for an integrable even real-valued function $f : \mathbb{R}^d \to \mathbb{R}$ (not identically zero) satisfying $f(0) \le 0$, $\widehat{f}(0) \le 0$, and eventual non-negativity $f(x) \ge 0$ for $|x| \ge r_1$ and $\widehat{f}(\xi) \ge 0$ for $|\xi| \ge r_2$, the product $r_1 r_2$ is bounded below by a strictly positive dimension-dependent constant $A_+(d)^2$. Cohn and Gon\c{c}alves~\cite{cohngoncalves2019} established the sharp value $A_+(12)^2 = 2$ via modular forms and deepened the connection to Cohn--Elkies linear-programming bounds for sphere packing.
+
+In dimension $d = 1$, sharpening the upper bound on the squared constant $C_{93} := A_+(1)^2$ (tracked as Teorth problem \texttt{93a}) proceeds by constructing explicit even eigenfunction combinations whose spectral cutoff $t_1$ satisfies $C_{93} \le t_1 / (2\pi)$, verified rigorously by arbitrary-precision ball arithmetic~\cite{johansson2017arb} on a bounded interval $[0, T_0]$ together with an asymptotic tail bound on $[T_0, \infty)$.
+
+This companion note documents the archived baseline certificate bundle at:
+\begin{center}
+\footnotesize\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-10-teorth-93a-fourier-uncertainty}
+\end{center}
+Specifically, we record:
+\begin{enumerate}
+  \item The exact rational parameters and $64$-mode dyadic structure of \nolinkurl{control-2e-08.json}.
+  \item An independent $50$-digit Arb ball-arithmetic check confirming the rational enclosure $t_1/(2\pi) < U < t_c/(2\pi)$ and the implied 1D radius $\sqrt{U}$.
+  \item The deterministic pre-verification assertions enforced by \nolinkurl{replay_candidate.py} and the exact external dependencies required for full offline Arb replay.
+\end{enumerate}
+
+\section{Certificate Specification (\texttt{control-2e-08.json})}
+
+The JSON artifact \nolinkurl{control-2e-08.json} ($3{,}099$ bytes, $75$ lines) encodes an exact rational perturbation over a pinned degree-$16384$ base witness. All scalar fields are stored as exact decimal-denominator or integer strings and parsed via Python's \nolinkurl{fractions.Fraction} (zero floating-point rounding during ingestion). Table~\ref{tab:cert-params} summarizes the exact rational fields.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Exact scalar fields recorded in \texttt{control-2e-08.json} (SHA-256 \texttt{e671c6cd\dots 26c96aca}).}
+\label{tab:cert-params}
+\begin{tabular}{@{}ll@{}}
+\toprule
+JSON Key & Exact Value \\
+\midrule
+\texttt{base\_witness} & \texttt{BCK-degree-16384.json} \\
+\texttt{base\_witness\_sha256} & \texttt{ae71adf610b66f2742021b8abcb7fb0156d79936db44b727eee18fe4891213a8} \\
+\texttt{base\_cutoff\_tc} & $1906884279970892581 / 1000000000000000000 = 1.906884279970892581$ \\
+\texttt{new\_cutoff\_t1} & $4767174289474163 / 2500000000000000 = 1.9068697157896652$ \\
+\texttt{claimed\_U} & $2370997977345021857 / 7812500000000000000 = 0.303487741100162797696$ \\
+\texttt{zone\_split} & $73 / 10 = 7.3$ \\
+\texttt{zone\_end\_T0} & $440$ \\
+\texttt{g\_modes} & $64$ dyadic rationals $p_j / 2^{e_j}$ with $e_j \in \{54,55,56,57,58,59,60\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Dyadic Mode Vector Structure.}
+Direct exact-rational inspection of \texttt{g\_modes} establishes:
+\begin{itemize}
+  \item Length: exactly $64$ nonzero rational coefficients ($13$ positive, $51$ negative, $0$ zero).
+  \item Exact dyadic constraint: every reduced denominator $q_j = \operatorname{den}(g_j)$ is a pure power of $2$, $q_j = 2^{e_j}$, with exponents $e_j \in \{54, 55, 56, 57, 58, 59, 60\}$ and maximum denominator $2^{60} = 1{,}152{,}921{,}504{,}606{,}846{,}976$.
+  \item Perturbation norms: $\|g\|_1 \approx 1.45713653 \times 10^{-2}$, $\|g\|_2 \approx 3.77542628 \times 10^{-3}$, and $\|g\|_\infty \approx 2.24160505 \times 10^{-3}$ (achieved at mode index $2$, $g_2 = -2584394672340715 / 2^{60}$).
+\end{itemize}
+
+\section{50-Digit Arb Ball-Arithmetic Consistency Check}
+
+Using \texttt{python-flint~0.6.0} (wrapping Fredrik Johansson's Arb ball-arithmetic library~\cite{johansson2017arb}) at $50$ decimal digits of working precision (\texttt{flint.ctx.dps = 50}), we independently verify the exact rational cutoff-to-constant conversion $U > t_1 / (2\pi)$ and the improvement over the base cutoff $t_c / (2\pi)$.
+
+\begin{proposition}[Rigorous Rational Cutoff Enclosure]
+Let $t_c = 1906884279970892581 / 10^{18}$, $t_1 = 4767174289474163 / (2.5 \times 10^{15})$, and $U = 2370997977345021857 / 7812500000000000000$ as stored in \nolinkurl{control-2e-08.json}. Then in $50$-digit Arb ball arithmetic:
+{\small
+\begin{align*}
+  \frac{t_1}{2\pi} &\in [0.30348774110016279769509083642927665114636611305092 \pm 3.02 \times 10^{-51}], \\
+  U &\in [0.30348774110016279769600000000000000000000000000000 \pm 1.34 \times 10^{-51}], \\
+  \frac{t_c}{2\pi} &\in [0.30349005906159722156850920847991683417495928813759 \pm 1.50 \times 10^{-51}],
+\end{align*}
+}
+and therefore:
+\begin{enumerate}
+  \item $t_1/(2\pi) < U$ with certified positive margin
+  \[
+    U - \frac{t_1}{2\pi} \in [9.0916357072334885363388694908 \times 10^{-22} \pm 3.03 \times 10^{-51}] > 0;
+  \]
+  \item $U < t_c/(2\pi)$ with certified strict reduction
+  \[
+    \frac{t_c}{2\pi} - U \in [2.3179614344238725092084799168 \times 10^{-6} \pm 2.55 \times 10^{-51}] > 0;
+  \]
+  \item the corresponding 1D radius satisfies
+  \[
+    \sqrt{U} \in [0.55089721464186293133442128587238052851225009789127 \pm 4.63 \times 10^{-51}].
+  \]
+\end{enumerate}
+\end{proposition}
+
+\begin{remark}
+In \nolinkurl{README.md}, the exact rational $U = 0.303487741100162797696$ is displayed rounded upward at the $18$th decimal place as \texttt{0.303487741100162800}; both values rigorously upper-bound $t_1/(2\pi)$.
+\end{remark}
+
+\section{Offline Replay Harness Contract (\texttt{replay\_candidate.py})}
+
+The wrapper script \nolinkurl{replay_candidate.py} ($34$ lines, $1{,}319$ bytes) is designed to replay a dyadic perturbation JSON against a pinned offline checkout of the upstream standalone Arb auditor (\texttt{PIN / '24-sign-uncertainty-c93' / 'audit' / 'audit\_verify.py'}). Before invoking \texttt{verify(str(args.candidate), workers=1, bckpath=...)}, the script prints the SHA-256 digest of the candidate file and enforces four exact-arithmetic assertions:
+\begin{lstlisting}
+assert all(cert[k] == baseline[k]
+    for k in ('base_witness', 'base_witness_sha256', 'base_cutoff_tc', 'zone_end_T0'))
+assert len(cert['g_modes']) == len(baseline['g_modes']) == 64
+assert all((q := Fr(v).denominator).bit_count() == 1 and q <= 2**60
+    for v in cert['g_modes'])
+assert Fr(cert['claimed_U']) < Fr(baseline['claimed_U'])
+\end{lstlisting}
+Note that \texttt{int.bit\_count()} requires Python~$\ge 3.10$. The two-zone interval split (\texttt{zone\_split = 73/10}, \texttt{zone\_end\_T0 = 440}) partitions the finite Arb verification domain $[0, 440]$ into an inner high-sensitivity zone $[0, 7.3]$ and an outer zone $[7.3, 440]$, with the asymptotic tail $[440, \infty)$ inherited from the pinned degree-$16384$ base witness.
+
+\section{Artifact Integrity and SHA-256 Audit}
+
+Table~\ref{tab:sha256} lists the exact $64$-hex SHA-256 digests and sizes of every file in \nolinkurl{2027-10-teorth-93a-fourier-uncertainty/}, together with the pinned SHA-256 of the external base witness referenced inside \nolinkurl{control-2e-08.json}.
+
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Full $64$-hex SHA-256 checksums for all artifacts in \texttt{2027-10-teorth-93a-fourier-uncertainty/}.}
+\label{tab:sha256}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+File & Lines & Bytes & SHA-256 Digest \\
+\midrule
+\texttt{control-2e-08.json} & $75$ & $3{,}099$ & \texttt{e671c6cd2502f50d8ae0a591f6b6f00066219dc23067cf4f16118ddf26c96aca} \\
+\texttt{replay\_candidate.py} & $34$ & $1{,}319$ & \texttt{2914b3c892795b55571452db2b34708125732f9678bc407e78b54e72832c1c53} \\
+\texttt{README.md} & $4$ & $493$ & \texttt{98ab295766f0c3224e1150799186f027205715e949c31b7b3e59f1b491e75fa6} \\
+\midrule
+\texttt{BCK-degree-16384.json}* & --- & ext. & \texttt{ae71adf610b66f2742021b8abcb7fb0156d79936db44b727eee18fe4891213a8} \\
+\bottomrule
+\end{tabular}
+\begin{flushleft}
+\scriptsize *External upstream base witness referenced by SHA-256 inside \nolinkurl{control-2e-08.json}; not bundled in this lightweight directory.
+\end{flushleft}
+\end{table}
+
+\section{Limits and Scope}
+
+We explicitly bound what is verified inside this archive and what requires external dependencies:
+\begin{itemize}
+  \item \textbf{External upstream replay dependencies:} Executing \nolinkurl{python3 replay_candidate.py control-2e-08.json} directly inside this standalone directory fails with \nolinkurl{ModuleNotFoundError: No module named 'verify_omitted'}, because \nolinkurl{verify_omitted.PIN} (which locates the upstream \nolinkurl{24-sign-uncertainty-c93/audit/audit_verify.py}, \nolinkurl{BCK-degree-16384.json}, and \nolinkurl{candidate_extended64_0.005.json}) is not bundled in this lightweight repository. Independent end-to-end Arb replay of the sign inequality on $[0, 440]$ requires supplying that pinned upstream checkout (matching SHA-256 \nolinkurl{ae71adf6...891213a8} for \nolinkurl{BCK-degree-16384.json}) under Python~$\ge 3.10$.
+  \item \textbf{Absence of local Lean~4 module:} Unlike other directories in this repository, \nolinkurl{2027-10-teorth-93a-fourier-uncertainty/} contains no \texttt{.lean} file (so there is no local \texttt{\#print axioms} footprint to report). The asymptotic tail bound on $[440, \infty)$ is inherited from the upstream degree-$16384$ witness; local verification for this manuscript covers exact JSON/dyadic structural invariants, SHA-256 digests, and the $50$-digit Arb check of Proposition~1.
+  \item \textbf{Unbundled follow-up bound in \texttt{README.md}:} The repository \nolinkurl{README.md} also mentions a tighter dual-verifier bound (\nolinkurl{0.303487707172898396244}, Arb replay \nolinkurl{0.303487734963556507262}). Because no JSON certificate for that follow-up candidate is archived in this directory, only \nolinkurl{control-2e-08.json} ($U = 2370997977345021857 / 7812500000000000000$) is audited here.
+\end{itemize}
+
+\section*{Acknowledgments and AI-Use Disclosure}
+
+This certificate builds on the Bourgain--Clozel--Kahane positive sign uncertainty framework~\cite{bck2010}, the Cohn--Gon\c{c}alves linear-programming formulation~\cite{cohngoncalves2019}, and Fredrik Johansson's Arb ball-arithmetic library~\cite{johansson2017arb}. AI-assisted tooling was used to assist with perturbation search, script packaging, and LaTeX preparation. All exact rational values, dyadic denominator checks, SHA-256 digests, and $50$-digit Arb ball enclosures in Proposition~1 were computed directly from the archived files using Python's \texttt{fractions.Fraction} and \texttt{python-flint~0.6.0}.
+
+\begin{thebibliography}{9}
+
+\bibitem{bck2010}
+J.~Bourgain, L.~Clozel, and J.-P.~Kahane,
+\emph{Principe d'Heisenberg et fonctions positives},
+Annales de l'Institut Fourier \textbf{60} (2010), no.~4, 1215--1232.
+
+\bibitem{cohngoncalves2019}
+H.~Cohn and F.~Gon\c{c}alves,
+\emph{An optimal uncertainty principle in twelve dimensions via modular forms},
+Inventiones Mathematicae \textbf{217} (2019), no.~3, 799--831.
+
+\bibitem{johansson2017arb}
+F.~Johansson,
+\emph{Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic},
+IEEE Transactions on Computers \textbf{66} (2017), no.~8, 1281--1292.
+
+\end{thebibliography}
+
+\end{document}

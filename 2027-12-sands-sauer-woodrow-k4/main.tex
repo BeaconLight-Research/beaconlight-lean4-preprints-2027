@@ -1,0 +1,233 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={A Kernel-Verified 7-Vertex 4-Color Disproof of the Rainbow-Directed-C3-Free Sands-Sauer-Woodrow Conjecture and SAT Survey for k=3},
+  pdfauthor={Drew Garman}
+}
+
+\lstset{
+  basicstyle=\normalfont\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!20},
+  backgroundcolor=\color{black!3},
+  columns=fullflexible,
+  keepspaces=true,
+  mathescape=true
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{A Kernel-Verified 7-Vertex 4-Color Disproof of the\\
+Rainbow-Directed-$C_3$-Free Sands--Sauer--Woodrow Conjecture\\
+and SAT Survey of the 3-Color Case}}
+
+\author{Drew Garman\\
+\small BeaconLight Research\\
+\small \texttt{drew@beaconlightresearch.org}}
+
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a standalone, kernel-verified Lean~4.36.0 disproof of the $4$-color rainbow-directed-$C_3$-free tournament variant of the Sands--Sauer--Woodrow conjecture. Using a Boolean satisfiability encoding in \texttt{PySAT} (\texttt{cadical195}, bundling \texttt{CaDiCaL~1.9.5}; $819$ variables, $5{,}539$ clauses, $0.145\text{ s}$), we obtain an explicit $4$-colored tournament on $7$ vertices ($21$ directed arcs) that contains no rainbow directed $3$-cycle and yet admits neither a monochromatic-reachability root (out-reachability) nor a monochromatic-reachability sink (in-reachability): for every vertex $v \in \mathrm{Fin}\,7$, there exist vertices $w, u \in \mathrm{Fin}\,7$ such that no monochromatic directed path goes from $v$ to $w$ and none goes from $u$ to $v$. Consistent with Shen's theorem~\cite{shen1988} forbidding counterexamples without \emph{any} rainbow triangle, the witness contains $13$ transitive rainbow triangles. The formalization (\nolinkurl{SswFourColorWitness.lean}, $145$ lines, zero Mathlib imports) checks all five properties inside the Lean~4 kernel with \texttt{0~sorry}, \texttt{0~admit}, \texttt{0~}\nolinkurl{native_decide}, and only the standard core axioms \texttt{[propext,} \texttt{Quot.sound]}. Downstream bridging to the Mathlib-based statement in \nolinkurl{FormalConjectures} is noted as a separate integration step. As a companion SAT survey, the same encoding establishes exact minimality for $k=4$ ($n=5$ \texttt{UNSAT}, $n=6$ \texttt{SAT}, so $n=6$ is the minimum order for general $4$-color counterexamples lacking a monochromatic root) and certifies \texttt{UNSAT} for $k=3$ across all $19$ odd circulant orders $n \in \{5, 7, \dots, 41\}$ and all general tournaments on $n \in \{5, 6, 7\}$ vertices.
+\end{abstract}
+
+\section{Introduction}
+
+In 1982, Sands, Sauer, and Woodrow~\cite{sands1982} proved that every $2$-edge-colored finite tournament contains a monochromatic sink (equivalently, by reversing all arcs, a monochromatic root $v$ from which every other vertex is reachable by a monochromatic directed path), and asked whether a bounded dominating set exists for $3$-colored tournaments and whether a single monochromatic root/sink exists in every $3$-edge-colored tournament avoiding rainbow directed triangles (directed $3$-cycles whose three arcs receive pairwise distinct colors). While Bousquet, Lochet, and Thomass\'e~\cite{bousquet2019} resolved the bounded-domination Erd\H{o}s--Sands--Sauer--Woodrow conjecture for arbitrary $k$ colors, the $k=3$ single-root rainbow-directed-$C_3$-free question remains open~\cite{sands1982,formalconjectures2025}.
+
+A crucial structural distinction was established by Minggang Shen~\cite{shen1988}: if an $m$-edge-colored tournament contains \emph{no rainbow triangle of any kind}---neither a rainbow directed $3$-cycle nor a rainbow transitive triangle---then it always possesses a monochromatic sink (and by reversal a monochromatic root) for every $m \ge 1$. Consequently, any counterexample for $k \ge 4$ colors that forbids only rainbow \emph{directed} $3$-cycles \emph{must} contain transitive rainbow triangles. Our $7$-vertex $4$-colored witness contains $0$ rainbow directed $3$-cycles and $13$ transitive rainbow triangles, illustrating the sharpness of Shen's hypothesis.
+
+In this note we provide:
+\begin{enumerate}
+  \item A standalone, minimal-dependency, kernel-verified Lean~4.36.0 disproof of the $4$-color rainbow-directed-$C_3$-free tournament conjecture via an explicit $7$-vertex witness (\nolinkurl{SswFourColorWitness.lean}, $145$ lines, core Lean~4 only), proving explicitly that \emph{both} out-reachability (monochromatic root) and in-reachability (monochromatic sink) fail.
+  \item A reproducible \texttt{PySAT}/\texttt{CaDiCaL~1.9.5}~\cite{ignatiev2018pysat,biere2024cadical} survey validating the encoding on $k=2$ ($n \in \{5,6,7\}$, \texttt{UNSAT}), determining the exact minimum order for $k=4$ ($n=5$ \texttt{UNSAT}, $n=6$ \texttt{SAT}), ruling out small $k=4$ circulant witnesses ($n \in \{7,9\}$, \texttt{UNSAT}), and certifying \texttt{UNSAT} for $k=3$ across all $19$ odd circulant orders $n \in \{5,7,\dots,41\}$ and all general tournaments of order $n \in \{5,6,7\}$.
+\end{enumerate}
+
+The finalized Lean~4 proof and companion manuscript are archived at:
+\begin{center}
+\footnotesize\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-12-sands-sauer-woodrow-k4}
+\end{center}
+
+\section{Explicit 7-Vertex 4-Color Witness}
+
+Let $V = \mathrm{Fin}\,7 = \{0,1,2,3,4,5,6\}$ and $C = \mathrm{Fin}\,4 = \{0,1,2,3\}$. We define a partial arc-coloring map $\mathrm{arcColor} : V \times V \to \mathrm{Option}\,C$ by the $21$ directed arcs listed in Table~\ref{tab:witness} (with $\mathrm{arcColor}(u,v) = \mathrm{none}$ for all other pairs).
+
+\begin{table}[htbp]
+\centering
+\caption{Complete 21-arc witness in \texttt{SswFourColorWitness.arcColor} on $\mathrm{Fin}\,7$ with colors in $\mathrm{Fin}\,4$. The tournament has $0$ rainbow directed $3$-cycles and $13$ transitive rainbow triangles (unavoidable by Shen~\cite{shen1988}).}
+\label{tab:witness}
+\begin{tabular}{@{}ccc@{\qquad}ccc@{\qquad}ccc@{}}
+\toprule
+$u \to v$ & Color & & $u \to v$ & Color & & $u \to v$ & Color & \\
+\midrule
+$0 \to 2$ & $0$ & & $2 \to 6$ & $3$ & & $4 \to 6$ & $2$ & \\
+$0 \to 3$ & $2$ & & $3 \to 2$ & $1$ & & $5 \to 0$ & $1$ & \\
+$1 \to 0$ & $0$ & & $3 \to 4$ & $3$ & & $5 \to 1$ & $3$ & \\
+$1 \to 3$ & $1$ & & $3 \to 6$ & $2$ & & $5 \to 3$ & $1$ & \\
+$2 \to 1$ & $3$ & & $4 \to 0$ & $2$ & & $5 \to 6$ & $2$ & \\
+$2 \to 4$ & $0$ & & $4 \to 1$ & $3$ & & $6 \to 0$ & $3$ & \\
+$2 \to 5$ & $0$ & & $4 \to 5$ & $3$ & & $6 \to 1$ & $1$ & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For each color $c \in C$, monochromatic directed reachability $\mathrm{MonoReach}(c, u, v)$ is defined inductively as the reflexive-transitive closure of $\mathrm{hasArc}(u, v, c) \iff \mathrm{arcColor}(u,v) = \mathrm{some}\,c$:
+\[
+  \frac{}{\mathrm{MonoReach}(c, v, v)} \qquad\text{and}\qquad
+  \frac{\mathrm{hasArc}(u, m, c) \quad \mathrm{MonoReach}(c, m, v)}{\mathrm{MonoReach}(c, u, v)}.
+\]
+
+\section{Exact Lean 4.36.0 Theorem Statements}
+
+To bridge the inductive predicate $\mathrm{MonoReach}$ to kernel-checkable finite computation without \texttt{native\_decide}, \texttt{SswFourColorWitness.lean} defines a 6-step Boolean transitive closure $\mathrm{reachBool} : C \to V \to V \to \mathrm{Bool}$ (6 steps suffice for any simple path on $7$ vertices) and proves soundness by structural induction on $\mathrm{MonoReach}$:
+\begin{lstlisting}
+theorem monoReach_implies_reachBool {c : Color} {u v : V}
+    (h : MonoReach c u v) : reachBool c u v = true
+\end{lstlisting}
+Using the same soundness lemma in both argument orders yields both \texttt{no\_monochromatic\_root} (out-reachability failure) and \texttt{no\_monochromatic\_sink} (in-reachability failure). All five component properties are proved by kernel reduction (\texttt{decide}) and combined into the master theorem:
+
+\begin{theorem}[Master theorem: \texttt{ssw\_four\_color\_counterexample}]
+With \texttt{V := Fin 7}, \texttt{Color := Fin 4}, and \texttt{arcColor} given by Table~\ref{tab:witness}, the following conjunction holds:
+\begin{lstlisting}
+theorem ssw_four_color_counterexample :
+    ($\forall$ u : V, arcColor u u = none) $\wedge$
+    ($\forall$ u v : V, u $\neq$ v $\to$
+      ((arcColor u v).isSome $\wedge$ (arcColor v u).isNone) $\vee$
+      ((arcColor u v).isNone $\wedge$ (arcColor v u).isSome)) $\wedge$
+    ($\forall$ x y z : V, $\forall$ c1 c2 c3 : Color,
+      hasArc x y c1 $\to$ hasArc y z c2 $\to$ hasArc z x c3 $\to$
+      c1 = c2 $\vee$ c2 = c3 $\vee$ c1 = c3) $\wedge$
+    ($\forall$ v : V, $\exists$ w : V, $\forall$ c : Color, $\neg$ MonoReach c v w) $\wedge$
+    ($\forall$ v : V, $\exists$ u : V, $\forall$ c : Color, $\neg$ MonoReach c u v)
+\end{lstlisting}
+\end{theorem}
+
+The five conjuncts correspond verbatim to the declarations \texttt{no\_self\_loops}, \texttt{is\_tournament}, \texttt{no\_rainbow\_directed\_\allowbreak triangle}, \texttt{no\_monochromatic\_\allowbreak root}, and \texttt{no\_monochromatic\_\allowbreak sink} in \texttt{SswFourColorWitness.lean}.
+
+\section{Verification, SHA-256 Digest, and Axiom Audit}
+
+The formalization was checked with Lean~4.36.0 (\nolinkurl{arm64-apple-darwin24.6.0}, commit \nolinkurl{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}) using zero external dependencies.
+
+\paragraph{Artifact Integrity.}
+The exact 64-hex SHA-256 digest of \texttt{SswFourColorWitness.lean} ($5{,}462$ bytes, $145$ lines) is:
+\begin{center}
+\small\texttt{4c20046a8910a449e28441d3971c8407516a4e84c5e7534d2d9b1274e2c1f24e}
+\end{center}
+
+\paragraph{Reproducible Verification Commands.}
+\begin{lstlisting}
+# 1. Verify SHA-256 digest
+shasum -a 256 SswFourColorWitness.lean
+
+# 2. Audit for forbidden proof-bypass tokens (expect zero code hits)
+grep -En '\b(sorry|admit|axiom|native_decide)\b' SswFourColorWitness.lean
+
+# 3. Kernel-verify theorem and print axiom dependencies (Lean 4.36.0)
+lean SswFourColorWitness.lean
+\end{lstlisting}
+
+\paragraph{Exact \texttt{\#print axioms} Output.}
+Executing \texttt{lean SswFourColorWitness.lean} exits with status \texttt{0} and outputs:
+\begin{lstlisting}
+'SswFourColorWitness.ssw_four_color_counterexample' depends on axioms: [propext, Quot.sound]
+\end{lstlisting}
+No \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom axioms appear anywhere in the file.
+
+\section{Companion SAT Survey for $k = 2, 3, 4$}
+
+The witness in Table~\ref{tab:witness} was discovered using a propositional encoding in \texttt{PySAT}~\cite{ignatiev2018pysat} with the \texttt{cadical195} solver backend (bundling \texttt{CaDiCaL~1.9.5}~\cite{biere2024cadical}). For a tournament on $n$ vertices with $k$ colors, Boolean variables encode arc orientations, arc colors, and bounded-depth monochromatic reachability matrices, with clauses forbidding rainbow directed $3$-cycles and asserting that every vertex fails to reach at least one target in every color.
+
+Table~\ref{tab:sat} summarizes the soundness controls, the exact minimality check for $k=4$ ($n=5$ \texttt{UNSAT}, $n=6$ \texttt{SAT}, establishing $n=6$ as the exact minimum order for a general $4$-color rainbow-directed-$C_3$-free tournament without a monochromatic root), and the companion search for the open $k=3$ case.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{SAT soundness controls, $k=4$ exact minimality check, and $k=3$ survey using \texttt{PySAT} (\texttt{cadical195} / \texttt{CaDiCaL~1.9.5}; $25\text{ s}$ per-instance budget on general $k=3$).}
+\label{tab:sat}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.1cm}lrrrl@{}}
+\toprule
+Experiment & Orders $n$ & $k$ & Max Vars & Max Clauses & Outcome (Timing) \\
+\midrule
+General soundness & $5, 6, 7$ & $2$ & $441$ & $1{,}904$ & All \texttt{UNSAT} ($0.218\text{ s}$ at $n=7$) \\
+General $k=4$ minimality & $5$ & $4$ & $310$ & $1{,}522$ & \texttt{UNSAT} ($0.019\text{ s}$) \\
+General $k=4$ minimality & $6$ & $4$ & $585$ & $3{,}359$ & \texttt{SAT}, verified ($0.011\text{ s}$) \\
+Circulant $k=4$ (no small circulant witness) & $7, 9$ & $4$ & $156$ & $1{,}215$ & All \texttt{UNSAT} ($0.004\text{ s}$ at $n=9$) \\
+General $k=4$ & $7, 8, 9$ & $4$ & $1{,}404$ & $12{,}368$ & All \texttt{SAT}, verified ($0.145\text{ s}$ at $n=7$) \\
+Circulant $k=3$ & odd $5..41$ ($19$) & $3$ & $960$ & $32{,}243$ & All \texttt{UNSAT} ($0.030\text{ s}$ at $n=41$) \\
+General $k=3$ & $5, 6, 7$ & $3$ & $630$ & $3{,}291$ & All \texttt{UNSAT} ($23.28\text{ s}$ at $n=7$) \\
+General $k=3$ & $8, 9, 10, 11, 12$ & $3$ & $2{,}376$ & $21{,}937$ & \texttt{TIMEOUT} at $25\text{ s}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Limits and Scope}
+
+We explicitly bound what is established and what remains open:
+\begin{itemize}
+  \item \textbf{Standalone core-Lean disproof ($k=4$ only):} Theorem~1 is a standalone Lean~4.36.0 disproof of the $4$-color rainbow-directed-$C_3$-free tournament conjecture over \texttt{Fin 7} and \texttt{Fin 4} (refuting both out-reachability and in-reachability). It does \emph{not} resolve the original $3$-color Sands--Sauer--Woodrow conjecture~\cite{sands1982}, nor does \texttt{SswFourColorWitness.lean} import Mathlib or prove a type-level bridge to the \texttt{FormalConjectures}~\cite{formalconjectures2025} declaration \texttt{sands\_sauer\_woodrow.\allowbreak variants.\allowbreak four\_colours}; adapting this self-contained witness to the Mathlib/FormalConjectures API is a clean downstream integration task.
+  \item \textbf{Minimality:} Our SAT minimality check shows $n=5$ is \texttt{UNSAT} and $n=6$ is \texttt{SAT} for general $k=4$ tournaments lacking a monochromatic root; thus $n=6$ is the exact minimum order, while our Lean-verified $7$-vertex witness is a small explicit counterexample that simultaneously refutes both root and sink existence.
+  \item \textbf{Trust boundary for $k=3$ and SAT minimality:} While the $k=4$, $n=7$ witness is unconditionally kernel-verified in Lean~4.36.0, the \texttt{UNSAT} results in Table~\ref{tab:sat} rest on \texttt{CaDiCaL~1.9.5} and have not yet been exported to LRAT/Lean unsatisfiability certificates.
+  \item \textbf{Open frontier:} General $3$-colored rainbow-directed-$C_3$-free tournaments of order $n \ge 8$ remain open to both SAT symmetry-breaking (e.g., canonical score-sequence and color-permutation breaking) and structural proof.
+\end{itemize}
+
+\section*{AI-Use Disclosure}
+
+AI-assisted tooling was used to draft the \texttt{PySAT} encoding, structure the Lean~4.36.0 proof script, and assist with LaTeX preparation. All formal claims in Theorem~1 are mechanically verified by the Lean~4.36.0 kernel without \texttt{sorry}, \texttt{admit}, or \texttt{native\_decide}, and all computational metrics in Table~\ref{tab:sat} are reproduced directly from the recorded solver logs.
+
+\begin{thebibliography}{9}
+
+\bibitem{sands1982}
+B.~Sands, N.~Sauer, and R.~Woodrow,
+\emph{On monochromatic paths in edge-coloured digraphs},
+Journal of Combinatorial Theory, Series~B \textbf{33} (1982), no.~3, 271--275.
+
+\bibitem{shen1988}
+M.~Shen,
+\emph{On monochromatic paths in $m$-coloured tournaments},
+Journal of Combinatorial Theory, Series~B \textbf{45} (1988), no.~1, 108--111.
+
+\bibitem{bousquet2019}
+N.~Bousquet, W.~Lochet, and S.~Thomass\'e,
+\emph{A proof of the Erd\H{o}s--Sands--Sauer--Woodrow conjecture},
+Journal of Combinatorial Theory, Series~B \textbf{137} (2019), 316--319.
+
+\bibitem{ignatiev2018pysat}
+A.~Ignatiev, A.~Morgado, and J.~Marques-Silva,
+\emph{PySAT: A Python Toolkit for Prototyping with SAT Oracles},
+in \emph{Theory and Applications of Satisfiability Testing (SAT 2018)},
+LNCS~10929, Springer, 2018, pp.~428--437.
+
+\bibitem{biere2024cadical}
+A.~Biere, T.~Faller, K.~Fazekas, M.~Fleury, N.~Froleyks, and F.~Pollitt,
+\emph{CaDiCaL 2.0},
+in \emph{Computer Aided Verification (CAV 2024)}, LNCS~14681, Springer, 2024, pp.~133--152.
+
+\bibitem{formalconjectures2025}
+Google DeepMind Formal Conjectures Contributors,
+\emph{Formal Conjectures: A Lean~4 Benchmark of Open Mathematical Problems},
+GitHub repository \url{https://github.com/google-deepmind/formal-conjectures}, 2025--2026.
+
+\end{thebibliography}
+
+\end{document}

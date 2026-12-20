@@ -88,6 +88,11 @@ Every finite simple directed graph $G$ on $n \ge 1$ vertices with minimum out-de
 contains a directed cycle of length at most $7$.
 \end{theorem}
 
+\begin{remark}[Limits and Scope: $N = 6$ Host Equivalence and Monotonicity]
+\label{rem:scope}
+Because $\vecC_7$ has $7 > 6$ vertices, no $6$-vertex oriented graph can contain $\vecC_7$; hence the $6$-vertex host family is identical for $k = 6$ and $k = 7$: $\cM_6(k = 7) = \cM_6(k = 6)$ ($5{,}984$ hosts). Consequently, the $N = 6$ certificate at $\alpha = 19609/100000 = 0.19609$ in fact certifies the stronger directed-girth condition $\operatorname{girth}(G) \le 6$ (thereby strengthening $c_6 \le 19609/100000$ as a corollary of the same finite-integer witness, and yielding $c_7 \le 19609/100000$ by monotonicity $c_7 \le c_6$). Genuinely exploiting $\vecC_7$-freeness to separate $k = 7$ from $k = 6$ requires flag-algebra order $N \ge 7$.
+\end{remark}
+
 Relative to the conjectured extremal constant $1/7 = 0.142857\dots$, Theorem~\ref{thm:main} reduces the remaining excess from $0.19856 - 1/7 \approx 0.05570$ (Ismailescu--Lee--Yang~\cite{ILY2020}) to $0.19609 - 1/7 \approx 0.05323$, closing $4.43\%$ of the remaining gap ($\Delta = -0.00247$). Table~\ref{tab:records} and Figure~\ref{fig:progress} compare Theorem~\ref{thm:main} against the prior bound for $k = 7$.
 
 \begin{table}[ht]
@@ -437,7 +442,7 @@ Artifact & SHA-256 Digest \\
 \midrule
 \sha{cert\_k7\_n6\_19609\_100000.json} & \sha{70430f7d9401cda1b886b3b73178e0a06dcce93be9a68c772f5f4d3361faa20b} \\
 \sha{verify\_zero\_float\_k7.py} & \sha{52d1facc90ace26654d4ea0f3a1753e8272cf0bf566efdc368f1dc807ecf1bb8} \\
-\sha{verify\_dual\_cpp\_k7.cpp} & \sha{f7b690a20664f4dfdc05c39444b289af92d371d5f5fe6246e2b361b596c5d88f} \\
+\sha{verify\_dual\_cpp\_k7.cpp} & \sha{08ed6f56a8678408d44e1e51085bbb4106bbc896b111c2a3dafdca6d4b4413dd} \\
 \sha{enumerate\_hosts.py} & \sha{158fb33b20af1e36592bd1e901a92a1b046ec79fa8bbaefd98727b186dbcf4c4} \\
 \sha{flag\_algebra\_ch.py} & \sha{1db630b897c729627f1fe18554da576c8885c767e15513b51f0461500a22d9fe} \\
 \sha{certify\_k7.py} & \sha{19b8850c5ffad49ba074d9aca86b8bd7013f376983cf8447ab56bcb8d7324142} \\
@@ -466,10 +471,13 @@ Two natural directions follow from Theorem~\ref{thm:main}. First, pushing substa
 
 \section*{Data and Code Availability}
 
-The exact-integer certificate (\code{cert\us k7\us n6\us 19609\us 100000.json}), standalone zero-float verifiers (\code{verify\us zero\us float\us k7.py} and \code{verify\us dual\us cpp\us k7.cpp}), and SDP builders (\code{enumerate\us hosts.py}, \code{flag\us algebra\us ch.py}, \code{certify\us k7.py}, \code{run\us n6\us csdp\us k7.py}) are archived under \code{2027-09-\allowbreak caccetta-\allowbreak haggkvist-\allowbreak k7/} in the public repository (commit \code{f2c4579ca23f26819b0a40da23ddbe83c0e952ff}), matching every SHA-256 digest in Table~\ref{tab:sha}:
+The exact-integer certificate (\code{cert\us k7\us n6\us 19609\us 100000.json}), standalone zero-float verifiers (\code{verify\us zero\us float\us k7.py} and \code{verify\us dual\us cpp\us k7.cpp}), and SDP builders (\code{enumerate\us hosts.py}, \code{flag\us algebra\us ch.py}, \code{certify\us k7.py}, \code{run\us n6\us csdp\us k7.py}) are archived under \code{2027-09-\allowbreak caccetta-\allowbreak haggkvist-\allowbreak k7/} in the public repository, matching every SHA-256 digest in Table~\ref{tab:sha}:
 \begin{center}
 \small\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}
 \end{center}
+
+\section*{Acknowledgments and AI-Use Disclosure}
+Human author Drew Garman directed the research strategy, mathematical formulation, exact verification audit, and public release. AI research and coding assistants aided with SDP formulation scripts, exact-arithmetic verifier engineering, and manuscript drafting. All mathematical claims and certificate slacks are independently verified by both standalone zero-float verifiers listed in Table~\ref{tab:sha}.
 
 {\small
 \begin{thebibliography}{10}\setlength{\itemsep}{2pt}
@@ -545,4 +553,5 @@ A.~Uyar,
 \item[$\bullet$] \textbf{v1.0 (December 2026):} Initial archival release proving the unconditional all-orders bound $\delta^+(G) \ge (19609/100000)n = 0.19609n$ for $k = 7$, with exact-integer certificate and dual Python/C++17+GMP zero-float verifiers pinned to commit \texttt{f2c4579ca23f26819b0a40da23ddbe83c0e952ff}.
 \end{itemize}
 }
+\par\noindent{\footnotesize\emph{Archive naming note:} The \texttt{2027-} prefix in companion repository paths is an archive series identifier rather than a publication date.}\par
 \end{document}

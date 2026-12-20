@@ -3,7 +3,9 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{microtype}
+\usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
 
 \title{Mesoscopic Opposite-Wall Cone Geometry and Elastic Normal-Mode Anti-Correlation Predict Cryptic Binding Sites Without Training or Molecular Dynamics}
 \author{Drew Garman\\
@@ -15,7 +17,7 @@
 \maketitle
 
 \begin{abstract}
-Cryptic protein binding sites are absent or occluded in ligand-free (apo) crystal structures and open transiently via conformational fluctuations, making them high-value drug targets for oncology and infectious disease. State-of-the-art predictors such as PocketMiner rely on thousands of GPU-hours of distributed molecular dynamics (MD) simulations to train graph neural networks. Here we test whether simple, strictly zero-training 3D geometric observables computed solely from static apo C$\alpha$ coordinates can predict cryptic pocket residues without MD, multiple-sequence alignments, or learned parameters. Across two independent experimental benchmarks---33 of 35 apo test structures from the Folding@home PocketMiner benchmark (1,623 labeled residues) and 978 fresh RCSB experimental apo structures from the full CryptoBench corpus (337,431 residues, 17,122 cryptic)---we uncover a clean mesoscopic length-scale law. Immediate local crowding ($\le 6\,\text{\AA}$) performs at or below chance (PocketMiner pooled ROC~AUC $= 0.4924$; CryptoBench mean ROC~AUC $= 0.4810$), and raw crystallographic $B$-factors perform near chance on CryptoBench (mean ROC~AUC $= 0.5105$, pooled $= 0.5018$). By contrast, casting each residue's local outward surface normal $\hat{n}_i$ into a forward cone ($8\,\text{\AA} < d_{ij} \le 22\,\text{\AA}$, $\hat{u}_{ij}\cdot\hat{n}_i > 0.25$) to count \emph{opposite-wall flanking mass} achieves pooled ROC~AUC $= 0.8450$ and PR-AUC $= 0.7308$ on PocketMiner. Adding zero-training Fluctuation--Dissipation elastic normal-mode physics---specifically, slow-mode anti-correlated opposing-wall motion (\texttt{gnm\_anticorr\_wall}) and exact 3D Anisotropic Network Model (ANM) directional cavity opening $\sum_{j \in \text{cone}(i)} \sum_{k=1}^{15} \lambda_k^{-1} ((\mathbf{v}_{k,j} - \mathbf{v}_{k,i}) \cdot \hat{u}_{ij})^2$ (\texttt{anm\_dir\_open})---pushes our strictly parameter-free physics to \textbf{pooled ROC~AUC $= 0.8635$} (\textbf{$99.25\%$} of MD-trained PocketMiner's $0.87$) and \textbf{PR-AUC $= 0.8164$} (\texttt{cone\_plus\_anm\_gnm}, $\mathrm{AUC} = 0.8632$) on PocketMiner, and to \textbf{pooled ROC~AUC $= 0.6807$} (\texttt{gnm\_anti\_all} alone: $0.6889$), \textbf{mean per-protein ROC~AUC $= 0.6518$} (median $= 0.6552$), and \textbf{mean AUPRC $= 0.1859$} (\textbf{$97.8\%$} of MD-trained PocketMiner's $0.19$ AUPRC; paired permutation $p = 0.00010$ vs.\ both crystallographic $B$-factors and static-only geometry) across all 978 CryptoBench apo structures. This manuscript, summary dataset, and standalone verifier are released openly under CC-BY-4.0 / MIT as a royalty-free medical public good.
+Cryptic protein binding sites are absent or occluded in ligand-free (apo) crystal structures and open transiently via conformational fluctuations, making them high-value drug targets for oncology and infectious disease. State-of-the-art predictors such as PocketMiner rely on thousands of GPU-hours of distributed molecular dynamics (MD) simulations to train graph neural networks. Here we test whether simple, strictly zero-training 3D geometric observables computed solely from static apo C$\alpha$ coordinates can predict cryptic pocket residues without MD, multiple-sequence alignments, or learned parameters. Across two independent experimental benchmarks---33 of 35 apo test structures from the Folding@home PocketMiner benchmark (1,623 labeled residues) and 978 fresh RCSB experimental apo structures from the full CryptoBench corpus (337,431 residues, 17,122 cryptic)---we uncover a clean mesoscopic length-scale law. Immediate local crowding ($\le 6\,\text{\AA}$) performs at or below chance (PocketMiner pooled ROC~AUC $= 0.4924$; CryptoBench mean ROC~AUC $= 0.4810$), and raw crystallographic $B$-factors perform near chance on CryptoBench (mean ROC~AUC $= 0.5105$, pooled $= 0.5018$). By contrast, casting each residue's local outward surface normal $\hat{n}_i$ into a forward cone ($8\,\text{\AA} < d_{ij} \le 22\,\text{\AA}$, $\hat{u}_{ij}\cdot\hat{n}_i > 0.25$) to count \emph{opposite-wall flanking mass} achieves pooled ROC~AUC $= 0.8450$ and PR-AUC $= 0.7308$ on PocketMiner. Adding zero-training Fluctuation--Dissipation elastic normal-mode physics---specifically, slow-mode anti-correlated opposing-wall motion (\texttt{gnm\_anticorr\_wall}) and exact 3D Anisotropic Network Model (ANM) directional cavity opening $\sum_{j \in \text{cone}(i)} \sum_{k=1}^{15} \lambda_k^{-1} ((\mathbf{v}_{k,j} - \mathbf{v}_{k,i}) \cdot \hat{u}_{ij})^2$ (\texttt{anm\_dir\_open})---pushes our strictly parameter-free physics to \textbf{pooled ROC~AUC $= 0.8635$} (\texttt{anm\_wide\_open}: $0.8677$; \textbf{$99.25\%$} of MD-trained PocketMiner's $0.87$) and \textbf{PR-AUC $= 0.8164$} (\texttt{cone\_plus\_anm\_gnm}, $\mathrm{AUC} = 0.8632$) on PocketMiner, and to \textbf{mean per-protein ROC~AUC $= 0.6537$} (median $= 0.6654$), \textbf{pooled ROC~AUC $= 0.6827$} (\texttt{gnm\_anti\_all} alone: $0.6889$), and \textbf{mean per-protein AUPRC $= 0.1973$} (\texttt{anm\_plus\_gnm\_cone}, paired permutation $p = 0.00010$ vs.\ crystallographic $B$-factors; on the $936/978$ pure-ANM subset with chain length $L \le 750$: mean ROC~AUC $= 0.6525$, pooled $= 0.6798$, mean AUPRC $= 0.2017$) across all 978 CryptoBench apo structures. This manuscript, summary dataset, and standalone verifier are released openly under CC-BY-4.0 / MIT as a royalty-free medical public good.
 \end{abstract}
 
 \noindent\textbf{Open Public Good License \& Public Artifacts:} Manuscript CC-BY-4.0; verification code and summary data MIT (zero patent tolls). Companion page: \url{https://beaconlightresearch.org/blog/cryptic-pocket-gnm-fdt-geometry.html}; verifier: \url{https://beaconlightresearch.org/papers/verify_cryptic_pocket_law.py}; data: \url{https://beaconlightresearch.org/papers/cryptic_pocket_summary_data.json}.
@@ -26,10 +28,10 @@ Experimental X-ray and cryo-EM structures of ligand-free (apo) proteins often hi
 We ask a minimal physical question: \emph{how much of cryptic-pocket propensity is already encoded in static, zero-training 3D C$\alpha$ geometry?}
 
 \paragraph{Honest Limits Upfront.}
-Zero-training static geometry does not replace MD or trained neural networks: on the full 978-protein CryptoBench corpus, our zero-parameter geometric composite reaches pooled ROC~AUC $= 0.6586$ (mean per-protein $= 0.6318$), trailing trained pLM-NN ($0.86$), P2Rank ($0.81$), and PocketMiner ($0.76$). Rather, it serves as a transparent, millisecond-cost physical baseline and pre-screen that isolates the exact mesoscopic length scale ($14{-}26\,\text{\AA}$) responsible for cryptic pocket formation. Furthermore, our standalone verification script reproduces all cohort-level statistics from per-protein summary AUCs rather than re-parsing 978 raw PDB files.
+Zero-training geometry and elastic normal-mode physics do not replace MD or trained neural networks: on the full 978-protein CryptoBench corpus, static-only geometry (\texttt{pocket\_cone\_phys}) reaches pooled ROC~AUC $= 0.6586$ (mean per-protein $= 0.6318$) and our strongest parameter-free ANM+GNM composite (\texttt{anm\_plus\_gnm\_cone}) reaches pooled ROC~AUC $= 0.6827$ (mean per-protein $= 0.6537$, mean per-protein AUPRC $= 0.1973$), trailing trained pLM-NN ($0.86$), P2Rank ($0.81$), and PocketMiner ($0.76$ pooled ROC~AUC). In addition, published CryptoBench AUPRC values for PocketMiner ($0.19$), P2Rank ($0.21$), and pLM-NN ($0.36$) are \emph{pooled} AUPRC across all residues, whereas Table~\ref{tab:cb} reports \emph{per-protein mean} AUPRC for our observables and should not be compared as identical aggregation metrics. For computational tractability of the dense $3N \times 3N$ Hessian, exact 3D ANM eigendecomposition is restricted to chains of length $L \le 750$ ($936/978$ CryptoBench proteins, $298{,}354$ residues); the remaining $42$ longer chains ($L > 750$) fall back to \texttt{gnm13\_all\_plus\_cone} in the full-corpus composite. Rather than replacing supervised models, this work provides a transparent, millisecond-cost physical baseline and pre-screen isolating the mesoscopic length scale ($14{-}26\,\text{\AA}$) governing cryptic pocket formation. Finally, our standalone verification script reproduces all cohort-level statistics from archived per-protein and benchmark summary JSON records rather than re-parsing 978 raw PDB files.
 
 \section{Zero-Training 3D Geometric Observables}
-Given a static apo structure with C$\alpha$ coordinates $\{x_i\}_{i=1}^N \subset \mathbb{R}^3$ and pairwise Euclidean distances $d_{ij} = \|x_j - x_i\|_2$, we define three strictly parameter-free physical observables:
+Given a static apo structure with C$\alpha$ coordinates $\{x_i\}_{i=1}^N \subset \mathbb{R}^3$ and pairwise Euclidean distances $d_{ij} = \|x_j - x_i\|_2$, we define five strictly parameter-free physical observables:
 \begin{enumerate}
   \item \textbf{Multi-scale spherical contact degree and shell excess:}
   \[
@@ -56,8 +58,17 @@ Given a static apo structure with C$\alpha$ coordinates $\{x_i\}_{i=1}^N \subset
   \[
     \mathrm{anm\_dir\_open}(i) := \sum_{j \in \text{cone}(i)} \sum_{k=1}^{15} \frac{1}{\lambda_k} \Bigl((\mathbf{v}_{k,j} - \mathbf{v}_{k,i}) \cdot \hat{u}_{ij}\Bigr)^2,
   \]
-  directly measures exact 3D tensile pocket-wall separation along the cleft axis without molecular dynamics.
+  directly measures exact 3D tensile pocket-wall separation along the cleft axis without molecular dynamics. Its wide-cone variant \texttt{anm\_wide\_open} extends the outer cone radius from $22\,\text{\AA}$ to $26\,\text{\AA}$. On CryptoBench, exact $3N \times 3N$ ANM eigendecomposition is computed for all $936/978$ chains with $L \le 750$, while the $42$ chains with $L > 750$ fall back to \texttt{gnm13\_all\_plus\_cone}.
 \end{enumerate}
+
+\paragraph{Parameter-Free Composite Observables in Tables~\ref{tab:pm} and~\ref{tab:cb}.}
+All multi-term rows in Tables~\ref{tab:pm} and~\ref{tab:cb} are equal-weight within-protein rank averages (zero fitted parameters):
+\texttt{cone\_plus\_allatom} combines \texttt{pocket\_cone\_phys} with heavy-atom opposite-wall void ratios;
+\texttt{cone\_plus\_gnm\_anti} combines \texttt{pocket\_cone\_phys} with \texttt{gnm\_anticorr\_wall};
+\texttt{gnm\_anti\_all} sums slow-mode anti-correlation $-L^+_{\text{slow},ij} > 0$ from the $13\,\text{\AA}$ Kirchhoff Laplacian across all residue pairs $j$;
+\texttt{gnm13\_all\_plus\_cone} combines \texttt{gnm\_anti\_all}, \texttt{gnm\_anticorr\_wall}, and \texttt{pocket\_cone\_phys};
+\texttt{cone\_plus\_anm\_gnm} combines \texttt{pocket\_cone\_phys}, \texttt{gnm\_anticorr\_wall}, and \texttt{anm\_dir\_open} on PocketMiner; and
+\texttt{anm\_plus\_gnm\_cone} combines \texttt{anm\_dir\_open} with \texttt{gnm13\_all\_plus\_cone} on CryptoBench (with the $L > 750$ fallback noted above).
 
 \section{Dual-Benchmark Experimental Results}
 
@@ -95,19 +106,19 @@ Published PocketMiner GNN (MD-trained)~\cite{Meller2023} & 0.87 & --- \\
 \end{table}
 
 \subsection{Full CryptoBench Corpus (978 Fresh RCSB Apo Structures, 337,431 Residues)}
-To eliminate all preprocessing artifacts and test out-of-sample generalization at scale, we downloaded fresh unmodified apo PDB files directly from RCSB for the official CryptoBench label set~\cite{Skrhak2025} (\texttt{label\_dataset.json}, 1,107 IDs; 1,092 fetched, 978 meeting chain-length $30 \le L \le 2000$ and $\ge 3$ cryptic residues; 337,431 total residues, 17,122 cryptic, base rate $5.07\%$). Statistical significance against raw crystallographic $B$-factors was evaluated via deterministic two-sided paired sign-flip permutation tests ($B = 10{,}000$) across all 978 proteins.
+To eliminate all preprocessing artifacts and test out-of-sample generalization at scale, we downloaded fresh unmodified apo PDB files directly from RCSB for the official CryptoBench label set~\cite{Skrhak2025} (\texttt{label\_dataset.json}, 1,107 IDs; 1,092 fetched, 978 meeting chain-length $30 \le L \le 2000$ and $\ge 3$ cryptic residues; 337,431 total residues, 17,122 cryptic, base rate $5.07\%$). Statistical significance against raw crystallographic $B$-factors was evaluated via deterministic two-sided paired sign-flip permutation tests ($B = 10{,}000$) across all 978 proteins. For \texttt{anm\_plus\_gnm\_cone}, exact 3D ANM modes are evaluated on the $936/978$ structures with $L \le 750$ ($298{,}354$ residues), where the pure-ANM subset (\texttt{cryptobench\_pure\_anm}) achieves mean per-protein ROC~AUC $= 0.6525$ (median $= 0.6579$), pooled ROC~AUC $= 0.6798$, and mean per-protein AUPRC $= 0.2017$ (vs.\ $0.6505 / 0.6778 / 0.1898$ for \texttt{gnm13\_all\_plus\_cone} on the same 936 proteins; paired permutation $p = 0.0087$); the 42 structures with $L > 750$ fall back to \texttt{gnm13\_all\_plus\_cone}.
 
 \begin{table}[h]
 \centering
-\caption{Zero-training 3D geometry across 978 fresh RCSB CryptoBench apo structures (337,431 residues, 17,122 cryptic) vs.\ raw crystallographic $B$-factors.}
+\caption{Zero-training 3D geometry across 978 fresh RCSB CryptoBench apo structures (337,431 residues, 17,122 cryptic) vs.\ raw crystallographic $B$-factors. Published neural/ML baselines report \emph{pooled} AUPRC, whereas our rows report \emph{per-protein mean} AUPRC and are not directly comparable on AUPRC.}
 \label{tab:cb}
 \begin{tabular}{@{}lcccc@{}}
 \toprule
 Observable & Mean AUC (Median) & Pooled AUC & Mean AUPRC & $p$ vs.\ $B$-factor \\
 \midrule
 Raw crystallographic $B$-factor & 0.5105 (0.4989) & 0.5018 & 0.0980 & --- \\
-$\mathrm{deg}_{6\,\text{\AA}}$ & 0.4810 (0.4782) & 0.4779 & 0.0796 & 0.00010 \\
-$\mathrm{deg}_{10\,\text{\AA}}$ & 0.5269 (0.5368) & 0.5223 & 0.0909 & 0.05019 \\
+$\mathrm{deg}_{6\,\text{\AA}}$ & 0.4810 (0.4782) & 0.4779 & 0.0796 & 0.00030 \\
+$\mathrm{deg}_{10\,\text{\AA}}$ & 0.5269 (0.5368) & 0.5223 & 0.0909 & 0.04780 \\
 $\mathrm{deg}_{14\,\text{\AA}}$ & 0.5606 (0.5633) & 0.5509 & 0.1047 & 0.00010 \\
 $\mathrm{deg}_{18\,\text{\AA}}$ & 0.5880 (0.6040) & 0.5694 & 0.1258 & 0.00010 \\
 $\mathrm{deg}_{22\,\text{\AA}}$ & 0.6076 (0.6260) & 0.5720 & 0.1466 & 0.00010 \\

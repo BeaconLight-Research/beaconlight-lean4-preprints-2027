@@ -1010,7 +1010,7 @@ verifier/hard_certificate_v2.py:
 verifier/verify_487_20000_and_dense_76.py:
   0afca6e96d6da486b6fde0e8d5be0b390abdb0bbf2fb5e776787a697018f2c18
 verifier/verify_round9_universal_487_20000_from_disk.py:
-  d3fa68a2bed535c3a466c75ed5e0d9cc27d63da13e2965e6c08ee4186ce22d8a
+  1c48008a396a68020004b8a302eb2fb2958beb7b623ddec571144b3a19512af9
 verifier/round9_universal_487_20000_exact_certs.pkl.gz:
   da3bba3d5c7fc222250157f0c263e8b6b611c77384eeb2aaa39a50115b51ee48
 verifier/verify_241_10000_boundary_and_manifest.py:
@@ -1018,7 +1018,7 @@ verifier/verify_241_10000_boundary_and_manifest.py:
 verifier/r11_eriksson_fusion/ATTRIBUTION.md:
   8d612b1c38262e563032bd3ba5c0e193c482481d410b628ddaf8096c59ff245b
 verifier/r11_eriksson_fusion/SHA256SUMS_64_482.txt:
-  3c43c6f5f10e67f30d604e636e177355b72a7fabd5ec76b1dd4ad89b5c5a40ea
+  1450451c5721692036f7b6822c301957f143b56016a95541edc105b84cedb173
 verifier/r11_eriksson_fusion/boundary_482.json:
   1b7fab3a16df907200df94d723bd6d9bae239132e722564a653a3e073a4c551a
 verifier/r11_eriksson_fusion/eriksson_exact.py:
@@ -1106,13 +1106,16 @@ graphs, \emph{Sb. Math.} 213 (2022), 109--128.
 \href{https://github.com/pma1999/erdos-128-sparse-halves/tree/2193a4a06a4ec288a53ae986cdca5c1082abf1bb}{GitHub repository} (unrefereed; pinned at commit \texttt{2193a4a06a4ec288a53ae986cdca5c1082abf1bb}, accessed December 2026).
 \bibitem{Eriksson} L.~Eriksson, \emph{Sparse halves in triangle-free graphs below $1/40$: The $4$-seed $2K_2$ matching-intersection decomposition, Mantel--bipartite universal partition sharpening, and complete resolution of the Clebsch barrier}, AIRR.SCIENCE record \texttt{ARR-\allowbreak 2026-\allowbreak 29E9M584AC9CT82C} (December 2026; unconditional bound $\beta(G) \le 31/1250 = 0.024800$, following \texttt{ARR-\allowbreak 2026-\allowbreak 23V2TB4BYA9GZBG2} at $251/10000$ and \texttt{ARR-\allowbreak 2026-\allowbreak 2V7YEC5KJJ8M1S46} at $1/40$), MIT-licensed repository \href{https://github.com/lluiseriksson/erdos128-matching-intersection}{\texttt{github.com/\allowbreak lluiseriksson/\allowbreak erdos128-\allowbreak matching-\allowbreak intersection}}.
 \bibitem{Code} D.~Garman, Exact sparse-half certificates and Lean~4 witness module,
-\href{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-02-erdos-128}{GitHub archive} (\texttt{2027-02-erdos-128/}, commit \texttt{COMMIT\_\allowbreak SHA\_\allowbreak PIN\_\allowbreak PENDING}).
+\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-02-erdos-128}.
 \end{thebibliography}
+
+\section*{Acknowledgments and AI-Use Disclosure}
+Human author Drew Garman directed the research strategy, mathematical formulation, exact verification audit, and open public release. AI research and coding assistants aided with computational search, exact-arithmetic verifier implementation, Lean~4 formalization scaffolding, and manuscript preparation. All mathematical claims and numerical bounds are independently checked by the accompanying standalone Python verifiers and the Lean~4.36.0 kernel.
 
 \section*{Version History}
 \begin{itemize}
 \item \textbf{v1 (December 2, 2026):} Universal bound $\beta(G) \le 487/20000 = 0.024350$ (Round~9, $D = 1473/4000$, $65/65$ dense leaves, $562$ SDP leaves / $905$ exact rational Cholesky certificates), standalone elementary cover $2449/100000$, dense-branch deletion bound $76/3125$, exact $1/50$ families ($A_3$ and two-pentagon mixtures), and hyperplane/odd-Gram obstructions.
-\item \textbf{v2 (December 4, 2026$^*$):} Upgraded universal bound to $\beta(G) \le 241/10000 = 0.024100$ (Round~11 Eriksson fusion, $D = 3701/10000$, $159/160$ dense leaves, $64/64$ general-branch slices verified end-to-end across $2{,}296$ elementary slice leaves, $1{,}252$ SDP leaves, $1{,}334$ elementary $q+j$ sub-slice kills, and $2{,}422$ exact rational Cholesky certificates with worst dual residual $< -5.92 \times 10^{-9}$), crediting Lluis Eriksson (\texttt{ARR-2026-29E9M584AC9CT82C}, MIT); expanded \texttt{Erdos128Witness.lean} to $18$ Lean~4.36.0 theorems with $100\%$ \texttt{\#print axioms} audit and pinned \texttt{lean-toolchain}; added explicit author/affiliation/date metadata and SHA-256 manifest (\texttt{83fc8af8d93df772aee0\allowbreak 929e43ec7c97ebaadecf}).
+\item \textbf{v2 (December 4, 2026):} Upgraded universal bound to $\beta(G) \le 241/10000 = 0.024100$ (Round~11 Eriksson fusion, $D = 3701/10000$, $159/160$ dense leaves, $64/64$ general-branch slices verified end-to-end across $2{,}296$ elementary slice leaves, $1{,}252$ SDP leaves, $1{,}334$ elementary $q+j$ sub-slice kills, and $2{,}422$ exact rational Cholesky certificates with worst dual residual $< -5.92 \times 10^{-9}$), crediting Lluis Eriksson (\texttt{ARR-2026-29E9M584AC9CT82C}, MIT); expanded \texttt{Erdos128Witness.lean} to $18$ Lean~4.36.0 theorems with $100\%$ \texttt{\#print axioms} audit and pinned \texttt{lean-toolchain}; added explicit author/affiliation/date metadata and SHA-256 manifest (\texttt{83fc8af8d93df772aee0\allowbreak 929e43ec7c97ebaadecf}).
 \end{itemize}
 
 \end{document}

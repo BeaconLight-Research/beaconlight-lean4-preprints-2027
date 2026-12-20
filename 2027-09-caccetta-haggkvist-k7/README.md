@@ -50,7 +50,7 @@ tectonic main.tex
 |---|---|---|
 | `cert_k7_n6_19609_100000.json` | Flagship $N=6, k=7$ exact-integer certificate ($\alpha = 19609/100000$) | `70430f7d9401cda1b886b3b73178e0a06dcce93be9a68c772f5f4d3361faa20b` |
 | `verify_zero_float_k7.py` | AST-audited pure-Python zero-float verifier | `52d1facc90ace26654d4ea0f3a1753e8272cf0bf566efdc368f1dc807ecf1bb8` |
-| `verify_dual_cpp_k7.cpp` | Standalone C++17/GMP ASan+UBSan brute-force dual verifier | `f7b690a20664f4dfdc05c39444b289af92d371d5f5fe6246e2b361b596c5d88f` |
+| `verify_dual_cpp_k7.cpp` | Standalone C++17/GMP ASan+UBSan brute-force dual verifier | `08ed6f56a8678408d44e1e51085bbb4106bbc896b111c2a3dafdca6d4b4413dd` |
 | `enumerate_hosts.py` | Inductive oriented-graph host enumerator | `158fb33b20af1e36592bd1e901a92a1b046ec79fa8bbaefd98727b186dbcf4c4` |
 | `flag_algebra_ch.py` | Flag-algebra SDP matrix builder | `1db630b897c729627f1fe18554da576c8885c767e15513b51f0461500a22d9fe` |
 | `certify_k7.py` | Exact-integer Gram rounding and certification script | `19b8850c5ffad49ba074d9aca86b8bd7013f376983cf8447ab56bcb8d7324142` |

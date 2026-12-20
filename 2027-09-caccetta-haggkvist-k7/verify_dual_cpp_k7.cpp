@@ -15,12 +15,14 @@
 //      exact integer slack in arbitrary-precision GMP mpz_class arithmetic.
 //   5. Supports --mutate for mandatory negative mutation testing (must exit 1).
 //
-// Build (with AddressSanitizer + UndefinedBehaviorSanitizer):
-//   clang++ -std=c++17 -O2 -Wall -Wextra -Werror \
-//     -fsanitize=address,undefined -fno-omit-frame-pointer \
-//     -isystem /opt/homebrew/opt/gmp/include -L/opt/homebrew/opt/gmp/lib \
-//     -Wl,-rpath,/opt/homebrew/opt/gmp/lib \
-//     verify_dual_cpp.cpp -lgmpxx -lgmp -o verify_dual_cpp
+/*
+ * Build (with AddressSanitizer + UndefinedBehaviorSanitizer):
+ *   clang++ -std=c++17 -O2 -Wall -Wextra -Werror \
+ *     -fsanitize=address,undefined -fno-omit-frame-pointer \
+ *     -isystem /opt/homebrew/opt/gmp/include -L/opt/homebrew/opt/gmp/lib \
+ *     -Wl,-rpath,/opt/homebrew/opt/gmp/lib \
+ *     verify_dual_cpp_k7.cpp -lgmpxx -lgmp -o verify_dual_cpp_k7
+ */
 
 #include <gmpxx.h>
 

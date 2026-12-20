@@ -13,9 +13,14 @@ import json, pathlib, random, statistics, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 DATA = json.loads((HERE / "cryptic_pocket_summary_data.json").read_text(encoding="utf-8"))
+MUTATE = "--mutate" in sys.argv
 
 rows = DATA["cryptobench_per_protein"]
 pm = DATA["pocketminer_pooled"]
+
+if MUTATE:
+    DATA["w44a_anm_n750_upgrade"]["cryptobench_full"]["mean_roc_auc"]["anm_plus_gnm_cone"] -= 0.05
+    print("[MUTATE] Perturbed w44a_anm_n750_upgrade.cryptobench_full.mean_roc_auc.anm_plus_gnm_cone by -0.05 (expect failure)")
 
 assert len(rows) == 978, f"Expected 978 CryptoBench apo structures, got {len(rows)}"
 total_res = sum(r["n_res"] for r in rows)
@@ -105,4 +110,24 @@ assert w42["pocketminer"]["pooled_pr_auc"]["cone_plus_anm_gnm"] == 0.8164
 print(f"  anm_dir_open      : PM pool_AUC={w42['pocketminer']['pooled_roc_auc']['anm_dir_open']:.4f} (99.25% of MD-trained GNN!) | cone_plus_anm_gnm PR={w42['pocketminer']['pooled_pr_auc']['cone_plus_anm_gnm']:.4f}")
 print(f"  gnm13_all_plus_cone: CB mean_AUC={w42['cryptobench']['mean_roc_auc']['gnm13_all_plus_cone']:.4f}, pool_AUC={w42['cryptobench']['pooled_roc_auc']['gnm13_all_plus_cone']:.4f}, AUPRC={w42['cryptobench']['mean_auprc']['gnm13_all_plus_cone']:.4f}")
 
-print("\nALL CRYPTOBENCH + POCKETMINER + GNM-FDT CHECKS: PASS")
+# Verify Wave-44A ANM N<=750 full + pure-ANM upgrade
+w44 = DATA["w44a_anm_n750_upgrade"]
+assert w44["anm_max_n"] == 750
+cb_full = w44["cryptobench_full"]
+assert cb_full["proteins"] == 978 and cb_full["residues"] == 337431
+assert cb_full["mean_roc_auc"]["anm_plus_gnm_cone"] == 0.6537
+assert cb_full["median_roc_auc"]["anm_plus_gnm_cone"] == 0.6654
+assert cb_full["pooled_roc_auc"]["anm_plus_gnm_cone"] == 0.6827
+assert cb_full["mean_auprc"]["anm_plus_gnm_cone"] == 0.1973
+cb_pure = w44["cryptobench_pure_anm"]
+assert cb_pure["proteins"] == 936 and cb_pure["residues"] == 298354
+assert cb_pure["mean_roc_auc"]["anm_plus_gnm_cone"] == 0.6525
+assert cb_pure["median_roc_auc"]["anm_plus_gnm_cone"] == 0.6579
+assert cb_pure["pooled_roc_auc"]["anm_plus_gnm_cone"] == 0.6798
+assert cb_pure["mean_auprc"]["anm_plus_gnm_cone"] == 0.2017
+assert w44["pocketminer"]["pooled_roc_auc"]["anm_wide_open"] == 0.8677
+assert w44["pocketminer"]["pooled_pr_auc"]["anm_wide_open"] == 0.7995
+print(f"  anm_plus_gnm_cone : CB full (978) mean_AUC={cb_full['mean_roc_auc']['anm_plus_gnm_cone']:.4f}, pool_AUC={cb_full['pooled_roc_auc']['anm_plus_gnm_cone']:.4f}, AUPRC={cb_full['mean_auprc']['anm_plus_gnm_cone']:.4f}")
+print(f"  anm_plus_gnm_cone : CB pure-ANM (936, L<=750) mean_AUC={cb_pure['mean_roc_auc']['anm_plus_gnm_cone']:.4f}, pool_AUC={cb_pure['pooled_roc_auc']['anm_plus_gnm_cone']:.4f}, AUPRC={cb_pure['mean_auprc']['anm_plus_gnm_cone']:.4f}")
+
+print("\nALL CRYPTOBENCH + POCKETMINER + GNM-FDT + ANM-N750 CHECKS: PASS")

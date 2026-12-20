@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={A Kernel-Verified Rational Reflection Trap in Shifted Gaussian Weil Sums: Exact Farey Minimality of 489/1585 for Davenport-Heilbronn versus zeta(s)},
+  pdfauthor={Drew Garman}
+}
+
+\lstset{
+  basicstyle=\normalfont\ttfamily\footnotesize,
+  breaklines=true,
+  frame=single,
+  rulecolor=\color{black!20},
+  backgroundcolor=\color{black!3},
+  columns=fullflexible,
+  keepspaces=true,
+  mathescape=true
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{A Kernel-Verified Rational Reflection Trap in Shifted Gaussian\\
+Weil Sums: Exact Farey Minimality of $489/1585$ for\\
+Davenport--Heilbronn versus $\zeta(s)$}}
+
+\author{Drew Garman\\
+\small BeaconLight Research\\
+\small \texttt{drew@beaconlightresearch.org}}
+
+\date{December 20, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We formalize in Lean~4.36.0 (\texttt{WeilDhReflection.lean}, $228$ lines, zero Mathlib imports) a rational reflection-separation phenomenon comparing completed-zero Gaussian Weil sums for the Riemann zeta function $\zeta(s)$ and the standard mod-$5$ Davenport--Heilbronn function $f_{\mathrm{DH}}(s)$. For the reflection-averaged shifted Gaussian test family centered at $T = 85.699348$ (the ordinate of the first off-line zero $\rho_0 \approx 0.808517 + 85.699348\,i$ of $f_{\mathrm{DH}}(s)$), $h_r(z) = (u+r)^2 e^{-4u^2}$ with $u = z - T$, the induced quadratic responses $W_\zeta(r)$ and $W_{\mathrm{DH}}(r)$ at rational $r = p/q$ satisfy $W_\zeta(r) > 0$ for all $r \in \mathbb{R}$, whereas sign separation $W_{\mathrm{DH}}(-p/q) < 0 < W_{\mathrm{DH}}(+p/q)$ occurs \emph{only if} $p/q$ lies inside the open Farey interval $(29/94,\; 460/1491)$. More precisely, the exact sign-separation interval is $(r_+,\; |r_-|) \subsetneq (29/94,\; 460/1491)$, as witnessed by the explicit rational counterexamples $663/2149 \in (29/94, r_+)$ (both signs negative) and $1869/6058 \in (|r_-|, 460/1491)$ (both signs positive), while the unique least-denominator mediant $489/1585$ lies strictly inside $(r_+,\; |r_-|)$. Conditional on six pinned $10^{-24}$-wide outward-rounded interval moment enclosures computed via two independent contour parameterizations, the Lean~4 kernel proves \texttt{zeta\_global\_pos}, \texttt{global\_signs}, and \texttt{least\_denominator}: for \emph{every} real moment triple inside the $10^{-24}$ enclosure box, any positive integers $p, q$ realizing $W_{\mathrm{DH}}(-p/q) < 0 < W_{\mathrm{DH}}(+p/q)$ must satisfy $q \ge 1585$, with unique minimizer $q = 1585 \implies p = 489$. All Lean proofs compile with \texttt{0~sorry}, \texttt{0~admit}, \texttt{0~native\_decide}, and standard core axioms only. This note documents a single-family separation phenomenon and makes no inference regarding the Riemann Hypothesis.
+\end{abstract}
+
+\section{Introduction and Mathematical Setup}
+
+The standard mod-$5$ Davenport--Heilbronn function~\cite{davenport1936a,davenport1936b} is defined for $\operatorname{Re}(s) > 1$ (and by analytic continuation to $\mathbb{C} \setminus \{1\}$) as the linear combination of primitive Dirichlet $L$-functions modulo $5$,
+\begin{equation}\label{eq:dh-def}
+  f_{\mathrm{DH}}(s) = \frac{1 - i\kappa}{2}\, L(s, \chi_5) + \frac{1 + i\kappa}{2}\, L(s, \bar{\chi}_5),
+\end{equation}
+where $\chi_5$ is the primitive odd Dirichlet character modulo $5$ fixed by $\chi_5(2) = i$ (so $\chi_5(1)=1$, $\chi_5(2)=i$, $\chi_5(3)=-i$, $\chi_5(4)=-1$), and
+\begin{equation}\label{eq:kappa-def}
+  \kappa = \frac{\sqrt{10 - 2\sqrt{5}} - 2}{\sqrt{5} - 1} \approx 0.2840790438\dots
+\end{equation}
+With this choice of $\kappa$, the completed function $\xi_{\mathrm{DH}}(s) = (5/\pi)^{s/2}\Gamma\!\left(\frac{s+1}{2}\right) f_{\mathrm{DH}}(s)$ satisfies the Riemann-type functional equation $\xi_{\mathrm{DH}}(s) = \xi_{\mathrm{DH}}(1-s)$ and real-axis symmetry $f_{\mathrm{DH}}(\bar{s}) = \overline{f_{\mathrm{DH}}(s)}$, yet $f_{\mathrm{DH}}(s)$ possesses no Euler product and admits infinitely many zeros off the critical line $\operatorname{Re}(s) = 1/2$~\cite{davenport1936a,davenport1936b}. Comparing Weil explicit-formula sums~\cite{weil1952} for $\zeta(s)$ and $f_{\mathrm{DH}}(s)$ against localized test functions provides an elementary laboratory for probing how off-line zeros manifest in quadratic forms of spectral moments.
+
+\paragraph{Exact Normalization of $W(r)$.}
+Write each nontrivial zero $\rho$ (counted with multiplicity $m_\rho$) in spectral coordinates $z_\rho = (\rho - 1/2)/i$, so $\rho = 1/2 + i z_\rho$ (critical-line zeros have $z_\rho \in \mathbb{R}$, whereas off-line zeros have $\operatorname{Im}(z_\rho) \neq 0$). Fix the shift center $T = 85.699348$, set $u = z - T$, and define the analytic shifted quadratic-Gaussian test kernel
+\[
+  h_r(z) = (u + r)^2 e^{-4u^2}, \qquad r \in \mathbb{R}.
+\]
+We evaluate the reflection-averaged completed-zero Weil sum
+\begin{equation}\label{eq:weil-norm}
+  W(r) = \sum_{\rho} m_\rho \cdot \frac{h_r(z_\rho) + h_r(-z_\rho)}{2} = a r^2 + 2 b r + c,
+\end{equation}
+where the three real spectral moments $(a, b, c)$ are given by
+\begin{align*}
+  a &= \sum_{\rho} m_\rho \frac{e^{-4(z_\rho - T)^2} + e^{-4(-z_\rho - T)^2}}{2}, \\
+  b &= \sum_{\rho} m_\rho \frac{(z_\rho - T)e^{-4(z_\rho - T)^2} + (-z_\rho - T)e^{-4(-z_\rho - T)^2}}{2}, \\
+  c &= \sum_{\rho} m_\rho \frac{(z_\rho - T)^2 e^{-4(z_\rho - T)^2} + (-z_\rho - T)^2 e^{-4(-z_\rho - T)^2}}{2},
+\end{align*}
+producing distinct moment triples $(a, b, c) = (z_a, z_b, z_c)$ for $\zeta(s)$ and $(d_a, d_b, d_c)$ for $f_{\mathrm{DH}}(s)$. Note that $(u+r)^2$ is continued analytically rather than replaced by $|u+r|^2$, because taking complex absolute squares would erase the sign-flipping signature of off-line zeros; averaging over $z$ and $-z$ respects the functional-equation symmetry $\rho \leftrightarrow 1 - \rho$.
+
+\paragraph{Spectral Origin of $T = 85.699348$ and the Reflection Trap.}
+The center $T = 85.699348$ is the ordinate of the first off-line zero of $f_{\mathrm{DH}}(s)$ in the right half-plane $\operatorname{Re}(s) > 1/2$, namely
+\[
+  \rho_0 \approx 0.808517 + 85.699348\,i,
+\]
+first computed by Spira~\cite{spira1994} and verified to high precision by Balanzario and S\'anchez-Ortiz~\cite{balanzario2007}. In spectral coordinates, $z_0 = (\rho_0 - 1/2)/i \approx 85.699348 - 0.308517\,i$, so $u_0 = z_0 - T \approx -0.308517\,i$ is nearly purely imaginary with offset $\sigma_0 := \operatorname{Re}(\rho_0) - 1/2 \approx 0.308517$. Under functional-equation and reflection symmetry, the off-line quartet contributes a dominant term proportional to $(r^2 - \sigma_0^2)e^{4\sigma_0^2}$, which changes sign near $|r| \approx \sigma_0 \approx 0.308517 \approx 489/1585$. The tiny real residual of $u_0$ (from fixing $T$ to six decimals) together with neighboring zeros produces the small positive mixed moment $d_b \approx 3.000 \times 10^{-6}$, which splits the two roots of $W_{\mathrm{DH}}(r) = 0$ asymmetrically into $r_+ \approx 0.30851561$ and $r_- \approx -0.30851766$. Their magnitudes bracket the Farey mediant $489/1585 \approx 0.30851735$, creating the rational reflection trap $W_{\mathrm{DH}}(-489/1585) < 0 < W_{\mathrm{DH}}(+489/1585)$.
+
+Clearing denominators at $r = p/q$ ($q > 0$) and scaling by $10^{24} q^2$ turns interval enclosures $[k, k+1]/10^{24}$ for each moment coefficient into exact integer lower and upper quadratic forms.
+
+\section{Pinned $10^{-24}$ Outward-Contour Moment Enclosures}
+
+Six $10^{-24}$-wide rational enclosures $[k, k+1] \cdot 10^{-24}$ are recorded in \texttt{weil\_dh\_nodal\_compare.json} (evaluator SHA-256 {\footnotesize\nolinkurl{e40787a8a37ace7f76c76273350f386eb27f0e9d764bea7f680eed24919b7bdc}}). The completed-zero sums~\eqref{eq:weil-norm} are evaluated via Cauchy contour integration of $\frac{1}{2\pi i}\oint \frac{h_r(z)+h_r(-z)}{2}\frac{\xi'(s)}{\xi(s)}\,ds$ around rectangular contours enclosing the critical strip with vertical half-width $\sigma_c$ (along $\operatorname{Re}(s) = 1/2 \pm \sigma_c$) and quadrature step $\Delta$, using outward-rounded \texttt{mpmath.iv} interval arithmetic~\cite{mpmath}. Two independent contour parameterizations, $(\sigma_c, \Delta) = (9/4, 1/60)$ and $(\sigma_c, \Delta) = (19/8, 1/72)$, produce bit-identical $24$-digit integer lower endpoints, shown in Table~\ref{tab:moments}.
+
+\begin{table}[htbp]
+\centering
+\caption{Integer lower endpoints $k$ defining the pinned moment intervals $[k, k+1]/10^{24}$ in \texttt{WeilDhReflection.lean}.}
+\label{tab:moments}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Lean Constant & Moment Role & Integer Lower Endpoint $k$ ($\times 10^{-24}$) \\
+\midrule
+\texttt{za} & $\zeta$ coefficient of $r^2$ & \texttt{24336179550666782499798} \\
+\texttt{zb} & $\zeta$ mixed coefficient of $2r$ & \texttt{-23438561264585052737797} \\
+\texttt{zc} & $\zeta$ constant term & \texttt{22622420116459499566009} \\
+\addlinespace
+\texttt{da} & $f_{\mathrm{DH}}$ coefficient of $r^2$ & \texttt{2926709268403157997506861} \\
+\texttt{db} & $f_{\mathrm{DH}}$ mixed coefficient of $2r$ & \texttt{2999618503236147954} \\
+\texttt{dc} & $f_{\mathrm{DH}}$ constant term & \texttt{-278571541520936390611744} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In \texttt{WeilDhReflection.lean}, the scaled interval-endpoint quadratic form is defined for $e \in \{0, 1\}$ (where $e = 0$ selects the guaranteed lower bound and $e = 1$ the guaranteed upper bound for $q > 0$, accounting for the sign flip of $p q$ when $p < 0$) by
+\begin{lstlisting}
+def form (a b c p q e : Int) : Int :=
+  (a+e)*p^2 + 2*(b + (if p < 0 then 1-e else e))*p*q + (c+e)*q^2
+def D := form da db dc
+def Z := form za zb zc
+\end{lstlisting}
+Thus, for any real triple $(a, b, c) \in [k_a, k_a+1] \times [k_b, k_b+1] \times [k_c, k_c+1] \cdot 10^{-24}$ and any integers $p, q$ with $q > 0$,
+\[
+  \operatorname{form}(k_a, k_b, k_c, p, q, 0) \;\le\; 10^{24} q^2 (a(p/q)^2 + 2b(p/q) + c) \;\le\; \operatorname{form}(k_a, k_b, k_c, p, q, 1).
+\]
+
+\section{Exact Lean 4.36.0 Theorem Statements}
+
+In \texttt{WeilDhReflection.lean}, we prove five main theorems (inside namespace \texttt{WeilDhReflection}).
+
+\begin{theorem}[\texttt{WeilDhReflection.signs}]
+By kernel evaluation (\texttt{decide +kernel}), the six integer boxes satisfy the global positivity discriminant for $\zeta$ ($z_a > 0$, $z_b + 1 < 0$, $z_b^2 < z_a z_c$), the indefinite sign pattern for $f_{\mathrm{DH}}$ ($d_a > 0$, $d_b > 0$, $d_c + 1 < 0$), and the endpoint sign certificates at $0$, $1$, $29/94$, $-460/1491$, and $\pm 489/1585$:
+\begin{lstlisting}
+theorem signs : 0 < za $\wedge$ zb+1 < 0 $\wedge$ zb^2 < za*zc $\wedge$
+    0 < da $\wedge$ 0 < db $\wedge$ dc+1 < 0 $\wedge$
+    0 < Z 0 1 0 $\wedge$ D 0 1 1 < 0 $\wedge$ 0 < Z 1 1 0 $\wedge$ 0 < D 1 1 0 $\wedge$
+    D 29 94 1 < 0 $\wedge$ 0 < D (-460) 1491 0 $\wedge$
+    0 < Z (-489) 1585 0 $\wedge$ 0 < Z 489 1585 0 $\wedge$
+    D (-489) 1585 1 < 0 $\wedge$ 0 < D 489 1585 0
+\end{lstlisting}
+\end{theorem}
+
+\begin{theorem}[\texttt{WeilDhReflection.denominator}]
+Since $29/94$ and $460/1491$ are Farey neighbors ($460 \cdot 94 - 29 \cdot 1491 = 43240 - 43239 = 1$), the identity $q = 1491(94p - 29q) + 94(460q - 1491p)$ forces:
+\begin{lstlisting}
+theorem denominator (p q : Int) (left : 29*q < 94*p) (right : 1491*p < 460*q) :
+    1585 $\le$ q $\wedge$ (q = 1585 $\to$ p = 489)
+\end{lstlisting}
+\end{theorem}
+
+\begin{theorem}[\texttt{WeilDhReflection.global\_signs}]
+Outside $(29/94,\; 460/1491)$, both signs at $+p/q$ and $-p/q$ agree (both strictly negative below $29/94$, both strictly positive above $460/1491$):
+\begin{lstlisting}
+theorem global_signs (p q : Int) (hp : 0 < p) (hq : 0 < q) :
+    (94*p $\le$ 29*q $\to$ D p q 1 < 0 $\wedge$ D (-p) q 1 < 0) $\wedge$
+    (460*q $\le$ 1491*p $\to$ 0 < D (-p) q 0 $\wedge$ 0 < D p q 0)
+\end{lstlisting}
+\end{theorem}
+
+\begin{theorem}[\texttt{WeilDhReflection.zeta\_global\_pos}]
+Completing the square on $z_a \cdot Z(p, q, 0)$ using $z_a > 0$, $z_b + 1 < 0$, and $z_b^2 < z_a z_c$ proves strict global positivity of the $\zeta$ lower-bound quadratic form for all integers $p$ and all $q > 0$:
+\begin{lstlisting}
+theorem zeta_global_pos (p q : Int) (hq : 0 < q) : 0 < Z p q 0
+\end{lstlisting}
+In particular, $W_\zeta(p/q) > 0$ for every rational $p/q$ and every real triple in the $10^{-24}$ enclosure box (and by $z_a > 0$, $b^2 < ac$ across the box, $W_\zeta(r) > 0$ for all $r \in \mathbb{R}$).
+\end{theorem}
+
+\begin{theorem}[\texttt{WeilDhReflection.least\_denominator}]
+Combining Theorems~2 and~3 yields exact global minimality of $489/1585$ under the weakened endpoint hypotheses \texttt{D (-p) q 0 < 0} and \texttt{0 < D p q 1}:
+\begin{lstlisting}
+theorem least_denominator (p q : Int) (hp : 0 < p) (hq : 0 < q)
+    (hneg : D (-p) q 0 < 0) (hpos : 0 < D p q 1) :
+    1585 $\le$ q $\wedge$ (q = 1585 $\to$ p = 489)
+\end{lstlisting}
+\end{theorem}
+
+\begin{remark}[Zero Quantifier Gap Over the Real Enclosure Box]
+Because any real triple $(a, b, c)$ in the pinned $10^{-24}$ box satisfies $D(-p, q, 0) \le 10^{24} q^2 W_{\mathrm{DH}}(-p/q)$ and $10^{24} q^2 W_{\mathrm{DH}}(p/q) \le D(p, q, 1)$, the existence of \emph{any} real triple in the box with $W_{\mathrm{DH}}(-p/q) < 0 < W_{\mathrm{DH}}(+p/q)$ immediately entails \texttt{D (-p) q 0 < 0} and \texttt{0 < D p q 1}. Thus Theorem~5 covers every real triple in the $10^{-24}$ enclosure box with zero quantifier gap, while Theorem~1 certifies the converse witness $D(-489, 1585, 1) < 0 < D(489, 1585, 0)$ showing that $489/1585$ separates signs for every real triple in the box.
+\end{remark}
+
+\begin{remark}[Strict Inclusion $(r_+, |r_-|) \subsetneq (29/94, 460/1491)$]
+The exact sign-separation interval for $W_{\mathrm{DH}}(-r) < 0 < W_{\mathrm{DH}}(+r)$ is $(r_+, |r_-|)$ with $r_+ \approx 0.308515607541$ and $|r_-| \approx 0.308517657365$, strictly contained inside the Farey interval $(29/94,\; 460/1491)$ (endpoints $\approx 0.308510638298$ and $0.308517773307$):
+\[
+  \frac{29}{94} \;<\; \frac{663}{2149} \;<\; r_+ \;<\; \frac{489}{1585} \;<\; |r_-| \;<\; \frac{1869}{6058} \;<\; \frac{460}{1491}.
+\]
+Both $663/2149$ ($W_{\mathrm{DH}}(\pm 663/2149) < 0$, with $W_{\mathrm{DH}}(+663/2149) \approx -3.412 \times 10^{-8}$) and $1869/6058$ ($W_{\mathrm{DH}}(\pm 1869/6058) > 0$, with $W_{\mathrm{DH}}(-1869/6058) \approx +9.445 \times 10^{-9}$) lie inside $(29/94, 460/1491)$ yet fail to separate signs. Hence $p/q \in (29/94, 460/1491)$ is a \emph{necessary} (only if) condition, while $489/1585$ is the unique least-denominator rational in both $(29/94, 460/1491)$ and $(r_+, |r_-|)$.
+\end{remark}
+
+\begin{remark}[Mixed-Moment Control]
+Because $D(p,q,e) - D(-p,q,e) = 2(2d_b + 1)pq > 0$ for $p, q > 0$, the sign separation at $\pm 489/1585$ is driven entirely by the small positive mixed moment $d_b \approx 3.000 \times 10^{-6}$. Setting $d_b = 0$ in the standalone companion verifier \texttt{weil\_dh\_reflection.py} makes both $W_{\mathrm{DH}}(\pm 489/1585) \approx +1.296 \times 10^{-6} > 0$ identical and strictly positive, destroying the separator.
+\end{remark}
+
+\section{Verification, SHA-256 Digests, and Axiom Audit}
+
+The formalization was checked with Lean~4.36.0 (\texttt{arm64-apple-darwin24.6.0}, commit {\footnotesize\nolinkurl{611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}}) with zero external libraries. Note that \texttt{decide +kernel} in Theorem~1 evaluates the decidable proposition strictly inside the Lean~4 trusted kernel (introducing $0$ axioms), in contrast to \texttt{native\_decide} which invokes compiled native code via \texttt{Lean.ofReduceBool}.
+
+\paragraph{Artifact Integrity and Repository.}
+All source artifacts are published at:
+\begin{center}
+\footnotesize\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-12-weil-dh-reflection}
+\end{center}
+Table~\ref{tab:sha256} records the exact 64-hex SHA-256 digests of the verified files.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Exact SHA-256 digests of the verified Lean~4, Python, and JSON bundle.}
+\label{tab:sha256}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+File & Size & Full 64-hex SHA-256 Digest \\
+\midrule
+\texttt{WeilDhReflection.lean} & $10{,}053$~B & \texttt{\fontsize{6.6}{8}\selectfont 1128e2df386da8c1381f06bcd97c0123e581f64dbec7fdb58bc057695765826b} \\
+\texttt{weil\_dh\_reflection.py} & $8{,}662$~B & \texttt{\fontsize{6.6}{8}\selectfont b8afa373c0f4e1709ef7314011469a2e2c4971ff7da92eb40808ddb549c5ad08} \\
+\texttt{weil\_dh\_nodal\_compare.json} & $1{,}343$~B & \texttt{\fontsize{6.6}{8}\selectfont 6d645d033472a45ddf2b2173eca2293d3cc46c4caefdda82906a3a442409192e} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Reproducible Verification Commands.}
+\begin{lstlisting}
+# 1. Verify SHA-256 digests
+shasum -a 256 WeilDhReflection.lean weil_dh_reflection.py weil_dh_nodal_compare.json
+
+# 2. Audit for forbidden proof-bypass tokens (expect zero code hits)
+grep -En '\b(sorry|admit|axiom|native_decide)\b' WeilDhReflection.lean
+
+# 3. Kernel-verify all five theorems and print axiom dependencies (Lean 4.36.0)
+lean WeilDhReflection.lean
+
+# 4. Run standalone exact-rational Python self-test (stdlib only)
+python3 weil_dh_reflection.py --self-test
+\end{lstlisting}
+
+\paragraph{Exact \texttt{\#print axioms} Output.}
+Executing \texttt{lean WeilDhReflection.lean} exits with status \texttt{0} and outputs:
+\begin{lstlisting}
+'WeilDhReflection.signs' does not depend on any axioms
+'WeilDhReflection.denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeilDhReflection.global_signs' depends on axioms: [propext, Quot.sound]
+'WeilDhReflection.zeta_global_pos' depends on axioms: [propext, Quot.sound]
+'WeilDhReflection.least_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{lstlisting}
+No \texttt{sorry}, \texttt{admit}, \texttt{native\_decide}, or custom axioms appear anywhere in the file. Executing \texttt{python3 weil\_dh\_reflection.py --self-test} independently checks all six integer box endpoints, both contour parameterizations, the reflection-difference identity, the $d_b = 0$ symmetry control, Farey minimality $q \ge 1585$, sign separation at $\pm 489/1585$, and the strict-inclusion counterexamples $663/2149$ and $1869/6058$, exiting with status \texttt{0} and printing \texttt{SELF\_TEST\_OK}.
+
+\section{Limits, Trust Boundary, and Scope}
+
+We strictly separate the kernel-verified layer from the numerical contour-integration layer:
+\begin{itemize}
+  \item \textbf{Unconditional Lean~4 layer:} Given the six integer constants in Table~\ref{tab:moments}, Theorems~1--5 are proved unconditionally inside the Lean~4.36.0 kernel, covering every real triple inside the $10^{-24}$ enclosure box with zero quantifier gap.
+  \item \textbf{External \texttt{mpmath.iv} layer:} The validity of the six $10^{-24}$-wide moment enclosures themselves relies on outward-rounded interval arithmetic (\texttt{mpmath.iv}~\cite{mpmath}) along two independent contours $(9/4, 1/60)$ and $(19/8, 1/72)$, which agree to all $24$ digits; the contour integration is not yet formalized in Lean~4.
+  \item \textbf{No Riemann Hypothesis claim:} This result characterizes a single shifted Gaussian test family centered at $T = 85.699348$ comparing $\zeta(s)$ against $f_{\mathrm{DH}}(s)$. It implies nothing about the Riemann Hypothesis.
+\end{itemize}
+
+\section*{AI-Use Disclosure}
+
+AI-assisted tooling was used to assist with Lean~4 proof engineering, verification scripting, and LaTeX manuscript preparation. Every algebraic inequality, sign certificate, global positivity proof, and Farey minimality bound in Theorems~1--5 is independently verified by the Lean~4.36.0 kernel with zero \texttt{sorry}, zero \texttt{admit}, and zero \texttt{native\_decide}.
+
+\begin{thebibliography}{9}
+
+\bibitem{davenport1936a}
+H.~Davenport and H.~Heilbronn,
+\emph{On the zeros of certain Dirichlet series},
+Journal of the London Mathematical Society \textbf{s1-11} (1936), no.~3, 181--185.
+
+\bibitem{davenport1936b}
+H.~Davenport and H.~Heilbronn,
+\emph{On the zeros of certain Dirichlet series (II)},
+Journal of the London Mathematical Society \textbf{s1-11} (1936), no.~4, 307--312.
+
+\bibitem{weil1952}
+A.~Weil,
+\emph{Sur les ``formules explicites'' de la th\'eorie des nombres premiers},
+Comm.\ S\'em.\ Math.\ Univ.\ Lund (1952), Tome Suppl\'ementaire, 252--265.
+
+\bibitem{spira1994}
+R.~Spira,
+\emph{Some zeros of the Titchmarsh counterexample},
+Mathematics of Computation \textbf{63} (1994), no.~208, 747--748.
+
+\bibitem{balanzario2007}
+E.~P.~Balanzario and J.~S\'anchez-Ortiz,
+\emph{Zeros of the Davenport--Heilbronn counterexample},
+Mathematics of Computation \textbf{76} (2007), no.~260, 2045--2049.
+
+\bibitem{mpmath}
+F.~Johansson et al.,
+\emph{mpmath: a Python library for arbitrary-precision floating-point arithmetic},
+version 1.3, \url{https://mpmath.org/}, 2023.
+
+\bibitem{lean4}
+L.~de~Moura and S.~Ullrich,
+\emph{The Lean~4 Theorem Prover and Programming Language},
+in \emph{Automated Deduction -- CADE 28}, LNCS~12699, Springer, 2021, pp.~625--635.
+
+\end{thebibliography}
+
+\end{document}

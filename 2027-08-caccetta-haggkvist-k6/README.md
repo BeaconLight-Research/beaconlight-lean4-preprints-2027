@@ -12,7 +12,7 @@ Every finite simple directed graph $G$ on $n \ge 1$ vertices with minimum out-de
 $$\delta^+(G) \ge \frac{4909}{25000}\,n = 0.19636\,n$$
 contains a directed cycle of length at most $6$ (unconditional for all $n \ge 1$, zero asymptotic $o(1)$ error terms).
 
-- Closes **42.73%** of the remaining gap from Ismailescu–Lee–Yang (2020, `0.21851`) toward the 1978 conjectured threshold $1/6 \approx 0.16667$, and strictly beats $1/5 = 0.20000$ (the $k = 5$ conjectured threshold).
+- Closes **42.72%** of the remaining gap from Ismailescu–Lee–Yang (2020, `0.21851`) toward the 1978 conjectured threshold $1/6 \approx 0.16667$, and strictly beats $1/5 = 0.20000$ (the $k = 5$ conjectured threshold).
 - Intermediate order-$6$ certificate (`cert_k6_n6_1_5.json`, `5,984` hosts, `1.34 MB`) already establishes $\delta^+(G) \ge \frac{1}{5}\,n = 0.20000\,n$.
 
 ## Exact Verification Receipts (`cert_k6_n6_4909_25000.json`)
@@ -52,7 +52,7 @@ tectonic main.tex
 | File | Description | SHA-256 |
 |---|---|---|
 | `verify_zero_float_k6.py` | AST-audited pure-Python zero-float verifier | `52d1facc90ace26654d4ea0f3a1753e8272cf0bf566efdc368f1dc807ecf1bb8` |
-| `verify_dual_cpp_k6.cpp` | Standalone C++17/GMP ASan+UBSan brute-force dual verifier | `f7b690a20664f4dfdc05c39444b289af92d371d5f5fe6246e2b361b596c5d88f` |
+| `verify_dual_cpp_k6.cpp` | Standalone C++17/GMP ASan+UBSan brute-force dual verifier | `c15bf87d6c43351fe6e3bad89396dab175044c6fea425e436924798f4c8f763c` |
 | `cert_k6_n6_4909_25000.json` | Flagship $N=6, k=6$ exact-integer certificate ($\alpha = 4909/25000$) | `20113dfd840d70e03a7fb4edde3447f6a36005ae79a395b2d91f93fe6985a48a` |
 | `cert_k6_n6_1_5.json` | Intermediate $N=6, k=6$ certificate ($\alpha = 1/5$) | `4910ea6e9d31d6c07e7ebb6d2fa7097c0f8b952a263845a292af0f80262d29ac` |
 | `enumerate_hosts.py` | Inductive oriented-graph host enumerator | `158fb33b20af1e36592bd1e901a92a1b046ec79fa8bbaefd98727b186dbcf4c4` |
