@@ -1,6 +1,7 @@
 # Core-Lean Verification for Klein Eightfolds at Denominator 2046
 
 - **Author:** Drew Garman (BeaconLight Research)
+- **Manuscript:** [`main.pdf`](main.pdf) · [`main.tex`](main.tex)
 - **arXiv Category:** `math.AG`
 - **MSC2020:** `14C30`, `14J70`
 - **Lean 4 Module:** [`KleinE2046Skeleton.lean`](KleinE2046Skeleton.lean) (13 theorems; core Lean only, verified on `v4.33.1` & `v4.35.0`, `0 sorry`, `0 native_decide`, standard axioms only)

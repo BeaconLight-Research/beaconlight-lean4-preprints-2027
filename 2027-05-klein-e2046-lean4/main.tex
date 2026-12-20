@@ -1,0 +1,234 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage{booktabs,array}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=4em
+\hbadness=4000
+
+\hypersetup{
+  pdfauthor={Drew Garman},
+  pdftitle={Core-Lean Verification of a Multiplier-One Standard-Tuple Identity for Klein Eightfolds at Denominator 2046}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\us}{\textunderscore\allowbreak}
+
+\title[Denominator 2046 for Klein eightfolds]{Core-Lean Verification of a Multiplier-One Standard-Tuple Identity for Klein Eightfolds at Denominator 2046}
+\author{Drew Garman}
+\address{BeaconLight Research, Phoenix, AZ, USA}
+\email{dru@drewgarman.dev}
+\date{December 2026}
+\subjclass[2020]{14C30, 14J70, 68V20}
+\keywords{Klein hypersurface, Fermat variety, Hodge character, standard tuple, Lean 4}
+
+\begin{document}
+\begin{abstract}
+In the Pastrana--Villaflor denominator table for Klein eightfolds of degree at most $10^6$~\cite{PV}, denominators $e = 220$ and $e = 2046$ were left unresolved. At $e = 2046 = 2 \cdot 3 \cdot 11 \cdot 31$, all four exceptional degree classes $m \equiv 512, 896, 1016, 1022 \pmod{2046}$ share a single ten-entry projected Klein character vector $b \in \Z^{1023}$. Let $A \in \Z^{1023 \times 1951}$ be the integer matrix of the $1{,}951$ distinct projected prime-divisor standard-tuple classes modulo $2046$. We construct an explicit sparse integer vector $x \in \Z^{1951}$ with $633$ nonzero entries ($\|x\|_\infty = 66$) satisfying $(Ax)_r = b_r$ for every $r \in \N$, showing that the least positive lattice multiplier is $d_{\min} = 1$. The exact integer identity, together with the factorization, primality, Euler totient ($\varphi(2046) = \varphi(1023) = 600$), common-orbit permutation check, Shioda Hodge test, and dyadic-bisection soundness bridge, is verified unconditionally across $13$ theorems in core Lean~4 (\texttt{KleinE2046Skeleton.lean}, zero external dependencies, \texttt{0 sorry}, \texttt{0 native\us decide}, standard axioms only). Via a linear-factor-only symmetrization $\alpha \sqcup N \sqcup (-N) = P \sqcup (-N)$ that bypasses general standard-factor deletion, we also record the resulting geometric corollary explicitly conditional on external Fermat-cover, Aoki standard-character, linear-factor-deletion, and rational-orbit-descent inputs.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}
+\label{sec:intro}
+Let $Y_m^8 \subset \mathbb{P}^9_{\mathbb{C}}$ denote the smooth Klein eightfold $\sum_{j=0}^9 y_j^{m-1} y_{j+1} = 0$ (indices modulo $10$, $m \ge 3$). Under the Fermat covering reduction of Pastrana and Villaflor~\cite[\S2 and Remark~2.1]{PV}, testing an exceptional character of $Y_m^8$ at denominator $e$ reduces to testing the ten-entry tuple
+\[
+  \alpha_e(g) = (1, g, g^2, \ldots, g^9) \bmod e, \qquad g \equiv 1 - m \pmod e,
+\]
+in the free abelian group $R_e$ on symbols $[a]$ ($1 \le a < e$). In the bounded enumeration $3 \le m \le 10^6$ of~\cite[Corollary~0.5 and \S4]{PV}, two denominators remained open: $e = 220$ (treated in a companion preprint~\cite{Klein220}) and $e = 2046$, which was skipped in~\cite[\S4]{PV} due to computational limits.
+
+\begin{theorem}[Unconditional finite lattice identity]\label{thm:main}
+Let $e = 2046 = 2 \cdot 3 \cdot 11 \cdot 31$, $H = 1023$, and let $\pi : R_{2046} \to \Z^{1023}$ be the signed-pair projection defined in Section~\ref{sec:lattice}. For each of the four exceptional degree classes $m \equiv 512, 896, 1016, 1022 \pmod{2046}$, the tuple $\alpha_{2046}(1-m)$ is a permutation of
+\[
+  \alpha := (1, 1025, 1027, 1031, 1039, 1055, 1087, 1151, 1279, 1535)
+\]
+and has the same projected vector $b = \pi(\alpha) \in \Z^{1023}$, with $+1$ at row $1$, $-1$ at rows $511, 767, 895, 959, 991, 1007, 1015, 1019, 1021$, and $0$ elsewhere. Let $A \in \Z^{1023 \times 1951}$ be the matrix whose columns are the projected standard-tuple classes $\pi(S_p(i))$ for $p \in \{2,3,11,31\}$ and $1 \le i < 2046/p$ (canonicalizing the unique midpoint collision to $(3,341)$). Then there exists an explicit integer vector $x \in \Z^{1951}$ with $633$ nonzero coordinates and $\|x\|_\infty = 66$ such that
+\[
+  (A x)_r = b_r \qquad \text{for every } r \in \N
+\]
+(vanishing for $r = 0$ and $r \ge 1024$). In particular, the least positive multiplier $d_{\min} = \min\{d \ge 1 : d b \in A\Z^{1951}\}$ satisfies $d_{\min} = 1$.
+\end{theorem}
+
+All finite statements of Theorem~\ref{thm:main} are kernel-checked in the standalone core Lean~4 module \texttt{KleinE2046Skeleton.lean} (Section~\ref{sec:lean}). The machine proof ends at exact tuple arithmetic; the geometric implication for rational Hodge classes on $Y_m^8$ is stated separately and explicitly conditionally in Section~\ref{sec:geom}.
+
+\section{The ten powers and Shioda's Hodge test}
+\label{sec:hodge}
+Set $e = 2046 = 2 \cdot 3 \cdot 11 \cdot 31$ and $H = e/2 = 1023 = 2^{10} - 1$. By the Chinese Remainder Theorem, reduction modulo $H$ gives an isomorphism $(\Z/e\Z)^\times \xrightarrow{\sim} (\Z/H\Z)^\times$ whose inverse selects the odd lift. Both groups have order
+\[
+  \varphi(2046) = \varphi(1023) = \varphi(3)\varphi(11)\varphi(31) = 2 \cdot 10 \cdot 30 = 600,
+\]
+with group structure $C_2 \times C_{10} \times C_{30}$. The element $u = 1025$ is the odd lift of $2 \bmod 1023$. Modulo $3, 11, 31$, the multiplicative orders of $2$ are $2, 10, 5$, respectively (since $2^5 \equiv -1 \pmod{11}$, $2^2 \not\equiv 1 \pmod{11}$, and $2^5 \equiv 1 \pmod{31}$). Hence $u$ has order $10$ in $(\Z/2046\Z)^\times$, and its powers $u^j \bmod 2046$ for $0 \le j \le 9$ are $u^0 = 1$ and $u^j = H + 2^j$ for $1 \le j \le 9$:
+\[
+  1,\; 1025,\; 1027,\; 1031,\; 1039,\; 1055,\; 1087,\; 1151,\; 1279,\; 1535.
+\]
+Table~\ref{tab:residues} records the four exceptional degree classes $m \bmod 2046$ and their corresponding generators $g \equiv 1 - m \pmod{2046}$.
+
+\begin{table}[ht]
+\centering
+\caption{The four exceptional degree classes at $e = 2046$ and their common $u$-orbit.}
+\label{tab:residues}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Degree $m \bmod 2046$ & $g \equiv 1 - m \pmod{2046}$ & Exponent $k$ in $g = u^k$ \\
+\midrule
+$512$  & $1535$ & $9$ \\
+$896$  & $1151$ & $7$ \\
+$1016$ & $1031$ & $3$ \\
+$1022$ & $1025$ & $1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Since $\gcd(k, 10) = 1$ for $k \in \{1, 3, 7, 9\}$, each $g = u^k$ generates the same cyclic subgroup $\langle u \rangle$ and permutes the ten powers. Thus all four tuples $\alpha_{2046}(g)$ are permutations of $\alpha = \alpha_{2046}(1535)$.
+
+\begin{proposition}[Shioda Hodge criterion for $\alpha$]\label{prop:hodge}
+For every unit $t \in (\Z/2046\Z)^\times$, the least positive residues $r_e(t u^j) \in \{1,\ldots,2045\}$ satisfy
+\[
+  \sum_{j=0}^{9} r_e(t u^j) = 5e = 10{,}230.
+\]
+\end{proposition}
+\begin{proof}
+Write $t \bmod H$ as a $10$-bit binary word of Hamming weight $w$ ($1 \le w \le 9$, since $t$ is a unit modulo $H = 2^{10}-1$, excluding the all-zero and all-ones words). Multiplication by $2$ modulo $2^{10}-1$ cyclically rotates the $10$ bits. Across all $10$ rotations, each bit position $2^i$ is occupied $w$ times, so the residues modulo $H$ sum to $Hw$. Because $t u^j$ is odd modulo $2046$, its residue modulo $2046$ equals its residue modulo $H$ when that residue is odd, and equals its residue modulo $H$ plus $H$ when that residue is even. Exactly $10 - w$ of the ten rotations have least-significant bit $0$, contributing $H(10 - w)$ in odd-lift shifts. Hence the total sum is $Hw + H(10 - w) = 10H = 5e = 10{,}230$.
+\end{proof}
+
+The Lean module independently checks Shioda's test~\cite{ShFull} over all $600$ units (\texttt{KleinE2046.target\us hodge}).
+
+\section{The projected lattice and its 1,951 standard columns}
+\label{sec:lattice}
+In the free abelian group $R_e$ on symbols $[a]$ ($1 \le a < e$), write $c_a \in \Z$ for the multiplicity of $[a]$, and define $\pi : R_e \to \Z^{1023}$ by
+\[
+  \pi(c)_r = c_r - c_{e-r} \quad (1 \le r < H), \qquad \pi(c)_H = c_H.
+\]
+The kernel $\ker \pi$ is freely generated by the $1{,}022$ complementary pairs $P_r := [r] + [e - r]$ ($1 \le r < H$). In particular, the midpoint pair $P_H = 2[H]$ does \emph{not} lie in $\ker \pi$, since $\pi(P_H) = 2\mathbf{e}_H \ne 0$. For the target $\alpha$, row $1$ has coordinate $+1$, rows $H - 2^j$ ($1 \le j \le 9$) have coordinate $-1$, and all remaining rows (including row $H = 1023$) vanish.
+
+For each prime divisor $p \in \{2, 3, 11, 31\}$, put $q = e/p$. For every coset representative $1 \le i < q$, define the standard multiset
+\[
+  S_p(i) := \{i + jq : 0 \le j < p\} \uplus \{e - pi\} \uplus
+  \begin{cases}
+    \{H\} & \text{if } p = 2,\\
+    \varnothing & \text{if } p > 2.
+  \end{cases}
+\]
+Translating $i$ by $q$ permutes the arithmetic progression $\{i + jq\}$ and preserves $e - pi \bmod e$; the excluded coset $i \equiv 0 \pmod q$ is precisely the one containing $0$. For any unit $t \in (\Z/e\Z)^\times$, let $r = ti \bmod q$ ($1 \le r < q$). Multiplication by $t$ maps the progression to $\{r + jq : 0 \le j < p\}$ and maps $e - pi$ to $e - pr$; the least-residue sum is
+\[
+  pr + q\frac{p(p-1)}{2} + (e - pr) = \frac{p+1}{2}\,e
+\]
+for odd $p$, and $(3/2)e + H = 2e$ for $p = 2$. Thus every $S_p(i)$ satisfies Shioda's Hodge criterion uniformly across all $1{,}953$ cosets.
+
+\begin{table}[ht]
+\centering
+\caption{Census of prime-divisor standard-tuple cosets, distinct projected columns, and witness support at $e = 2046$.}
+\label{tab:columns}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & $q = 2046/p$ & Cosets retained & Distinct columns (in order) & Used by witness \\
+\midrule
+$2$  & $1023$ & $1022$ & $1022$ & $237$ \\
+$3$  & $682$  & $681$  & $681$  & $277$ \\
+$11$ & $186$  & $185$  & $184$  & $87$ \\
+$31$ & $66$   & $65$   & $64$   & $32$ \\
+\midrule
+\textbf{Total} & & $\mathbf{1953}$ & $\mathbf{1951}$ & $\mathbf{633}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For odd $p \in \{3, 11, 31\}$, the half-coset $i = q/2$ produces a self-complementary progression containing $H$ once together with $e - pi = H$, whose projection is $2\mathbf{e}_H$ in all three families:
+\[
+  \pi(S_3(341)) = \pi(S_{11}(93)) = \pi(S_{31}(33)) = 2\mathbf{e}_{1023}.
+\]
+Exhaustive integer enumeration over all $1{,}953$ pairs $(p, i)$ confirms that every column is nonzero and that $((3,341),(11,93))$ and $((3,341),(31,33))$ are the only collisions, leaving $1{,}951$ distinct projected columns. Keeping $(3,341)$ as the canonical midpoint representative yields the integer matrix $A \in \Z^{1023 \times 1951}$ (Table~\ref{tab:columns}).
+
+\section{Witness structure and core-Lean kernel verification}
+\label{sec:lean}
+The explicit integer witness $x \in \Z^{1951}$ encoded in \texttt{KleinE2046Skeleton.lean} records $633$ triples $\langle p, i, c \rangle$ in strict lexicographic $(p, i)$ order, with $237$ terms at $p = 2$, $277$ at $p = 3$, $87$ at $p = 11$, and $32$ at $p = 31$, and maximum coefficient magnitude $\|x\|_\infty = 66$ (attained at $\langle 11, 150, 66 \rangle$). Expanding all $633$ standard tuples emits $4{,}124$ projected entries $(r, \pm c)$. In particular, the $p = 2$ coefficients sum to $-8$ and the canonical midpoint column $(3, 341)$ carries coefficient $+4$, so the midpoint coordinate cancels identically: $-8 + 2(4) = 0$, with no auxiliary parity column needed.
+
+\paragraph{Dyadic bisection and soundness bridge.}
+To verify $(Ax)_r = b_r$ rapidly inside the Lean~4 kernel without third-party packages or \texttt{native\us decide}, \texttt{KleinE2046Skeleton.lean} implements a depth-$10$ dyadic bisection \texttt{checkRows 10 0 (entries witness)} over $[0, 1024)$. At each internal node, \texttt{List.partition} splits entries around the midpoint; at each leaf $r$, \texttt{checkRows} verifies that every entry carries row label $r$ and that their integer sum equals \texttt{targetCoord r}. Two structural inductions, \texttt{checkRows\us bounds} and \texttt{checkRows\us sound}, bridge the boolean checker to the direct sparse integer dot product \texttt{rowSum witness row}:
+\[
+  \forall \texttt{row} : \N,\quad \texttt{rowSum witness row} = \texttt{targetCoord row}
+\]
+(\texttt{KleinE2046.multiplier\us one\us exact}), covering $r \in [0, 1024)$ via \texttt{checkRows\us sound} and $r \ge 1024$ via \texttt{checkRows\us bounds} and \texttt{targetCoord\us eq\us zero\us of\us ge}.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of all $13$ kernel-verified theorems in \texttt{KleinE2046Skeleton.lean} (core Lean~4, \texttt{0 sorry}, \texttt{0 native\us decide}).}
+\label{tab:lean}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+\toprule
+Declaration (\texttt{KleinE2046.*}) & Statement certified \\
+\midrule
+\texttt{factorization}, \texttt{factors\us prime} & $2046 = 2 \cdot 3 \cdot 11 \cdot 31$ and trial-division primality of $2,3,11,31$ \\
+\texttt{phi2046}, \texttt{phi1023} & $|(\Z/2046\Z)^\times| = |(\Z/1023\Z)^\times| = 600$ \\
+\texttt{target\us nodup} & The ten entries of $\alpha = \alpha_{2046}(1535)$ are pairwise distinct \\
+\texttt{common\us orbit\us len}, \texttt{common\us orbit} & $\alpha_{2046}(g)$ for $g \in \{1535,1151,1031,1025\}$ are permutations of $\alpha$ \\
+\texttt{target\us hodge} & Shioda Hodge test $\sum_{j=0}^9 r_{2046}(t\alpha_j) = 10{,}230$ for all $600$ units $t$ \\
+\texttt{witness\us shape} & $633$ strictly ordered terms, all $|c| \le 66$ with equality attained \\
+\texttt{checkRows\us bounds}, \texttt{checkRows\us sound} & Soundness bridge from dyadic bisection to direct sparse dot product \\
+\texttt{multiplier\us one}, \texttt{multiplier\us one\us exact} & \texttt{identity witness = true} and $\forall r \in \N,\; (Ax)_r = b_r$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Verification receipt.}
+Using core Lean~4 only (no Mathlib dependency; \texttt{maxRecDepth 32768}, \texttt{maxHeartbeats 8000000}), the full $13$-theorem file \texttt{KleinE2046Skeleton.lean} replays cleanly on both \texttt{leanprover/lean4:v4.33.1} ($8.25\,\mathrm{s}$, peak $2.40\,\mathrm{GB}$ RAM) and \texttt{leanprover/lean4:v4.35.0} ($6.15\,\mathrm{s}$, peak $2.00\,\mathrm{GB}$ RAM) via
+\begin{center}
+\texttt{lean +leanprover/lean4:v4.33.1 KleinE2046Skeleton.lean}
+\end{center}
+with \texttt{0 sorry}, \texttt{0 admit}, \texttt{0 native\us decide}, and standard axioms only (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound} on the soundness-bridge theorems; zero axioms on all \texttt{decide +kernel} theorems under \texttt{v4.33.1}). Perturbing a single witness entry (changing $\langle 31, 65, -24 \rangle$ to $\langle 31, 65, -23 \rangle$) causes Lean to reject \texttt{multiplier\us one} as false.
+
+\section{Linear-factor-only reduction and conditional geometric corollary}
+\label{sec:geom}
+Write $z := \alpha - \sum_{p,i} x_{p,i} S_p(i) \in R_{2046}$. By Theorem~\ref{thm:main}, $\pi(z) = 0$, so $z = \sum_{r=1}^{1022} c_r(z) P_r$ is an integral combination of complementary pairs $P_r = [r] + [2046 - r]$. Moving all negative summands to the left-hand side yields an exact multiset equality
+\[
+  \alpha \sqcup N = P,
+\]
+where both $N$ and $P$ are concatenations of standard tuples $S_p(i)$ (living on Fermat varieties of dimensions $2, 2, 10$, and $30$ for $p = 2, 3, 11, 31$, respectively) and complementary pairs $P_r$.
+
+\begin{remark}[Linear-factor-only reduction]\label{rem:linear}
+In~\cite[Proposition~3.5(ii)]{MMRV}, general standard-factor deletion divides by a self-intersection degree $\deg(Z \cdot Z)$ that vanishes when $\chi^2 \ne 1$. This obstruction is bypassed completely by appending $-N$ (obtained by negating each residue modulo $2046$) to both sides:
+\[
+  \alpha \sqcup N \sqcup (-N) = P \sqcup (-N).
+\]
+On the right-hand side, each summand of $-N$ is the image of a summand of $N$ under the unit action of $-1 \in (\Z/2046\Z)^\times$, so $P \sqcup (-N)$ is a join of standard and linear tuples. On the left-hand side, $N \sqcup (-N)$ permutes into complementary pairs $\{r, 2046 - r\}$ (including $\{1023, 1023\}$ for midpoint entries). Isolating $\alpha$ therefore requires only \emph{linear-factor deletion}~\cite[Theorem~1-4(ii)]{Aoki}, not general standard-factor deletion.
+\end{remark}
+
+To match Aoki's coprimality hypothesis for each column $S_p(i)$: because $e = 2046$ is squarefree, $q = e/p$ is invertible modulo $p$, so some translate $a = i + jq$ satisfies $p \nmid a$ (leaving $S_p(i)$ unchanged up to permutation). For $p \in \{2,3\}$, the completed characters live on Fermat surfaces and are algebraic by Lefschetz $(1,1)$. For $p \in \{11,31\}$, setting $\ell = \gcd(a, q)$ lifts $S_p(i)$ from degree $p(q/\ell)$ by multiplying entries by $\ell$, where $a/\ell$ is a unit; since $i \not\equiv 0 \pmod q$, $q/\ell \ge 2$, with $q/\ell = 2$ splitting into complementary pairs and $q/\ell \ge 3$ matching Aoki's standard construction~\cite[Theorem~2-1 and Remark~2-2]{Aoki}.
+
+\begin{corollary}[Conditional geometric corollary]\label{cor:geom}
+Assume: \textup{(i)} the Pastrana--Villaflor Fermat-cover correspondence identifying the four Klein eightfold degree classes $m \equiv 512, 896, 1016, 1022 \pmod{2046}$ with the rational character orbit of $\alpha$~\cite{PV}; \textup{(ii)} Aoki's Theorem~2-1~\cite{Aoki} establishing algebraicity of the standard column families $S_p(i)$ on Fermat varieties of dimensions $2, 2, 10$, and $30$; \textup{(iii)} linear-factor deletion for complementary pairs (including the dimension-zero pair convention)~\cite{Aoki,ShFull,Ran}; and \textup{(iv)} rational-orbit descent to the corresponding Klein eightfold cohomology summand. Then the rational Klein eightfold Hodge classes at denominator $e = 2046$ are algebraic.
+\end{corollary}
+
+Because items~(i)--(iv) are external geometric theorems not yet formalized in Lean~4, Corollary~\ref{cor:geom} is stated explicitly as conditional; Theorem~\ref{thm:main} is unconditional and machine-checked.
+
+{\raggedright
+\paragraph{Data availability.}
+The standalone core Lean~4 certificate (\texttt{KleinE2046Skeleton.lean}) and this manuscript are publicly archived at \url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027} under \texttt{2027-05-klein-e2046-lean4/}.\par}
+
+\raggedright
+\begin{thebibliography}{MMRV26}
+\bibitem[Aok87]{Aoki} N.~Aoki, \emph{Some new algebraic cycles on Fermat varieties}, J.\ Math.\ Soc.\ Japan \textbf{39} (1987), 385--396.
+\bibitem[Gar26]{Klein220} D.~Garman, \emph{The denominator 220 in the Hodge character test for Klein eightfolds}, BeaconLight Research Preprint Archive, \texttt{2027-02-klein-e220/} (December 2026).
+\bibitem[MMRV26]{MMRV} M.~Miranda, H.~Movasati, L.~Rufino, and R.~Villaflor, \emph{Lengths of Hodge characters in Fermat varieties}, arXiv:2609.27301v2 (2026).
+\bibitem[PV26]{PV} M.~Pastrana and R.~Villaflor, \emph{Hodge cycles of Klein hypersurfaces}, arXiv:2611.29763v1 (2026).
+\bibitem[Ran80]{Ran} Z.~Ran, \emph{Cycles on Fermat hypersurfaces}, Compositio Math.\ \textbf{42} (1980), 121--142.
+\bibitem[Shi79]{ShFull} T.~Shioda, \emph{The Hodge conjecture for Fermat varieties}, Math.\ Ann.\ \textbf{245} (1979), 175--184.
+\end{thebibliography}
+
+\vspace{0.8em}
+\noindent\rule{\linewidth}{0.4pt}
+\section*{Version History}
+{\footnotesize\raggedright
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\item[$\bullet$] \textbf{v1.0 (December 2026):} Initial publication-grade manuscript accompanying \texttt{KleinE2046Skeleton.lean} ($13$ core-Lean theorems, multiplier-one witness of support $633$ and $\|x\|_\infty = 66$, linear-factor-only reduction, and explicitly conditional geometric corollary).
+\end{itemize}
+}
+\par\noindent{\footnotesize\emph{Archive naming note:} The \texttt{2027-} prefix in companion repository paths is an archive series identifier rather than a publication date.}\par
+\end{document}

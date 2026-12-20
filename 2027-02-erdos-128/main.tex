@@ -976,10 +976,9 @@ $\langle A,X\rangle\ge\langle J,X\rangle/2-3\operatorname{tr}X
 edges, attaining $8/(2\cdot16^2)=1/64$.
 
 \section{Computational certificates and data availability}\label{sec:cert}
-All verification scripts, the Lean~4 witness module, the pinned \texttt{lean-toolchain}, the Round~11 verification receipt, and the complete $70$-entry SHA-256 certificate manifest are archived in the \texttt{2027-02-erdos-128/} directory of~\cite{Code} (Python~$\ge 3.10$, e.g.\ Python~3.12, is required for \texttt{int.bit\_count}; pinned commit~\texttt{83fc8af8d93d}\ldots, full SHA below):
+All verification scripts, the Lean~4 witness module, the pinned \texttt{lean-toolchain}, the Round~11 verification receipt, and the complete $70$-entry SHA-256 certificate manifest are archived in the \texttt{2027-02-erdos-128/} directory of~\cite{Code} (Python~$\ge 3.10$, e.g.\ Python~3.12, is required for \texttt{int.bit\_count}):
 \begin{center}
-\href{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}{\texttt{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027}}\\[2pt]
-{\footnotesize Commit: \texttt{83fc8af8d93df772aee0929e43ec7c97ebaadecf}}
+\small\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-02-erdos-128}
 \end{center}
 The following pure standard-library commands run under \texttt{python3 -O -I -S} (zero third-party dependencies):
 {\small\begin{verbatim}
@@ -1115,7 +1114,7 @@ Human author Drew Garman directed the research strategy, mathematical formulatio
 \section*{Version History}
 \begin{itemize}
 \item \textbf{v1 (December 2, 2026):} Universal bound $\beta(G) \le 487/20000 = 0.024350$ (Round~9, $D = 1473/4000$, $65/65$ dense leaves, $562$ SDP leaves / $905$ exact rational Cholesky certificates), standalone elementary cover $2449/100000$, dense-branch deletion bound $76/3125$, exact $1/50$ families ($A_3$ and two-pentagon mixtures), and hyperplane/odd-Gram obstructions.
-\item \textbf{v2 (December 4, 2026):} Upgraded universal bound to $\beta(G) \le 241/10000 = 0.024100$ (Round~11 Eriksson fusion, $D = 3701/10000$, $159/160$ dense leaves, $64/64$ general-branch slices verified end-to-end across $2{,}296$ elementary slice leaves, $1{,}252$ SDP leaves, $1{,}334$ elementary $q+j$ sub-slice kills, and $2{,}422$ exact rational Cholesky certificates with worst dual residual $< -5.92 \times 10^{-9}$), crediting Lluis Eriksson (\texttt{ARR-2026-29E9M584AC9CT82C}, MIT); expanded \texttt{Erdos128Witness.lean} to $18$ Lean~4.36.0 theorems with $100\%$ \texttt{\#print axioms} audit and pinned \texttt{lean-toolchain}; added explicit author/affiliation/date metadata and SHA-256 manifest (\texttt{83fc8af8d93df772aee0\allowbreak 929e43ec7c97ebaadecf}).
+\item \textbf{v2 (December 4, 2026):} Upgraded universal bound to $\beta(G) \le 241/10000 = 0.024100$ (Round~11 Eriksson fusion, $D = 3701/10000$, $159/160$ dense leaves, $64/64$ general-branch slices verified end-to-end across $2{,}296$ elementary slice leaves, $1{,}252$ SDP leaves, $1{,}334$ elementary $q+j$ sub-slice kills, and $2{,}422$ exact rational Cholesky certificates with worst dual residual $< -5.92 \times 10^{-9}$), crediting Lluis Eriksson (\texttt{ARR-2026-29E9M584AC9CT82C}, MIT); expanded \texttt{Erdos128Witness.lean} to $18$ Lean~4.36.0 theorems with $100\%$ \texttt{\#print axioms} audit and pinned \texttt{lean-toolchain}; added explicit author/affiliation/date metadata and SHA-256 manifest in the canonical \texttt{BeaconLight-Research} archive.
 \end{itemize}
 
 \end{document}
