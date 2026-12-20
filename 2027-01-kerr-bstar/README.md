@@ -28,6 +28,9 @@ an interval of width $2 \times 10^{-7}$, with the strict upper bound witnessed i
 The 13 Lean 4.33.1 modules and dual-language exact verifiers live in `pillars/01-kerr-spin2-bstar/verification/` of [`BeaconLight-Research/general-relativity-black-hole-theorems`](https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems) (pinned commit `86625c6524585074f5d77c1b6cf0b437450bf30f`, Zenodo `10.5281/zenodo.24669305`). The Lean build uses Lean 4.33.1 (`leanprover/lean4:v4.33.1`) and a built Mathlib checkout at commit `0df444a360eaa60ab8c11dca51a86af692955474`:
 
 ```bash
+# Run standalone symbolic + exact-rational verifier bundled in this directory
+python3 verify_kerr_bstar.py
+
 git clone https://github.com/BeaconLight-Research/general-relativity-black-hole-theorems.git
 cd general-relativity-black-hole-theorems/pillars/01-kerr-spin2-bstar/verification
 

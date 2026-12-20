@@ -1083,10 +1083,13 @@ of December~4, 2026 while fourteen ($d\in\{27,31,32\}$) were
 subsequently tightened by Vadim Borisov~(2026) and serve as certified
 algebraic benchmarks.
 
+\paragraph{Limits and scope.}
+The four Lean~4.33.1 modules kernel-check scalar identities, matrix orthogonality, vector-level spherical-code feasibility, direct-sum lifts, root isolations, and all $30$ benchmark inequalities against the December~1, 2026 baseline, whereas Gram rationality, exact contact attainment and regularity, frame-operator rank, and resultant elimination are proved in this manuscript and checked symbolically by \texttt{verify\_tammes\_records.py}. Global optimality is not proved for the Table~1 high-dimensional constructions, fourteen of which ($d\in\{27,31,32\}$) were subsequently tightened by Vadim Borisov~(2026).
+
 \begin{sloppypar}
 \paragraph{Data and code availability.}
 The manuscript sources, Lean~4.33.1 manifest (\texttt{lean-toolchain},
-\texttt{lakefile.toml}), all four Lean~4 verification modules
+\texttt{lakefile.toml}, \texttt{lake-manifest.json}), all four Lean~4 verification modules
 (\texttt{TammesExactCerts.lean}, \texttt{TammesOrthoplexFamily.lean},
 \texttt{TammesRound10Records.lean}, and
 \texttt{TammesRound11Records.lean}), and the standalone Python/SymPy

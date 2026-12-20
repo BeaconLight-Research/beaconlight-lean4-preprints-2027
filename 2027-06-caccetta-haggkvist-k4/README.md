@@ -26,6 +26,9 @@ This improves upon Liang–Xu (2012, `0.28866`), Liang–Xu (2013, `0.28724`), a
 ## Independent Zero-Float Reproduction
 
 ```bash
+# 0. Verify SHA-256 checksums of certificates, verifiers, and helper scripts
+shasum -a 256 -c SHA256SUMS.txt
+
 # 1. Isolated pure-Python zero-float verifier (AST-audited, stdlib only)
 python3 -I -S verify_zero_float.py cert_k4_n6_1047_4000.json
 python3 -I -S verify_zero_float.py cert_k4_n6_1047_4000.json --mutate   # exits 1
