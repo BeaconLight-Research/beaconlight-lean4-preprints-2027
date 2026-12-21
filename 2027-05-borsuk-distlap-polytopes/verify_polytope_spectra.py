@@ -44,10 +44,10 @@ def all_pairs_shells(adj):
     n = len(adj)
     rows = [bfs_distances(adj, i) for i in range(n)]
     shells = Counter(rows[0])
-    assert -1 not in shells, "Graph is disconnected"
-    assert all(Counter(row) == shells for row in rows), "Non-uniform distance shells"
+    if not (-1 not in shells): raise AssertionError("Graph is disconnected")
+    if not (all(Counter(row) == shells for row in rows)): raise AssertionError("Non-uniform distance shells")
     transmissions = [sum(row) for row in rows]
-    assert len(set(transmissions)) == 1
+    if not (len(set(transmissions)) == 1): raise AssertionError('Assertion failed')
     T = transmissions[0]
     W = (n * T) // 2
     return rows, shells, T, W
@@ -70,7 +70,7 @@ def exact_charpoly_factors(rows, T):
 
 def check_integer_slacks(spectrum, W, expected_min, expected_ranks):
     vals = sorted((v for v, m in spectrum.items() for _ in range(m)), reverse=True)
-    assert sum(vals) == 2 * W
+    if not (sum(vals) == 2 * W): raise AssertionError('Assertion failed')
     slacks = []
     u = 0
     for r, lam in enumerate(vals, 1):
@@ -78,10 +78,10 @@ def check_integer_slacks(spectrum, W, expected_min, expected_ranks):
         b = W + comb(r + 2, 3)
         slacks.append(b - u)
     m = min(slacks)
-    assert m > 0
+    if not (m > 0): raise AssertionError('Assertion failed')
     ranks = [r for r, s in enumerate(slacks, 1) if s == m]
-    assert m == expected_min, f"Expected min slack {expected_min}, got {m}"
-    assert ranks == expected_ranks, f"Expected minimizers {expected_ranks}, got {ranks}"
+    if not (m == expected_min): raise AssertionError(f"Expected min slack {expected_min}, got {m}")
+    if not (ranks == expected_ranks): raise AssertionError(f"Expected minimizers {expected_ranks}, got {ranks}")
     return m, ranks
 
 
@@ -99,18 +99,18 @@ def verify_near_jung_certificates():
     ]
     for d, r0, jd, c, m0, a, a0, w0, nu, expected_floor in rows:
         jp = Fraction(d - 1, 2 * d)
-        assert r0 > jp and nu * nu > jd
+        if not (r0 > jp and nu * nu > jd): raise AssertionError('Assertion failed')
         u_bound = Fraction(1, 2) - r0
         l_bound = r0 - (d - 1) * u_bound
-        assert l_bound > 0
+        if not (l_bound > 0): raise AssertionError('Assertion failed')
         v = 2 * u_bound
         g_m0 = jp * (1 - m0) ** 2 - r0 * (1 - 2 * m0)
-        assert g_m0 < 0
+        if not (g_m0 < 0): raise AssertionError('Assertion failed')
         s_star = (d * (l_bound + u_bound) - r0) / (l_bound * u_bound)
         h_star = (1 / l_bound + 1 / u_bound) * (1 / m0 - 1) - r0 / (l_bound * u_bound)
         h_low = 4 * r0 / (v * v)
-        assert 2 * s_star < h_star + h_low
-        assert u_bound * (h_star - s_star) * (s_star - h_low) < w0 * w0
+        if not (2 * s_star < h_star + h_low): raise AssertionError('Assertion failed')
+        if not (u_bound * (h_star - s_star) * (s_star - h_low) < w0 * w0): raise AssertionError('Assertion failed')
         b = a * a / (2 * (a0 - a))
         H = c - a * a * s_star - b * b * w0 * w0
         E = 2 * b * w0 * nu
@@ -121,27 +121,27 @@ def verify_near_jung_certificates():
                 C = H * (1 - t) - sigma * E * (2 * a0 - 1 + t)
                 margins.append(C - B * B / 4)
         min_margin = min(margins)
-        assert min_margin > 0
+        if not (min_margin > 0): raise AssertionError('Assertion failed')
         floor_val = int(10**6 * min_margin)
-        assert floor_val == expected_floor, f"d={d}: got {floor_val}"
+        if not (floor_val == expected_floor): raise AssertionError(f"d={d}: got {floor_val}")
     print("[PASS] Near-Jung rational certificates (d=4,5,6 -> floors 112, 295, 164)")
 
 
 def verify_24cell():
     verts = [v for v in product((-1, 0, 1), repeat=4) if v.count(0) == 2]
     n = len(verts)
-    assert n == 24
+    if not (n == 24): raise AssertionError('Assertion failed')
     adj = [
         [j for j in range(n) if sum(verts[i][k] * verts[j][k] for k in range(4)) == 1]
         for i in range(n)
     ]
-    assert {len(a) for a in adj} == {8} and sum(len(a) for a in adj) // 2 == 96
+    if not ({len(a) for a in adj} == {8} and sum(len(a) for a in adj) // 2 == 96): raise AssertionError('Assertion failed')
     rows, shells, T, W = all_pairs_shells(adj)
-    assert dict(shells) == {0: 1, 1: 8, 2: 14, 3: 1} and (T, W) == (39, 468)
+    if not (dict(shells) == {0: 1, 1: 8, 2: 14, 3: 1} and (T, W) == (39, 468)): raise AssertionError('Assertion failed')
     factors = exact_charpoly_factors(rows, T)
     spec = {-int(f.TC()): m for f, m in factors}
-    assert all(f.degree() == 1 and f.LC() == 1 for f, _ in factors)
-    assert spec == {46: 4, 40: 17, 36: 2, 0: 1}
+    if not (all(f.degree() == 1 and f.LC() == 1 for f, _ in factors)): raise AssertionError('Assertion failed')
+    if not (spec == {46: 4, 40: 17, 36: 2, 0: 1}): raise AssertionError('Assertion failed')
     check_integer_slacks(spec, W, 244, [8])
     print("[PASS] 24-cell (n=24, deg=8, W=468, min slack=244 at r=8)")
 
@@ -149,19 +149,19 @@ def verify_24cell():
 def verify_5demicube():
     # 5-bit mask encodes negative coordinates; even popcount gives the 16 vertices.
     masks = [m for m in range(32) if bin(m).count("1") % 2 == 0]
-    assert len(masks) == 16
+    if not (len(masks) == 16): raise AssertionError('Assertion failed')
     verts = [tuple(-1 if (m >> b) & 1 else 1 for b in range(5)) for m in masks]
     n = len(verts)
     adj = [
         [j for j in range(n) if sum(verts[i][k] * verts[j][k] for k in range(5)) == 1]
         for i in range(n)
     ]
-    assert {len(a) for a in adj} == {10} and sum(len(a) for a in adj) // 2 == 80
+    if not ({len(a) for a in adj} == {10} and sum(len(a) for a in adj) // 2 == 80): raise AssertionError('Assertion failed')
     rows, shells, T, W = all_pairs_shells(adj)
-    assert dict(shells) == {0: 1, 1: 10, 2: 5} and (T, W) == (20, 160)
+    if not (dict(shells) == {0: 1, 1: 10, 2: 5} and (T, W) == (20, 160)): raise AssertionError('Assertion failed')
     factors = exact_charpoly_factors(rows, T)
     spec = {-int(f.TC()): m for f, m in factors}
-    assert spec == {24: 5, 20: 10, 0: 1}
+    if not (spec == {24: 5, 20: 10, 0: 1}): raise AssertionError('Assertion failed')
     check_integer_slacks(spec, W, 75, [5])
 
     # Verify explicit 4-coloring of diameter graph (dot = -3; non-edges have dot = +1).
@@ -171,12 +171,12 @@ def verify_5demicube():
         {12, 20, 24, 30},
         {5, 9, 17},
     ]
-    assert sorted(m for c in classes for m in c) == sorted(masks)
-    assert tuple(len(c) for c in classes) == (5, 4, 4, 3)
+    if not (sorted(m for c in classes for m in c) == sorted(masks)): raise AssertionError('Assertion failed')
+    if not (tuple(len(c) for c in classes) == (5, 4, 4, 3)): raise AssertionError('Assertion failed')
     for cls in classes:
         for u, v in combinations(cls, 2):
             # Hamming distance must be 2 (dot = +1), never 4 (dot = -3).
-            assert bin(u ^ v).count("1") == 2
+            if not (bin(u ^ v).count("1") == 2): raise AssertionError('Assertion failed')
     print("[PASS] 5-demicube (n=16, deg=10, W=160, min slack=75 at r=5, 4-coloring verified)")
 
 
@@ -188,7 +188,7 @@ def verify_e6_schlafli():
         + [("b", i) for i in range(1, 7)]
         + [("c", i, j) for i in range(1, 7) for j in range(i + 1, 7)]
     )
-    assert len(lines) == 27
+    if not (len(lines) == 27): raise AssertionError('Assertion failed')
 
     def meet(u, v):
         if u == v:
@@ -220,33 +220,33 @@ def verify_e6_schlafli():
         else:
             v = [-2] * 6 + [0, 0]
             v[lbl[1] - 1] = v[lbl[2] - 1] = 4
-        assert sum(v[:6]) == 0 and v[6] + v[7] == 0 and sum(c * c for c in v) == 48
+        if not (sum(v[:6]) == 0 and v[6] + v[7] == 0 and sum(c * c for c in v) == 48): raise AssertionError('Assertion failed')
         coords.append(tuple(v))
-    assert all(sum(v[k] for v in coords) == 0 for k in range(8))
+    if not (all(sum(v[k] for v in coords) == 0 for k in range(8))): raise AssertionError('Assertion failed')
 
     # Contact graph (Schlafli srg(27,16,10,8)): dot = +12 iff skew (not meeting), dot = -24 iff meeting.
     n = 27
     for i in range(n):
         for j in range(i + 1, n):
             dot = sum(coords[i][k] * coords[j][k] for k in range(8))
-            assert dot == (-24 if meet(lines[i], lines[j]) else 12)
+            if not (dot == (-24 if meet(lines[i], lines[j]) else 12)): raise AssertionError('Assertion failed')
     adj = [[j for j in range(n) if i != j and not meet(lines[i], lines[j])] for i in range(n)]
-    assert {len(a) for a in adj} == {16} and sum(len(a) for a in adj) // 2 == 216
+    if not ({len(a) for a in adj} == {16} and sum(len(a) for a in adj) // 2 == 216): raise AssertionError('Assertion failed')
     adj_sets = [set(a) for a in adj]
-    assert {len(adj_sets[i] & adj_sets[j]) for i in range(n) for j in range(i + 1, n) if j in adj_sets[i]} == {10}
-    assert {len(adj_sets[i] & adj_sets[j]) for i in range(n) for j in range(i + 1, n) if j not in adj_sets[i]} == {8}
+    if not ({len(adj_sets[i] & adj_sets[j]) for i in range(n) for j in range(i + 1, n) if j in adj_sets[i]} == {10}): raise AssertionError('Assertion failed')
+    if not ({len(adj_sets[i] & adj_sets[j]) for i in range(n) for j in range(i + 1, n) if j not in adj_sets[i]} == {8}): raise AssertionError('Assertion failed')
     # Verify 16-vertex link of any vertex is srg(16, 10, 6, 6) (5-demicube contact graph).
     link = sorted(adj_sets[5])
-    assert len(link) == 16
+    if not (len(link) == 16): raise AssertionError('Assertion failed')
     link_adj = {u: adj_sets[u] & adj_sets[5] for u in link}
-    assert {len(s) for s in link_adj.values()} == {10}
-    assert {len(link_adj[u] & link_adj[v]) for u, v in combinations(link, 2) if v in link_adj[u]} == {6}
-    assert {len(link_adj[u] & link_adj[v]) for u, v in combinations(link, 2) if v not in link_adj[u]} == {6}
+    if not ({len(s) for s in link_adj.values()} == {10}): raise AssertionError('Assertion failed')
+    if not ({len(link_adj[u] & link_adj[v]) for u, v in combinations(link, 2) if v in link_adj[u]} == {6}): raise AssertionError('Assertion failed')
+    if not ({len(link_adj[u] & link_adj[v]) for u, v in combinations(link, 2) if v not in link_adj[u]} == {6}): raise AssertionError('Assertion failed')
     rows, shells, T, W = all_pairs_shells(adj)
-    assert dict(shells) == {0: 1, 1: 16, 2: 10} and (T, W) == (36, 486)
+    if not (dict(shells) == {0: 1, 1: 16, 2: 10} and (T, W) == (36, 486)): raise AssertionError('Assertion failed')
     factors = exact_charpoly_factors(rows, T)
     spec = {-int(f.TC()): m for f, m in factors}
-    assert spec == {42: 6, 36: 20, 0: 1}
+    if not (spec == {42: 6, 36: 20, 0: 1}): raise AssertionError('Assertion failed')
     check_integer_slacks(spec, W, 282, [7, 8])
 
     # Verify explicit 6-coloring of the diameter graph (complement of Schlafli = meeting lines).
@@ -260,11 +260,11 @@ def verify_e6_schlafli():
         [("b", 4), ("b", 5), ("b", 6)],
     ]
     flat = [x for c in classes for x in c]
-    assert len(flat) == 27 and set(flat) == set(lines)
-    assert tuple(len(c) for c in classes) == (6, 5, 5, 5, 3, 3)
+    if not (len(flat) == 27 and set(flat) == set(lines)): raise AssertionError('Assertion failed')
+    if not (tuple(len(c) for c in classes) == (6, 5, 5, 5, 3, 3)): raise AssertionError('Assertion failed')
     for cls in classes:
         for u, v in combinations(cls, 2):
-            assert not meet(u, v), f"Lines {u} and {v} meet!"
+            if not (not meet(u, v)): raise AssertionError(f"Lines {u} and {v} meet!")
 
     # Exhaustive exact proof that chi(diameter graph of 2_21) > 5 (no partition into 5 skew cliques).
     # Equivalently, no 5-coloring of the meeting graph (complement of Schlafli).
@@ -288,7 +288,7 @@ def verify_e6_schlafli():
     def enum_cliques(r_mask, p_mask, size):
         if size == 6:
             six_cliques.append(r_mask)
-            assert p_mask == 0, "Found a 7-clique in Schlafli!"
+            if not (p_mask == 0): raise AssertionError("Found a 7-clique in Schlafli!")
             return
         while p_mask:
             lsb = p_mask & -p_mask
@@ -296,7 +296,7 @@ def verify_e6_schlafli():
             p_mask ^= lsb
             enum_cliques(r_mask | lsb, p_mask & skew_mask[v], size + 1)
     enum_cliques(0, (1 << n) - 1, 0)
-    assert len(six_cliques) == 72
+    if not (len(six_cliques) == 72): raise AssertionError('Assertion failed')
 
     # Since max class size is 6, any 5-coloring has at least two 6-cliques.
     # By exact search over all pairs of disjoint 6-cliques (c1, c2) with c1 containing vertex 0,
@@ -335,14 +335,14 @@ def verify_e6_schlafli():
         return bt(0, 0)
 
     c1_with_0 = [c for c in six_cliques if c & 1]
-    assert len(c1_with_0) == 16  # 72 * 6 / 27 = 16 six-cliques contain vertex 0
+    if not (len(c1_with_0) == 16): raise AssertionError('Assertion failed')  # 72 * 6 / 27 = 16 six-cliques contain vertex 0
     full_mask = (1 << n) - 1
     for c1 in c1_with_0:
         for c2 in six_cliques:
             if (c1 & c2) == 0:
                 rem = full_mask ^ c1 ^ c2
                 rem_verts = [i for i in range(n) if (rem >> i) & 1]
-                assert not can_3color(rem_verts), "Unexpected 5-coloring of 2_21 diameter graph!"
+                if not (not can_3color(rem_verts)): raise AssertionError("Unexpected 5-coloring of 2_21 diameter graph!")
     print("[PASS] Schlafli 2_21 / E_6 (n=27, deg=16, W=486, min slack=282 at r in {7,8}, 6-coloring & chi>5 verified)")
 
 
@@ -354,24 +354,24 @@ def verify_e7_gosset():
         pos.append(tuple(v))
     verts = pos + [tuple(-x for x in v) for v in pos]
     n = len(verts)
-    assert n == 56
+    if not (n == 56): raise AssertionError('Assertion failed')
     adj = [
         [j for j in range(n) if sum(verts[i][k] * verts[j][k] for k in range(8)) == 8]
         for i in range(n)
     ]
-    assert {len(a) for a in adj} == {27} and sum(len(a) for a in adj) // 2 == 756
+    if not ({len(a) for a in adj} == {27} and sum(len(a) for a in adj) // 2 == 756): raise AssertionError('Assertion failed')
     rows, shells, T, W = all_pairs_shells(adj)
-    assert dict(shells) == {0: 1, 1: 27, 2: 27, 3: 1} and (T, W) == (84, 2352)
+    if not (dict(shells) == {0: 1, 1: 27, 2: 27, 3: 1} and (T, W) == (84, 2352)): raise AssertionError('Assertion failed')
     # Check antipodal pair quotient is K_28 (each vertex has 1 neighbor in every other pair).
     for i in range(28):
         for j in range(28):
             if i == j:
                 continue
             cnt = int(j in adj[i]) + int((j + 28) in adj[i])
-            assert cnt == 1
+            if not (cnt == 1): raise AssertionError('Assertion failed')
     factors = exact_charpoly_factors(rows, T)
     spec = {-int(f.TC()): m for f, m in factors}
-    assert spec == {96: 7, 84: 48, 0: 1}
+    if not (spec == {96: 7, 84: 48, 0: 1}): raise AssertionError('Assertion failed')
     check_integer_slacks(spec, W, 1624, [12])
     print("[PASS] Gosset 3_21 / E_7 (n=56, deg=27, W=2352, min slack=1624 at r=12)")
 
@@ -390,7 +390,7 @@ def verify_e8_gosset():
         if v.count(-1) % 2 == 0:
             verts.append(v)
     n = len(verts)
-    assert n == 240
+    if not (n == 240): raise AssertionError('Assertion failed')
     # Group into 120 antipodal pairs (v, -v)
     pos = []
     seen = set()
@@ -400,29 +400,29 @@ def verify_e8_gosset():
             pos.append(v)
             seen.add(v)
             seen.add(neg)
-    assert len(pos) == 120
+    if not (len(pos) == 120): raise AssertionError('Assertion failed')
     verts = pos + [tuple(-x for x in v) for v in pos]
 
     adj = [
         [j for j in range(n) if sum(verts[i][k] * verts[j][k] for k in range(8)) == 4]
         for i in range(n)
     ]
-    assert {len(a) for a in adj} == {56} and sum(len(a) for a in adj) // 2 == 6720
+    if not ({len(a) for a in adj} == {56} and sum(len(a) for a in adj) // 2 == 6720): raise AssertionError('Assertion failed')
 
     # Verify exact inner-product shell counts (1 + 56 + 126 + 56 + 1 = 240) and
     # common-neighbor counts from vertex 0 for all inner products.
     dot_counts = Counter(sum(verts[0][k] * verts[j][k] for k in range(8)) for j in range(n))
-    assert dict(dot_counts) == {8: 1, 4: 56, 0: 126, -4: 56, -8: 1}, f"Unexpected E8 shells: {dot_counts}"
+    if not (dict(dot_counts) == {8: 1, 4: 56, 0: 126, -4: 56, -8: 1}): raise AssertionError(f"Unexpected E8 shells: {dot_counts}")
     adj_sets = [set(a) for a in adj]
     cn_by_dot = {}
     for j in range(1, n):
         dot = sum(verts[0][k] * verts[j][k] for k in range(8))
         cn = len(adj_sets[0] & adj_sets[j])
         cn_by_dot.setdefault(dot, set()).add(cn)
-    assert cn_by_dot == {4: {27}, 0: {12}, -4: {1}, -8: {0}}, f"Unexpected CN counts: {cn_by_dot}"
+    if not (cn_by_dot == {4: {27}, 0: {12}, -4: {1}, -8: {0}}): raise AssertionError(f"Unexpected CN counts: {cn_by_dot}")
 
     rows, shells, T, W = all_pairs_shells(adj)
-    assert dict(shells) == {0: 1, 1: 56, 2: 182, 3: 1} and (T, W) == (423, 50760)
+    if not (dict(shells) == {0: 1, 1: 56, 2: 182, 3: 1} and (T, W) == (423, 50760)): raise AssertionError('Assertion failed')
 
     # Verify antipodal quotient is srg(120, 56, 28, 24).
     q_adj = [set() for _ in range(120)]
@@ -430,7 +430,7 @@ def verify_e8_gosset():
         for j in range(120):
             if i != j and abs(sum(pos[i][k] * pos[j][k] for k in range(8))) == 4:
                 q_adj[i].add(j)
-    assert {len(s) for s in q_adj} == {56}
+    if not ({len(s) for s in q_adj} == {56}): raise AssertionError('Assertion failed')
     lam_set, mu_set = set(), set()
     for i in range(120):
         for j in range(i + 1, 120):
@@ -439,14 +439,14 @@ def verify_e8_gosset():
                 lam_set.add(c)
             else:
                 mu_set.add(c)
-    assert lam_set == {28} and mu_set == {24}, f"Quotient srg mismatch: {lam_set}, {mu_set}"
+    if not (lam_set == {28} and mu_set == {24}): raise AssertionError(f"Quotient srg mismatch: {lam_set}, {mu_set}")
 
     # Verify odd-subspace Gram relation V^T V = 240 I_8 (scaled: norm^2 = 8 -> G = V V^T / 8).
     vtv = [
         [sum(verts[k][i] * verts[k][j] for k in range(n)) for j in range(8)]
         for i in range(8)
     ]
-    assert vtv == [[240 if i == j else 0 for j in range(8)] for i in range(8)]
+    if not (vtv == [[240 if i == j else 0 for j in range(8)] for i in range(8)]): raise AssertionError('Assertion failed')
 
     spec = {454: 8, 432: 35, 424: 112, 420: 84, 0: 1}
     check_integer_slacks(spec, W, 42548, [28])
@@ -500,18 +500,18 @@ def verify_600cell():
 
     verts = sorted(verts)
     n = len(verts)
-    assert n == 120
+    if not (n == 120): raise AssertionError('Assertion failed')
     # Check all squared norms equal 4 = (4, 0)
-    assert all(zdot(v, v) == (4, 0) for v in verts)
+    if not (all(zdot(v, v) == (4, 0) for v in verts)): raise AssertionError('Assertion failed')
     # Contact edges have doubled dot product 2*phi = (0, 2)
     adj = [
         [j for j in range(n) if i != j and zdot(verts[i], verts[j]) == (0, 2)]
         for i in range(n)
     ]
-    assert {len(a) for a in adj} == {12} and sum(len(a) for a in adj) // 2 == 720
+    if not ({len(a) for a in adj} == {12} and sum(len(a) for a in adj) // 2 == 720): raise AssertionError('Assertion failed')
     rows, shells, T, W = all_pairs_shells(adj)
-    assert dict(shells) == {0: 1, 1: 12, 2: 32, 3: 42, 4: 32, 5: 1}
-    assert (T, W) == (335, 20100)
+    if not (dict(shells) == {0: 1, 1: 12, 2: 32, 3: 42, 4: 32, 5: 1}): raise AssertionError('Assertion failed')
+    if not ((T, W) == (335, 20100)): raise AssertionError('Assertion failed')
 
     # Exact characteristic polynomial factorization over Z[x]
     factors = exact_charpoly_factors(rows, T)
@@ -524,7 +524,7 @@ def verify_600cell():
         Poly(x**2 - 732 * x + 133236, x, domain="ZZ"): 4,
     }
     got_factors = {f: m for f, m in factors}
-    assert got_factors == expected_factors, f"Factor mismatch: {got_factors}"
+    if not (got_factors == expected_factors): raise AssertionError(f"Factor mismatch: {got_factors}")
 
     # Verify exact Z[sqrt(5)] ordering and unique minimum slack at r=25
     # Descending eigenvalues as (a, b) representing a + b*sqrt(5):
@@ -536,8 +536,8 @@ def verify_600cell():
         + [(330, 0)] * 16
         + [(0, 0)]
     )
-    assert len(eigs) == 120
-    assert sum(a for a, _ in eigs) == 2 * W and sum(b for _, b in eigs) == 0
+    if not (len(eigs) == 120): raise AssertionError('Assertion failed')
+    if not (sum(a for a, _ in eigs) == 2 * W and sum(b for _, b in eigs) == 0): raise AssertionError('Assertion failed')
 
     def is_pos_quad(a, b):
         # True iff a + b*sqrt(5) > 0
@@ -556,17 +556,17 @@ def verify_600cell():
         u_b += eb
         b_r = W + comb(r + 2, 3)
         sa, sb = b_r - u_a, -u_b
-        assert is_pos_quad(sa, sb), f"Non-positive slack at r={r}"
+        if not (is_pos_quad(sa, sb)): raise AssertionError(f"Non-positive slack at r={r}")
         slacks.append((r, sa, sb))
 
     # Check r=25 gives (14343, -12) and is strictly smaller than every other rank.
     r25, a25, b25 = slacks[24]
-    assert (r25, a25, b25) == (25, 14343, -12)
+    if not ((r25, a25, b25) == (25, 14343, -12)): raise AssertionError('Assertion failed')
     for r, sa, sb in slacks:
         if r != 25:
-            assert is_pos_quad(sa - a25, sb - b25), f"Not unique min at r={r}"
+            if not (is_pos_quad(sa - a25, sb - b25)): raise AssertionError(f"Not unique min at r={r}")
     # Also confirm 26 < 12*sqrt(5) < 27 -> 14316 < 14343 - 12*sqrt(5) < 14317
-    assert 26 * 26 < 5 * 12 * 12 < 27 * 27
+    if not (26 * 26 < 5 * 12 * 12 < 27 * 27): raise AssertionError('Assertion failed')
     print("[PASS] 600-cell (n=120, deg=12, W=20100, exact Z[x] charpoly, min slack=14343-12*sqrt(5) at r=25)")
 
 
@@ -583,17 +583,17 @@ def verify_prop5_tree():
     rows = [bfs_distances(adj, i) for i in range(n)]
     transmissions = [sum(row) for row in rows]
     expected_t = [119, 105, 93, 83, 75, 69, 65, 63, 63, 65, 69, 75, 83, 93, 107, 107]
-    assert transmissions == expected_t, f"Unexpected transmissions: {transmissions}"
-    assert sum(transmissions) == 1334
+    if not (transmissions == expected_t): raise AssertionError(f"Unexpected transmissions: {transmissions}")
+    if not (sum(transmissions) == 1334): raise AssertionError('Assertion failed')
     W = sum(transmissions) // 2
-    assert W == 667
+    if not (W == 667): raise AssertionError('Assertion failed')
     B8 = W + comb(10, 3)
-    assert B8 == 787
+    if not (B8 == 787): raise AssertionError('Assertion failed')
 
     # Ky Fan 8x8 principal compression on S = {0,1,2,3,12,13,14,15}
     S = [0, 1, 2, 3, 12, 13, 14, 15]
     ky_fan_trace = sum(transmissions[i] for i in S)
-    assert ky_fan_trace == 790 and ky_fan_trace > B8
+    if not (ky_fan_trace == 790 and ky_fan_trace > B8): raise AssertionError('Assertion failed')
 
     # Exact characteristic polynomial of L = diag(t_i) - D over Z[x] and exact real root isolation
     mat = [
@@ -610,13 +610,13 @@ def verify_prop5_tree():
     for (lo, hi), mult in intervals:
         for _ in range(mult):
             roots_desc.append((Fraction(lo.p, lo.q), Fraction(hi.p, hi.q)))
-    assert len(roots_desc) == n
+    if not (len(roots_desc) == n): raise AssertionError('Assertion failed')
     roots_desc.sort(key=lambda iv: iv[0], reverse=True)
     u8_lo = sum(iv[0] for iv in roots_desc[:8])
     u8_hi = sum(iv[1] for iv in roots_desc[:8])
-    assert u8_lo > Fraction(54007, 64), f"Lower bound failed: {float(u8_lo)}"
-    assert u8_hi <= Fraction(54011, 64), f"Upper bound failed: {float(u8_hi)}"
-    assert u8_lo > B8
+    if not (u8_lo > Fraction(54007, 64)): raise AssertionError(f"Lower bound failed: {float(u8_lo)}")
+    if not (u8_hi <= Fraction(54011, 64)): raise AssertionError(f"Upper bound failed: {float(u8_hi)}")
+    if not (u8_lo > B8): raise AssertionError('Assertion failed')
     print(f"[PASS] Prop. 5 tree (n=16, W=667, B_8=787, Ky Fan trace=790, 54007/64 < U_8 <= 54011/64)")
 
 
@@ -633,6 +633,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if not __debug__:
-        raise RuntimeError("Run with assertions enabled")
     main()

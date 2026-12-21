@@ -332,7 +332,7 @@ def blowup_density_vector(N, graphs, adj_parts, col_parts, weights):
     Compute exact flag density vector p in Delta(F_N^(3)) for a weighted blowup
     with parts having adjacency adj_parts, colors col_parts, and vertex weights.
     """
-    assert abs(sum(weights) - 1.0) < 1e-12
+    if not (abs(sum(weights) - 1.0) < 1e-12): raise AssertionError('Assertion failed')
     P = len(weights)
     g_map = {canon_3col_unlabeled(A, c): idx for idx, (A, c) in enumerate(graphs)}
     p = np.zeros(len(graphs))

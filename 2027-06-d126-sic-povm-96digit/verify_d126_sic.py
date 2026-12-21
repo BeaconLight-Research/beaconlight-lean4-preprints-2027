@@ -132,7 +132,7 @@ def apply_generators(
 def verify_fiducial(amps: list[list[str]], dps: int) -> dict:
     mp.mp.dps = dps
     d = len(amps)
-    assert d == 126, f"Expected d=126, got {d}"
+    if not (d == 126): raise AssertionError(f"Expected d=126, got {d}")
     two_d = 2 * d
     psi = [mp.mpc(mp.mpf(r), mp.mpf(i)) for r, i in amps]
     psi_conj = [mp.conj(z) for z in psi]

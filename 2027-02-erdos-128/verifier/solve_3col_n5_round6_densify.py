@@ -132,7 +132,7 @@ def check_general_slice(ctx, dens_basis, c_frac, x_lo_frac, x_hi_frac, m_lo_frac
     ]
     C_mat, M_mat, D_mat = dens_basis
     for alpha in alphas:
-        assert float(qj_lo_frac) > ((1.0 + alpha) ** 2) / 25.0 + 1e-12
+        if not (float(qj_lo_frac) > ((1.0 + alpha) ** 2) / 25.0 + 1e-12): raise AssertionError('Assertion failed')
         rhs_coeff = M_val * ((1.0 + alpha) ** 2)
         cons.append((rhs_coeff * C_mat - M_mat - alpha * D_mat) @ p >= 0.0)
 

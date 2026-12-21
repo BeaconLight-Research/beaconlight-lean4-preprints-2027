@@ -89,14 +89,14 @@ def blowup_limit_distribution(adj, n, N, host_code_to_idx):
 def check_graph_limit(name, adj, n, sys_data):
     N = sys_data["N"]
     k = sys_data["k"]
-    assert not has_short_cycle(adj, n, k), f"{name} has a cycle <= {k}!"
+    if not (not has_short_cycle(adj, n, k)): raise AssertionError(f"{name} has a cycle <= {k}!")
     out_degs = [m.bit_count() for m in adj]
-    assert len(set(out_degs)) == 1, f"{name} is not out-regular: {set(out_degs)}"
+    if not (len(set(out_degs)) == 1): raise AssertionError(f"{name} is not out-regular: {set(out_degs)}")
     alpha = out_degs[0] / n
 
     host_code_to_idx = {c: i for i, c in enumerate(sys_data["hosts_codes"])}
     p = blowup_limit_distribution(adj, n, N, host_code_to_idx)
-    assert abs(p.sum() - 1.0) < 1e-14
+    if not (abs(p.sum() - 1.0) < 1e-14): raise AssertionError('Assertion failed')
 
     # Check out-regularity equality (A - alpha B) p == 0
     resid = (sys_data["A_mat"] - alpha * sys_data["B_mat"]) @ p
@@ -118,8 +118,8 @@ def check_graph_limit(name, adj, n, sys_data):
             min_eig = ev
 
     print(f"  [PASS? {max_eq_err < 1e-13 and min_eig > -1e-13}] {name:20s} | n={n:3d} | alpha={alpha:.6f} | max|(A-aB)p|={max_eq_err:.2e} | min_eig(M_b)={min_eig:.2e}")
-    assert max_eq_err < 1e-13, f"Equality failed for {name}: {max_eq_err}"
-    assert min_eig > -1e-13, f"PSD failed for {name}: {min_eig}"
+    if not (max_eq_err < 1e-13): raise AssertionError(f"Equality failed for {name}: {max_eq_err}")
+    if not (min_eig > -1e-13): raise AssertionError(f"PSD failed for {name}: {min_eig}")
 
 
 if __name__ == "__main__":

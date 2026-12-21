@@ -291,15 +291,15 @@ def verify_certificate(cert_path, mutate=False):
     y_int = list(cert["y_int"])
     blocks_cert = cert["blocks"]
 
-    assert type(N) is int and N >= 3, f"Invalid N: {N}"
-    assert type(k) is int and k >= 3, f"Invalid k: {k}"
-    assert type(a_num) is int and a_num > 0, f"Non-positive alpha_num: {a_num}"
-    assert type(a_den) is int and a_den > 0, f"Non-positive alpha_den: {a_den}"
-    assert a_num < a_den, f"Expected 0 < alpha < 1, got {a_num}/{a_den}"
-    assert type(K) is int and K > 0, f"Non-positive K: {K}"
+    if not (type(N) is int and N >= 3): raise AssertionError(f"Invalid N: {N}")
+    if not (type(k) is int and k >= 3): raise AssertionError(f"Invalid k: {k}")
+    if not (type(a_num) is int and a_num > 0): raise AssertionError(f"Non-positive alpha_num: {a_num}")
+    if not (type(a_den) is int and a_den > 0): raise AssertionError(f"Non-positive alpha_den: {a_den}")
+    if not (a_num < a_den): raise AssertionError(f"Expected 0 < alpha < 1, got {a_num}/{a_den}")
+    if not (type(K) is int and K > 0): raise AssertionError(f"Non-positive K: {K}")
 
     for val in y_int:
-        assert type(val) is int, f"Non-integer y_int entry: {type(val)}"
+        if not (type(val) is int): raise AssertionError(f"Non-integer y_int entry: {type(val)}")
 
     if mutate:
         # Negative mutation self-test: perturb a single nonzero certificate entry
@@ -316,7 +316,7 @@ def verify_certificate(cert_path, mutate=False):
     hosts_codes = levels[N]
     hosts = [decode_adj(c, N) for c in hosts_codes]
     num_hosts = len(hosts)
-    assert num_hosts == cert["num_hosts"], f"Host count mismatch: {num_hosts} vs {cert['num_hosts']}"
+    if not (num_hosts == cert["num_hosts"]): raise AssertionError(f"Host count mismatch: {num_hosts} vs {cert['num_hosts']}")
     print(f"[ENUM] Independently enumerated {num_hosts} non-isomorphic oriented hosts on N={N} forbidding cycles <= {k}.")
 
     # Build exact out-regularity linear constraints
@@ -337,11 +337,11 @@ def verify_certificate(cert_path, mutate=False):
                 B_entries[(fi, h_idx)] += 1
                 if (adj[v] >> u) & 1:
                     A_entries[(fi, h_idx)] += 1
-    assert len(y_int) == len(flag1_map), f"y_int length mismatch: {len(y_int)} vs {len(flag1_map)}"
+    if not (len(y_int) == len(flag1_map)): raise AssertionError(f"y_int length mismatch: {len(y_int)} vs {len(flag1_map)}")
     for fc in flag1_map:
         fadj = decode_adj(fc, N - 1)
-        assert is_valid_oriented_girth_gt_k(fadj, N - 1, k), f"Invalid 1-flag canonical code: {fc}"
-        assert canon_flag(fadj, N - 1, 1) == fc, f"Non-canonical 1-flag code: {fc}"
+        if not (is_valid_oriented_girth_gt_k(fadj, N - 1, k)): raise AssertionError(f"Invalid 1-flag canonical code: {fc}")
+        if not (canon_flag(fadj, N - 1, 1) == fc): raise AssertionError(f"Non-canonical 1-flag code: {fc}")
 
     # Common denominator
     denom_eq = N * (N - 1)
@@ -349,13 +349,13 @@ def verify_certificate(cert_path, mutate=False):
     for bc in blocks_cert:
         t = bc["t"]
         m = bc["m"]
-        assert type(t) is int and type(m) is int, f"Non-integer block (t, m): {(t, m)}"
-        assert t >= 0 and m > t, f"Invalid block (t, m): {(t, m)}"
+        if not (type(t) is int and type(m) is int): raise AssertionError(f"Non-integer block (t, m): {(t, m)}")
+        if not (t >= 0 and m > t): raise AssertionError(f"Invalid block (t, m): {(t, m)}")
         s = m - t
         L = 2 * m - t
-        assert L <= N, f"Invalid block: 2m - t = {L} > N = {N}"
+        if not (L <= N): raise AssertionError(f"Invalid block: 2m - t = {L} > N = {N}")
         expected_denom = factorial_int(N) // (factorial_int(s) * factorial_int(s) * factorial_int(N - L))
-        assert expected_denom == bc["denom"], f"Denom mismatch: {expected_denom} vs {bc['denom']}"
+        if not (expected_denom == bc["denom"]): raise AssertionError(f"Denom mismatch: {expected_denom} vs {bc['denom']}")
         L_den = lcm_int(L_den, expected_denom)
 
     host_vals = [0] * num_hosts
@@ -394,7 +394,7 @@ def verify_certificate(cert_path, mutate=False):
                 code = 0
                 for i in range(t):
                     code = (code << t) | tadj[i]
-            assert code not in type_exact, f"Duplicate type_code {code} in (t={t}, m={m})"
+            if not (code not in type_exact): raise AssertionError(f"Duplicate type_code {code} in (t={t}, m={m})")
             type_exact[code] = local_idx
 
         flag_maps = [{} for _ in range(len(bc_list))]
@@ -449,23 +449,23 @@ def verify_certificate(cert_path, mutate=False):
         # Reconstruct exact Q_int = W^T W (manifestly PSD!) and subtract <Q_int, D>
         for li, bc in enumerate(bc_list):
             d = len(flag_maps[li])
-            assert d == bc["dim"], f"Flag dim mismatch for (t={t},m={m}): {d} vs {bc['dim']}"
+            if not (d == bc["dim"]): raise AssertionError(f"Flag dim mismatch for (t={t},m={m}): {d} vs {bc['dim']}")
             expected_tcode = 0 if t == 0 else bc["type_code"]
             for fc in flag_maps[li]:
                 fadj = decode_adj(fc, m)
-                assert is_valid_oriented_girth_gt_k(fadj, m, k), f"Invalid sigma-flag code: {fc}"
-                assert canon_flag(fadj, m, t) == fc, f"Non-canonical sigma-flag code: {fc}"
+                if not (is_valid_oriented_girth_gt_k(fadj, m, k)): raise AssertionError(f"Invalid sigma-flag code: {fc}")
+                if not (canon_flag(fadj, m, t) == fc): raise AssertionError(f"Non-canonical sigma-flag code: {fc}")
                 if t > 0:
                     prefix_adj = induced_sub_adj(fadj, list(range(t)))
                     pcode = 0
                     for i in range(t):
                         pcode = (pcode << t) | prefix_adj[i]
-                    assert pcode == expected_tcode, f"sigma-flag type prefix mismatch: {pcode} vs {expected_tcode}"
+                    if not (pcode == expected_tcode): raise AssertionError(f"sigma-flag type prefix mismatch: {pcode} vs {expected_tcode}")
             W = bc["W_int"]
             for row in W:
-                assert len(row) == d
+                if not (len(row) == d): raise AssertionError('Assertion failed')
                 for val in row:
-                    assert type(val) is int, f"Non-integer W_int entry: {type(val)}"
+                    if not (type(val) is int): raise AssertionError(f"Non-integer W_int entry: {type(val)}")
             Q_int = [[0] * d for _ in range(d)]
             for row in W:
                 nz = [(idx, val) for idx, val in enumerate(row) if val != 0]

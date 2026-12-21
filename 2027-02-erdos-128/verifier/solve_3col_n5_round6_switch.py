@@ -126,13 +126,13 @@ def main():
     wt_c5 = [0.2, 0.2, 0.2, 0.1, 0.1, 0.2]
     p_c5 = blowup_density_vector(5, data['graphs'], adj_c5, col_c5, wt_c5)
     print(f'  C5 sanity min(SW_MC) = {float(np.min(sw_mc @ p_c5)):.3e}')
-    assert float(np.min(sw_mc @ p_c5)) > -1e-12
+    if not (float(np.min(sw_mc @ p_c5)) > -1e-12): raise AssertionError('Assertion failed')
     for sw in range(2):
         for md in range(4):
             for lam in (0.015, 0.03, 0.06, 0.12):
                 val = (U[sw, md] + 0.20 * lam * W[sw, md] + (0.20 / lam) * H2[sw, md]
                        - 0.02 * ((2.0 + 4.0 * lam) * W[sw, md] + (8.0 + 4.0 / lam) * H2[sw, md])) @ p_c5
-                assert val > -1e-12, f'C5 fail sw={sw} md={md} lam={lam}: {val}'
+                if not (val > -1e-12): raise AssertionError(f'C5 fail sw={sw} md={md} lam={lam}: {val}')
     print('  ALL SW1/SW2 C5 SANITY CHECKS PASSED!', flush=True)
 
     # Add SW1/SW2 to ctx!

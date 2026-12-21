@@ -47,7 +47,7 @@ def find_j_min_2prof(l_frac, r_frac, c_frac, denom=10**6):
             hi = mid - 1
     j_frac = Q(lo, denom)
     if lo > 0:
-        assert excluded_y(l_frac, r_frac, j_frac, c_frac)
+        if not (excluded_y(l_frac, r_frac, j_frac, c_frac)): raise AssertionError('Assertion failed')
     return j_frac
 
 

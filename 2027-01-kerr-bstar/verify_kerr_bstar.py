@@ -55,14 +55,12 @@ def verify_chandrasekhar_ladder() -> None:
     )
 
     c0, c1 = reduce_ladder(sign_4cx=+1)
-    assert sp.expand(c1) == 0, f"Expected c1 == 0, got {c1}"
-    assert sp.expand(c0 - B_def) == 0, f"Expected c0 - B == 0, got {sp.expand(c0 - B_def)}"
+    if not (sp.expand(c1) == 0): raise AssertionError(f"Expected c1 == 0, got {c1}")
+    if not (sp.expand(c0 - B_def) == 0): raise AssertionError(f"Expected c0 - B == 0, got {sp.expand(c0 - B_def)}")
 
     # Negative control: flipping +4cx to -4cx must break the identity
     c0_neg, c1_neg = reduce_ladder(sign_4cx=-1)
-    assert sp.expand(c0_neg - B_def) != 0 or sp.expand(c1_neg) != 0, (
-        "Negative control failed: -4cx unexpectedly matched B(c, m, L)"
-    )
+    if not (sp.expand(c0_neg - B_def) != 0 or sp.expand(c1_neg) != 0): raise AssertionError("Negative control failed: -4cx unexpectedly matched B(c, m, L)")
 
     # Divided-difference identity (eq:div-diff)
     P = sp.symbols("P")
@@ -73,20 +71,20 @@ def verify_chandrasekhar_ladder() -> None:
         + 4 * (L**2 + L * P + P**2)
         + 48 * c * (m + c)
     )
-    assert sp.expand(F_L - F_P - rhs_div) == 0, "Divided-difference identity failed"
+    if not (sp.expand(F_L - F_P - rhs_div) == 0): raise AssertionError("Divided-difference identity failed")
 
 
 def verify_critical_window_enclosure() -> None:
     q = Fraction(33, 32)
     lip_bound = 30 * (2 * 15**2 + 4 + 40 * q * (2 + q)) + 4 * (3 * 15**2) + 48 * q * (2 + q)
-    assert lip_bound < 24000, f"Lipschitz bound {lip_bound} not < 24000"
+    if not (lip_bound < 24000): raise AssertionError(f"Lipschitz bound {lip_bound} not < 24000")
 
     t = Fraction(92331, 125000)
     c_lo = Fraction(7386, 10000)
     c_hi = Fraction(7387, 10000)
-    assert c_lo < t < c_hi
+    if not (c_lo < t < c_hi): raise AssertionError('Assertion failed')
     delta_min = min(t - c_lo, c_hi - t)
-    assert delta_min == Fraction(48, 10**6), f"Unexpected window half-distance {delta_min}"
+    if not (delta_min == Fraction(48, 10**6)): raise AssertionError(f"Unexpected window half-distance {delta_min}")
 
     e0 = Fraction(150572505988, 10**9)
     lin = Fraction(3, 10**5)
@@ -96,10 +94,10 @@ def verify_critical_window_enclosure() -> None:
     lower_cert = Fraction(1505725059001, 10**10)
     floor_lo = Fraction(1505725059, 10**7)
     floor_hi = Fraction(1505725061, 10**7)
-    assert q_min > lower_cert > floor_lo, f"Strict margin failed: {float(q_min)}"
+    if not (q_min > lower_cert > floor_lo): raise AssertionError(f"Strict margin failed: {float(q_min)}")
 
     q_at_boundary = e0 - lin * delta_min + quad * (delta_min * delta_min)
-    assert q_at_boundary > floor_hi, f"Critical window boundary check failed: {float(q_at_boundary)}"
+    if not (q_at_boundary > floor_hi): raise AssertionError(f"Critical window boundary check failed: {float(q_at_boundary)}")
 
     print(
         f"PASS: 2027-01-kerr-bstar verified | "

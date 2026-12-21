@@ -34,7 +34,7 @@ def build_eriksson_exact_basis(graphs):
     t0 = time.time()
     num_H = len(graphs)
     perms5 = list(itertools.permutations(range(5)))
-    assert len(perms5) == 120
+    if not (len(perms5) == 120): raise AssertionError('Assertion failed')
 
     col_pairs = [(0,0),(0,1),(0,2),(1,1),(1,2),(2,2)]
     up2_specs = []

@@ -176,7 +176,7 @@ def build_flag_system(N, max_forb_cycle, type_specs=None):
         t0 = time.time()
         s = m - t
         L = 2 * m - t
-        assert L <= N
+        if not (L <= N): raise AssertionError('Assertion failed')
         denom = math.factorial(N) // (math.factorial(s) * math.factorial(s) * math.factorial(N - L))
 
         # Types of size t: one representative per unlabeled t-vertex host!

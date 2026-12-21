@@ -17,15 +17,20 @@
   - Deduplicating the two human KRAS assays (`RASK_HUMAN_Weng_2022_binding-DARPin_K55` and `RASK_HUMAN_Weng_2022_abundance`), **11/11 distinct proteins** satisfy the same law (one-sided $p = 2^{-11} = 4.88 \times 10^{-4}$, two-sided $p = 9.77 \times 10^{-4}$).
   - Mean near-to-far enrichment $1.587\times$, peaking at $3.193\times$ ($\rho = +0.2708$) in human KRAS–DARPin K55 binding.
 
+## Scope
+
+- Evaluates `159 / 217` official ProteinGym v1.3 single-mutant assays (`58` omitted solely for missing/mismatched PDB chain lengths) and `18` multi-mutant assays (`12` double-mutant epistasis assays).
+- `verify_proteingym_epistasis_law.py` verifies all cohort-level macro averages, BLOSUM62 gains, and sign tests from the archived summary JSON (`proteingym_epistasis_summary_data.json`) under `-O`-safe checks (zero bare `assert`s), rather than re-parsing 1.87M raw CSV rows and PDB files.
+
 ## Independent Reproduction
 
 ```bash
 # 1. Verify SHA-256 checksums
 shasum -a 256 -c SHA256SUMS.txt
 
-# 2. Run standalone zero-dependency Python verifier (+ mandatory negative mutation control)
-python3 verify_proteingym_epistasis_law.py
-python3 verify_proteingym_epistasis_law.py --mutate   # exits 1
+# 2. Run standalone zero-dependency Python verifier (-O safe + mandatory negative mutation control)
+python3 -B -O verify_proteingym_epistasis_law.py
+python3 -B -O verify_proteingym_epistasis_law.py --mutate   # exits 1
 
 # 3. Recompile manuscript
 tectonic main.tex

@@ -72,7 +72,7 @@ def find_j_min_2prof(l_frac, r_frac, c_frac, denom=10**6):
             hi = mid - 1
     j_frac = Fraction(lo, denom)
     if lo > 0:
-        assert excluded_y(l_frac, r_frac, j_frac, c_frac)
+        if not (excluded_y(l_frac, r_frac, j_frac, c_frac)): raise AssertionError('Assertion failed')
     return j_frac
 
 
@@ -210,11 +210,11 @@ def verify_cert_exact(sctx, cert):
     L_int_list = cert['L_int_list']
 
     # 1. Verify degree-6 Y-profile quadratic lower bound j >= j_min in exact Fraction arithmetic
-    assert excluded_y(x_min, x_max, j_min, c_frac), f'excluded_y FAILED for [{x_min},{x_max}] j_min={j_min} c={c_frac}'
+    if not (excluded_y(x_min, x_max, j_min, c_frac)): raise AssertionError(f'excluded_y FAILED for [{x_min},{x_max}] j_min={j_min} c={c_frac}')
 
     # 2. Verify dual multiplier signs
-    assert all(w >= 0 for w in lam_Q) and sum(lam_Q) > 0
-    assert all(w >= 0 for w in mu_Q)
+    if not (all(w >= 0 for w in lam_Q) and sum(lam_Q) > 0): raise AssertionError('Assertion failed')
+    if not (all(w >= 0 for w in mu_Q)): raise AssertionError('Assertion failed')
 
     # 3. Verify strict positive definiteness via L * D * L^T with D > 0 exact Fraction
     types = sctx['types']
@@ -223,20 +223,20 @@ def verify_cert_exact(sctx, cert):
     for t_idx, td in enumerate(types):
         k = td['k']
         L_int = L_int_list[t_idx]
-        assert L_int.shape == (k, k)
+        if not (L_int.shape == (k, k)): raise AssertionError('Assertion failed')
         for i in range(k):
             d_ii = int(L_int[i, i])
-            assert d_ii > 0, f'Non-positive Cholesky diagonal at block {t_idx}, i={i}: {d_ii}'
+            if not (d_ii > 0): raise AssertionError(f'Non-positive Cholesky diagonal at block {t_idx}, i={i}: {d_ii}')
             if min_L_diag_int is None or d_ii < min_L_diag_int:
                 min_L_diag_int = d_ii
             for j in range(i + 1, k):
-                assert int(L_int[i, j]) == 0, f'Non-lower-triangular L_int at block {t_idx} ({i},{j})'
+                if not (int(L_int[i, j]) == 0): raise AssertionError(f'Non-lower-triangular L_int at block {t_idx} ({i},{j})')
         # Exact arbitrary-precision integer matrix product Q_int = L_int @ L_int^T
         L_obj = L_int.astype(object)
         Q_int_list.append(L_obj @ L_obj.T)
 
     min_D_diag_Q = Fraction(min_L_diag_int * min_L_diag_int, round_D * round_D)
-    assert min_D_diag_Q > 0
+    if not (min_D_diag_Q > 0): raise AssertionError('Assertion failed')
 
     # 4. Exact dual evaluation across all 1,251 3-colored 5-vertex graphs
     num_H = sctx['num_H']
@@ -320,7 +320,7 @@ def verify_cert_exact(sctx, cert):
 
     max_lhs_Q = max(lhs_Q)
     dt = time.time() - t0
-    assert max_lhs_Q < 0, f'EXACT VERIFICATION FAILED: max_lhs_Q = {float(max_lhs_Q):+.3e}'
+    if not (max_lhs_Q < 0): raise AssertionError(f'EXACT VERIFICATION FAILED: max_lhs_Q = {float(max_lhs_Q):+.3e}')
     return max_lhs_Q, min_D_diag_Q, dt
 
 
@@ -329,7 +329,7 @@ def solve_and_certify_subbox(sctx, x_min_frac, x_max_frac, m_min_frac, m_max_fra
                              round_D=10**7, eps_shift=1e-8):
     t0 = time.time()
     j_min_frac = find_j_min_2prof(x_min_frac, x_max_frac, c_frac)
-    assert excluded_y(x_min_frac, x_max_frac, j_min_frac, c_frac)
+    if not (excluded_y(x_min_frac, x_max_frac, j_min_frac, c_frac)): raise AssertionError('Assertion failed')
 
     funcs = sctx['funcs']
     num_H = sctx['num_H']

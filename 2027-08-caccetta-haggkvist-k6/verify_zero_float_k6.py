@@ -266,7 +266,7 @@ def verify_certificate(cert_path, mutate=False):
     blocks_cert = cert["blocks"]
 
     for val in y_int:
-        assert type(val) is int, f"Non-integer y_int entry: {type(val)}"
+        if not (type(val) is int): raise AssertionError(f"Non-integer y_int entry: {type(val)}")
 
     if mutate:
         # Negative mutation self-test: perturb a single nonzero certificate entry
@@ -283,7 +283,7 @@ def verify_certificate(cert_path, mutate=False):
     hosts_codes = levels[N]
     hosts = [decode_adj(c, N) for c in hosts_codes]
     num_hosts = len(hosts)
-    assert num_hosts == cert["num_hosts"], f"Host count mismatch: {num_hosts} vs {cert['num_hosts']}"
+    if not (num_hosts == cert["num_hosts"]): raise AssertionError(f"Host count mismatch: {num_hosts} vs {cert['num_hosts']}")
     print(f"[ENUM] Independently enumerated {num_hosts} non-isomorphic oriented hosts on N={N} forbidding cycles <= {k}.")
 
     # Build exact out-regularity linear constraints
@@ -304,7 +304,7 @@ def verify_certificate(cert_path, mutate=False):
                 B_entries[(fi, h_idx)] += 1
                 if (adj[v] >> u) & 1:
                     A_entries[(fi, h_idx)] += 1
-    assert len(y_int) == len(flag1_map), f"y_int length mismatch: {len(y_int)} vs {len(flag1_map)}"
+    if not (len(y_int) == len(flag1_map)): raise AssertionError(f"y_int length mismatch: {len(y_int)} vs {len(flag1_map)}")
 
     # Common denominator
     denom_eq = N * (N - 1)
@@ -315,7 +315,7 @@ def verify_certificate(cert_path, mutate=False):
         s = m - t
         L = 2 * m - t
         expected_denom = factorial_int(N) // (factorial_int(s) * factorial_int(s) * factorial_int(N - L))
-        assert expected_denom == bc["denom"], f"Denom mismatch: {expected_denom} vs {bc['denom']}"
+        if not (expected_denom == bc["denom"]): raise AssertionError(f"Denom mismatch: {expected_denom} vs {bc['denom']}")
         L_den = lcm_int(L_den, expected_denom)
 
     host_vals = [0] * num_hosts
@@ -408,12 +408,12 @@ def verify_certificate(cert_path, mutate=False):
         # Reconstruct exact Q_int = W^T W (manifestly PSD!) and subtract <Q_int, D>
         for li, bc in enumerate(bc_list):
             d = len(flag_maps[li])
-            assert d == bc["dim"], f"Flag dim mismatch for (t={t},m={m}): {d} vs {bc['dim']}"
+            if not (d == bc["dim"]): raise AssertionError(f"Flag dim mismatch for (t={t},m={m}): {d} vs {bc['dim']}")
             W = bc["W_int"]
             for row in W:
-                assert len(row) == d
+                if not (len(row) == d): raise AssertionError('Assertion failed')
                 for val in row:
-                    assert type(val) is int, f"Non-integer W_int entry: {type(val)}"
+                    if not (type(val) is int): raise AssertionError(f"Non-integer W_int entry: {type(val)}")
             Q_int = [[0] * d for _ in range(d)]
             for row in W:
                 nz = [(idx, val) for idx, val in enumerate(row) if val != 0]

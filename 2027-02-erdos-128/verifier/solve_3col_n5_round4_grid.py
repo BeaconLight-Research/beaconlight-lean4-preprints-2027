@@ -87,7 +87,7 @@ def main():
     p_c5 = blowup_density_vector(5, data['graphs'], adj_c5, col_c5, wt_c5)
     mv = float(np.min((f_Uv - 0.02 * g_Uv) @ p_c5))
     print(f'  C5 sanity min(U_v@0.02) = {mv:.3e}', flush=True)
-    assert mv > -1e-12, f'U_v failed C5 check: {mv}'
+    if not (mv > -1e-12): raise AssertionError(f'U_v failed C5 check: {mv}')
     print('  U_v PASSED C5 SANITY CHECK!', flush=True)
 
     # Add U_v to F_base / G_base

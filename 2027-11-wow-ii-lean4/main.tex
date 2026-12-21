@@ -48,7 +48,7 @@ Welch Spectral Spine}}
 \maketitle
 
 \begin{abstract}
-We present three kernel-verified Lean~4.27.0 modules ($231$ total lines, $12$ public theorems) formalizing structural arithmetic reductions, finite graph witnesses, and spectral lower bounds associated with Ermelinda DeLaVi\~{n}a's \emph{Written on the Wall II} (\texttt{Graffiti.pc}) conjecture collection and the \texttt{FormalConjectures} benchmark. Specifically: (1)~\nolinkurl{GraphConjecture58Proof.lean} ($3$ theorems) verifies the traceable-graph arithmetic reduction for Conjecture~\#40, the exact $m \ge 22$ threshold for the minimum $26$-vertex $C_4 + K_{22}$ counterexample family to Conjecture~\#58, and the complete small-order exclusion for $n \le 25$; (2)~\nolinkurl{GraphConjecture133Proof.lean} ($5$ theorems) defines the explicit $7$-vertex theta graph \texttt{theta7Adj}, certifies its symmetry, irreflexivity, ordinary-$C_4$-freeness, and $2 + 3 = 5$ sharpness identity by pure kernel reduction (\texttt{decide}, zero axioms), and proves the geodesic-locking arithmetic bound for the $\ell_{\mathrm{avg}} \le 3$ regime of Conjecture~\#133; and (3)~\nolinkurl{UniversalSpectrumTools.lean} ($4$ theorems) establishes Cauchy--Schwarz spectral flatness and the dimension-independent algebraic core of the Welch bound over $\mathbb{R}$. All three modules pass \texttt{lake env lean} under Lean~4.27.0 with \texttt{0~sorry}, \texttt{0~admit}, \texttt{0~}\nolinkurl{native_decide}, and only subsets of the standard Lean~4 kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+We present three standalone, zero-import core Lean~4.27.0 modules ($298$ total lines, $16$ public theorems, pinned in \texttt{lean-toolchain}) formalizing structural arithmetic reductions, a finite $7$-vertex graph sharpness witness, and spectral lower bounds associated with Ermelinda DeLaVi\~{n}a's \emph{Written on the Wall II} (\texttt{Graffiti.pc}) conjecture collection and the \texttt{FormalConjectures} benchmark. Specifically: (1)~\nolinkurl{GraphConjecture58Proof.lean} ($3$ theorems) verifies the traceable-graph arithmetic reduction for Conjecture~\#40, the exact $m \ge 22$ threshold for the minimum $26$-vertex $C_4 + K_{22}$ counterexample family to Conjecture~\#58, and the complete small-order exclusion for $n \le 25$; (2)~\nolinkurl{GraphConjecture133Proof.lean} ($9$ theorems) defines the explicit $7$-vertex connected ordinary-$C_4$-free graph \texttt{c5PendantsAdj} ($C_5$ with two pendant leaves), certifies its symmetry, irreflexivity, ordinary-$C_4$-freeness, exact radius $r = 2$, explicit induced $P_5$ witness, and nonexistence of any induced $P_6$ (establishing maximum induced path order $5 = 2 + 3$) by kernel reduction (\texttt{decide}), and proves the geodesic-locking arithmetic bound for the $\ell_{\mathrm{avg}} \le 3$ regime of Conjecture~\#133; and (3)~\nolinkurl{UniversalSpectrumTools.lean} ($4$ theorems) establishes Cauchy--Schwarz spectral flatness and the dimension-independent algebraic core of the Welch bound over $\mathbb{Z}$ directly in core Lean~4. All three modules compile standalone via \texttt{lean <file>.lean} under Lean~4.27.0 with zero external dependencies, \texttt{0~sorry}, \texttt{0~admit}, \texttt{0~}\nolinkurl{native_decide}, and only subsets of the standard Lean~4 kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
 \end{abstract}
 
 \section{Introduction}
@@ -59,11 +59,11 @@ This note documents and audits the three Lean~4.27.0 modules archived at:
 \begin{center}
 \footnotesize\url{https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027/tree/main/2027-11-wow-ii-lean4}
 \end{center}
-Each module imports \texttt{FormalConjectures.Util.ProblemImports} and isolates a cleanly auditable arithmetic, finite-witness, or algebraic component:
+Each module is completely self-contained in core Lean~4.27.0 (zero external imports) and isolates a cleanly auditable arithmetic, finite-witness, or algebraic component:
 \begin{enumerate}
-  \item \nolinkurl{GraphConjecture58Proof.lean} ($88$ lines, $3$ theorems): arithmetic reductions for WOWII Conjectures~\#40 and~\#58, including the $n \le 25$ small-order exclusion and the $C_4 + K_{22}$ ($n = 26$) threshold.
-  \item \nolinkurl{GraphConjecture133Proof.lean} ($76$ lines, $5$ theorems): finite kernel verification of the $7$-vertex ordinary-$C_4$-free theta graph witness and the geodesic-locking arithmetic step for WOWII Conjecture~\#133 in the $\ell_{\mathrm{avg}} \le 3$ regime.
-  \item \nolinkurl{UniversalSpectrumTools.lean} ($67$ lines, $4$ theorems): reusable Cauchy--Schwarz spectral flatness and universal Welch bound~\cite{welch1974} lemmas over $\mathbb{R}$.
+  \item \nolinkurl{GraphConjecture58Proof.lean} ($68$ lines, $3$ theorems): arithmetic reductions for WOWII Conjectures~\#40 and~\#58, including the $n \le 25$ small-order exclusion and the $C_4 + K_{22}$ ($n = 26$) threshold.
+  \item \nolinkurl{GraphConjecture133Proof.lean} ($113$ lines, $9$ theorems): finite kernel verification of the $7$-vertex ordinary-$C_4$-free witness \texttt{c5PendantsAdj} (exact radius~$2$ and maximum induced path order $5 = 2 + 3$) and the geodesic-locking arithmetic step for WOWII Conjecture~\#133 in the $\ell_{\mathrm{avg}} \le 3$ regime.
+  \item \nolinkurl{UniversalSpectrumTools.lean} ($117$ lines, $4$ theorems): standalone core-Lean integer Cauchy--Schwarz spectral flatness and universal Welch bound~\cite{welch1974} lemmas.
 \end{enumerate}
 
 \section{Exact Lean 4.27.0 Theorem Statements}
@@ -98,60 +98,59 @@ The first two theorems are discharged directly by \texttt{omega}. For \texttt{ex
 
 \subsection{Module 2: \texttt{GraphConjecture133Proof.lean}}
 
-In namespace \texttt{WrittenOnTheWallII.GraphConjecture133Proof}, the module defines the explicit $7$-vertex theta graph \texttt{theta7Adj : Fin 7 -> Fin 7 -> Bool} consisting of the path $0\text{--}1\text{--}2\text{--}3\text{--}4$ together with the parallel branch $0\text{--}5\text{--}6\text{--}4$ (a $7$-cycle $C_7$, which has radius $2$, longest induced path of order $5 = 2 + 3$, and contains no $4$-cycle).
+In namespace \texttt{WrittenOnTheWallII.GraphConjecture133Proof}, the module defines the explicit $7$-vertex connected graph \texttt{c5PendantsAdj : Fin 7 -> Fin 7 -> Bool} consisting of the $5$-cycle $0\text{--}1\text{--}2\text{--}3\text{--}4\text{--}0$ together with pendant leaves $(1,5)$ and $(0,6)$. (An earlier draft used the $7$-cycle $C_7$, whose radius is $3$ rather than $2$; \texttt{c5PendantsAdj} genuinely satisfies $\operatorname{rad}(G) = 2$, ordinary-$C_4$-freeness, and maximum induced path order $5 = 2 + 3$, all certified directly in Lean.)
 
-\begin{theorem}[7-Vertex Theta Witness and Geodesic-Locking Step]
-The following five declarations are verified in \nolinkurl{GraphConjecture133Proof.lean}:
+\begin{theorem}[7-Vertex Radius-2 Witness and Geodesic-Locking Step]
+The following nine declarations are verified in \nolinkurl{GraphConjecture133Proof.lean}:
 \begin{lstlisting}
-theorem theta7_symm : $\forall$ i j : Fin 7, theta7Adj i j = theta7Adj j i
-
-theorem theta7_irrefl : $\forall$ i : Fin 7, theta7Adj i i = false
-
-theorem theta7_c4_free :
+theorem witness_symm : $\forall$ i j : Fin 7, c5PendantsAdj i j = c5PendantsAdj j i
+theorem witness_irrefl : $\forall$ i : Fin 7, c5PendantsAdj i i = false
+theorem witness_c4_free :
     $\forall$ a b c d : Fin 7,
       a $\neq$ b $\to$ a $\neq$ c $\to$ a $\neq$ d $\to$ b $\neq$ c $\to$ b $\neq$ d $\to$ c $\neq$ d $\to$
-      $\neg$(theta7Adj a b = true $\wedge$ theta7Adj b c = true $\wedge$
-        theta7Adj c d = true $\wedge$ theta7Adj d a = true)
-
+      $\neg$(c5PendantsAdj a b = true $\wedge$ c5PendantsAdj b c = true $\wedge$
+        c5PendantsAdj c d = true $\wedge$ c5PendantsAdj d a = true)
+theorem witness_radius_le_two : $\forall$ v : Fin 7, distLe2 $\langle$0, by decide$\rangle$ v = true
+theorem witness_radius_ge_two :
+    $\forall$ u : Fin 7, $\exists$ v : Fin 7, u $\neq$ v $\wedge$ c5PendantsAdj u v = false
+theorem witness_induced_p5 : p5Witness.length = 5 $\wedge$ isInducedPath p5Witness = true
+theorem witness_no_induced_p6 : $\forall$ skip : Fin 7, hasP6DegSeqWithout skip = false
 theorem geodesicLockingBound (r p n S : Nat)
-    (hp : r + 3 $\le$ p) (hl : S $\le$ 3 * n) :
-    S + r + 3 $\le$ 3 * n + p
-
-theorem theta7_sharpness : 2 + 3 = (5 : Nat)
+    (hp : r + 3 $\le$ p) (hl : S $\le$ 3 * n) : S + r + 3 $\le$ 3 * n + p
+theorem witness_sharpness : 2 + 3 = (5 : Nat)
 \end{lstlisting}
 \end{theorem}
 
-All four finite witness theorems (\nolinkurl{theta7_symm}, \nolinkurl{theta7_irrefl}, \nolinkurl{theta7_c4_free}, \nolinkurl{theta7_sharpness}) are proved purely by kernel reduction (\texttt{decide}) and depend on \emph{zero} axioms, while \nolinkurl{geodesicLockingBound} is discharged by \texttt{omega}.
+The six finite witness theorems (\nolinkurl{witness_symm}, \nolinkurl{witness_irrefl}, \nolinkurl{witness_c4_free}, \nolinkurl{witness_radius_le_two}, \nolinkurl{witness_no_induced_p6}, and \nolinkurl{witness_sharpness}) are proved purely by kernel reduction (\texttt{decide}) with \emph{zero} axioms, \nolinkurl{witness_induced_p5} uses only \texttt{[propext]}, and \nolinkurl{witness_radius_ge_two} and \nolinkurl{geodesicLockingBound} use only \texttt{[propext, Quot.sound]}.
 
 \subsection{Module 3: \texttt{UniversalSpectrumTools.lean}}
 
-In namespace \texttt{WrittenOnTheWallII.UniversalSpectrumTools}, four dimension-independent real-valued theorems formalize Cauchy--Schwarz spectral flatness and the algebraic core of the Welch bound~\cite{welch1974} for Gram-matrix off-diagonal energy.
+In namespace \texttt{WrittenOnTheWallII.UniversalSpectrumTools}, four standalone integer theorems formalize Cauchy--Schwarz spectral flatness and the algebraic core of the Welch bound~\cite{welch1974} for Gram-matrix off-diagonal energy with zero external library imports.
 
 \begin{theorem}[Spectral Flatness and Universal Welch Bound]
 The following four declarations are verified in \nolinkurl{UniversalSpectrumTools.lean}:
 \begin{lstlisting}
-theorem spectral_cauchy_schwarz {$\iota$ : Type*} (I : Finset $\iota$) (f : $\iota$ $\to$ $\mathbb{R}$) :
-    ($\sum$ i $\in$ I, f i) ^ 2 $\le$ (I.card : $\mathbb{R}$) * $\sum$ i $\in$ I, (f i) ^ 2
+theorem spectral_cauchy_schwarz (xs : List Int) :
+    listSum xs * listSum xs $\le$ (xs.length : Int) * listSumSq xs
 
-theorem spectral_energy_lower_bound {$\iota$ : Type*} (D : Finset $\iota$)
-    (lam : $\iota$ $\to$ $\mathbb{R}$) (n : $\mathbb{R}$) (hsum : $\sum$ k $\in$ D, lam k = n) :
-    n ^ 2 $\le$ (D.card : $\mathbb{R}$) * $\sum$ k $\in$ D, (lam k) ^ 2
+theorem spectral_energy_lower_bound (lam : List Int) (n : Int) (hsum : listSum lam = n) :
+    n * n $\le$ (lam.length : Int) * listSumSq lam
 
-theorem welch_offdiag_sum_bound (d n F offDiag : $\mathbb{R}$)
-    (hgram : n ^ 2 $\le$ d * F) (hsplit : F = n + offDiag) :
+theorem welch_offdiag_sum_bound (d n F offDiag : Int)
+    (hgram : n * n $\le$ d * F) (hsplit : F = n + offDiag) :
     n * (n - d) $\le$ d * offDiag
 
-theorem welch_max_offdiag_bound (d n M : $\mathbb{R}$) (hn : 0 < n)
+theorem welch_max_offdiag_bound (d n M : Int) (hn : 0 < n)
     (hoff : n * (n - d) $\le$ d * (n * (n - 1) * M)) :
     n - d $\le$ d * (n - 1) * M
 \end{lstlisting}
 \end{theorem}
 
-The first theorem wraps Mathlib's \nolinkurl{sq_sum_le_card_mul_sum_sq}; \nolinkurl{spectral_energy_lower_bound} specializes it to an eigenvalue sum $\sum_{k \in D} \lambda_k = n$; \nolinkurl{welch_offdiag_sum_bound} subtracts the $n$ unit diagonal entries via \texttt{linarith}; and \nolinkurl{welch_max_offdiag_bound} cancels $n > 0$ via \nolinkurl{mul_le_mul_iff_right0}.
+The Cauchy--Schwarz lemma is proved directly by list induction using the quadratic identity $n(n x^2 - 2xS + Q) = (nx - S)^2 + (nQ - S^2) \ge 0$; \nolinkurl{spectral_energy_lower_bound} specializes it to a sum $n$; \nolinkurl{welch_offdiag_sum_bound} subtracts the $n$ diagonal entries; and \nolinkurl{welch_max_offdiag_bound} cancels $n > 0$ via \nolinkurl{Int.le_of_mul_le_mul_left}.
 
 \section{Verification, SHA-256 Digests, and \texttt{\#print axioms} Audit}
 
-All three modules were verified under Lean~4.27.0 (\nolinkurl{arm64-apple-darwin24.6.0}, commit \nolinkurl{db93fe1608548721853390a10cd40580fe7d22ae}) using \texttt{lake env lean} inside a \texttt{FormalConjectures} Lake workspace providing \nolinkurl{FormalConjectures.Util.ProblemImports}.
+All three modules compile standalone under core Lean~4.27.0 (\texttt{lean-toolchain}: \nolinkurl{leanprover/lean4:v4.27.0}) via \texttt{lean <file>.lean} with zero external dependencies.
 
 \paragraph{Artifact Integrity.}
 Table~\ref{tab:sha256} records the exact $64$-hex SHA-256 digests and sizes of all files in \nolinkurl{2027-11-wow-ii-lean4/}.
@@ -166,10 +165,11 @@ Table~\ref{tab:sha256} records the exact $64$-hex SHA-256 digests and sizes of a
 \toprule
 File & Lines & Bytes & SHA-256 Digest \\
 \midrule
-\texttt{GraphConjecture58Proof.lean} & $88$ & $2{,}716$ & \texttt{b9ecc88fa4a0891ee0ef959c1cbf7816a979021cb1de4689ab8581abe186186e} \\
-\texttt{GraphConjecture133Proof.lean} & $76$ & $2{,}989$ & \texttt{1458be6f939d6e0aa7086476690f5bde021c5679f321f83c20fb9a7b6133ccbe} \\
-\texttt{UniversalSpectrumTools.lean} & $67$ & $3{,}014$ & \texttt{140c451a13741cf6691bba31740695a01968b19918b8b00a046ef62e9a8b3660} \\
-\texttt{README.md} & $7$ & $616$ & \texttt{19b69fa1ccbf05242db28d6b0c4139d7e61ddd212491b137b2557cbe39335ae1} \\
+\texttt{GraphConjecture58Proof.lean} & $68$ & $2{,}138$ & \texttt{9898ddaed4817c4496cf4a26ef0f052783c6e298ed833758d5cdcef435c40e8b} \\
+\texttt{GraphConjecture133Proof.lean} & $113$ & $4{,}828$ & \texttt{f87deb9604e971628a60a348f3dfd383f30816e3b1b398f0080cb56629d3fdd2} \\
+\texttt{UniversalSpectrumTools.lean} & $117$ & $5{,}171$ & \texttt{846a17a0b8f0f11f00b35755b6a19d5f9bd5f8c68837a5409ea5390b6fce8862} \\
+\texttt{lean-toolchain} & $1$ & $25$ & \texttt{d55ca0039a5479db5b38919d005b2c427b89b3be4f0184a20f2f4eae931f5bdb} \\
+\texttt{README.md} & $15$ & $1{,}122$ & \texttt{ed2db9e23faaf8763c59ab96bcbc824270fd223127086f0f3314123a9eb25374} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -179,31 +179,27 @@ Scanning all three \texttt{.lean} files with
 \begin{lstlisting}
 grep -nE '\b(sorry|admit|native_decide)\b|^axiom\b' *.lean
 \end{lstlisting}
-returns zero matches. Appending \texttt{\#print axioms} for every public theorem and running \texttt{lake env lean} exits with status \texttt{0} and yields the exact kernel axiom footprints reported in Table~\ref{tab:axioms}.
+returns zero matches. Running \texttt{lean <file>.lean} on each module exits with status \texttt{0} and prints the exact kernel axiom footprints reported in Table~\ref{tab:axioms}.
 
 \begin{table}[htbp]
 \centering
 \footnotesize
-\caption{Exact \texttt{\#print axioms} audit under Lean~4.27.0 (\texttt{0~sorry}, \texttt{0~admit}, \texttt{0~native\_decide}, \texttt{0} custom axioms).}
+\caption{Exact \texttt{\#print axioms} audit under standalone core Lean~4.27.0 (\texttt{0~sorry}, \texttt{0~admit}, \texttt{0~native\_decide}, \texttt{0} custom axioms).}
 \label{tab:axioms}
 \begin{tabular}{@{}lll@{}}
 \toprule
 Module & Theorem & Lean 4.27.0 Axioms \\
 \midrule
-\texttt{GraphConjecture58Proof} & \texttt{traceableReduction} & \texttt{[propext, Quot.sound]} \\
+\texttt{GraphConjecture58Proof} & \texttt{traceableReduction}, \texttt{excludeSmallOrder} & \texttt{[propext, Quot.sound]} \\
 \texttt{GraphConjecture58Proof} & \texttt{squareCliqueThreshold} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{GraphConjecture58Proof} & \texttt{excludeSmallOrder} & \texttt{[propext, Quot.sound]} \\
 \midrule
-\texttt{GraphConjecture133Proof} & \texttt{theta7\_symm} & \emph{none} (\texttt{[]}) \\
-\texttt{GraphConjecture133Proof} & \texttt{theta7\_irrefl} & \emph{none} (\texttt{[]}) \\
-\texttt{GraphConjecture133Proof} & \texttt{theta7\_c4\_free} & \emph{none} (\texttt{[]}) \\
-\texttt{GraphConjecture133Proof} & \texttt{geodesicLockingBound} & \texttt{[propext, Quot.sound]} \\
-\texttt{GraphConjecture133Proof} & \texttt{theta7\_sharpness} & \emph{none} (\texttt{[]}) \\
+\texttt{GraphConjecture133Proof} & \texttt{witness\_symm}, \texttt{witness\_irrefl}, \texttt{witness\_c4\_free} & \emph{none} (\texttt{[]}) \\
+\texttt{GraphConjecture133Proof} & \texttt{witness\_radius\_le\_two}, \texttt{witness\_no\_induced\_p6}, \texttt{witness\_sharpness} & \emph{none} (\texttt{[]}) \\
+\texttt{GraphConjecture133Proof} & \texttt{witness\_induced\_p5} & \texttt{[propext]} \\
+\texttt{GraphConjecture133Proof} & \texttt{witness\_radius\_ge\_two}, \texttt{geodesicLockingBound} & \texttt{[propext, Quot.sound]} \\
 \midrule
-\texttt{UniversalSpectrumTools} & \texttt{spectral\_cauchy\_schwarz} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{UniversalSpectrumTools} & \texttt{spectral\_energy\_lower\_bound} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{UniversalSpectrumTools} & \texttt{welch\_offdiag\_sum\_bound} & \texttt{[propext, Classical.choice, Quot.sound]} \\
-\texttt{UniversalSpectrumTools} & \texttt{welch\_max\_offdiag\_bound} & \texttt{[propext, Classical.choice, Quot.sound]} \\
+\texttt{UniversalSpectrumTools} & \texttt{spectral\_cauchy\_schwarz}, \texttt{spectral\_energy\_lower\_bound} & \texttt{[propext, Quot.sound]} \\
+\texttt{UniversalSpectrumTools} & \texttt{welch\_offdiag\_sum\_bound}, \texttt{welch\_max\_offdiag\_bound} & \texttt{[propext, Quot.sound]} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -212,10 +208,9 @@ Module & Theorem & Lean 4.27.0 Axioms \\
 
 We explicitly bound what is formally proved in Lean~4.27.0 versus what lies outside these three modules:
 \begin{itemize}
-  \item \textbf{Arithmetic reductions vs.\ end-to-end \texttt{SimpleGraph} formalizations:} \nolinkurl{GraphConjecture58Proof.lean} and \nolinkurl{GraphConjecture133Proof.lean} formalize the arithmetic reductions and explicit finite-matrix witness properties (\texttt{theta7Adj} symmetry, irreflexivity, and ordinary-$C_4$-freeness). They do \emph{not} formalize graph-theoretic definitions of radius, $2$-core deficiency, traceability, or mean neighborhood independence over Mathlib's \texttt{SimpleGraph}; bridging those graph-theoretic invariants to the hypotheses of \nolinkurl{traceableReduction}, \nolinkurl{excludeSmallOrder}, and \nolinkurl{geodesicLockingBound} is a separate downstream step.
+  \item \textbf{Arithmetic reductions and explicit witness vs.\ general \texttt{SimpleGraph} formalizations:} \nolinkurl{GraphConjecture58Proof.lean} and \nolinkurl{GraphConjecture133Proof.lean} formalize the arithmetic reductions and every finite property of the $7$-vertex witness \texttt{c5PendantsAdj} (symmetry, irreflexivity, ordinary-$C_4$-freeness, exact radius~$2$, explicit induced $P_5$, and nonexistence of induced $P_6$). Bridging general graph-theoretic invariants ($2$-core deficiency, traceability, mean neighborhood independence) to the hypotheses of \nolinkurl{traceableReduction}, \nolinkurl{excludeSmallOrder}, and \nolinkurl{geodesicLockingBound} over arbitrary graphs is a separate downstream step.
   \item \textbf{Regime boundary for Conjecture~\#133:} The arithmetic step \nolinkurl{geodesicLockingBound} assumes $S \le 3n$ (corresponding to $\ell_{\mathrm{avg}} \le 3$) and $r + 3 \le p$; the complementary regime $\ell_{\mathrm{avg}} > 3$ remains open.
-  \item \textbf{Abstract algebraic scope of \nolinkurl{UniversalSpectrumTools.lean}:} The four spectral lemmas establish the universal real-valued inequalities underlying Cauchy--Schwarz spectral flatness and the Welch bound~\cite{welch1974}; constructing specific complex Gram matrices or equangular tight frames and proving their trace identities is delegated to downstream modules.
-  \item \textbf{Build environment requirement:} Because all three files import \nolinkurl{FormalConjectures.Util.ProblemImports}, verification requires a Lean~4.27.0 Lake environment with \texttt{FormalConjectures} (and its pinned Mathlib) configured.
+  \item \textbf{Abstract algebraic scope of \nolinkurl{UniversalSpectrumTools.lean}:} The four spectral lemmas establish the integer algebraic core of Cauchy--Schwarz spectral flatness and the Welch bound~\cite{welch1974} in zero-import core Lean~4; constructing specific complex Gram matrices or equangular tight frames over $\mathbb{C}$ is delegated to downstream modules.
 \end{itemize}
 
 \section*{Acknowledgments and AI-Use Disclosure}

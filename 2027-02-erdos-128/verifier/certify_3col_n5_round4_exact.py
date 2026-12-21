@@ -28,7 +28,7 @@ from solve_3col_n5_round4_grid import compute_Uv_rules
 
 def to_exact_frac(x, denom=7680):
     n = int(round(x * denom))
-    assert abs(x - n / float(denom)) < 1e-11, f'Non-exact entry {x} for denom={denom}'
+    if not (abs(x - n / float(denom)) < 1e-11): raise AssertionError(f'Non-exact entry {x} for denom={denom}')
     return Fraction(n, denom)
 
 
@@ -162,7 +162,7 @@ def certify_round4_branch(
     prob.solve(solver=cp.CLARABEL, verbose=False, tol_gap_abs=1e-9, tol_gap_rel=1e-9, tol_feas=1e-9)
     print(f'\n=== EXACT RATIONAL CERTIFICATION: {label} (c = {c_frac} = {c_val:.6f}) ===', flush=True)
     print(f'  CLARABEL solve: status={prob.status}, s_opt={float(s.value):+.3e} ({time.time()-t0:.1f}s)', flush=True)
-    assert float(s.value) < -1e-7, f'Not strictly infeasible at c={c_frac} (s={s.value})'
+    if not (float(s.value) < -1e-7): raise AssertionError(f'Not strictly infeasible at c={c_frac} (s={s.value})')
 
     lam = np.maximum(0.0, np.asarray(c_sh.dual_value).ravel())
     lam = lam / np.sum(lam)
@@ -197,7 +197,7 @@ def certify_round4_branch(
     print(f'  Float dual max_lhs = {np.max(base_lhs + eta_orig @ eq_half):+.3e} (expect ~ {float(s.value):+.3e})', flush=True)
 
     lam_Q = [Fraction(int(round(v * round_D)), round_D) if v > 1e-10 else Fraction(0) for v in lam]
-    assert sum(lam_Q) > 0
+    if not (sum(lam_Q) > 0): raise AssertionError('Assertion failed')
     mu_Q = [Fraction(int(round(v * round_D)), round_D) if v > 1e-10 else Fraction(0) for v in mu]
     eta_Q = [Fraction(int(round(v * round_D)), round_D) if abs(v) > 1e-10 else Fraction(0) for v in eta_orig]
 
@@ -284,7 +284,7 @@ def certify_round4_branch(
     print(f'  EXACT Fraction verification ({num_H} graphs, {len(types)} Cholesky PSD blocks) in {dt_ver:.2f}s:', flush=True)
     print(f'    max_lhs_Q  = {float(max_lhs_Q):+.3e}  (exact < 0: {passed})', flush=True)
     print(f'    min_L_diag = {min_L_diag:.3e}  (strict PD: {min_L_diag > 0})', flush=True)
-    assert passed, f'FAILED exact rational check: max_lhs_Q = {float(max_lhs_Q)}'
+    if not (passed): raise AssertionError(f'FAILED exact rational check: max_lhs_Q = {float(max_lhs_Q)}')
     print(f'  >>> CERTIFIED EXACT RATIONAL: {label} => beta(G) <= {c_frac} = {c_val:.6f} <<<', flush=True)
     return max_lhs_Q, min_L_diag, dt_ver
 

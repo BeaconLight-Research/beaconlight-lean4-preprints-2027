@@ -129,7 +129,7 @@ def verify_r6_cert_exact(sctx, cert):
     HALF = Fraction(1, 2)
     # 1. Exact conservative BCL degree cap check: F(D_frac) < c_frac
     F_D = D_frac * (HALF - D_frac) / 2 + 2 * max(Fraction(0), Fraction(3, 8) - D_frac) ** 2
-    assert F_D < c_frac, f'BCL degree cap F(D)={F_D} >= c={c_frac}'
+    if not (F_D < c_frac): raise AssertionError(f'BCL degree cap F(D)={F_D} >= c={c_frac}')
 
     # 2. Verify lower q+j slices [0, 410/10000] and [410/10000, qj_lo] are killed by exact_deg3_moments
     # r1, *_ = exact_deg3_moments(xl, xr, jl, jh, zl, zh, c_frac, D_frac, budget=Fraction(410, 10000))
@@ -139,13 +139,13 @@ def verify_r6_cert_exact(sctx, cert):
 
     # 3. Compute exact Fraction (sd, ss, ze) on top slice [qj_lo, qj_hi]
     r3, sd, ss, ze, _ = exact_deg3_moments(xl, xr, jl, jh, zl, zh, c_frac, D_frac, budget=qj_hi)
-    assert r3 is None, f'Top slice unexpectedly killed by elem:{r3}'
+    if not (r3 is None): raise AssertionError(f'Top slice unexpectedly killed by elem:{r3}')
     for al in alphas:
-        assert (1 + al) * (1 + al) / 25 < qj_lo, f'Densification alpha={al} invalid for qj_lo={qj_lo}'
+        if not ((1 + al) * (1 + al) / 25 < qj_lo): raise AssertionError(f'Densification alpha={al} invalid for qj_lo={qj_lo}')
 
     # 4. Dual signs & strict PD Cholesky Q_t = (1/D^2) L_int L_int^T
-    assert all(w >= 0 for w in lam_Q) and sum(lam_Q) > 0
-    assert all(w >= 0 for w in mu_Q)
+    if not (all(w >= 0 for w in lam_Q) and sum(lam_Q) > 0): raise AssertionError('Assertion failed')
+    if not (all(w >= 0 for w in mu_Q)): raise AssertionError('Assertion failed')
 
     types = sctx['types']
     min_L_diag_int = None
@@ -153,18 +153,18 @@ def verify_r6_cert_exact(sctx, cert):
     for t_idx, td in enumerate(types):
         k = td['k']
         L_int = L_int_list[t_idx]
-        assert L_int.shape == (k, k)
+        if not (L_int.shape == (k, k)): raise AssertionError('Assertion failed')
         for i in range(k):
             d_ii = int(L_int[i, i])
-            assert d_ii > 0
+            if not (d_ii > 0): raise AssertionError('Assertion failed')
             if min_L_diag_int is None or d_ii < min_L_diag_int:
                 min_L_diag_int = d_ii
             for j in range(i + 1, k):
-                assert int(L_int[i, j]) == 0
+                if not (int(L_int[i, j]) == 0): raise AssertionError('Assertion failed')
         L_obj = L_int.astype(object)
         Q_int_list.append(L_obj @ L_obj.T)
     min_D_diag_Q = Fraction(min_L_diag_int * min_L_diag_int, round_D * round_D)
-    assert min_D_diag_Q > 0
+    if not (min_D_diag_Q > 0): raise AssertionError('Assertion failed')
 
     # 5. Exact dual evaluation across all 1,251 graphs
     num_H = sctx['num_H']
@@ -281,7 +281,7 @@ def verify_r6_cert_exact(sctx, cert):
         lambda h: sx2_cap - sctx['sx2_exact'][h],
         lambda h: sctx['dysx_exact'][h] - dysx_min,
     ]
-    assert len(mu_Q) == off + len(scalar_funcs)
+    if not (len(mu_Q) == off + len(scalar_funcs)): raise AssertionError('Assertion failed')
     for k_s, fn in enumerate(scalar_funcs):
         w = mu_Q[off + k_s]
         if w == 0:
@@ -315,7 +315,7 @@ def verify_r6_cert_exact(sctx, cert):
                 lhs[h] += Fraction(acc, denom_int)
 
     max_lhs_Q = max(lhs)
-    assert max_lhs_Q < 0, f'EXACT VERIFICATION FAILED: max_lhs_Q = {float(max_lhs_Q):+.3e} >= 0'
+    if not (max_lhs_Q < 0): raise AssertionError(f'EXACT VERIFICATION FAILED: max_lhs_Q = {float(max_lhs_Q):+.3e} >= 0')
     return max_lhs_Q, min_D_diag_Q, time.time() - t0
 
 
@@ -324,7 +324,7 @@ def solve_and_certify_r6_box(sctx, label, c_frac, D_frac, xl, xr, jl, jh, zl, zh
                              alphas=DENS_ALPHAS, round_D=10**7, eps_shift=1e-8):
     t0 = time.time()
     r3, sd, ss, ze, _ = exact_deg3_moments(xl, xr, jl, jh, zl, zh, c_frac, D_frac, budget=qj_hi)
-    assert r3 is None, f'{label}: top slice killed by elem:{r3}'
+    if not (r3 is None): raise AssertionError(f'{label}: top slice killed by elem:{r3}')
 
     num_H = sctx['num_H']
     funcs = sctx['funcs']

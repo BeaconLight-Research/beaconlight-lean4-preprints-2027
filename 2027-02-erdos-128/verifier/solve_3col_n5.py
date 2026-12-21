@@ -372,11 +372,11 @@ def verify_n5_on_c5(data, cons_dict):
     print(f"  min(SwapA @ p_c5)   = {np.min(cons_dict['SwapA_mat'] @ p_c5):.3e}")
     min_sh = min((fv @ p_c5) - 0.02 * (gv @ p_c5) for _, fv, gv in cons_dict["sh_rules"])
     print(f"  min(SH_rule(c=0.02) @ p_c5) = {min_sh:.3e}")
-    assert np.max(np.abs(cons_dict["eq_half"] @ p_c5)) < 1e-12
-    assert np.min(cons_dict["MC_mat"] @ p_c5) > -1e-12
-    assert np.min(cons_dict["MaxDeg_mat"] @ p_c5) > -1e-12
-    assert np.min(cons_dict["SwapA_mat"] @ p_c5) > -1e-12
-    assert min_sh > -1e-12
+    if not (np.max(np.abs(cons_dict["eq_half"] @ p_c5)) < 1e-12): raise AssertionError('Assertion failed')
+    if not (np.min(cons_dict["MC_mat"] @ p_c5) > -1e-12): raise AssertionError('Assertion failed')
+    if not (np.min(cons_dict["MaxDeg_mat"] @ p_c5) > -1e-12): raise AssertionError('Assertion failed')
+    if not (np.min(cons_dict["SwapA_mat"] @ p_c5) > -1e-12): raise AssertionError('Assertion failed')
+    if not (min_sh > -1e-12): raise AssertionError('Assertion failed')
     print("  ALL N=5 C5 CHECKS PASSED!\n", flush=True)
 
 

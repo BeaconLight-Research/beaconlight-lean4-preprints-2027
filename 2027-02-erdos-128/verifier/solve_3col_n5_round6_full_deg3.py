@@ -212,7 +212,7 @@ def check_box_full_deg3(ctx, dens_basis, vecs, c_frac, xl, xr, jl, jh, zl, zh, q
     ]
     C_mat, M_mat, D_mat = dens_basis
     for alpha in alphas:
-        assert float(qj_lo) > ((1.0 + alpha) ** 2) / 25.0 + 1e-12
+        if not (float(qj_lo) > ((1.0 + alpha) ** 2) / 25.0 + 1e-12): raise AssertionError('Assertion failed')
         rhs_coeff = float(M) * ((1.0 + alpha) ** 2)
         cons.append((rhs_coeff * C_mat - M_mat - alpha * D_mat) @ p >= 0.0)
 

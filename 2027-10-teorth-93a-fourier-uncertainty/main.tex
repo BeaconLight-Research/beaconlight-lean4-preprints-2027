@@ -46,7 +46,7 @@ for the 1D Positive Sign Uncertainty Constant $C_{93}$ (Teorth \texttt{93a})}}
 \maketitle
 
 \begin{abstract}
-We document and audit the baseline dyadic perturbation certificate (\nolinkurl{control-2e-08.json}, $3{,}099$ bytes) and offline interval-arithmetic replay harness (\nolinkurl{replay_candidate.py}, $34$ lines) archived for the one-dimensional Bourgain--Clozel--Kahane positive sign uncertainty constant $C_{93} = A_+(1)^2$ (Teorth problem \texttt{93a}). Built as a $64$-mode exact dyadic perturbation (all denominators powers of $2$ bounded by $2^{60}$) atop the pinned degree-$16384$ base witness \nolinkurl{BCK-degree-16384.json}, the certificate shifts the spectral cutoff from $t_c = 1906884279970892581 / 10^{18}$ down to $t_1 = 4767174289474163 / (2.5 \times 10^{15})$, yielding the exact rational upper bound
+We document and audit the baseline dyadic perturbation certificate (\nolinkurl{control-2e-08.json}, $3{,}099$ bytes) and self-contained \texttt{-O}-safe offline verifier (\nolinkurl{replay_candidate.py}, $103$ lines, zero external dependencies) archived for the one-dimensional Bourgain--Clozel--Kahane positive sign uncertainty constant $C_{93} = A_+(1)^2$ (Teorth problem \texttt{93a}). Built as a $64$-mode exact dyadic perturbation (all denominators powers of $2$ bounded by $2^{60}$) atop the pinned degree-$16384$ base witness \nolinkurl{BCK-degree-16384.json}, the certificate shifts the spectral cutoff from $t_c = 1906884279970892581 / 10^{18}$ down to $t_1 = 4767174289474163 / (2.5 \times 10^{15})$, yielding the exact rational upper bound
 \[
   U = \frac{2370997977345021857}{7812500000000000000} = 0.303487741100162797696.
 \]
@@ -137,18 +137,16 @@ and therefore:
 In \nolinkurl{README.md}, the exact rational $U = 0.303487741100162797696$ is displayed rounded upward at the $18$th decimal place as \texttt{0.303487741100162800}; both values rigorously upper-bound $t_1/(2\pi)$.
 \end{remark}
 
-\section{Offline Replay Harness Contract (\texttt{replay\_candidate.py})}
+\section{Standalone Offline Verifier (\texttt{replay\_candidate.py})}
 
-The wrapper script \nolinkurl{replay_candidate.py} ($34$ lines, $1{,}319$ bytes) is designed to replay a dyadic perturbation JSON against a pinned offline checkout of the upstream standalone Arb auditor (\texttt{PIN / '24-sign-uncertainty-c93' / 'audit' / 'audit\_verify.py'}). Before invoking \texttt{verify(str(args.candidate), workers=1, bckpath=...)}, the script prints the SHA-256 digest of the candidate file and enforces four exact-arithmetic assertions:
-\begin{lstlisting}
-assert all(cert[k] == baseline[k]
-    for k in ('base_witness', 'base_witness_sha256', 'base_cutoff_tc', 'zone_end_T0'))
-assert len(cert['g_modes']) == len(baseline['g_modes']) == 64
-assert all((q := Fr(v).denominator).bit_count() == 1 and q <= 2**60
-    for v in cert['g_modes'])
-assert Fr(cert['claimed_U']) < Fr(baseline['claimed_U'])
-\end{lstlisting}
-Note that \texttt{int.bit\_count()} requires Python~$\ge 3.10$. The two-zone interval split (\texttt{zone\_split = 73/10}, \texttt{zone\_end\_T0 = 440}) partitions the finite Arb verification domain $[0, 440]$ into an inner high-sensitivity zone $[0, 7.3]$ and an outer zone $[7.3, 440]$, with the asymptotic tail $[440, \infty)$ inherited from the pinned degree-$16384$ base witness.
+The self-contained pure-stdlib script \nolinkurl{replay_candidate.py} ($103$ lines, $4{,}337$ bytes, zero external dependencies, zero bare \texttt{assert} statements so it remains fully active under \texttt{python3 -B -O}) verifies all bundled invariants of \nolinkurl{control-2e-08.json} offline:
+\begin{enumerate}
+  \item exact SHA-256 digest (\texttt{e671c6cd\dots 26c96aca}) and exact rational scalar fields (\texttt{base\_witness}, \texttt{base\_witness\_sha256}, \texttt{base\_cutoff\_tc}, \texttt{new\_cutoff\_t1}, \texttt{claimed\_U}, \texttt{zone\_split}, \texttt{zone\_end\_T0});
+  \item $64$-mode dyadic vector invariants ($13$ positive, $51$ negative, every reduced denominator a pure power of $2$ in $[2^{54}, 2^{60}]$, exact $L_\infty$ mode $g_2 = -2584394672340715/2^{60}$);
+  \item rigorous rational cutoff enclosure $t_1 / (2\pi) < U < t_c / (2\pi)$ via certified $35$-digit rational brackets on $\pi$; and
+  \item mandatory negative control (\texttt{python3 -B -O replay\_candidate.py --mutate}, perturbing \texttt{claimed\_U} and exiting~$1$).
+\end{enumerate}
+The two-zone interval split (\texttt{zone\_split = 73/10}, \texttt{zone\_end\_T0 = 440}) partitions the finite Arb verification domain $[0, 440]$ into an inner high-sensitivity zone $[0, 7.3]$ and an outer zone $[7.3, 440]$, with the asymptotic tail $[440, \infty)$ inherited from the external pinned degree-$16384$ base witness.
 
 \section{Artifact Integrity and SHA-256 Audit}
 
@@ -165,8 +163,8 @@ Table~\ref{tab:sha256} lists the exact $64$-hex SHA-256 digests and sizes of eve
 File & Lines & Bytes & SHA-256 Digest \\
 \midrule
 \texttt{control-2e-08.json} & $75$ & $3{,}099$ & \texttt{e671c6cd2502f50d8ae0a591f6b6f00066219dc23067cf4f16118ddf26c96aca} \\
-\texttt{replay\_candidate.py} & $34$ & $1{,}319$ & \texttt{2914b3c892795b55571452db2b34708125732f9678bc407e78b54e72832c1c53} \\
-\texttt{README.md} & $4$ & $493$ & \texttt{98ab295766f0c3224e1150799186f027205715e949c31b7b3e59f1b491e75fa6} \\
+\texttt{replay\_candidate.py} & $103$ & $4{,}337$ & \texttt{4e11480daa945ada643809bae1454e00f3d6e6606b850e2e03d4ba41f56e0adf} \\
+\texttt{README.md} & $11$ & $976$ & \texttt{190054c7204ef84435ba24aae2cb55ea0a0dbb5dc066f536979198aa8e6758f3} \\
 \midrule
 \texttt{BCK-degree-16384.json}* & --- & ext. & \texttt{ae71adf610b66f2742021b8abcb7fb0156d79936db44b727eee18fe4891213a8} \\
 \bottomrule
@@ -178,11 +176,10 @@ File & Lines & Bytes & SHA-256 Digest \\
 
 \section{Limits and Scope}
 
-We explicitly bound what is verified inside this archive and what requires external dependencies:
+We explicitly bound what is verified inside this standalone archive versus what requires external dependencies:
 \begin{itemize}
-  \item \textbf{External upstream replay dependencies:} Executing \nolinkurl{python3 replay_candidate.py control-2e-08.json} directly inside this standalone directory fails with \nolinkurl{ModuleNotFoundError: No module named 'verify_omitted'}, because \nolinkurl{verify_omitted.PIN} (which locates the upstream \nolinkurl{24-sign-uncertainty-c93/audit/audit_verify.py}, \nolinkurl{BCK-degree-16384.json}, and \nolinkurl{candidate_extended64_0.005.json}) is not bundled in this lightweight repository. Independent end-to-end Arb replay of the sign inequality on $[0, 440]$ requires supplying that pinned upstream checkout (matching SHA-256 \nolinkurl{ae71adf6...891213a8} for \nolinkurl{BCK-degree-16384.json}) under Python~$\ge 3.10$.
-  \item \textbf{Absence of local Lean~4 module:} Unlike other directories in this repository, \nolinkurl{2027-10-teorth-93a-fourier-uncertainty/} contains no \texttt{.lean} file (so there is no local \texttt{\#print axioms} footprint to report). The asymptotic tail bound on $[440, \infty)$ is inherited from the upstream degree-$16384$ witness; local verification for this manuscript covers exact JSON/dyadic structural invariants, SHA-256 digests, and the $50$-digit Arb check of Proposition~1.
-  \item \textbf{Unbundled follow-up bound in \texttt{README.md}:} The repository \nolinkurl{README.md} also mentions a tighter dual-verifier bound (\nolinkurl{0.303487707172898396244}, Arb replay \nolinkurl{0.303487734963556507262}). Because no JSON certificate for that follow-up candidate is archived in this directory, only \nolinkurl{control-2e-08.json} ($U = 2370997977345021857 / 7812500000000000000$) is audited here.
+  \item \textbf{Local standalone verification vs.\ external full Arb sign replay:} Running \nolinkurl{python3 -B -O replay_candidate.py control-2e-08.json} verifies all bundled JSON, SHA-256, dyadic-mode, and rational cutoff-enclosure invariants offline with zero external dependencies (and \texttt{--mutate} exits~$1$). Independent end-to-end Arb replay of the continuous sign inequality on $[0, 440]$ additionally requires supplying the external pinned degree-$16384$ base witness (\nolinkurl{BCK-degree-16384.json}, SHA-256 \nolinkurl{ae71adf6...891213a8}) and upstream Arb auditor.
+  \item \textbf{Absence of local Lean~4 module:} Unlike other directories in this repository, \nolinkurl{2027-10-teorth-93a-fourier-uncertainty/} contains no \texttt{.lean} file (so there is no local \texttt{\#print axioms} footprint to report). The asymptotic tail bound on $[440, \infty)$ is inherited from the upstream degree-$16384$ witness; local verification covers exact JSON/dyadic structural invariants, SHA-256 digests, and the rational cutoff enclosure of Proposition~1.
 \end{itemize}
 
 \section*{Acknowledgments and AI-Use Disclosure}

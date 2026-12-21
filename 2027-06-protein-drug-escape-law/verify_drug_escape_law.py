@@ -150,15 +150,15 @@ def run_fast_verification(D):
     # 1. Unit test coordinate-level function on a 5-point 3D chain (spacing 3.8A)
     test_coords = [(3.8 * i, 0.0, 0.0) for i in range(5)]
     deg_t, grad_t, _ = compute_grad_deg_from_coords(test_coords, cutoff=10.0)
-    assert deg_t == [2, 3, 4, 3, 2], f"Unexpected deg_t: {deg_t}"
-    assert abs(grad_t[0] - 1.5) < 1e-12 and abs(grad_t[2] - 1.5) < 1e-12
+    if not (deg_t == [2, 3, 4, 3, 2]): raise AssertionError(f"Unexpected deg_t: {deg_t}")
+    if not (abs(grad_t[0] - 1.5) < 1e-12 and abs(grad_t[2] - 1.5) < 1e-12): raise AssertionError('Assertion failed')
 
     # 2. Verify 36 clinical targets (Discovery 17, Prospective 19, Pooled 36)
     t36 = D["clinical_36_targets"]
-    assert len(t36) == 36
+    if not (len(t36) == 36): raise AssertionError('Assertion failed')
     disc = [r for r in t36 if r["cohort"] == "discovery"]
     pros = [r for r in t36 if r["cohort"] == "prospective"]
-    assert len(disc) == 17 and len(pros) == 19
+    if not (len(disc) == 17 and len(pros) == 19): raise AssertionError('Assertion failed')
     auc_disc = mann_whitney_auc(
         [r["auc_grad_r"] for r in disc if r["mechanism"] == "ALLOSTERIC"],
         [r["auc_grad_r"] for r in disc if r["mechanism"] == "STERIC"],
@@ -171,53 +171,53 @@ def run_fast_verification(D):
         [r["auc_grad_r"] for r in t36 if r["mechanism"] == "ALLOSTERIC"],
         [r["auc_grad_r"] for r in t36 if r["mechanism"] == "STERIC"],
     )
-    assert abs(auc_disc - 0.9833) < 1e-3
-    assert abs(auc_pros - 0.7889) < 1e-3
-    assert abs(auc_pool - 0.8864) < 1e-3
+    if not (abs(auc_disc - 0.9833) < 1e-3): raise AssertionError('Assertion failed')
+    if not (abs(auc_pros - 0.7889) < 1e-3): raise AssertionError('Assertion failed')
+    if not (abs(auc_pool - 0.8864) < 1e-3): raise AssertionError('Assertion failed')
 
     # 3. Verify 22 experimental RCSB X-ray structures, n_hotspots>=3, & non-kinase (n=13) sensitivity
     x22 = D["xray_22_structures"]
-    assert len(x22) == 22
+    if not (len(x22) == 22): raise AssertionError('Assertion failed')
     auc_x = mann_whitney_auc(
         [r["auc_grad_deg"] for r in x22 if r["mechanism"] == "ALLOSTERIC"],
         [r["auc_grad_deg"] for r in x22 if r["mechanism"] == "STERIC"],
     )
-    assert abs(auc_x - 0.7917) < 1e-3
+    if not (abs(auc_x - 0.7917) < 1e-3): raise AssertionError('Assertion failed')
     x18 = [r for r in x22 if r["n_hotspots"] >= 3]
-    assert len(x18) == 18
+    if not (len(x18) == 18): raise AssertionError('Assertion failed')
     auc_x18 = mann_whitney_auc(
         [r["auc_grad_deg"] for r in x18 if r["mechanism"] == "ALLOSTERIC"],
         [r["auc_grad_deg"] for r in x18 if r["mechanism"] == "STERIC"],
     )
-    assert abs(auc_x18 - 0.8375) < 1e-3
+    if not (abs(auc_x18 - 0.8375) < 1e-3): raise AssertionError('Assertion failed')
     kinases = {"ABL1", "BTK", "ALK", "RET", "KIT", "MET", "EGFR", "PDGFRA", "SYK", "CDK6"}
     x_nk = [r for r in x22 if r["gene"].replace("Human_", "").replace("_esc", "") not in kinases]
-    assert len(x_nk) == 13
+    if not (len(x_nk) == 13): raise AssertionError('Assertion failed')
     auc_x_nk = mann_whitney_auc(
         [r["auc_grad_deg"] for r in x_nk if r["mechanism"] == "ALLOSTERIC"],
         [r["auc_grad_deg"] for r in x_nk if r["mechanism"] == "STERIC"],
     )
-    assert abs(auc_x_nk - D["xray_nonkinase_13"]["auc_grad_deg"]["auc"]) < 1e-3
+    if not (abs(auc_x_nk - D["xray_nonkinase_13"]["auc_grad_deg"]["auc"]) < 1e-3): raise AssertionError('Assertion failed')
 
     # 4. Verify non-kinase paralog-excluded pooled AUC (n=26), post-hoc PARP1/TOP1 (16v20), provenance, & BH-FDR
     af_sum = D["alphafold_36_summary"]
-    assert abs(af_sum["pooled_nonkinase_26_grad_r"]["auc"] - 0.8639) < 1e-3
+    if not (abs(af_sum["pooled_nonkinase_26_grad_r"]["auc"] - 0.8639) < 1e-3): raise AssertionError('Assertion failed')
     auc_parp_top = mann_whitney_auc(
         [r["auc_grad_r"] for r in t36 if r["mechanism"] == "ALLOSTERIC" or r["gene"] in ("Human_PARP1", "Human_TOP1")],
         [r["auc_grad_r"] for r in t36 if r["mechanism"] == "STERIC" and r["gene"] not in ("Human_PARP1", "Human_TOP1")],
     )
-    assert abs(auc_parp_top - af_sum["pooled_36_parp1_top1_posthoc_grad_r"]["auc"]) < 1e-3
+    if not (abs(auc_parp_top - af_sum["pooled_36_parp1_top1_posthoc_grad_r"]["auc"]) < 1e-3): raise AssertionError('Assertion failed')
     for r in t36:
-        assert r.get("afdb_version") == "v4" and r.get("afdb_url", "").startswith("https://alphafold.ebi.ac.uk/")
-        assert r.get("provenance")
-    assert sum(1 for r in t36 if isinstance(r.get("hotspots_matched"), list)) == 22
-    assert D["xray_22_summary"]["auc_grad_deg"]["bh_fdr_q"] < 0.05
+        if not (r.get("afdb_version") == "v4" and r.get("afdb_url", "").startswith("https://alphafold.ebi.ac.uk/")): raise AssertionError('Assertion failed')
+        if not (r.get("provenance")): raise AssertionError('Assertion failed')
+    if not (sum(1 for r in t36 if isinstance(r.get("hotspots_matched"), list)) == 22): raise AssertionError('Assertion failed')
+    if not (D["xray_22_summary"]["auc_grad_deg"]["bh_fdr_q"] < 0.05): raise AssertionError('Assertion failed')
 
     # 5. Verify full 159-assay ProteinGym v1.3 benchmark (413,106 single mutants)
     pg = D["proteingym_v13_159_assays"]
-    assert pg["assays_evaluated"] == 159 and pg["total_single_mutants"] == 413106
-    assert abs(pg["overall_macro_spearman"]["deg_14A_blosum"] - 0.3045) < 1e-4
-    assert abs(pg["overall_macro_spearman"]["grad_r"] - 0.0269) < 1e-4
+    if not (pg["assays_evaluated"] == 159 and pg["total_single_mutants"] == 413106): raise AssertionError('Assertion failed')
+    if not (abs(pg["overall_macro_spearman"]["deg_14A_blosum"] - 0.3045) < 1e-4): raise AssertionError('Assertion failed')
+    if not (abs(pg["overall_macro_spearman"]["grad_r"] - 0.0269) < 1e-4): raise AssertionError('Assertion failed')
 
     print(
         f"PASS: Drug-Escape Law v2.1 verified | "
@@ -275,9 +275,7 @@ def run_rcsb_verification(D, tol=5e-5, cache_dir=None):
         hs_set = set(row["hotspots_matched"])
         hs_idx = [i for i, r in enumerate(resnums) if r in hs_set]
         bg_idx = [i for i, r in enumerate(resnums) if r not in hs_set]
-        assert len(hs_idx) == row["n_hotspots"], (
-            f"{pdb_id}:{chain} hotspot mismatch: matched {len(hs_idx)} vs expected {row['n_hotspots']}"
-        )
+        if not (len(hs_idx) == row["n_hotspots"]): raise AssertionError(f"{pdb_id}:{chain} hotspot mismatch: matched {len(hs_idx)} vs expected {row['n_hotspots']}")
 
         obs = compute_all_observables_from_coords(coords, bfactors, cutoff=10.0)
         recomp = {"pdb_id": pdb_id, "chain": chain, "mechanism": row["mechanism"], "n_hotspots": row["n_hotspots"]}
@@ -313,7 +311,7 @@ def run_rcsb_verification(D, tol=5e-5, cache_dir=None):
             f"cohort_auc={cohort_recomp:.4f} vs ref={cohort_ref:.4f} (diff={cohort_diff:.6f}) [{status}]"
         )
 
-    assert all_ok, f"RCSB raw-PDB verification exceeded tolerance {tol}"
+    if not (all_ok): raise AssertionError(f"RCSB raw-PDB verification exceeded tolerance {tol}")
     print("PASS: 22/22 RCSB raw-PDB coordinate verification matched within tolerance.")
 
 

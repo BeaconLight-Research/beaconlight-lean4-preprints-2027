@@ -39,7 +39,7 @@ def affine_actions():
             actions.append(tuple(LINES.index(sum(1 << perm[p] for p in range(9)
                                                  if line >> p & 1))
                                  for line in LINES))
-    assert len(set(actions)) == len(actions) == 432
+    if not (len(set(actions)) == len(actions) == 432): raise AssertionError('Assertion failed')
     return actions
 
 
@@ -51,10 +51,10 @@ def orbits():
             continue
         orbit = {sum(1 << dest for i, dest in enumerate(action) if m >> i & 1)
                  for action in actions}
-        assert m == min(orbit) and seen.isdisjoint(orbit)
+        if not (m == min(orbit) and seen.isdisjoint(orbit)): raise AssertionError('Assertion failed')
         seen.update(orbit)
         yield m, orbit
-    assert len(seen) == 4096
+    if not (len(seen) == 4096): raise AssertionError('Assertion failed')
 
 
 def coloring(blocks, k):
@@ -95,8 +95,8 @@ def coloring(blocks, k):
         return False
 
     if search(list(range(len(blocks))), 0):
-        assert all(result[i] != result[j] or not (blocks[i] & blocks[j])
-                   for i, j in combinations(range(len(blocks)), 2))
+        if not (all(result[i] != result[j] or not (blocks[i] & blocks[j])
+                   for i, j in combinations(range(len(blocks)), 2))): raise AssertionError('Assertion failed')
         return result
     return None
 
@@ -133,7 +133,7 @@ def solve():
     counts = Counter()
     geometry = [pair for line in LINES for pair in combinations(
         [p for p in range(9) if line >> p & 1], 2)]
-    assert sorted(geometry) == list(combinations(range(9), 2))
+    if not (sorted(geometry) == list(combinations(range(9), 2))): raise AssertionError('Assertion failed')
     orbit_count = 0
     for m, orbit in orbits():
         orbit_count += 1
@@ -146,11 +146,11 @@ def solve():
         else:
             raise AssertionError("Every block can receive its own color")
         for labeled in orbit:
-            assert k == basic_bound(edges(labeled)) + int(m in EXCEPTIONS)
-            assert k == index_formula(labeled)
+            if not (k == basic_bound(edges(labeled)) + int(m in EXCEPTIONS)): raise AssertionError('Assertion failed')
+            if not (k == index_formula(labeled)): raise AssertionError('Assertion failed')
         counts[k] += len(orbit)
         yield m, orbit, lower, k, colors
-    assert orbit_count == 51 and counts == DISTRIBUTION
+    if not (orbit_count == 51 and counts == DISTRIBUTION): raise AssertionError('Assertion failed')
 
 
 def edge_label(line_id, block):

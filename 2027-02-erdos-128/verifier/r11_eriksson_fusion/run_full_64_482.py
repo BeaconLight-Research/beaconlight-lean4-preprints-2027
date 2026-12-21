@@ -683,7 +683,7 @@ def reverify_slice_file(path: Path) -> None:
     if mode == 'elementary':
         l, r = str_to_frac(data['x_interval'][0]), str_to_frac(data['x_interval'][1])
         c = hc.shifted_cover((l, r, False, True))
-        assert sum(c.values()) == data['elem_leaves'], 'Elementary leaf count mismatch!'
+        if not (sum(c.values()) == data['elem_leaves']): raise AssertionError('Elementary leaf count mismatch!')
         print(f'  [PASS] Elementary zero-float cover re-verified ({sum(c.values())} leaves, {time.time()-t0:.2f}s)', flush=True)
         return
 
@@ -705,13 +705,13 @@ def reverify_slice_file(path: Path) -> None:
                 use_bip_theta=True, use_box_Mmax=True,
             )
             max_lhs_Q, min_D_diag_Q, _ = verify_r11_cert_exact(sctx, eb, cert, er_meta)
-            assert max_lhs_Q == cert['max_lhs_Q'], f'max_lhs_Q mismatch on {cert["label"]}'
-            assert min_D_diag_Q == cert['min_D_diag_Q'], f'min_D_diag_Q mismatch on {cert["label"]}'
-            assert max_lhs_Q < 0 and min_D_diag_Q > 0
+            if not (max_lhs_Q == cert['max_lhs_Q']): raise AssertionError(f'max_lhs_Q mismatch on {cert["label"]}')
+            if not (min_D_diag_Q == cert['min_D_diag_Q']): raise AssertionError(f'min_D_diag_Q mismatch on {cert["label"]}')
+            if not (max_lhs_Q < 0 and min_D_diag_Q > 0): raise AssertionError('Assertion failed')
             if worst_lhs is None or max_lhs_Q > worst_lhs:
                 worst_lhs = max_lhs_Q
             n_verified += 1
-    assert n_verified == data['exact_cert_count'], f'Cert count mismatch: {n_verified} vs {data["exact_cert_count"]}'
+    if not (n_verified == data['exact_cert_count']): raise AssertionError(f'Cert count mismatch: {n_verified} vs {data["exact_cert_count"]}')
     print(
         f'  [PASS] Re-verified {n_verified}/{data["exact_cert_count"]} exact zero-float SDP certs '
         f'(worst_lhs_Q={float(worst_lhs):+.3e} < 0, {time.time()-t0:.2f}s)',

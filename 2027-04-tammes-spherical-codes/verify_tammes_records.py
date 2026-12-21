@@ -50,8 +50,8 @@ def verify_theorem1_delsarte_and_gram12():
         + Rational(4, 5) * P2_5
         + Rational(4, 7) * P3_5
     )
-    assert F5 == F5_geg
-    assert F5.subs(x, 1) / Rational(16, 125) == 16
+    if not (F5 == F5_geg): raise AssertionError('Assertion failed')
+    if not (F5.subs(x, 1) / Rational(16, 125) == 16): raise AssertionError('Assertion failed')
 
     # d = 6: Schlafli 2_21
     P2_6 = (6 * x**2 - 1) / 5
@@ -63,8 +63,8 @@ def verify_theorem1_delsarte_and_gram12():
         + Rational(5, 8) * P2_6
         + Rational(5, 8) * P3_6
     )
-    assert F6 == F6_geg
-    assert F6.subs(x, 1) / Rational(1, 16) == 27
+    if not (F6 == F6_geg): raise AssertionError('Assertion failed')
+    if not (F6.subs(x, 1) / Rational(1, 16) == 27): raise AssertionError('Assertion failed')
 
     # Order-12 block-Schur Gram matrix G = A B^{-1} A^T / 4 on S^3 (d=4)
     B = Matrix([
@@ -73,8 +73,8 @@ def verify_theorem1_delsarte_and_gram12():
         [1, 1, 4, -2],
         [1, 1, -2, 4],
     ])
-    assert B.det() == 108
-    assert [B[:k, :k].det() for k in range(1, 5)] == [4, 15, 54, 108]
+    if not (B.det() == 108): raise AssertionError('Assertion failed')
+    if not ([B[:k, :k].det() for k in range(1, 5)] == [4, 15, 54, 108]): raise AssertionError('Assertion failed')
     LT = Matrix([
         [1, -2, 1, 1, -2, 0, -3, -3],
         [-2, 1, 1, -2, 1, -3, -3, 0],
@@ -83,17 +83,17 @@ def verify_theorem1_delsarte_and_gram12():
     ])
     A = B.col_join(LT.T)
     G = (A * B.inv() * A.T) / 4
-    assert G == G.T
-    assert all(G[i, i] == 1 for i in range(12))
-    assert G * G == 3 * G
-    assert G.trace() == 12  # rank = tr(G)/3 = 4
+    if not (G == G.T): raise AssertionError('Assertion failed')
+    if not (all(G[i, i] == 1 for i in range(12))): raise AssertionError('Assertion failed')
+    if not (G * G == 3 * G): raise AssertionError('Assertion failed')
+    if not (G.trace() == 12): raise AssertionError('Assertion failed')  # rank = tr(G)/3 = 4
     pair_hist = Counter(G[i, j] for i in range(12) for j in range(i + 1, 12))
-    assert pair_hist == {
+    if not (pair_hist == {
         Rational(-3, 4): 12,
         Rational(-1, 2): 12,
         Rational(0, 1): 6,
         Rational(1, 4): 36,
-    }
+    }): raise AssertionError('Assertion failed')
     print("[PASS] Theorem 1 (d=5,6 Delsarte LP sharpness & order-12 block-Schur Gram witness)")
 
 
@@ -109,38 +109,38 @@ def verify_theorem2_cyclic26():
     eq = expand(t**2 * D**2 - (t - c[5]) * (c[1] - t) * S**2)
     res = resultant(h, eq, y)
     p = 3392 * t**6 + 2112 * t**5 - 496 * t**4 - 656 * t**3 - 132 * t**2 + 6 * t - 1
-    assert expand(res - Rational(1, 2**24) * p**2) == 0
+    if not (expand(res - Rational(1, 2**24) * p**2) == 0): raise AssertionError('Assertion failed')
 
     # Irreducibility mod 3: f(x) = x^6 + x^4 - x^3 + 1 in F_3[x]
     x = Symbol("x")
     # 3392 = 2 (mod 3), inverse of 2 mod 3 is 2
     f = Poly(2 * p.subs(t, x), x, modulus=3)
-    assert f == Poly(x**6 + x**4 - x**3 + 1, x, modulus=3)
+    if not (f == Poly(x**6 + x**4 - x**3 + 1, x, modulus=3)): raise AssertionError('Assertion failed')
     for r in (0, 1, 2):
-        assert f.eval(r) % 3 != 0
+        if not (f.eval(r) % 3 != 0): raise AssertionError('Assertion failed')
     for k in (1, 2, 3):
         # Compute x^(3^k) - x mod f over F_3
         xk = Poly(x, x, modulus=3)
         for _ in range(k):
             xk = (xk**3) % f
         g = gcd(f, xk - Poly(x, x, modulus=3))
-        assert g.degree() == 0
+        if not (g.degree() == 0): raise AssertionError('Assertion failed')
     # Verify x^(3^6) == x mod f
     x6 = Poly(x, x, modulus=3)
     for _ in range(6):
         x6 = (x6**3) % f
-    assert x6 == Poly(x, x, modulus=3)
+    if not (x6 == Poly(x, x, modulus=3)): raise AssertionError('Assertion failed')
 
     # Endpoint arithmetic and shifted monotonicity u = t - 1/2
     D10 = 10**6
     a = Rational(540789, D10)
     b = Rational(540790, D10)
-    assert D10**6 * p.subs(t, a) == -505542147418851600221704793706688
-    assert D10**6 * p.subs(t, b) == 312889925698419939550119232000000
+    if not (D10**6 * p.subs(t, a) == -505542147418851600221704793706688): raise AssertionError('Assertion failed')
+    if not (D10**6 * p.subs(t, b) == 312889925698419939550119232000000): raise AssertionError('Assertion failed')
     u = Symbol("u")
     p_shift = expand(p.subs(t, Rational(1, 2) + u))
     expected_shift = -25 + 430 * u + 3960 * u**2 + 12112 * u**3 + 17504 * u**4 + 12288 * u**5 + 3392 * u**6
-    assert p_shift == expected_shift
+    if not (p_shift == expected_shift): raise AssertionError('Assertion failed')
     print("[PASS] Theorem 2 (cyclotomic resultant, mod-3 irreducibility, endpoint & monotonicity)")
 
 
@@ -152,21 +152,21 @@ def verify_section3_hadamard_core():
     M = H8[1:, 1:]
     I7 = sp.eye(7)
     J7 = sp.ones(7, 7)
-    assert M * M == 8 * I7 - J7
-    assert M * J7 == -J7
+    if not (M * M == 8 * I7 - J7): raise AssertionError('Assertion failed')
+    if not (M * J7 == -J7): raise AssertionError('Assertion failed')
     Q = (sqrt(2) / 4) * M + ((sqrt(2) - 4) / 28) * J7
     Q2 = (Q * Q).applyfunc(simplify)
-    assert Q2 == I7
+    if not (Q2 == I7): raise AssertionError('Assertion failed')
     # Check entry magnitudes: 4 negative entries per row with magnitude h = (2+3*sqrt(2))/14
     h = (2 + 3 * sqrt(2)) / 14
     t_core = simplify(h / (2 + h))
-    assert simplify(t_core - (1 + 2 * sqrt(2)) / 21) == 0
+    if not (simplify(t_core - (1 + 2 * sqrt(2)) / 21) == 0): raise AssertionError('Assertion failed')
     for i in range(7):
         neg_mags = [simplify(-Q[i, j]) for j in range(7) if Q[i, j].evalf() < 0]
         pos_mags = [simplify(Q[i, j]) for j in range(7) if Q[i, j].evalf() > 0]
-        assert len(neg_mags) == 4 and len(pos_mags) == 3
-        assert all(simplify(v - h) == 0 for v in neg_mags)
-        assert all(v.evalf() < h.evalf() for v in pos_mags)
+        if not (len(neg_mags) == 4 and len(pos_mags) == 3): raise AssertionError('Assertion failed')
+        if not (all(simplify(v - h) == 0 for v in neg_mags)): raise AssertionError('Assertion failed')
+        if not (all(v.evalf() < h.evalf() for v in pos_mags)): raise AssertionError('Assertion failed')
     print("[PASS] Section 3 (Hadamard-core Q^2 = I_7, h = (2+3*sqrt(2))/14, t = (1+2*sqrt(2))/21)")
 
 
@@ -196,7 +196,7 @@ def _check_butson3_and_attainment(name, W, s, max_del):
             for m in range(k):
                 acc = _zomega_add(acc, _zomega_mul(W[i][m], _zomega_conj(W[j][m])))
             expected = (s, 0) if i == j else (0, 0)
-            assert acc == expected, f"{name}: orthogonality failed at ({i},{j})"
+            if not (acc == expected): raise AssertionError(f"{name}: orthogonality failed at ({i},{j})")
 
     # 2. Compute exact contact graph on N = 6k vertices (Theorem 4):
     #    u_{j,a} (layer 0), v_{l,b} (layer 1), inner products in symbolic Q(sqrt(s)):
@@ -227,11 +227,11 @@ def _check_butson3_and_attainment(name, W, s, max_del):
             deg[3 * k + 3 * l + b] += 3 * (k - 1)
 
     expected_deg = 3 * k - 3 + 2 * s
-    assert all(d == expected_deg for d in deg), f"{name}: unexpected degree set {set(deg)}"
+    if not (all(d == expected_deg for d in deg)): raise AssertionError(f"{name}: unexpected degree set {set(deg)}")
     edges = sum(deg) // 2
-    assert edges == 3 * k * expected_deg
+    if not (edges == 3 * k * expected_deg): raise AssertionError('Assertion failed')
     # Exact contact attainment s(X) = t* holds for the full code AND any deletion of <= max_del < D
-    assert max_del < expected_deg
+    if not (max_del < expected_deg): raise AssertionError('Assertion failed')
     return expected_deg, edges
 
 
@@ -254,14 +254,14 @@ def verify_theorems4_5_witnesses_and_attainment():
         for i in range(12)
     ]
     deg12, edges12 = _check_butson3_and_attainment("BH(12,3)", W12, 12, max_del=3)
-    assert (deg12, edges12) == (57, 2052)
+    if not ((deg12, edges12) == (57, 2052)): raise AssertionError('Assertion failed')
 
     # 2. CW(14, 13): Paley-3 over F_13 with primitive root 2
     chi13 = [0, 0, 1, 1, 2, 0, 2, 2, 0, 2, 1, 1, 0]
     # Verify chi13(2^r mod 13) == r % 3
     p2 = 1
     for r in range(12):
-        assert chi13[p2] == r % 3
+        if not (chi13[p2] == r % 3): raise AssertionError('Assertion failed')
         p2 = (2 * p2) % 13
     W14 = [
         [
@@ -273,7 +273,7 @@ def verify_theorems4_5_witnesses_and_attainment():
         for i in range(14)
     ]
     deg14, edges14 = _check_butson3_and_attainment("CW(14,13)", W14, 13, max_del=4)
-    assert (deg14, edges14) == (65, 2730)
+    if not ((deg14, edges14) == (65, 2730)): raise AssertionError('Assertion failed')
 
     # 3. CW(15, 12) = F_3 (x) CW(5, 4)
     W5 = [
@@ -286,7 +286,7 @@ def verify_theorems4_5_witnesses_and_attainment():
         for i in range(5)
     ]
     deg5, edges5 = _check_butson3_and_attainment("CW(5,4)", W5, 4, max_del=0)
-    assert (deg5, edges5) == (20, 300)
+    if not ((deg5, edges5) == (20, 300)): raise AssertionError('Assertion failed')
     W15 = [
         [
             _zomega_mul(_zomega_exp((i // 5) * (j // 5)), W5[i % 5][j % 5])
@@ -295,7 +295,7 @@ def verify_theorems4_5_witnesses_and_attainment():
         for i in range(15)
     ]
     deg15, edges15 = _check_butson3_and_attainment("CW(15,12)", W15, 12, max_del=1)
-    assert (deg15, edges15) == (66, 2970)
+    if not ((deg15, edges15) == (66, 2970)): raise AssertionError('Assertion failed')
 
     # 4. GW(10, 9; Z_4) over F_9 = F_3[x]/(x^2+1), generator g = 1 + x, m=3, k=10, s=9, t* = 1/19
     def f9_mul(u, v):
@@ -311,11 +311,11 @@ def verify_theorems4_5_witnesses_and_attainment():
         elems.append(cur)
         chi9[cur] = r % 4
         cur = f9_mul(cur, (1, 1))
-    assert len(set(elems)) == 9
+    if not (len(set(elems)) == 9): raise AssertionError('Assertion failed')
 
     P = Matrix([[0, 0, 1], [0, -1, 0], [-1, 0, 0]])
-    assert P**4 == sp.eye(3)
-    assert sp.eye(3) + P + P**2 + P**3 == sp.zeros(3, 3)
+    if not (P**4 == sp.eye(3)): raise AssertionError('Assertion failed')
+    if not (sp.eye(3) + P + P**2 + P**3 == sp.zeros(3, 3)): raise AssertionError('Assertion failed')
     P_pows = [sp.eye(3), P, P**2, P**3]
 
     # Build 30x30 block-weighing matrix W30
@@ -329,7 +329,7 @@ def verify_theorems4_5_witnesses_and_attainment():
             else:
                 blk = P_pows[chi9[f9_sub(elems[i - 1], elems[j - 1])]]
             W30[3 * i : 3 * i + 3, 3 * j : 3 * j + 3] = blk
-    assert W30 * W30.T == 9 * sp.eye(30)
+    if not (W30 * W30.T == 9 * sp.eye(30)): raise AssertionError('Assertion failed')
 
     # Explicitly construct all 80 unit vectors in R^31 and verify exact rational Gram matrix!
     # Regular tetrahedron vertices scaled by sqrt(3): (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)
@@ -357,7 +357,7 @@ def verify_theorems4_5_witnesses_and_attainment():
                 for col in range(30)
             ]
             vecs.append((h, -1))
-    assert len(vecs) == 80
+    if not (len(vecs) == 80): raise AssertionError('Assertion failed')
 
     gram_vals = Counter()
     deg80 = [0] * 80
@@ -365,7 +365,7 @@ def verify_theorems4_5_witnesses_and_attainment():
         hi, zi = vecs[i]
         # Unit norm check: (6/19) * ||hi||^2 + (1/19) * zi^2 == 1
         norm_sq = Fraction(6, 19) * sum(c * c for c in hi) + Fraction(1, 19) * (zi * zi)
-        assert norm_sq == 1
+        if not (norm_sq == 1): raise AssertionError('Assertion failed')
         for j in range(i + 1, 80):
             hj, zj = vecs[j]
             ip = Fraction(6, 19) * sum(a * b for a, b in zip(hi, hj)) + Fraction(1, 19) * (zi * zj)
@@ -373,15 +373,15 @@ def verify_theorems4_5_witnesses_and_attainment():
             if ip == Fraction(1, 19):
                 deg80[i] += 1
                 deg80[j] += 1
-    assert set(gram_vals.keys()) == {
+    if not (set(gram_vals.keys()) == {
         Fraction(1, 19),
         Fraction(-1, 19),
         Fraction(-5, 19),
         Fraction(-7, 19),
-    }
-    assert max(gram_vals.keys()) == Fraction(1, 19)
-    assert all(d == 63 for d in deg80)
-    assert sum(deg80) // 2 == 2520
+    }): raise AssertionError('Assertion failed')
+    if not (max(gram_vals.keys()) == Fraction(1, 19)): raise AssertionError('Assertion failed')
+    if not (all(d == 63 for d in deg80)): raise AssertionError('Assertion failed')
+    if not (sum(deg80) // 2 == 2520): raise AssertionError('Assertion failed')
     print(
         "[PASS] Theorems 4 & 5 (BH(12,3) 57-reg, CW(14,13) 65-reg, CW(15,12) 66-reg, "
         "GW(10,9;Z_4) 63-reg rational Gram & exact attainment s(X)=t*)"
@@ -394,9 +394,9 @@ def verify_section5_and_theorem6():
     ac_diff = expand(
         Rational(1, 25) * (1 + 4 * t) * (6 * t - 1) - ((3 - 8 * t) / 5) ** 2
     )
-    assert ac_diff == expand(-Rational(2, 5) * (t - 1) * (4 * t - 1))
+    if not (ac_diff == expand(-Rational(2, 5) * (t - 1) * (4 * t - 1))): raise AssertionError('Assertion failed')
     q = 5 * t**3 + 13 * t**2 - t - 1
-    assert q.subs(t, Rational(299385, 10**6)) < 0 < q.subs(t, Rational(299386, 10**6))
+    if not (q.subs(t, Rational(299385, 10**6)) < 0 < q.subs(t, Rational(299386, 10**6))): raise AssertionError('Assertion failed')
 
     # Theorem 6 opposite-simplex bipyramid cubic:
     # From (1 - t^2)(1 - b) = (d - 1)^2 t^2 (1 + b), solve for b and substitute b^2 = (1 + (d-1)t)/d
@@ -407,9 +407,9 @@ def verify_section5_and_theorem6():
     # Check exact factorization: elim = -(t - 1)*(d*t + 1)*bipyramid_cubic * (something)?
     q_rem = sp.quo(Poly(elim, t), Poly((t - 1) * (d * t + 1) * bipyramid_cubic, t))
     rem = sp.rem(Poly(elim, t), Poly((t - 1) * (d * t + 1) * bipyramid_cubic, t))
-    assert rem.is_zero and q_rem.degree() == 0
+    if not (rem.is_zero and q_rem.degree() == 0): raise AssertionError('Assertion failed')
     # Verify leading coefficient n^3 - 4n^2 + 4n = d(d-2)^2
-    assert expand(d**3 - 4 * d**2 + 4 * d - d * (d - 2) ** 2) == 0
+    if not (expand(d**3 - 4 * d**2 + 4 * d - d * (d - 2) ** 2) == 0): raise AssertionError('Assertion failed')
     print("[PASS] Section 5 & Theorem 6 (S^4 cubic margin & opposite-simplex bipyramid cubic)")
 
 
@@ -424,7 +424,7 @@ def verify_section6_600cell_projector():
         [-3 - s, -1 + s, -1 + s, -3 - s, -3 - s, 1 - s, 1 - s, -3 - s],
     ])
     PPT = ((c2 / 64) * (B * B.T)).applyfunc(simplify)
-    assert PPT == sp.eye(4)
+    if not (PPT == sp.eye(4)): raise AssertionError('Assertion failed')
 
     # Enumerate all 240 E_8 roots in exact Q(sqrt(5)) = {(a, b) representing (a + b*sqrt(5))/16}
     # Use exact pair arithmetic in Q(sqrt(5)): (a, b) = a + b*s with Fraction entries.
@@ -456,7 +456,7 @@ def verify_section6_600cell_projector():
     for v in product((Fraction(-1, 2), Fraction(1, 2)), repeat=8):
         if sum(1 for x in v if x < 0) % 2 == 0:
             roots.append(v)
-    assert len(roots) == 240
+    if not (len(roots) == 240): raise AssertionError('Assertion failed')
 
     unit_shell = set()
     phi_shell = set()
@@ -480,15 +480,15 @@ def verify_section6_600cell_projector():
             phi_shell.add(img_t)
         else:
             raise AssertionError(f"Unexpected norm^2: {nsq}")
-    assert len(unit_shell) == 120 and len(phi_shell) == 120
+    if not (len(unit_shell) == 120 and len(phi_shell) == 120): raise AssertionError('Assertion failed')
     # Verify exact set equality phi_shell == phi * unit_shell
     scaled_unit = {tuple(q5_mul(coord, phi_pair) for coord in u) for u in unit_shell}
-    assert scaled_unit == phi_shell
+    if not (scaled_unit == phi_shell): raise AssertionError('Assertion failed')
 
     # Check per-vertex inner-product histogram against a coordinate axis (1, 0, 0, 0) in unit_shell
     axis = ((Fraction(1), Fraction(0)), (Fraction(0), Fraction(0)),
             (Fraction(0), Fraction(0)), (Fraction(0), Fraction(0)))
-    assert axis in unit_shell
+    if not (axis in unit_shell): raise AssertionError('Assertion failed')
     hist = Counter(u[0] for u in unit_shell if u != axis)
     expected_hist = {
         (Fraction(1, 4), Fraction(1, 4)): 12,    # phi/2
@@ -500,7 +500,7 @@ def verify_section6_600cell_projector():
         (Fraction(-1, 4), Fraction(-1, 4)): 12,  # -phi/2
         (Fraction(-1), Fraction(0)): 1,          # -1
     }
-    assert dict(hist) == expected_hist
+    if not (dict(hist) == expected_hist): raise AssertionError('Assertion failed')
     print("[PASS] Section 6 (E_8 -> 600-cell projector P P^T = I_4, 240 roots -> U union phi*U)")
 
 
@@ -540,7 +540,7 @@ RAW_COORDS_8_28 = [
 
 def verify_8_28_raw_coordinates():
     pts = [[Fraction(tok) for tok in row.split(",")] for row in RAW_COORDS_8_28]
-    assert len(pts) == 28 and all(len(p) == 8 for p in pts)
+    if not (len(pts) == 28 and all(len(p) == 8 for p in pts)): raise AssertionError('Assertion failed')
     norms = [sum(c * c for c in p) for p in pts]
     bound_sq = Fraction(453, 2500) ** 2
     pos_cnt = 0
@@ -550,12 +550,12 @@ def verify_8_28_raw_coordinates():
             dot = sum(a * b for a, b in zip(pts[i], pts[j]))
             if dot > 0:
                 pos_cnt += 1
-                assert dot * dot < bound_sq * norms[i] * norms[j], f"Pair ({i},{j}) failed bound"
+                if not (dot * dot < bound_sq * norms[i] * norms[j]): raise AssertionError(f"Pair ({i},{j}) failed bound")
             else:
                 nonpos_cnt += 1
-    assert pos_cnt == 246 and nonpos_cnt == 132 and pos_cnt + nonpos_cnt == 378
+    if not (pos_cnt == 246 and nonpos_cnt == 132 and pos_cnt + nonpos_cnt == 378): raise AssertionError('Assertion failed')
     # Confirm 453/2500 < (1 + 2*sqrt(2))/21  <=>  (21*453 - 2500)^2 < (2*2500)^2 * 2
-    assert (21 * 453 - 2500) ** 2 < 2 * (5000**2)
+    if not ((21 * 453 - 2500) ** 2 < 2 * (5000**2)): raise AssertionError('Assertion failed')
     print("[PASS] Section 7 ((8,28) raw coordinates: 246 positive pairs < 453/2500 < (1+2*sqrt(2))/21)")
 
 
@@ -600,18 +600,18 @@ ARCHIVED_BASELINE_30 = [
 
 
 def verify_archived_baseline_snapshot():
-    assert len(ARCHIVED_BASELINE_30) == 30
+    if not (len(ARCHIVED_BASELINE_30) == 30): raise AssertionError('Assertion failed')
     standing = sum(1 for row in ARCHIVED_BASELINE_30 if row[5] == "standing")
     superseded = sum(1 for row in ARCHIVED_BASELINE_30 if row[5] == "superseded_B26")
-    assert standing == 16 and superseded == 14
+    if not (standing == 16 and superseded == 14): raise AssertionError('Assertion failed')
     max_margin = 0.0
     for d, N, fam, t_exact, base_str, _ in ARCHIVED_BASELINE_30:
         base_q = Rational(Fraction(base_str))
-        assert sp.simplify(t_exact < base_q) is sp.true, f"Failed strict improvement at ({d},{N})"
+        if not (sp.simplify(t_exact < base_q) is sp.true): raise AssertionError(f"Failed strict improvement at ({d},{N})")
         margin = float(base_q - t_exact)
         if margin > max_margin:
             max_margin = margin
-    assert abs(max_margin - 0.007176167) < 1e-6
+    if not (abs(max_margin - 0.007176167) < 1e-6): raise AssertionError('Assertion failed')
     print(
         f"[PASS] Archived Dec 1, 2026 baseline snapshot (30/30 strict improvements: "
         f"{standing} standing, {superseded} superseded; max margin -{max_margin:.6f})"
@@ -631,6 +631,4 @@ def main():
 
 
 if __name__ == "__main__":
-    if not __debug__:
-        raise RuntimeError("Run with assertions enabled")
     main()

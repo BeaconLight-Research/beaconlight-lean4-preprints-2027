@@ -175,7 +175,7 @@ def make_solver_context():
     ]:
         mv = float(np.min((Fm - 0.02 * Gm) @ p_c5))
         print(f'  C5 sanity min({name}) = {mv:.3e}', flush=True)
-        assert mv > -1e-12, f'{name} failed C5 check: {mv}'
+        if not (mv > -1e-12): raise AssertionError(f'{name} failed C5 check: {mv}')
     print('  ALL ROUND 4 NEW RULES PASSED C5 SANITY CHECK!', flush=True)
 
     blocks = build_psd_blocks(data)

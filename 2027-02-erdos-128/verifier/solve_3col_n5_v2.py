@@ -105,7 +105,7 @@ def main():
                       ("Tv@0.02", f_Tv - 0.02 * g_Tv), ("Rv@0.02", f_Rv - 0.02 * g_Rv)]:
         mv = float(np.min(mat @ p_c5))
         print(f"  C5 check min({name}) = {mv:.3e}")
-        assert mv > -1e-12
+        if not (mv > -1e-12): raise AssertionError('Assertion failed')
     print("  ALL S_v, T_v, R_v C5 CHECKS PASSED!", flush=True)
 
     cons_v2 = dict(cons)

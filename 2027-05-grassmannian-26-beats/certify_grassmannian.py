@@ -25,24 +25,20 @@ from sympy import Matrix, Rational, eye, ones, simplify, sqrt, zeros
 
 def verify_gram_sympy(G: Matrix, expected_mu_sq: Rational, label: str) -> int:
     n = G.rows
-    assert G.cols == n, f"{label}: non-square"
-    assert G == G.T, f"{label}: not symmetric"
+    if not (G.cols == n): raise AssertionError(f"{label}: non-square")
+    if not (G == G.T): raise AssertionError(f"{label}: not symmetric")
     for i in range(n):
-        assert G[i, i] == 1, f"{label}: diagonal entry {i} != 1"
+        if not (G[i, i] == 1): raise AssertionError(f"{label}: diagonal entry {i} != 1")
     max_sq = Rational(0)
     pair_count = 0
     for i in range(n):
         for j in range(i + 1, n):
             val_sq = simplify(G[i, j] ** 2)
-            assert simplify(val_sq - expected_mu_sq) <= 0, (
-                f"{label}: pair ({i},{j}) has G^2={val_sq} > {expected_mu_sq}"
-            )
+            if not (simplify(val_sq - expected_mu_sq) <= 0): raise AssertionError(f"{label}: pair ({i},{j}) has G^2={val_sq} > {expected_mu_sq}")
             if simplify(val_sq - max_sq) > 0:
                 max_sq = val_sq
             pair_count += 1
-    assert simplify(max_sq - expected_mu_sq) == 0, (
-        f"{label}: max_sq={max_sq} != {expected_mu_sq}"
-    )
+    if not (simplify(max_sq - expected_mu_sq) == 0): raise AssertionError(f"{label}: max_sq={max_sq} != {expected_mu_sq}")
     return pair_count
 
 
@@ -60,15 +56,15 @@ def main() -> None:
         if i == j
         else (1 if (i == 0 or j == 0) else (1 if ((i - j) % q) in qr else -1)),
     )
-    assert C == C.T
-    assert C * C == q * eye(30)
-    assert C.trace() == 0
+    if not (C == C.T): raise AssertionError('Assertion failed')
+    if not (C * C == q * eye(30)): raise AssertionError('Assertion failed')
+    if not (C.trace() == 0): raise AssertionError('Assertion failed')
 
     G_paley30 = eye(30) + C / sqrt(29)
-    assert simplify(G_paley30 * (G_paley30 - 2 * eye(30))) == zeros(30, 30)
-    assert simplify(G_paley30.trace()) == 30
+    if not (simplify(G_paley30 * (G_paley30 - 2 * eye(30))) == zeros(30, 30)): raise AssertionError('Assertion failed')
+    if not (simplify(G_paley30.trace()) == 30): raise AssertionError('Assertion failed')
     p_paley = verify_gram_sympy(G_paley30, Rational(1, 29), "PaleyETF(15,30)")
-    assert p_paley == 435
+    if not (p_paley == 435): raise AssertionError('Assertion failed')
     summary["PaleyETF_15_30"] = {
         "d": 15,
         "N": 30,
@@ -80,10 +76,10 @@ def main() -> None:
 
     # 2. DirectSum(Ortho(1,1) + PaleyETF(15,30)) -> (16, 31)
     G_ds = Matrix.diag(Matrix([[1]]), G_paley30)
-    assert simplify(G_ds * (G_ds - eye(31)) * (G_ds - 2 * eye(31))) == zeros(31, 31)
-    assert simplify(G_ds.trace()) == 31
+    if not (simplify(G_ds * (G_ds - eye(31)) * (G_ds - 2 * eye(31))) == zeros(31, 31)): raise AssertionError('Assertion failed')
+    if not (simplify(G_ds.trace()) == 31): raise AssertionError('Assertion failed')
     p_ds = verify_gram_sympy(G_ds, Rational(1, 29), "DirectSum(16,31)")
-    assert p_ds == 465
+    if not (p_ds == 465): raise AssertionError('Assertion failed')
     summary["DirectSum_16_31"] = {
         "d": 16,
         "N": 31,
@@ -112,10 +108,10 @@ def main() -> None:
         ),
     )
     G_L36 = Rational(6, 5) * eye(36) + Rational(2, 5) * A_36 - Rational(1, 5) * ones(36, 36)
-    assert G_L36 * (G_L36 - Rational(12, 5) * eye(36)) == zeros(36, 36)
-    assert G_L36.trace() == 36
+    if not (G_L36 * (G_L36 - Rational(12, 5) * eye(36)) == zeros(36, 36)): raise AssertionError('Assertion failed')
+    if not (G_L36.trace() == 36): raise AssertionError('Assertion failed')
     p_L36 = verify_gram_sympy(G_L36, Rational(1, 25), "L3(6)_ETF(15,36)")
-    assert p_L36 == 630
+    if not (p_L36 == 630): raise AssertionError('Assertion failed')
     summary["L36_ETF_15_36"] = {
         "d": 15,
         "N": 36,
@@ -135,7 +131,7 @@ def main() -> None:
                 if x == 1:
                     pts_40.append(v)
                 break
-    assert len(pts_40) == 40
+    if not (len(pts_40) == 40): raise AssertionError('Assertion failed')
     A_40 = Matrix(
         40,
         40,
@@ -155,13 +151,13 @@ def main() -> None:
         ),
     )
     G_GQ33 = Rational(4, 5) * eye(40) - Rational(2, 5) * A_40 + Rational(1, 5) * ones(40, 40)
-    assert G_GQ33 * ones(40, 1) == 4 * ones(40, 1)
+    if not (G_GQ33 * ones(40, 1) == 4 * ones(40, 1)): raise AssertionError('Assertion failed')
     G_GQ33_orth = G_GQ33 - Rational(1, 10) * ones(40, 40)
-    assert G_GQ33_orth * ones(40, 1) == zeros(40, 1)
-    assert G_GQ33_orth * (G_GQ33_orth - Rational(12, 5) * eye(40)) == zeros(40, 40)
-    assert G_GQ33_orth.trace() == 36
+    if not (G_GQ33_orth * ones(40, 1) == zeros(40, 1)): raise AssertionError('Assertion failed')
+    if not (G_GQ33_orth * (G_GQ33_orth - Rational(12, 5) * eye(40)) == zeros(40, 40)): raise AssertionError('Assertion failed')
+    if not (G_GQ33_orth.trace() == 36): raise AssertionError('Assertion failed')
     p_GQ = verify_gram_sympy(G_GQ33, Rational(1, 25), "GQ(3,3)_Eq(16,40)")
-    assert p_GQ == 780
+    if not (p_GQ == 780): raise AssertionError('Assertion failed')
     summary["GQ33_Eq_16_40"] = {
         "d": 16,
         "N": 40,
@@ -185,11 +181,11 @@ def main() -> None:
                 B[idx, c] = 1
         ov = B @ B.T
         np.fill_diagonal(ov, 0)
-        assert int(np.max(ov)) <= w - 2
+        if not (int(np.max(ov)) <= w - 2): raise AssertionError('Assertion failed')
 
         signs = list(itertools.product([1, -1], repeat=w - 1))
         need_sup = (target_n + len(signs) - 1) // len(signs)
-        assert m_sup >= need_sup
+        if not (m_sup >= need_sup): raise AssertionError('Assertion failed')
         X = np.zeros((target_n, d), dtype=np.int64)
         row = 0
         for comb in supports[:need_sup]:
@@ -201,14 +197,14 @@ def main() -> None:
                     X[row, comb[k]] = s[k - 1]
                 row += 1
         G_int = X @ X.T
-        assert np.all(np.diag(G_int) == w)
+        if not (np.all(np.diag(G_int) == w)): raise AssertionError('Assertion failed')
         np.fill_diagonal(G_int, 0)
         max_ip = int(np.max(np.abs(G_int)))
-        assert max_ip <= w - 2
+        if not (max_ip <= w - 2): raise AssertionError('Assertion failed')
         mu_ex = Rational(w - 2, w)
         D_ex = 1 - mu_ex ** 2
         D_hemi = 1 - Rational(d - 4, d) ** 2
-        assert D_ex > D_hemi
+        if not (D_ex > D_hemi): raise AssertionError('Assertion failed')
         return {
             "d": d,
             "N": target_n,
@@ -237,9 +233,9 @@ def main() -> None:
             B_16[idx, c] = 1
     ov_16 = B_16 @ B_16.T
     np.fill_diagonal(ov_16, 0)
-    assert int(np.max(ov_16)) <= 5
-    assert len(sup_16) * 64 >= 16384
-    assert (1 - Rational(5, 7) ** 2) > (1 - Rational(12, 16) ** 2)
+    if not (int(np.max(ov_16)) <= 5): raise AssertionError('Assertion failed')
+    if not (len(sup_16) * 64 >= 16384): raise AssertionError('Assertion failed')
+    if not ((1 - Rational(5, 7) ** 2) > (1 - Rational(12, 16) ** 2)): raise AssertionError('Assertion failed')
     summary["GS_CW_16_16384"] = {
         "d": 16,
         "N": 16384,
@@ -266,12 +262,12 @@ def main() -> None:
         target_n = 1 << (d - 2)
         m_lb = (math.comb(d, w) + d - 1) // d
         n_avail = m_lb * (1 << (w - 1))
-        assert n_avail >= target_n
+        if not (n_avail >= target_n): raise AssertionError('Assertion failed')
         mu_new = Rational(w - 2, w)
         D_new = 1 - mu_new ** 2
         mu_old = Rational(d - 4, d)
         D_old = 1 - mu_old ** 2
-        assert D_new > D_old
+        if not (D_new > D_old): raise AssertionError('Assertion failed')
         summary[f"GS_CW_{d}_{target_n}"] = {
             "d": d,
             "N": target_n,
@@ -289,12 +285,12 @@ def main() -> None:
             b_small = [0] * d_small
             for comb in itertools.combinations(range(d_small), w_small):
                 b_small[sum(comb) % d_small] += 1
-            assert max(b_small) * (1 << (w_small - 1)) < (1 << (d_small - 2))
+            if not (max(b_small) * (1 << (w_small - 1)) < (1 << (d_small - 2))): raise AssertionError('Assertion failed')
     for w_small in (2, 3, 4):
         b_12 = [0] * 12
         for comb in itertools.combinations(range(12), w_small):
             b_12[sum(comb) % 12] += 1
-        assert max(b_12) * (1 << (w_small - 1)) < (1 << 10)
+        if not (max(b_12) * (1 << (w_small - 1)) < (1 << 10)): raise AssertionError('Assertion failed')
 
     out_path = Path(__file__).with_name("certified_beats.json")
     out_path.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
