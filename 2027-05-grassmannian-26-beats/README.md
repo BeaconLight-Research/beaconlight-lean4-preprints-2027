@@ -5,7 +5,7 @@
 - **arXiv Categories:** `math.MG` (primary), `math.CO` (cross-list)
 - **MSC 2020:** `52C17`, `05B20` (primary); `05E30`, `15A18`, `42C15` (secondary)
 - **Canonical Repository Path:** `https://github.com/BeaconLight-Research/beaconlight-lean4-preprints-2027` (`2027-05-grassmannian-26-beats/`)
-- **Live Benchmark Snapshot:** `https://neilsloane.com/grass/grassTab.html` (`1,089` unique `(d, N)` real line-packing cells, live-verified December 4, 2026; `gnikylime/GameofSloanes` checked December 4, 2026 — complex projective space only, zero overlap)
+- **Baseline Reference:** Exact bounds certified against the printed baseline table values from Sloane's frozen 1997 `grassTab.html` (`https://neilsloane.com/grass/grassTab.html`, snapshot verified December 4, 2026), with Group A calibrated against Henry Cohn's active table (`https://cohn.mit.edu/grassmannian/`, December 2026); the external historical eight-family sweep ledger is not bundled in `certify_grassmannian.py`.
 - **Verification:** Zero-float symbolic (SymPy 1.14.0) + exact integer verifier (`certify_grassmannian.py`)
 
 ## Main Results

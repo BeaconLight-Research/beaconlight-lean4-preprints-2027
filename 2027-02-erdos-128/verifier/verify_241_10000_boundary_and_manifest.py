@@ -130,6 +130,7 @@ def main() -> None:
         rec = json.loads(receipt_path.read_text(encoding='utf-8'))
         _require(rec.get('status') == 'PASS', 'Receipt status != PASS')
         _require(rec['general_branch']['slices_verified'] == 64, 'Receipt slices_verified != 64')
+        _require(rec['general_branch']['exact_certs'] == 2422, 'Receipt exact_certs != 2422')
         for row in rec['per_slice']:
             if row['mode'] == 'elementary':
                 _require(per_elem[row['slice_idx']] == row['elem_leaves'],

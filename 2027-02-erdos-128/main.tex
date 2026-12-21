@@ -1013,7 +1013,7 @@ verifier/verify_round9_universal_487_20000_from_disk.py:
 verifier/round9_universal_487_20000_exact_certs.pkl.gz:
   da3bba3d5c7fc222250157f0c263e8b6b611c77384eeb2aaa39a50115b51ee48
 verifier/verify_241_10000_boundary_and_manifest.py:
-  133ac3df71599718523a3423fc5133d30d764dd960fa2e5b4bfeec9f4092e0d1
+  e2e702a4251d75ae586b9783287bc80d068b7076220af51c695674f863e1cf57
 verifier/r11_eriksson_fusion/ATTRIBUTION.md:
   8d612b1c38262e563032bd3ba5c0e193c482481d410b628ddaf8096c59ff245b
 verifier/r11_eriksson_fusion/SHA256SUMS_64_482.txt:
@@ -1072,7 +1072,7 @@ Averaging over $2$-seed switched sets $U = B_2(u,v) = N_X(v) \cup (Y \setminus N
 \end{enumerate}
 
 \section*{Limits and Scope}
-Theorem~1 establishes the universal sparse-half bound $\beta(G) \le 241/10000 = 0.024100$ for all finite simple triangle-free graphs conditional on the Balogh--Clemen--Lidick\'y maximum-cut budgets~\cite[Theorem~2]{BCL} (which enter the dense-branch threshold $q + j \le 1/25$ for $m \ge 3197/20000$ and the general-branch cap $q + j \le 2/47$); closing the remaining gap to the conjectured sharp constant $1/50 = 0.020000$ remains open. All standalone elementary bounds, rational Cholesky certificates, and Lean~4.36.0 parameter theorems are verified unconditionally in exact arithmetic, while full end-to-end replay of the $64$-slice Round~11 archive requires the $115.17\,\mathrm{MiB}$ SHA-256-pinned slice checkpoint directory.
+Theorem~1 establishes the universal sparse-half bound $\beta(G) \le 241/10000 = 0.024100$ for all finite simple triangle-free graphs conditional on the Balogh--Clemen--Lidick\'y maximum-cut budgets~\cite[Theorem~2]{BCL} (which enter the dense-branch threshold $q + j \le 1/25$ for $m \ge 3197/20000$ and the general-branch cap $q + j \le 2/47$); closing the remaining gap to the conjectured sharp constant $1/50 = 0.020000$ remains open. Within this compact git bundle, the standalone elementary/boundary verifiers (\texttt{verify\_241\_10000\_boundary\_and\_manifest.py}, \texttt{hard\_certificate\_v2.py}, \texttt{verify\_487\_20000\_and\_dense\_76.py}) and the $18$-theorem Lean~4.36.0 parameter module (\texttt{Erdos128Witness.lean}) replay independently from source, whereas full end-to-end replay of all $2{,}422$ exact rational SDP Cholesky certificates across the $31$ SDP slices requires the external $115.17\,\mathrm{MiB}$ ($120.8\,\mathrm{MB}$) $64$-checkpoint archive (\texttt{slice\_00.json.gz}--\texttt{slice\_63.json.gz}), whose exact per-file SHA-256 digests are pinned in \texttt{SHA256SUMS\_64\_482.txt}.
 
 \begin{thebibliography}{13}
 \bibitem{Erdos} P.~Erd\H{o}s, Problems and results in graph theory and

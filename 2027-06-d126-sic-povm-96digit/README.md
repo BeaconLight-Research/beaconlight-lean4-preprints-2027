@@ -16,8 +16,8 @@ python3 verify_d126_sic.py d126_fiducial_witness_96digit.json
 Verifies every number in Table 1 of `main.tex`:
 1. Unit normalization and all $126^2 - 1 = 15{,}875$ nontrivial Weyl–Heisenberg squared overlaps vs. $1/127$.
 2. 30-digit real parts and exact $\max_{m\in\{3,7,9\}} |\mathrm{Im}\,J_m(\psi)|$ of the odd-torsion $\mathrm{EC}(126)$ invariants $J_3, J_7, J_9$.
-3. Order-2 torsion sum $I_2(\psi) = -3.0$ ($\psi_{\mathrm{fresh}}$) vs. $+3.0$ ($\psi_{\mathrm{ref}}$).
-4. Invariance of $J_3, J_7, J_9$ across all six $\mathrm{EC}(126)$ generators ($X, Z, F, P, S_5$, and anti-unitary complex conjugation $J$) for both $\psi_{\mathrm{fresh}}$ (115 dps) and $\psi_{\mathrm{ref}}$ (85 dps).
+3. Descriptive near-integer order-2 torsion sum $I_2(\psi) \approx -3$ ($\psi_{\mathrm{fresh}}$) vs. $\approx +3$ ($\psi_{\mathrm{ref}}$), with rigorous $\mathrm{EC}(126)$ orbit separation resting on $J_3, J_7, J_9$.
+4. Invariance of $J_3, J_7, J_9$ across all six $\mathrm{EC}(126)$ generators ($X, Z, F, P, S_5$, and anti-unitary complex conjugation $J$) for both $\psi_{\mathrm{fresh}}$ (115 dps) and $\psi_{\mathrm{ref}}$ (85 dps). (Zauner-symmetry eigenstate residuals and overlap-Jacobian spectra are not bundled in `verify_d126_sic.py`.)
 
 ## SHA-256 Checksums
 
