@@ -1,0 +1,123 @@
+\ifx\XeTeXrevision\undefined
+  \pdfoutput=1
+\fi
+\documentclass[11pt]{article}
+\ifx\XeTeXrevision\undefined
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+\hbadness=2500
+
+\hypersetup{
+  pdfauthor={Drew Garman},
+  pdftitle={Exact Rational Faddeev-LeVerrier and Routh-Hurwitz Certification of Non-Normal Linearized Stability}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+
+\title{Exact Rational Faddeev--LeVerrier and Routh--Hurwitz Certification of Non-Normal Linearized Stability Across Defective Shear, Tumor--Immune, and Cortical Operators}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Standard IEEE-754 floating-point eigensolvers can misclassify linearized Hurwitz stability for non-normal and defective operators because perturbations of machine-epsilon magnitude $\epsilon$ scatter an $n$-fold defective eigenvalue onto a pseudospectral ring of radius $O(\epsilon^{1/n})$~\cite{TrefethenEmbree2005}. We present a zero-float, exact-rational certification pipeline combining Faddeev--LeVerrier characteristic-polynomial expansion with exact Routh--Hurwitz first-column positivity over $\Q$, paired with a zero-Mathlib Lean~4.37.1 formalization (\code{SimilarityInvariance.lean}, six theorems, zero \code{sorry}/\code{admit}/\code{native\_decide}) certifying unimodular similarity invariance and $2\times 2$ Routh--Hurwitz coefficient positivity. Across $140$ deterministic unimodularly conjugated non-normal operators spanning defective Jordan--shear blocks ($60$), linearized tumor--immune cytokine cascades ($40$), and balanced-amplification Wilson--Cowan cortical models ($40$), our standalone Python standard-library verifier (\code{verify\_exact\_nonnormal\_stability.py}, \code{-O}-safe) achieves $140/140$ exact classification ($0$ false positives, $0$ false negatives, receipt \code{854f2778\ldots 02522f5}) and rejects all $3/3$ planted instability and Routh-corruption negative controls.
+\end{abstract}
+
+\noindent\textbf{arXiv Categories:} \texttt{math.NA} (primary); \texttt{math.DS}, \texttt{q-bio.NC} (secondary).\\
+\textbf{Keywords:} non-normal operators, pseudospectra, Faddeev--LeVerrier algorithm, Routh--Hurwitz stability, exact rational arithmetic, Lean~4 formal verification.
+
+\section{Introduction and Problem Formulation}
+\label{sec:intro}
+For a finite-dimensional real linear autonomous system $\dot{u} = A u$ ($A \in \Q^{n \times n}$), asymptotic stability holds if and only if every root of the characteristic polynomial $p_A(\lambda) = \det(\lambda I - A) = \sum_{k=0}^{n} c_k \lambda^{n-k}$ satisfies $\operatorname{Re}(\lambda) < 0$ (the Hurwitz criterion~\cite{Gantmacher1959}). When $A$ is strongly non-normal or possesses defective Jordan blocks of size $m$, floating-point QR iteration computes the exact eigenvalues of a nearby matrix $A + E$ with $\|E\| \approx \epsilon \|A\|$; as established by Trefethen and Embree~\cite{TrefethenEmbree2005}, the perturbed eigenvalues can deviate by $\Omega(\epsilon^{1/m})$ and cross the imaginary axis even when $A$ is strictly Hurwitz-stable.
+
+In this archival bundle we eliminate floating-point rounding completely for exact rational operators $A \in \Q^{n \times n}$:
+\begin{enumerate}
+  \item Compute the exact monic coefficients $(c_0, c_1, \dots, c_n) \in \Q^{n+1}$ of $p_A(\lambda)$ via the Faddeev--LeVerrier recurrence $M_0 = I$, $c_k = -\frac{1}{k}\operatorname{tr}(A M_{k-1})$, $M_k = A M_{k-1} + c_k I$ in exact \code{fractions.Fraction} arithmetic.
+  \item Certify $\operatorname{Re}(\lambda) < 0$ for all roots via exact rational Routh--Hurwitz array construction, requiring $c_k > 0$ for all $k$ and strictly positive first-column pivots throughout the Routh table~\cite{Gantmacher1959}.
+\end{enumerate}
+
+\section{Kernel-Verified Lean 4 Similarity Invariance}
+\label{sec:lean}
+The bundled core Lean~4.37.1 file \code{SimilarityInvariance.lean} (zero external dependencies, zero Mathlib imports) proves six theorems over integer $2 \times 2$ matrices \code{Mat2}:
+\begin{theorem}[Unimodular similarity invariance and Routh--Hurwitz sign]
+\label{thm:lean}
+For all $A, P \in \Z^{2\times 2}$ with $\det(P) = 1$ and classical adjugate $\operatorname{adj}(P) = P^{-1}$:
+\begin{align*}
+  \operatorname{tr}(P A \operatorname{adj}(P)) &= \operatorname{tr}(A), &
+  \det(P A \operatorname{adj}(P)) &= \det(A), &
+  p_{P A \operatorname{adj}(P)}(\lambda) &= p_A(\lambda) \quad (\forall \lambda \in \Z).
+\end{align*}
+Furthermore, $\operatorname{tr}(A) < 0$ and $\det(A) > 0$ imply strictly positive linear and constant characteristic-polynomial coefficients ($-\operatorname{tr}(A) > 0$ and $\det(A) > 0$).
+\end{theorem}
+The Lean~4.37.1 kernel verifies all six theorems with \code{-DwarningAsError=true} and standard axioms only.
+
+\section{Exact Rational Verification Results and Negative Controls}
+\label{sec:results}
+Every test matrix in \code{verify\_exact\_nonnormal\_stability.py} is conjugated by an exact unimodular integer shear pair $(P, P^{-1}) \in \mathrm{SL}(n, \Z)$ (verified $P P^{-1} = I$ identically) to induce strong non-normality without changing the true spectrum.
+
+\begin{table}[h]
+\centering
+\caption{Exact rational Faddeev--LeVerrier + Routh--Hurwitz certification results ($140$ operators).}
+\label{tab:suites}
+\begin{tabular}{lrrrrr}
+\toprule
+Operator Suite & Dim & Total & Stable (TN) & Unstable (TP) & Errors (FP / FN) \\
+\midrule
+Suite A: Defective Jordan--Shear Blocks & $4\times 4$ & $60$ & $30$ & $30$ & $0 / 0$ \\
+Suite B: Tumor--Immune Cytokine Cascades & $3\times 3$ & $40$ & $20$ & $20$ & $0 / 0$ \\
+Suite C: Wilson--Cowan E--I Cortical Models & $4\times 4$ & $40$ & $20$ & $20$ & $0 / 0$ \\
+\midrule
+\textbf{Total Certified} & --- & \textbf{140} & \textbf{70} & \textbf{70} & \textbf{0 / 0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three built-in falsification negative controls execute on every run: (1) shifting a stable $2\times 2$ sheared operator by $+\frac{2}{100}I$ across $\operatorname{Re}(\lambda)=0$ flips the certificate to \code{False}; (2) a purely imaginary marginal oscillator ($\lambda = \pm i$) is rejected under strict Hurwitz; (3) the Routh-unstable cubic $s^3 + s^2 + s + 2$ (all positive coefficients, negative Routh pivot $-1$) is rejected. All $3/3$ negative controls pass.
+
+\section{Scope and Limitations}
+\label{sec:limits}
+Exact rational Faddeev--LeVerrier arithmetic scales as $O(n^4)$ rational operations with bit-length growth proportional to $n$ and entry bit-size; it is designed for low- to moderate-dimensional exact operator certification (e.g.\ reduced-order PDE/ODE stability blocks, $n \le 30$) rather than dense $10^4 \times 10^4$ floating-point meshes. The biological and neural operator suites (Suites~B and~C) are deterministic linearized benchmark models for numerical-stability verification and make no clinical or diagnostic claims.
+
+\section{AI-Use and Reproducibility Disclosure}
+\label{sec:disclosure}
+AI-assisted tooling was used for code drafting, Lean~4 tactic search, and LaTeX typesetting; all mathematical claims rest exclusively on the machine-checked Lean~4.37.1 kernel (\code{SimilarityInvariance.lean}) and the standalone \code{-O}-safe standard-library verifier (\code{verify\_exact\_nonnormal\_stability.py}). Re-verify locally via:
+\begin{verbatim}
+lean -DwarningAsError=true SimilarityInvariance.lean
+python3 -O verify_exact_nonnormal_stability.py
+shasum -a 256 -c SHA256SUMS.txt
+\end{verbatim}
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{Gantmacher1959}
+F.~R.~Gantmacher,
+\emph{The Theory of Matrices}, Vol.~2, Chelsea Publishing, New York, 1959.
+
+\bibitem{TrefethenEmbree2005}
+L.~N.~Trefethen and M.~Embree,
+\emph{Spectra and Pseudospectra: The Behavior of Nonnormal Matrices and Operators},
+Princeton University Press, 2005.
+\end{thebibliography}
+}
+
+\par\noindent{\footnotesize\emph{Archive naming note:} The \texttt{2027-} prefix in companion repository paths is an archive series identifier rather than a publication date.}\par
+\end{document}

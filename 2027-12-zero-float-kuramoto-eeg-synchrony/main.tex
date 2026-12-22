@@ -1,0 +1,114 @@
+\ifx\XeTeXrevision\undefined
+  \pdfoutput=1
+\fi
+\documentclass[11pt]{article}
+\ifx\XeTeXrevision\undefined
+  \usepackage[T1]{fontenc}
+\fi
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{microtype}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+\hbadness=2500
+
+\hypersetup{
+  pdfauthor={Drew Garman},
+  pdftitle={Zero-Float Exact-Integer Kuramoto Phase-Synchrony and Order-Invariant EEG Replay}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+
+\title{Zero-Float Exact-Integer Kuramoto Phase-Synchrony and Order-Invariant Multi-Channel EEG Replay}
+\author{Drew Garman\\
+\small BeaconLight Research, Phoenix, AZ\\
+\small \texttt{dru@drewgarman.dev}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Multi-channel electroencephalography (EEG) phase-synchrony pipelines routinely accumulate channel vectors in IEEE-754 floating-point arithmetic, where non-associative rounding causes bit-level replay drift whenever channel order changes across hardware or montage exports. We formalize and verify a zero-float, exact-integer Kuramoto order-parameter architecture using \code{Q30} fixed-point unit-circle projection via exact integer square roots. Our zero-Mathlib Lean~4.37.1 formalization (\code{ExactIntegerSynchrony.lean}, six theorems, zero \code{sorry}/\code{admit}/\code{native\_decide}) proves exact channel-order reversal invariance, concatenation commutativity, integer square-root sandwich bounds, and the $N$-channel integer Cauchy--Schwarz inequality $(\sum u_i)^2 + (\sum v_i)^2 \le N \sum (u_i^2 + v_i^2)$ certifying $0 \le R_{\mathrm{int}}^2 \le 1$. Our standalone \code{-O}-safe verifier (\code{verify\_exact\_kuramoto\_replay.py}) confirms $0/1{,}000$ integer replay drifts and $0$ Cauchy--Schwarz violations across $23$-channel permutations where IEEE-754 \code{float32} drifts in $926/1{,}000$ epochs (max $|\Delta| = 8.941 \times 10^{-8}$), while detecting $1$-LSB channel corruption. Companion pure-Rust benchmarks (\code{beaconlight-eeg-sync} \code{v0.1.0}) process all $18/18$ CHB-MIT pediatric epilepsy EDF recordings ($6{,}988{,}800$ samples) in $9.97\,\mathrm{ms}$ mean per $60\,\mathrm{s}$ recording ($6{,}016.3\times$ real time) with $0$ channel-order replay drift.
+\end{abstract}
+
+\noindent\textbf{arXiv Categories:} \texttt{q-bio.NC} (primary); \texttt{cs.LO}, \texttt{eess.SP} (secondary).\\
+\textbf{Keywords:} Kuramoto order parameter, EEG phase synchrony, exact integer arithmetic, deterministic replay, Lean~4 formal verification, CHB-MIT.
+
+\section{Introduction}
+\label{sec:intro}
+Reproducible biosignal analysis requires that identical multi-channel recordings produce bit-identical summary statistics regardless of channel permutation, montage ordering, or CPU architecture~\cite{Shoeb2009}. Because floating-point addition fails associativity ($(a \oplus b) \oplus c \ne a \oplus (b \oplus c)$), standard \code{float32} implementations of the Kuramoto order parameter
+\[
+  R^2 \;=\; \frac{1}{N^2}\left[\left(\sum_{i=1}^{N} u_i\right)^2 + \left(\sum_{i=1}^{N} v_i\right)^2\right]
+\]
+exhibit order-dependent numerical drift. Representing each unit-projected analytic channel $(u_i, v_i)$ in exact \code{Q30} integers eliminates floating-point non-associativity altogether.
+
+\section{Kernel-Verified Lean 4 Invariants}
+\label{sec:lean}
+The standalone zero-Mathlib Lean~4.37.1 module \code{ExactIntegerSynchrony.lean} certifies six theorems over \code{List Int} and \code{Nat}:
+\begin{theorem}[Exact replay invariance and integer Kuramoto bound]
+\label{thm:kuramoto}
+For all integer channel lists $xs, ys, us, vs : \mathrm{List}\;\Z$ with $|us| = |vs| = N$ and all $n \in \N$:
+\begin{enumerate}
+  \item $\operatorname{intSum}(xs \mathbin{++} ys) = \operatorname{intSum}(ys \mathbin{++} xs)$ and $\operatorname{intSum}(xs.\mathrm{reverse}) = \operatorname{intSum}(xs)$;
+  \item $\lfloor \sqrt{n}\rfloor^2 \le n < (\lfloor\sqrt{n}\rfloor + 1)^2$;
+  \item $\left(\sum_{i} u_i\right)^2 + \left(\sum_{i} v_i\right)^2 \;\le\; N \sum_{i} (u_i^2 + v_i^2)$.
+\end{enumerate}
+\end{theorem}
+The proof of the $N$-channel Cauchy--Schwarz bound uses the exact division-free integer identity $\sum_{i < j} (x_i - x_j)^2 = N \sum_i x_i^2 - (\sum_i x_i)^2 \ge 0$, requiring zero Mathlib imports.
+
+\section{Empirical Verification and Companion CHB-MIT Benchmark}
+\label{sec:results}
+\begin{table}[h]
+\centering
+\caption{Exact integer replay vs.\ IEEE-754 \code{float32} across $1{,}000$ synthetic $23$-channel epochs (4 permutations/epoch) and companion Rust CHB-MIT corpus.}
+\label{tab:replay}
+\begin{tabular}{lrr}
+\toprule
+Metric & Exact Integer (\code{Q30}) & IEEE-754 \code{float32} \\
+\midrule
+Order-permutation drift epochs ($n=1{,}000$) & \textbf{0 / 1,000} & 926 / 1,000 \\
+Max absolute order drift $|\Delta R^2|$ & \textbf{0} & $8.941 \times 10^{-8}$ \\
+Cauchy--Schwarz bound violations ($R^2 \le 1$) & \textbf{0 / 1,000} & --- \\
+1-LSB channel-corruption negative control & \textbf{Detected} & --- \\
+Companion Rust CHB-MIT ($18/18$ EDFs, $6.99\mathrm{M}$ smp) & \textbf{0 drifts} ($9.97\,\mathrm{ms}$ / $60\,\mathrm{s}$) & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Scope and Limitations}
+\label{sec:limits}
+This work is strictly for **research use only** and makes no clinical, diagnostic, or medical-device claims. The bundled Python verifier exercises deterministic $23$-channel multi-scale synthetic epochs to guarantee offline reproducibility without redistributing protected patient EDF files; the companion open-source Rust crate (\url{https://github.com/BeaconLight-Research/beaconlight-eeg-sync}, \code{v0.1.0}) documents independent execution on public PhysioNet CHB-MIT recordings~\cite{Goldberger2000,Shoeb2009}.
+
+\section{AI-Use and Reproducibility Disclosure}
+\label{sec:disclosure}
+AI-assisted tooling was used for code drafting, Lean~4 tactic search, and LaTeX typesetting; all formal claims are verified directly by the Lean~4.37.1 kernel (\code{ExactIntegerSynchrony.lean}) and the \code{-O}-safe verifier (\code{verify\_exact\_kuramoto\_replay.py}, receipt \code{247e7b5a\ldots c698fba}). Re-verify locally via:
+\begin{verbatim}
+lean -DwarningAsError=true ExactIntegerSynchrony.lean
+python3 -O verify_exact_kuramoto_replay.py
+shasum -a 256 -c SHA256SUMS.txt
+\end{verbatim}
+
+{\small
+\begin{thebibliography}{9}
+\bibitem{Goldberger2000}
+A.~L.~Goldberger et~al.,
+\emph{PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals},
+Circulation \textbf{101} (2000), no.~23, e215--e220.
+
+\bibitem{Shoeb2009}
+A.~H.~Shoeb,
+\emph{Application of machine learning to epileptic seizure onset detection and treatment},
+Ph.D.\ thesis, Massachusetts Institute of Technology, 2009.
+\end{thebibliography}
+}
+
+\par\noindent{\footnotesize\emph{Archive naming note:} The \texttt{2027-} prefix in companion repository paths is an archive series identifier rather than a publication date.}\par
+\end{document}
